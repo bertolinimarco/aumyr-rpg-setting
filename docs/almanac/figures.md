@@ -377,7 +377,7 @@ Il Giocatore che attiva questa Figura viene trasportato nei recessi di una prigi
 In realtà, è stata la Figura Torre e Rovine a condurlo in quel luogo e a creare le condizioni per cui sia il quel posto. La motivazione è a scelta del DM: può essere stato accusato di un crimine, o scambiato per qualcun altro, potrebbe essere una vendetta di un personaggio incontrato in un'avventura precedente, e altro ancora. Nel momento in cui il "mistero" viene risolto dal Giocatore, la Figura Torre e Rovine fa tornare il Giocatore nel luogo in cui si trovava prima di essere trasportato.
 :::
 
-![32](/images/figures/12.webp)
+![32](/images/figures/32.webp)
 
 ### 32 - Paese
 

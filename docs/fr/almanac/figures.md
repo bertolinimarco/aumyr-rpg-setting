@@ -377,7 +377,7 @@ Le joueur qui active cette figurine est transporté dans les recoins d'un donjon
 En réalité, c'est la Figure de la Tour et des Ruines qui l'a conduit à cet endroit et a créé les conditions pour qu'il s'y trouve. La motivation est laissée au choix du MJ: il peut avoir été accusé d'un crime, ou pris pour quelqu'un d'autre, il peut s'agir d'une vengeance d'un personnage qu'il a rencontré dans une aventure précédente, et bien d'autres choses encore. Dès que le "mystère" est résolu par le joueur, la Figure de la Tour et des Ruines le ramène à l'endroit où il se trouvait avant d'être transporté.
 :::
 
-![32](/images/figures/12.webp)
+![32](/images/figures/32.webp)
 
 ### 32 - Pays
 

@@ -39,6 +39,10 @@ Long sword. Forged in the lower levels of Gherzul and imbued with his magical en
 
 A small brass and iron lantern, whose gleam seems to be fueled by a form of energy different from fire. The strange green light of the flame identifies objects, discovers secret doors, reveals illusions, reveals invisible beings or on the Ethereal Plane. It is a cursed object, however. Every time someone turns the lantern on, someone, somewhere in the world, dies. There is a possibility that the person is close to the person who turns it on. It can be used as a focus for necromantic spells, increasing their power considerably.
 
+### The Figures
+
+See [The Figures](/en/almanac/figures.md)
+
 ### Eternal Light
 
 Long Compound Bow, Anathema of the Undeads and Outsiders. It appears as an intricate and curved knotty wooden staff, pervaded with tenuous energy. In the dark, it shines red. If it is held in the centre, a fine reddish energy beam is generated connected to the two ends of the staff, forming a curved arc. Arrows of all kinds can be fired, or if used without arrows, the arc generates its own light arrow. The arrows thus generated are endless and dissolve after hitting the target.
@@ -54,10 +58,6 @@ Silver alloy maul. The hammer head may emit a flaming flame and generate light w
 ### Energy Node
 
 Cube of 30cm per side, made of quartz-like polished stone. An ancient Askari tool that allows you to collect elemental energy to store it as a source of energy, as a battery. Through some practices it is possible to use an Energy Node to power structures, alchemical laboratories, heat sources and other plants that require elemental or arcane energy. Many people think that the Portals are powered by these ancient and powerful objects.
-
-### The Figures
-
-See [The Figures](/en/almanac/figures.md)
 
 ### The Seed of the World
 
