@@ -1,5 +1,5 @@
 ---
-lang : en-IT
+lang: fr-FR
 ---
 
 # Bienvenue à Aumyr
