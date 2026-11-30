@@ -6,3 +6,4 @@ node_modules
 packages/@vuepress/shared-utils/lib/
 types
 yarn.lock
+dist

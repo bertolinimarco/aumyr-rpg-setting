@@ -1,17 +1,18 @@
-// Theme
-import { defaultTheme } from "vuepress";
-
-// Plugins
-import { backToTopPlugin } from "@vuepress/plugin-back-to-top";
-import { externalLinkIconPlugin } from "@vuepress/plugin-external-link-icon";
-import { mediumZoomPlugin } from "@vuepress/plugin-medium-zoom";
-import { activeHeaderLinksPlugin } from "@vuepress/plugin-active-header-links";
-import { gitPlugin } from "@vuepress/plugin-git";
+import { defineUserConfig } from "vuepress";
+import { viteBundler } from "@vuepress/bundler-vite";
+import { defaultTheme } from "@vuepress/theme-default";
 import { searchPlugin } from "@vuepress/plugin-search";
 import { pwaPlugin } from "@vuepress/plugin-pwa";
-import { pwaPopupPlugin } from "@vuepress/plugin-pwa-popup";
 
-export default {
+// Back to top, medium zoom, active header links, external link icon and git (last updated)
+// are included in the default theme.
+
+export default defineUserConfig({
+  // @vuepress/theme-helper (used by the default theme) must be bundled for server rendering
+  bundler: viteBundler({
+    viteOptions: { ssr: { noExternal: ["@vuepress/theme-helper"] } },
+  }),
+
   head: [
     ["meta", { name: "theme-color", content: "#2196f3" }],
     ["link", { rel: "manifest", href: "/manifest.webmanifest" }],
@@ -53,45 +54,38 @@ export default {
     //     "Fantasy-Umgebung für Rollenspiele. Hunderte von Ideen für Ihre Abenteuer und Kampagnen.",
     // },
   },
+  markdown: {
+    headers: { level: [2, 3, 4] },
+  },
+
   theme: defaultTheme({
     logo: "/assets/img/logo-aumyr-world.svg",
-    sidebar: "auto",
-    repo: "bertolinimarco/aumyr-rpg-setting",
-    docsDir: "docs",
-    cache: false,
-    markdown: {
-      extractHeaders: ["h2", "h3", "h4"],
-    },
-    head: [
-      ["link", { rel: "manifest", href: "/manifest.webmanifest" }],
-      ["meta", { name: "theme-color", content: "#2196f3" }],
-      [
-        "link",
-        { rel: "apple-touch-icon", href: "/assets/favicon/icon-180x180.png" },
-      ],
-      ["link", { rel: "icon", href: "/assets/favicon/icon-512x512.png" }],
-    ],
+    sidebar: "heading",
+    contributors: false,
+    socialLinks: [{ icon: "github", link: "https://github.com/bertolinimarco/aumyr-rpg-setting" }],
 
     locales: {
       "/": {
-        repo: "bertolinimarco/aumyr-rpg-setting",
-        repoLabel: "Contribuisci",
-        selectLanguageName: "🇮🇹 Italiano",
-        selectLanguageText: "Lingua",
-        lastUpdated: "Ultimo aggiornamento",
-        editLinkText: "Modifica pagina su GitHub",
-        notFound: [
-          "Mmmm... non c'è nulla qui",
-          "Sembra che non ci sia nulla qui",
-          "Non c'è niente qui",
-          "Non c'è niente da vedere qui",
-        ],
-        backToHome: "Torna alla Home",
-        navbar: [
+        label: "🇮🇹 Italiano",
+        editLink: {
+          pattern: "https://github.com/bertolinimarco/aumyr-rpg-setting/edit/master/docs/:path",
+          text: "Modifica pagina su GitHub",
+        },
+        lastUpdated: { text: "Ultimo aggiornamento" },
+        outline: { label: "In questa pagina" },
+        docFooter: { prev: "Pagina precedente", next: "Pagina successiva" },
+        returnToTopLabel: "Torna su",
+        sidebarMenuLabel: "Menu",
+        langMenuLabel: "Lingua",
+        darkModeSwitchLabel: "Aspetto",
+        lightModeSwitchTitle: "Passa al tema chiaro",
+        darkModeSwitchTitle: "Passa al tema scuro",
+        notFound: { title: "PAGINA NON TROVATA", quote: "Mmmm... non c'è nulla qui", linkText: "Torna alla Home" },
+        nav: [
           // { text: "Home", link: "/" },
           {
             text: "Il Mondo",
-            children: [
+            items: [
               { text: "Geografia", link: "/geography/" },
               { text: "Società", link: "/society/" },
               { text: "Cronologia", link: "/chronology/" },
@@ -101,7 +95,7 @@ export default {
           },
           {
             text: "Almanacco",
-            children: [
+            items: [
               { text: "Idee e Trame", link: "/almanac/adventures/" },
               { text: "Creature", link: "/almanac/creatures/" },
               { text: "Oggetti", link: "/almanac/items/" },
@@ -112,23 +106,25 @@ export default {
         ],
       },
       "/en/": {
-        repo: "bertolinimarco/aumyr-rpg-setting",
-        repoLabel: "Contribute",
-        selectLanguageName: "🇬🇧 English",
-        selectLanguageText: "Language",
-        lastUpdated: "Last Updated",
-        editLinkText: "Edit this page on GitHub",
-        notFound: [
-          "Mmmm... nothing here",
-          "It seems there's nothing here",
-          "There's nothing here",
-          "There's nothing to see here",
-        ],
-        backToHome: "Back to Home",
-        navbar: [
+        label: "🇬🇧 English",
+        editLink: {
+          pattern: "https://github.com/bertolinimarco/aumyr-rpg-setting/edit/master/docs/:path",
+          text: "Edit this page on GitHub",
+        },
+        lastUpdated: { text: "Last Updated" },
+        outline: { label: "On this page" },
+        docFooter: { prev: "Previous page", next: "Next page" },
+        returnToTopLabel: "Return to top",
+        sidebarMenuLabel: "Menu",
+        langMenuLabel: "Language",
+        darkModeSwitchLabel: "Appearance",
+        lightModeSwitchTitle: "Switch to light theme",
+        darkModeSwitchTitle: "Switch to dark theme",
+        notFound: { title: "PAGE NOT FOUND", quote: "Mmmm... nothing here", linkText: "Back to Home" },
+        nav: [
           {
             text: "The World",
-            children: [
+            items: [
               { text: "Geography", link: "/en/geography/" },
               { text: "Society", link: "/en/society/" },
               { text: "Chronology", link: "/en/chronology/" },
@@ -138,7 +134,7 @@ export default {
           },
           {
             text: "Almanac",
-            children: [
+            items: [
               { text: "Ideas and Plots", link: "/en/almanac/adventures/" },
               { text: "Creatures", link: "/en/almanac/creatures/" },
               { text: "Items", link: "/en/almanac/items/" },
@@ -149,22 +145,25 @@ export default {
         ],
       },
       "/fr/": {
-        repoLabel: "Contribuer",
-        selectLanguageName: "🇫🇷 Français",
-        selectLanguageText: "Langue",
-        lastUpdated: "Dernière mise à jour",
-        editLinkText: "Modifier cette page sur GitHub",
-        notFound: [
-          "Mmmm... rien ici",
-          "Il semble qu'il n'y ait rien ici",
-          "Il n'y a rien ici",
-          "Il n'y a rien à voir ici",
-        ],
-        backToHome: "Retour à la maison",
-        navbar: [
+        label: "🇫🇷 Français",
+        editLink: {
+          pattern: "https://github.com/bertolinimarco/aumyr-rpg-setting/edit/master/docs/:path",
+          text: "Modifier cette page sur GitHub",
+        },
+        lastUpdated: { text: "Dernière mise à jour" },
+        outline: { label: "Sur cette page" },
+        docFooter: { prev: "Page précédente", next: "Page suivante" },
+        returnToTopLabel: "Retour en haut",
+        sidebarMenuLabel: "Menu",
+        langMenuLabel: "Langue",
+        darkModeSwitchLabel: "Apparence",
+        lightModeSwitchTitle: "Passer au thème clair",
+        darkModeSwitchTitle: "Passer au thème sombre",
+        notFound: { title: "PAGE INTROUVABLE", quote: "Mmmm... rien ici", linkText: "Retour à l'accueil" },
+        nav: [
           {
             text: "Le Monde",
-            children: [
+            items: [
               { text: "Géographie", link: "/fr/geography/" },
               { text: "Société", link: "/fr/society/" },
               { text: "Chronologie", link: "/fr/chronology/" },
@@ -174,7 +173,7 @@ export default {
           },
           {
             text: "Almanach",
-            children: [
+            items: [
               { text: "Idées et intrigues", link: "/fr/almanac/adventures/" },
               { text: "Créatures", link: "/fr/almanac/creatures/" },
               { text: "Items", link: "/fr/almanac/items/" },
@@ -199,7 +198,7 @@ export default {
       //     { text: "Dioses", link: "/es/dieties/" },
       //     {
       //       text: "Almanaque",
-      //       children: [
+      //       items: [
       //         { text: "Ideas y Tramas", link: "/es/almanac/adventures/" },
       //         { text: "Criaturas", link: "/es/almanac/creatures/" },
       //         { text: "Objetos", link: "/es/almanac/items/" },
@@ -224,7 +223,7 @@ export default {
       //     { text: "Gottheiten", link: "/de/dieties/" },
       //     {
       //       text: "Almanach",
-      //       children: [
+      //       items: [
       //         {
       //           text: "Ideen und Handlungsstränge",
       //           link: "/de/almanac/adventures/",
@@ -241,42 +240,20 @@ export default {
   }),
 
   plugins: [
-    backToTopPlugin(),
-    mediumZoomPlugin(),
-    activeHeaderLinksPlugin(),
-    gitPlugin(),
-    pwaPlugin(),
-    pwaPopupPlugin({
+    pwaPlugin({
+      update: "available",
       locales: {
-        "/": {
-          message: "Nuovi contenuti disponibili",
-          buttonText: "Aggiorna",
-        },
-        "/en/": {
-          message: "New content is available",
-          buttonText: "Refresh",
-        },
+        "/": { update: { hint: "Nuovi contenuti disponibili", update: "Aggiorna" } },
+        "/en/": { update: { hint: "New content is available", update: "Refresh" } },
+        "/fr/": { update: { hint: "Nouveau contenu disponible", update: "Actualiser" } },
       },
     }),
     searchPlugin({
       locales: {
-        "/": {
-          placeholder: "Cerca",
-        },
-        "/en/": {
-          placeholder: "Search",
-        },
-      },
-    }),
-    externalLinkIconPlugin({
-      locales: {
-        "/": {
-          openInNewWindow: "Apri in una nuova finestra",
-        },
-        "/en-US/": {
-          openInNewWindow: "Open in new window",
-        },
+        "/": { placeholder: "Cerca" },
+        "/en/": { placeholder: "Search" },
+        "/fr/": { placeholder: "Rechercher" },
       },
     }),
   ],
-};
+});
