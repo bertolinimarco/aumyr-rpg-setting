@@ -16,5 +16,10 @@
     "@vuepress/plugin-search": "^2.0.0-rc.142",
     "@vuepress/theme-default": "^2.0.0-rc.142",
     "vuepress": "^2.0.0-rc.33"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^14.0.4"
+    }
   }
 }

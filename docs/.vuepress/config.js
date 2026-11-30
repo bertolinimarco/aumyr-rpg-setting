@@ -13,6 +13,9 @@ export default defineUserConfig({
     viteOptions: { ssr: { noExternal: ["@vuepress/theme-helper"] } },
   }),
 
+  // The PWA service worker already caches the assets
+  shouldPrefetch: false,
+
   head: [
     ["meta", { name: "theme-color", content: "#2196f3" }],
     ["link", { rel: "manifest", href: "/manifest.webmanifest" }],
