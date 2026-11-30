@@ -246,9 +246,9 @@ export default defineUserConfig({
     pwaPlugin({
       update: "available",
       locales: {
-        "/": { update: { hint: "Nuovi contenuti disponibili", update: "Aggiorna" } },
-        "/en/": { update: { hint: "New content is available", update: "Refresh" } },
-        "/fr/": { update: { hint: "Nouveau contenu disponible", update: "Actualiser" } },
+        "/": { hint: "Nuovi contenuti disponibili", update: "Nuovi contenuti disponibili: aggiorna" },
+        "/en/": { hint: "New content is available", update: "New content available: refresh" },
+        "/fr/": { hint: "Nouveau contenu disponible", update: "Nouveau contenu disponible : actualiser" },
       },
     }),
     searchPlugin({
