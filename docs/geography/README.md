@@ -9,37 +9,37 @@ Il saggio esploratore sa apprezzare la storia delle rovine che si stendono sotto
 
 ## Regioni
 
-- [Aumar](./aumar/)
+- [Aumar](./aumar.md)
 
-- [Dreamor](./dreamor/)
+- [Dreamor](./dreamor.md)
 
-- [Faeland](./faeland/)
+- [Faeland](./faeland.md)
 
-- [Gwaldur](./gwaldur/)
+- [Gwaldur](./gwaldur.md)
 
-- [Inkari](./inkari/)
+- [Inkari](./inkari.md)
 
-- [Jhert](./jhert/)
+- [Jhert](./jhert.md)
 
-- [Kartaren](./kartaren/)
+- [Kartaren](./kartaren.md)
 
-- [Kessen](./kessen/)
+- [Kessen](./kessen.md)
 
-- [Laangor](./laangor/)
+- [Laangor](./laangor.md)
 
-- [Laendil](./laendil/)
+- [Laendil](./laendil.md)
 
-- [Laentas](./laentas/)
+- [Laentas](./laentas.md)
 
-- [Merosh](./merosh/)
+- [Merosh](./merosh.md)
 
-- [Nordavind](./nordavind/)
+- [Nordavind](./nordavind.md)
 
-- [Thanaros](./thanaros/)
+- [Thanaros](./thanaros.md)
 
-- [Valdarn](./valdarn/)
+- [Valdarn](./valdarn.md)
 
-- [Zeitan](./zeitan/)
+- [Zeitan](./zeitan.md)
 
 ## Confini
 

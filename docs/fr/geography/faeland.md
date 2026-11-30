@@ -30,13 +30,13 @@ Elerin est connue sous le nom de ville-miroir. La structure octogonale contient 
 
 #### Histoire
 
-- [397 CE](../chronologie/#_397-ce) Dans la région, il est possible de trouver un avant-poste de pêche construit sur une autre ancienne colonie d'origine Askari probable, si l'on en croit les nombreuses trouvailles découvertes et répertoriées par la Dorne Society.
+- [397 CE](../chronology/README.md#_397-ec) Dans la région, il est possible de trouver un avant-poste de pêche construit sur une autre ancienne colonie d'origine Askari probable, si l'on en croit les nombreuses trouvailles découvertes et répertoriées par la Dorne Society.
 
-- [676 CE](../chronologie/#_676-ce) Au cours d'une excavation, la Grande Roue est découverte et mise au jour, ainsi que de nombreux fragments de métal inconnu. Ces découvertes intéressent particulièrement la Confrérie, qui s'empresse de surveiller la zone.
+- [676 CE](../chronology/README.md#_676-ec) Au cours d'une excavation, la Grande Roue est découverte et mise au jour, ainsi que de nombreux fragments de métal inconnu. Ces découvertes intéressent particulièrement la Confrérie, qui s'empresse de surveiller la zone.
 
-- [1120 CE](../chronologie/#_1120-ce) La ville est fondée. Un effort conjoint entre les connaissances de la Confrérie et la Société de Dorne permet de reconstruire une partie de la Grande Roue, qui est utilisée pour couvrir le Noyau.
+- [1120 CE](../chronology/README.md#_1120-ec) La ville est fondée. Un effort conjoint entre les connaissances de la Confrérie et la Société de Dorne permet de reconstruire une partie de la Grande Roue, qui est utilisée pour couvrir le Noyau.
 
-- [1557 CE](../chronologie/#_1557-ce) Un groupe de sorciers fonde l'école d'Altaspira. Les historiens racontent que le bâtiment entier, en forme de flamme, est apparu à travers un portail à la suite d'un rituel inconnu.
+- [1557 CE](../chronology/README.md#_1557-ec) Un groupe de sorciers fonde l'école d'Altaspira. Les historiens racontent que le bâtiment entier, en forme de flamme, est apparu à travers un portail à la suite d'un rituel inconnu.
 
 ### Districts
 

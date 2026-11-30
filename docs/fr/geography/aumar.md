@@ -32,9 +32,9 @@ Atanis, la capitale d'Aumar, est située sur une petite colline au milieu d'un c
 
 - [62 EC](/chronology/#_62-ec) Atanis a été fondée par une alliance de propriétaires terriens, descendants des premiers à s'être installés dans la région du confluent des trois rivières.
 
-- [1710 EC](/chronologie/#_1710-ec) Au fil des ans et sous la direction de quelques anciens, la ville se développe et devient un important exportateur de céréales, de fromage, de viande et de bétail. Le grand pouvoir des propriétaires terriens se consolide et bientôt des fossés se creusent entre ceux qui cultivent la terre et ceux qui la possèdent.
+- [1710 EC](../chronology/README.md#_1710-ec) Au fil des ans et sous la direction de quelques anciens, la ville se développe et devient un important exportateur de céréales, de fromage, de viande et de bétail. Le grand pouvoir des propriétaires terriens se consolide et bientôt des fossés se creusent entre ceux qui cultivent la terre et ceux qui la possèdent.
 
-- [1820 EC](/chronologie/#_1820-ec) Au cours de nombreux affrontements, la plupart des anciens propriétaires terriens meurent ou sont tués. Beaucoup soupçonnent la confrérie de faire partie du complot visant à évincer l'ancien gouvernement au profit d'une alternative démocratique ou du moins non oligarchique.
+- [1820 EC](../chronology/README.md#_1820-ec) Au cours de nombreux affrontements, la plupart des anciens propriétaires terriens meurent ou sont tués. Beaucoup soupçonnent la confrérie de faire partie du complot visant à évincer l'ancien gouvernement au profit d'une alternative démocratique ou du moins non oligarchique.
 
 - [1956 EC](/chronology/#_1956-ce) La partie nord de la ville, qui abritait à l'origine les riches propriétaires terriens, est démolie puis cédée au peuple, devenant ainsi les Terres du peuple. Les dirigeants des villes environnantes s'unissent pour former un gouvernement fédéral, créé pour représenter équitablement l'ensemble de la population de la région.
 

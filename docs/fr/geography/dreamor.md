@@ -30,11 +30,11 @@ Fivestar est la plus grande ville du monde connu, avec ses grands temples, ses t
 
 #### Histoire
 
-- [0 EC](/chronologie/#_0-ec) Arrivée des Cinq sur Aumyr, fondation de la ville.
+- [0 EC](../chronology/README.md#_0-ec) Arrivée des Cinq sur Aumyr, fondation de la ville.
 
-- 32 EC](/chronologie/#_32-ec) Normod fonde l'Académie Grise.
+- 32 EC](../chronology/README.md#_32-ec) Normod fonde l'Académie Grise.
 
-- 265 EC](/chronologie/#_265-ec) Dans les Cryptes de la ville, un groupe de puissants sorciers forme une organisation appelée la Confrérie.
+- 265 EC](../chronology/README.md#_265-ec) Dans les Cryptes de la ville, un groupe de puissants sorciers forme une organisation appelée la Confrérie.
 
 - [513 EC](/chronology/#_513-ec) Traité d'Union: toute religion peut être professée à Fivestar, à condition qu'elle n'opère pas en secret.
 
