@@ -117,7 +117,7 @@ Until now, three Observatories are known:
 - Gaulur Observatory
 - Akar Observatory
 
-## Portali
+## Portals
 
 Portals are large circular structures, about 6 meters high and 6 meters wide. They allow you to move quickly from one place to another. They form a perfect circle and set in an indestructible stone base for about one sixth of their height. They are made of a material similar to metal but do not seem to suffer any kind of damage. They resist centuries, elements, magic and even the most powerful rituals. They are thought to have been the main channels of communication for the distribution of the planet's resources by the Askari. Today they are all still working and allow the instantaneous transport of goods and people from one part of the world to another.
 
