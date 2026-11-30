@@ -33,7 +33,7 @@ It is the city dedicated to the Great Father, situated on a spur of meteoric roc
 
 - [344 AE](../chronology/#_344-ae) An apocalyptic rain of meteorites devastates the area, destroying much of the territory and transforming it into a strange landscape from the low hills. After a hundred years the soil will have changed: the land will be fertile and luxuriant, hard but also particularly malleable.
 
-- [192 CE](../chronology/#_192-ce) The blind Regent Tar-Alund, called "the Prophet", gets a vision on a new moon night: it is the arrival of the Fives on Aumyr and the beginning of a new era for the natives.
+- [192 CE](../chronology/#_192-ae) The blind Regent Tar-Alund, called "the Prophet", gets a vision on a new moon night: it is the arrival of the Fives on Aumyr and the beginning of a new era for the natives.
 
 - [20 CE](../chronology/#_20-ce) Some native explorers report about strange visitors and understand the true meaning of Tar-Alund's prophecy. The Regents begin to train warrior troops with the aim of preserving and defending the island from any external invasions.
 
@@ -85,11 +85,11 @@ The second capital of Inkari is accessible only from the surface, through a comp
 
 - [453 AE](../chronology/#_453-ae) Tradition tells of how a powerful Native Shaman, known as "the First Matriarch", sets in this large cave the first stone of what would later become a great underground city dedicated to the Great Mother.
 
-- [101 AE](../chronology/#_101-ae) Legend has it that the First Matriarch, although very old, dies in mysterious circumstances. It is written of how his spirit abandoned the mortal body to wander over other Planes of existence. It is the same year in which the Tribunal was built, which still stands today where it is thought that the First Matriarch has spent the last years of his mortal life.
+- **101 AE** Legend has it that the First Matriarch, although very old, dies in mysterious circumstances. It is written of how his spirit abandoned the mortal body to wander over other Planes of existence. It is the same year in which the Tribunal was built, which still stands today where it is thought that the First Matriarch has spent the last years of his mortal life.
 
-- [81 CE](../chronology/#_81-ce) The city's existence is discovered by a group of external adventurers exploring the island of Inkari. The population is slowly beginning to contaminate itself with other races, even if for over a millennium the city will tend to denigrate the unions between natives and "exteriors".
+- **81 CE** The city's existence is discovered by a group of external adventurers exploring the island of Inkari. The population is slowly beginning to contaminate itself with other races, even if for over a millennium the city will tend to denigrate the unions between natives and "exteriors".
 
-- [342 CE](../chronology/#_342-ce) The culture and tradition of Meentum also opens up most of its secrets to external races, after a series of civil unrest aimed at promoting integration policies, as well as a civil war that contributes to changing public opinion.
+- **342 CE** The culture and tradition of Meentum also opens up most of its secrets to external races, after a series of civil unrest aimed at promoting integration policies, as well as a civil war that contributes to changing public opinion.
 
 ### Districts
 

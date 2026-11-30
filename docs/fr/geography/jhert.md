@@ -98,6 +98,8 @@ Au bord d'un lac, au milieu des plaines d'Erthell, se trouve une carrière reli�
 
 ## Forêts
 
+### Flamewoods
+
 Les halflings, les druides et les gardes forestiers sont parmi ceux qui se déplacent le plus facilement dans les brumes de cette forêt à feuilles persistantes. Les autres ont la désagréable impression d'être des intrus, en particulier les créatures sauvages qui se faufilent parfois dans ses sentiers depuis le nord. La partie septentrionale de cette forêt est constituée d'une zone marécageuse remplie de mares saumâtres, de geysers et de vapeurs acides. Le cœur de la forêt est accessible par un petit sentier qui serpente à l'intérieur des terres depuis la ville de Pindar, et seuls quelques anciens druides connaissent le bon chemin pour éviter d'être attaqués par les créatures de la forêt.
 
 ## Plaines
@@ -108,7 +110,7 @@ Cette étendue d'herbes jaunies et de rochers se trouve au nord de la région et
 
 ## Îles
 
-## Deadmor
+### Deadmor
 
 Ancien avant-poste minier d'où l'on extrayait des métaux rares formés à partir d'alliages naturels, après 110 EC, c'est un endroit désolé encore peuplé de quelques morts-vivants errants. Des villages entiers en ruines, incendiés ou infestés de monstres et de morts-vivants parsèment le paysage. Dans la partie orientale de l'île, un grand cratère (plus tard scellé magiquement par la Confrérie Rouge) d'où est partie l'invasion est encore visible. On dit que de nombreux nécromanciens vivent sur cette île, puisant leur énergie arcanique dans certains courants négatifs du sous-sol.
 

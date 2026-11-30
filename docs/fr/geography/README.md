@@ -147,7 +147,7 @@ Si la destination de votre voyage avec le Portail se trouve à Westorn, vous vou
 
 ## Ruines anciennes
 
-## Gherzul
+### Gherzul
 
 Également connue sous le nom de "Nécropole", Gherzul est une grande ruine souterraine Askari composée de centaines de catacombes reliées entre elles par de petits et de grands tunnels. Selon toute probabilité, il s'agissait d'un gigantesque charnier ou d'un cimetière très important dans les temps anciens. Le nombre de découvertes suggère que l'environnement souterrain ou la conformation particulière de la roche ont agi comme un conservateur permettant à des milliers de corps d'être conservés plus ou moins parfaitement. Le contrôle de Gherzul est confié aux aventuriers de la Fraternité rouge, fondée à l'origine dans le but de contrôler l'immense structure et financée par la Fraternité. Les catacombes semblent ne pas avoir de fin et, en raison des fosses à ossements, des tours souterraines, des longues cavernes lugubres, des vents malsains et d'autres dangers, la région est considérée comme l'un des endroits les plus dangereux de tout le continent.
 

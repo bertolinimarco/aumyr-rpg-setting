@@ -30,13 +30,13 @@ Elerin è conosciuta come la Città a Specchio. La struttura ad ottagono contien
 
 #### Storia
 
-- [397 CE](../chronology/#_397-ce) Nella zona è possibile trovare un avamposto di pescatori costruito su un altro insediamento antico di probabile origine Askari, considerando i numerosi reperti ritrovati e catalogati dalla Società di Dorne.
+- [397 CE](../chronology/#_397-ec) Nella zona è possibile trovare un avamposto di pescatori costruito su un altro insediamento antico di probabile origine Askari, considerando i numerosi reperti ritrovati e catalogati dalla Società di Dorne.
 
-- [676 CE](../chronology/#_676-ce) Durante uno scavo viene ritrovata e portata alla luce la Grande Ruota, oltre a numerosi frammenti di metallo sconosciuto. I ritrovamenti interessano in modo particolare la Confraternita, che si affretta a presidiare l’area.
+- [676 CE](../chronology/#_676-ec) Durante uno scavo viene ritrovata e portata alla luce la Grande Ruota, oltre a numerosi frammenti di metallo sconosciuto. I ritrovamenti interessano in modo particolare la Confraternita, che si affretta a presidiare l’area.
 
-- [1120 CE](../chronology/#_1120-ce) Viene fondata la città. Uno sforzo congiunto tra il sapere della Confraternita e della Società di Dorne contribuisce a ricostruire parte della Grande Ruota, che viene usata per ricoprire il Nucleo.
+- [1120 CE](../chronology/#_1120-ec) Viene fondata la città. Uno sforzo congiunto tra il sapere della Confraternita e della Società di Dorne contribuisce a ricostruire parte della Grande Ruota, che viene usata per ricoprire il Nucleo.
 
-- [1557 CE](../chronology/#_1557-ce) Un gruppo di maghi fonda la Scuola di Altaspira. Gli storici scrivono di come l’intero edificio, a forma di fiamma, comparse da un portale come conseguenza di un rituale sconosciuto.
+- [1557 CE](../chronology/#_1557-ec) Un gruppo di maghi fonda la Scuola di Altaspira. Gli storici scrivono di come l’intero edificio, a forma di fiamma, comparse da un portale come conseguenza di un rituale sconosciuto.
 
 ### Distretti
 
