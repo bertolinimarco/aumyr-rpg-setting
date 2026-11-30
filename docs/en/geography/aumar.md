@@ -31,13 +31,13 @@ The capital is situated on a small hilly area in the middle of a river crossroad
 
 #### History
 
-- [62 EC](../chronology/#_62-ce) Atanis is founded by an alliance of landowners, descendants of the first to settle in the confluence area between the three rivers.
+- [62 CE](../chronology/#_62-ce) Atanis is founded by an alliance of landowners, descendants of the first to settle in the confluence area between the three rivers.
 
-- [1710 EC](../chronology/#_1710-ce) Over the years and under the strict guidance of some elderly people, the city has grown to become one of the largest exporters of wheat, cheese, meat and livestock. The great power of landowners is consolidated and gaps soon arise between those who cultivate the land and those who own it.
+- [1710 CE](../chronology/#_1710-ce) Over the years and under the strict guidance of some elderly people, the city has grown to become one of the largest exporters of wheat, cheese, meat and livestock. The great power of landowners is consolidated and gaps soon arise between those who cultivate the land and those who own it.
 
-- [1820 EC](../chronology/#_1820-ce) During numerous clashes, most of the old owners die or are killed. Many people suspect that the Council is an integral part of the conspiracy aimed at ousting the old government in favor of a democratic or non oligarchic alternative.
+- [1820 CE](../chronology/#_1820-ce) During numerous clashes, most of the old owners die or are killed. Many people suspect that the Council is an integral part of the conspiracy aimed at ousting the old government in favor of a democratic or non oligarchic alternative.
 
-- [1956 EC](../chronology/#_1956-ce) The northern part of the city, originally home to the dwellings of the opulent landowners, was demolished and then sold to the population, becoming the "People's Lands". The heads of the surrounding cities come together to form a federal government, created to represent the entire population of the region equitably.
+- [1956 CE](../chronology/#_1956-ce) The northern part of the city, originally home to the dwellings of the opulent landowners, was demolished and then sold to the population, becoming the "People's Lands". The heads of the surrounding cities come together to form a federal government, created to represent the entire population of the region equitably.
 
 ### Districts
 

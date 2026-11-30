@@ -16,7 +16,7 @@ The quickest way to start playing with this setting is to choose a Region. Each 
 
 ### Different Eras
 
-As you'll find out later, the history of the world spans the ages. This book describes places, events and gods based on the assumption that the year used for your campaign is 2372 EC, but nothing prevents you from choosing another period from the chronology or defining your own version of world history. You will find many ideas in the History section and Geography.
+As you'll find out later, the history of the world spans the ages. This book describes places, events and gods based on the assumption that the year used for your campaign is 2372 CE, but nothing prevents you from choosing another period from the chronology or defining your own version of world history. You will find many ideas in the History section and Geography.
 
 ## Tone and Narration
 

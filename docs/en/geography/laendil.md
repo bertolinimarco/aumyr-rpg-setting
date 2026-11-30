@@ -10,7 +10,7 @@ Feudal oligarchy. The Council has understood for a long time that it is impossib
 
 ## War
 
-The region does not have an army for many reasons, both political and territorial. In 2344 EC, a vote was called for among the fiefdoms: the majority preferred not to set up permanent armed forces and to rely on the protection of the forest itself in the event of an attack. It seems that it has survived its millennia thanks to the influence of powerful creatures who not only inhabit it, but also defend it. It is thought to be no coincidence that almost no trace of the Askari was found in the forest.
+The region does not have an army for many reasons, both political and territorial. In 2344 CE, a vote was called for among the fiefdoms: the majority preferred not to set up permanent armed forces and to rely on the protection of the forest itself in the event of an attack. It seems that it has survived its millennia thanks to the influence of powerful creatures who not only inhabit it, but also defend it. It is thought to be no coincidence that almost no trace of the Askari was found in the forest.
 
 ## Population
 

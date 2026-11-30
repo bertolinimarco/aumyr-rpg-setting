@@ -14,6 +14,8 @@ Calice di legno con bordo dorato superiore. Data la sua natura umile e semplice,
 
 ### Cubo delle Ere
 
+Uno strano cubo luminescente. Su ogni faccia, alcuni simboli sconosciuti.
+
 ::: warning
 Questa voce non è ancora completa
 :::
@@ -59,6 +61,8 @@ Maglio di lega d’argento. La testa del martello può emettere una fiamma infuo
 Cubo di trenta centimetri per lato, di pietra levigata simile al quarzo. Antico strumento Askari che permette di raccogliere energia elementale per immagazzinarla come fonte di energia. Tramite alcune pratiche è possibile utilizzare un Nodo di Energia per alimentare fornaci, laboratori alchemici, fonti di calore e altri impianti che richiedono energia elementale o arcana. In molti pensano che i Portali siano alimentati da questi oggetti antichi e potenti.
 
 ### Seme del Mondo
+
+Si tratta di un oggetto sconosciuto.
 
 ::: warning
 Questa voce non è ancora completa

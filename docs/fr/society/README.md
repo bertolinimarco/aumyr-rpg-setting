@@ -30,7 +30,7 @@ Le caractère d'un Natif est centré sur le respect de l'Indépendance, de la Li
 
 Pour un autochtone, le comportement extérieur d'un individu est le résultat d'une alternance d'états intérieurs opposés, complémentaires et inséparables. C'est un esprit libre qui déteste toute forme de contrainte. Ils ont tendance à observer le monde qui les entoure comme un réseau infini de causes et de conséquences. Le lourd fardeau de la Marque et leur origine mystérieuse les ont profondément influencés, et il est très rare que leur caractère atteigne les extrêmes de la bienveillance ou de la méchanceté.
 
-#### Religion
+### Religion
 
 Presque tous les autochtones vénèrent le Grand Père et la Grande Mère. La théologie amérindienne ne reconnaît pas les Cinq comme des divinités indépendantes, mais comme des "émanations" du Grand Père et de la Grande Mère, eux-mêmes "enfants" d'une entité supérieure.
 

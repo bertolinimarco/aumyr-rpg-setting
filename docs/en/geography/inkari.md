@@ -147,7 +147,7 @@ One of the first places where, in 75 CE, the inhabitants of the continent establ
 
 ### Nimirdaz
 
-In 188 EC, the city was the scene of one of the most significant events in modern history. Mardok, a frightening semi-divinity from another Plane, almost completely destroyed the city and sowed devastation throughout the southern part of the island. An army formed by inhabitants of the continent, adventurers, Natives and other creatures, faced the ancestral threat, and the soul of the creature was trapped in a Cube of the Aeons, a powerful artifact possessed by some members of the Eternal Wheel. The city has been reconstructed as a memory of union and brotherhood, and has been a pivotal point of the exchange of cultures between the Natives and other races.
+In 188 CE, the city was the scene of one of the most significant events in modern history. Mardok, a frightening semi-divinity from another Plane, almost completely destroyed the city and sowed devastation throughout the southern part of the island. An army formed by inhabitants of the continent, adventurers, Natives and other creatures, faced the ancestral threat, and the soul of the creature was trapped in a Cube of the Aeons, a powerful artifact possessed by some members of the Eternal Wheel. The city has been reconstructed as a memory of union and brotherhood, and has been a pivotal point of the exchange of cultures between the Natives and other races.
 
 ### Radaris
 

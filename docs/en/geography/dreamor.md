@@ -30,15 +30,15 @@ Legend has it that the town of Fivestar now rises at the exact point where the F
 
 #### History
 
-- [0 EC](../chronology/#_0-ce) Arrival of the Fives on Aumyr, foundation of the city.
+- [0 CE](../chronology/#_0-ce) Arrival of the Fives on Aumyr, foundation of the city.
 
-- [32 EC](../chronology/#_32-ce) Normod founds the Grey Academy.
+- [32 CE](../chronology/#_32-ce) Normod founds the Grey Academy.
 
-- [265 EC](../chronology/#_265-ce) In the city's crypts, a group of powerful magicians gives life to an organization called The Council.
+- [265 CE](../chronology/#_265-ce) In the city's crypts, a group of powerful magicians gives life to an organization called The Council.
 
-- [513 EC](../chronology/#_513-ce) The Union Treaty: in Fivestar it is possible to profess any religion, provided that it does not operate in secret.
+- [513 CE](../chronology/#_513-ce) The Union Treaty: in Fivestar it is possible to profess any religion, provided that it does not operate in secret.
 
-- [2219 EC](../chronology/#_2219-ce) Strong expansion of the city, division into districts, construction of the White Hand.
+- [2219 CE](../chronology/#_2219-ce) Strong expansion of the city, division into districts, construction of the White Hand.
 
 ### Districts
 

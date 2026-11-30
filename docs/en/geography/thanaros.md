@@ -112,7 +112,7 @@ So called because of its large oval courtyard placed in the center of the city, 
 
 #### The Pit
 
-Great area devastated by the maritime battle of 1538 EC. In case of special events, it is fenced and used as an arena to fight between adventurers, fighters, gladiators, beasts or slaves. This activity is a tangible remnant of Pendor's ancient traditions and customs.
+Great area devastated by the maritime battle of 1538 CE. In case of special events, it is fenced and used as an arena to fight between adventurers, fighters, gladiators, beasts or slaves. This activity is a tangible remnant of Pendor's ancient traditions and customs.
 
 #### The Fifth Moon
 

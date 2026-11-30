@@ -123,7 +123,7 @@ In the city of Khoralis there is a meritocratic patriarchate headed by a Regent 
 
 ### Akum-Ra
 
-Since 2366 EC, the leader of the Black Shields organization is the powerful warrior Akum-Ra, a former gladiator of Pendor also known as the King of the Fosse. He is a huge ogre famous for his skill in the deadliest battles in the fighting arena. The last descendant of a lineage of creatures enslaved by Pendor's nobles, Akum-Ra has managed to win his freedom first and then control the city's militia through the blood of countless enemies. Today it is only rarely possible to witness his "performances" in the Pendor Pit, as his status as commander of the army often sees him engaged elsewhere.
+Since 2366 CE, the leader of the Black Shields organization is the powerful warrior Akum-Ra, a former gladiator of Pendor also known as the King of the Fosse. He is a huge ogre famous for his skill in the deadliest battles in the fighting arena. The last descendant of a lineage of creatures enslaved by Pendor's nobles, Akum-Ra has managed to win his freedom first and then control the city's militia through the blood of countless enemies. Today it is only rarely possible to witness his "performances" in the Pendor Pit, as his status as commander of the army often sees him engaged elsewhere.
 
 ![Alys Antar](/images/characters/alys-antar.webp)
 
