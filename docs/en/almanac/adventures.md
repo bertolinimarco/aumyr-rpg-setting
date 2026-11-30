@@ -58,7 +58,7 @@ The characters are in charge of finding out why the ruler of a town seems to beh
 
 A bard, wise and wise connoisseur of Aumyr's history, has been imprisoned by some magicians in some remote cave on the mountains. What do the magicians want from this bard and why is it so important?
 
-### From Beyond
+### From Beyond
 For some time now, in some caves in the mountains to the north of the region there have been dark rites to evoke creatures never seen before. Who is behind these obscure practices? Where do creatures come from?
 
 ### Unnatural Experiments
@@ -169,7 +169,7 @@ Recently, at the spring of the Night River, in the unexplored depths of the fore
 
 A complex of burial niches and hidden crypts whose creator is buried somewhere in a sealed and secret chamber. Inside this, there is a device that can communicate with the dead at will and control them. The location of the complex is unknown, but rumors say that you can find some clues about its location by entering a particular sequence inside an Askari Observatory.
 
-### Dead Magic
+### Dead Magic
 A city becomes an area of magic dead after the curse of an ancient spirit that creates a dome above the city itself. The absence of magic unleashes many problems: the PGs are tasked with discovering the person responsible and bringing him to justice.
 
 ### Shapeshifter

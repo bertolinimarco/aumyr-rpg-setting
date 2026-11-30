@@ -141,7 +141,7 @@ Storicamente hanno come quartier generale il villaggio di Deepwood a Boscoscuro,
 
 Sono tra i primi a svolgere incarichi pericolosi di esplorazione e di bonifica delle terre selvagge. I loro membri sono ranger e guerrieri esperti, in grado di sopravvivere nelle condizioni più estreme. Alcuni di loro preferiscono l’isolamento dalle grandi città, conviniti che la vita possa offrire un’esperienza migliore all’aria aperta piuttosto che in case quadrate identiche e senza una storia da raccontare.
 
-### Il Circlo
+### Il Circolo
 
 I membri del Circolo criticano l’operato della Confraternita, spesso con manifestazioni pubbliche violente e altre azioni di contestazione. Sebbene la Confraternita sia alla guida del mondo e detenga la massima autorità in materia religiosa, sono in molti coloro che sostengono che essa rappresenti soltanto un organo di controllo e che abbia in qualche modo approfittato della venuta dei Cinque per acquisire un potere politico-religioso atto a governare il mondo.
 

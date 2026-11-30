@@ -90,7 +90,7 @@ Viriana, la Nuova capitale di Thanaros sorge sulle sponde del Golfo dalle acque 
 
 - **2099 EC** Il crescente afflusso di nuovi abitanti, attirati da nuove possibilità di vita e di commercio, ha portato il governo di Thanaros ad abbandonare i Palazzi di Pendor e a trasferirsi permanentemente a Viriana. Gran parte dei palazzi della vecchia capitale divengono inutilizzati: si dice che alcuni furono dati alle fiamme o distrutti dagli stessi proprietari, per motivi ignoti.
 
-#### Distretti
+#### Distretti
 
 #### Riserva degli Antichi
 

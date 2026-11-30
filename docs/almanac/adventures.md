@@ -154,11 +154,11 @@ Tra le dune mosse dal vento e la desolazione sconfinata del deserto di Thanaros,
 
 Un potente avventuriero, famoso per le sue imprese, sfida uno dei personaggi. Si affronteranno in una serie di sfide studiate per mettere in pericolo mortale anche i più tenaci.
 
-## La Tomba Perduta
+## La Tomba Perduta
 
 In una biblioteca cittadina, durante dei lavori di ampliamento, vengono ritrovate delle catacombe antiche che racchiudono i resti di alcuni potenti maghi, inclusi un tesoro e svariati oggetti tra cui pergamene e libri di conoscenza magica perduta. La tomba viene posta in quarantena e sorvegliata in attesa di alcuni maghi della Confraternita, ma è solo questione di tempo prima che qualcuno tenti di rubarne i segreti.
 
-## Ladri nel buio
+## Ladri nel buio
 
 Credendosi al sicuro in una locanda, i personaggi vengono derubati di tutti i loro averi nella notte. Il taverniere dice di non saperne nulla, ma in realtà tutta la città è sotto il controllo di una gilda di ladri.
 
