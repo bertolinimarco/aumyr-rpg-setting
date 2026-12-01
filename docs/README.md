@@ -44,11 +44,11 @@ footer: CC-BY-SA 4.0 Marco Bertolini • Images © DeviantArt, Midjourney
   <div class="card bg-foundryvtt">
     <div class="card-body">
       <h3>FoundryVTT</h3>
-      <h4>Module</h4>
+      <h4>Modulo ufficiale</h4>
       <p>
-      Scarica il modulo ufficiale per FoundryVTT.
+      Diari, mappe e le Figure di Aumyr in FoundryVTT, in italiano, inglese e francese.
       </p>
-      <a class="btn" href="https://foundryvtt.com/packages/foundryvtt-aumyr-it" target="_blank" rel="noopener">Download</a>
+      <a class="btn" href="https://foundryvtt.com/packages/aumyr/" target="_blank" rel="noopener">Scarica</a>
     </div>
   </div>
 </div>

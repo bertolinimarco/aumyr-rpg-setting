@@ -41,13 +41,14 @@ footer: CC-BY-SA 4.0 Marco Bertolini • Images © DeviantArt, Midjourney
       <a class="btn" href="https://discord.gg/HP9bA4Z" target="_blank" rel="noopener">Joindre</a>
     </div>
   </div>
-  <div class="card is-comingsoon">
+  <div class="card bg-foundryvtt">
     <div class="card-body">
-      <h3>Bientôt</h3>
-      <ul style="margin-bottom:0 ;">
-        <li>Plus de langues: 🇪🇸, 🇩🇪</li>
-        <li>FoundryVTT (Module officiel)</li>
-      </ul>
+      <h3>FoundryVTT</h3>
+      <h4>Module officiel</h4>
+      <p>
+      Les journaux, les cartes et les Figures d'Aumyr dans FoundryVTT, en français, anglais et italien.
+      </p>
+      <a class="btn" href="https://foundryvtt.com/packages/aumyr/" target="_blank" rel="noopener">Télécharger</a>
     </div>
   </div>
 </div>

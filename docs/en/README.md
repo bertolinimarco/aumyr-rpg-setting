@@ -41,13 +41,14 @@ footer: CC-BY-SA 4.0 Marco Bertolini • Images © DeviantArt, Midjourney
     <a class="btn" href="https://discord.gg/HP9bA4Z" target="_blank" rel="noopener">Join</a>
     </div>
   </div>
-  <div class="card is-comingsoon">
+  <div class="card bg-foundryvtt">
     <div class="card-body">
-      <h3>Coming soon</h3>
-      <ul style="margin-bottom:0;">
-        <li>More languages: 🇪🇸, 🇩🇪</li>
-        <li>FoundryVTT (Official Module)</li>
-      </ul>
+      <h3>FoundryVTT</h3>
+      <h4>Official Module</h4>
+      <p>
+      Aumyr's journals, maps and Figures in FoundryVTT, in English, Italian and French.
+      </p>
+      <a class="btn" href="https://foundryvtt.com/packages/aumyr/" target="_blank" rel="noopener">Download</a>
     </div>
   </div>
 </div>
