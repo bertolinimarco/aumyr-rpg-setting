@@ -58,7 +58,7 @@ Les prêtres de Vel-Shar se nomment eux-mêmes les Faucheurs. Ils représentent 
 
 Compte tenu de la nature de leurs croyances, ils poursuivent souvent des carrières différentes, mais toujours liées aux ordres de la Volonté de Vel-Shar. Tous ne sont pas des fanatiques du chaos et de la destruction. D'autres préfèrent utiliser leurs compétences pour rejoindre un groupe d'aventuriers à la recherche de trésors et de découvertes. Bien que Vel-Shar exige une discipline et une dévotion absolues, il arrive que les Faucheurs abandonnent toute dépendance à l'égard du culte pour suivre leur propre voie. Ils deviennent alors d'habiles voleurs ou assassins, capables d'infiltrer les rangs d'une guilde et de corrompre les puissants, mais aussi de disparaître dans la foule, de voler des trésors et de se livrer à d'autres activités peu légales.
 
-## Essai de Gnosis 
+## Sage de Gnosis
 
 Ils sont considérés par la population comme des héros, pour le meilleur et pour le pire. En raison de leur connaissance approfondie de la Connaissance, ils sont appelés à jouer le rôle de conseillers auprès de la Confrérie. Le nombre exact de membres de cet ordre exclusif est inconnu, mais leur nombre ne cesse d'augmenter, signe que des forces puissantes sont à l'œuvre en secret.
 

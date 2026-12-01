@@ -67,7 +67,7 @@ The priests of Vel-Shar call themselves Reapers. They represent and administer t
 Given the nature of their beliefs, they often undertake different careers, but always linked to the orders of the Will of Vel-Shar. Not everyone turns out to be just fanatics of chaos and destruction. Others prefer to use their skills to join a group of adventurers in search of treasures and discoveries. Although Vel-Shar demands absolute discipline and devotion, sometimes the reapers abandon any dependence on worship to pursue their own path. This leads them to become skilled thieves or murderers, able to infiltrate the ranks of a guild and corrupt powerful, as well as to disappear into the crowd, stealing treasures and other illicit activities.
 
 
-## Wise of Gnosis
+## Sage of Gnosis
 
 They are seen by the population as heroes, for better or for worse. Given their profound vision of Knowledge, they are called to play the role of counselors to the Council. The exact number of members of this exclusive order is unknown, but their number is constantly increasing, a sign that every day powerful forces move in secret.
 
