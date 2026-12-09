@@ -7,7 +7,7 @@ tagline: Aumyr è un'ambientazione fantasy per giochi di ruolo, pronta per le tu
 actions:
   - text: Inizia ora
     link: /welcome.md
-footer: CC-BY-SA 4.0 Marco Bertolini • Images © DeviantArt, Midjourney
+footer: CC BY 4.0 Marco Bertolini • Images © DeviantArt, Midjourney
 ---
 
 <div class="home-features">

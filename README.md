@@ -38,7 +38,7 @@ The interactive atlas ([atlas.aumyr.world](https://atlas.aumyr.world)) lives in 
 
 ### Text
 
-All text and maps in this manual are released under the Creative Commons License Attribution - Share Same Way 3.0 Unported License. For license information, see www.creativecommons.org. The characters of the Askarian alphabet are based on Dscript (www.dscript.ca). All the translations are provided by DeepL (www.deepl.com).
+All text and maps in this manual are released under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The characters of the Askarian alphabet are based on Dscript (www.dscript.ca). All the translations are provided by DeepL (www.deepl.com).
 
 ### Images
 

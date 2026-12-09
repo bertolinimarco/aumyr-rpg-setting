@@ -7,7 +7,7 @@ tagline: Aumyr est un cadre fantastique pour les jeux de rôle, prêt à accueil
 actions:
   - text: Commencer maintenant
     link: /fr/welcome.md
-footer: CC-BY-SA 4.0 Marco Bertolini • Images © DeviantArt, Midjourney
+footer: CC BY 4.0 Marco Bertolini • Images © DeviantArt, Midjourney
 ---
 
 <div class="home-features">

@@ -85,7 +85,7 @@ It's been a long time since that afternoon of September 1999, when some friends 
 
 ### Texts
 
-- All texts and maps in this manual are released in accord to Creative Commons License - Share Alike 3.0 Unported. For info [www.creativecommons.org](https://www.creativecommons.org).
+- All texts and maps in this manual are released under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
 - The characters of the Askarian alphabet are based on [DScript](http://www.dscript.ca).
 

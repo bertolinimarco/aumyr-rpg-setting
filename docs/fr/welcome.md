@@ -89,7 +89,7 @@ Il s'est écoulé beaucoup de temps depuis cet après-midi de septembre 1999, o�
 
 ### Textes
 
-- Tous les textes et cartes de ce manuel sont protégés par une licence Creative Commons Attribution-Share Alike 3.0 Unported. Pour plus d'informations sur les licences, voir [www.creativecommons.org](https://www.creativecommons.org).
+- Tous les textes et cartes de ce manuel sont publiés sous licence [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
 - Les caractères de l'alphabet askarien sont basés sur [DScript](http://www.dscript.ca).
 

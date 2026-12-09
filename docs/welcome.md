@@ -89,7 +89,7 @@ E’ passato diverso tempo dal quel pomeriggio di settembre 1999, quando alcuni 
 
 ### Testi
 
-- Tutti i testi e le mappe presenti in questo manuale vengono rilasciati secondo Licenza Licenza Creative Commons Attribuzione – Condividi allo stesso modo 3.0 Unported. Per informazioni sulla licenza, consultare il sito [www.creativecommons.org](https://www.creativecommons.org).
+- Tutti i testi e le mappe presenti in questo manuale vengono rilasciati con licenza [Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
 - I caratteri dell'alfabeto Askarian sono basati su [DScript](http://www.dscript.ca).
 
