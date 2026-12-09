@@ -16,7 +16,7 @@
    4800×3200 painted map with y from the bottom, placed on the planet by maps/source/frame.json.
    Distances are great-circle km on the planet. Zooms given to focus/fitPoints are MapLibre zooms;
    PLACE_ZOOM is a painting zoom (Z() converts, see atlas-map.js). */
-import { createMap, fromAtlas, toAtlas, LEAFLET_ZOOM, Z, km, shiftZoom } from "./atlas-map.js";
+import { createMap, fromAtlas, toAtlas, LEAFLET_ZOOM, Z, km, shiftZoom, H } from "./atlas-map.js";
 
 // Marker types with an icon
 export const POI = ["capital", "city", "keep", "village", "location", "ruin", "observatory", "portal"];
@@ -89,8 +89,22 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       paint: { "line-color": "#c0392b", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.5, 9, 4], "line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.7] } }));
     // a wider invisible line: easier to hover and click
     map.addLayer({ id: "atlas-roads-hit", type: "line", source: "atlas-roads", layout: vis("roads"), paint: { "line-color": "#000", "line-opacity": 0, "line-width": 14 } });
-    map.addLayer({ id: "atlas-trace", type: "line", source: "atlas-trace", layout: { "line-cap": "round", "line-join": "round" },
+    map.addLayer({ id: "atlas-trace", type: "line", source: "atlas-trace", filter: ["!=", ["get", "kind"], "off"], layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": ["match", ["get", "kind"], "measure", "#1b1a17", "#1a73e8"], "line-width": ["match", ["get", "kind"], "measure", 3, 5], "line-opacity": 0.9 } });
+    // a wider invisible line over the route: easier to hover (the app shows where along the way)
+    map.addLayer({ id: "atlas-trace-hit", type: "line", source: "atlas-trace", filter: ["!=", ["get", "kind"], "measure"], paint: { "line-width": 18, "line-opacity": 0 } });
+    // the stops of a route (atlas-trip-stops: showStops)
+    map.addSource("atlas-trip-stops", { type: "geojson", data: fc([]) });
+    // the legs of a route across country, off the roads: dashed
+    map.addLayer({ id: "atlas-trace-off", type: "line", source: "atlas-trace", filter: ["==", ["get", "kind"], "off"], layout: { "line-join": "round" },
+      paint: { "line-color": "#1a73e8", "line-width": 4, "line-dasharray": [1.2, 1], "line-opacity": 0.9 } });
+    // the stops: white dots on the line, the start and the end filled; the point under the mouse
+    map.addLayer({ id: "atlas-trip-stops", type: "circle", source: "atlas-trip-stops", paint: {
+      "circle-radius": ["case", ["get", "end"], 6, 4.5], "circle-color": ["case", ["get", "end"], "#1a73e8", "#fff"],
+      "circle-stroke-color": ["case", ["get", "end"], "#fff", "#1a73e8"], "circle-stroke-width": 2.5 } });
+    map.addSource("atlas-trace-hover", { type: "geojson", data: fc([]) });
+    map.addLayer({ id: "atlas-trace-hover", type: "circle", source: "atlas-trace-hover", paint: {
+      "circle-radius": 5, "circle-color": "#fff", "circle-stroke-color": "#1a73e8", "circle-stroke-width": 3 } });
   }
   if (map.loaded()) overlays(); else map.once("load", overlays);
 
@@ -249,9 +263,10 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
 
   /* ---------- Distances: great-circle km on the planet (src/atlas.yml: travel per day) ---------- */
   const scale = { unit: "km" };
-  /** km → { value, unit, days: { foot, horse, cart } } */
-  function measure(kms) {
-    const days = Object.fromEntries(Object.entries(config.travel ?? {}).map(([k, v]) => [k, kms / v]));
+  /** km → { value, unit, days: { foot, horse, cart } }; effort: the km a day's travel counts (across country
+     a km of forest counts as more), by default the km */
+  function measure(kms, effort = kms) {
+    const days = Object.fromEntries(Object.entries(config.travel ?? {}).map(([k, v]) => [k, effort / v]));
     return { value: kms, unit: "km", days };
   }
   /** Length in km of a line of places' [y, x] */
@@ -270,7 +285,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   const placeNode = new Map(); // place id → node key
   const placesAt = new Map(); // road node → places right on it (stops along a route)
   const node = (k, loc) => (graph.has(k) || (graph.set(k, []), nodeLoc.set(k, loc)), k);
-  const link = (a, b, w, road) => { graph.get(a).push({ to: b, w, road }); graph.get(b).push({ to: a, w, road }); };
+  const link = (a, b, w, road) => { graph.get(a).push({ to: b, w, km: w, road }); graph.get(b).push({ to: a, w, km: w, road }); };
   for (const r of roads) {
     let prev = null;
     for (const pt of r.points) {
@@ -280,11 +295,11 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       prev = k;
     }
   }
-  const JOIN = 8, SNAP = 50, STOP = 12; // map units: road ends meeting another road, places reaching a road, places on it
+  const JOIN = 8, SNAP = 12, STOP = 12; // map units: road ends meeting another road, places on a road (the others go across country)
+  let ways = []; // the roads and trails of the map: { points, kind, name } (nearestRoad)
   function network(geo) {
-    const lines = (geo?.features ?? [])
-      .filter(f => f.geometry?.type === "LineString" && ["road", "trail"].includes(f.properties.kind))
-      .map(f => f.geometry.coordinates.map(([lng, lat]) => toAtlas({ lng, lat })));
+    const feats = (geo?.features ?? []).filter(f => f.geometry?.type === "LineString" && ["road", "trail"].includes(f.properties.kind));
+    const lines = feats.map(f => f.geometry.coordinates.map(([lng, lat]) => toAtlas({ lng, lat })));
     const nearest = (loc, skip) => {
       let best = null, d = Infinity;
       lines.forEach((l, i) => i !== skip && l.forEach(v => { const dv = dist(v, loc); if (dv < d) { d = dv; best = v; } }));
@@ -297,6 +312,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       lines.forEach((l, i) => l.forEach(v => { const dv = dist(v, p.loc); if (dv < d) { d = dv; bi = i; } }));
       if (bi >= 0 && !named[bi].name) named[bi] = { name: p.name, place: p.id };
     }
+    ways = lines.map((points, i) => ({ points, kind: feats[i].properties.kind, name: named[i].name ?? null }));
     lines.forEach((l, i) => {
       for (let j = 1; j < l.length; j++) link(node(key(l[j - 1]), l[j - 1]), node(key(l[j]), l[j]), kmBetween(l[j - 1], l[j]), named[i]);
       for (const end of [l[0], l.at(-1)]) {
@@ -313,37 +329,270 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       link(k, node(key(v), v), kmBetween(p.loc, v), {});
       if (d <= STOP) placesAt.set(key(v), [...(placesAt.get(key(v)) ?? []), p.id]);
     }
+    country();
   }
+
+  /* ---------- Across country: the 10 km hexes of the map (maps/vector/hexes.json, tools/vector/build.py), each
+     with its terrain. A step from hex to hex costs its km times the terrain's factor (src/atlas.yml `terrain`:
+     a km of forest counts as more than a km of plain), a road its km; sea and lakes are not crossed. Every
+     road node and every place is in a hex, so a route leaves the roads where it pays: the places far from a
+     road (half of them) have routes too. The hexes are walked as needed, not stored as a graph. ---------- */
+  // per way of travelling (terrain: { foot: {…}, horse: {…}, cart: {…} }), or one table for all; a terrain left
+  // out is not crossed that way (a cart in a forest)
+  const flat = Object.values(config.terrain ?? {}).every(v => typeof v === "number");
+  const weightsFor = mode => (flat ? config.terrain ?? {} : config.terrain?.[mode] ?? Object.values(config.terrain ?? {})[0] ?? {});
+  let hx = null;
+  const hexKey = (i, j) => `h:${i},${j}`;
+  const NEIGHBOURS = [[1, 0], [0, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]]; // + the column's offset on the odd ones
+  function country() {
+    const level = vector.hexes?.levels.find(l => l.km === 10);
+    if (!level) return;
+    const d = 10 / (config.scale?.perUnit ?? 0.8397), s = d / Math.sqrt(3);
+    const cell = (i, j) => (i >= 0 && j >= 0 && i < level.cols && j < level.rows ? level.cells[j * level.cols + i] : ".");
+    const factor = (i, j, W) => W[cell(i, j)] ?? null;
+    const land = (i, j) => !".~".includes(cell(i, j)); // sea, shallows and lakes are not crossed by any way
+    // the centre of a hex as a place's [y, x]; the hex of a [y, x] (the nearest centre: flat-topped columns,
+    // the odd ones half a hex lower, in image pixels)
+    const centre = (i, j) => [H - (j * d + (i % 2 ? d / 2 : 0)), i * 1.5 * s];
+    const hexOf = loc => {
+      const px = loc[1], py = H - loc[0];
+      let best, bd = Infinity;
+      for (const i of [Math.floor(px / (1.5 * s)), Math.ceil(px / (1.5 * s))]) {
+        const off = i % 2 ? d / 2 : 0;
+        for (const j of [Math.floor((py - off) / d), Math.ceil((py - off) / d)]) {
+          const dd = (i * 1.5 * s - px) ** 2 + (j * d + off - py) ** 2;
+          if (dd < bd) { bd = dd; best = [i, j]; }
+        }
+      }
+      return best;
+    };
+    const around = (i, j) => NEIGHBOURS.map(([di, dj]) => [i + di, j + dj + (di && i % 2 ? 1 : 0)]);
+    // a place or a road on the shore may fall in a hex of water: the nearest hex of land next to it
+    const landHex = loc => {
+      const h = hexOf(loc);
+      if (land(...h)) return h;
+      const c = around(...h).filter(n => land(...n));
+      return c.sort((a, b) => dist(centre(...a), loc) - dist(centre(...b), loc))[0] ?? null;
+    };
+    const inHex = new Map(); // hex key → the road nodes and places in it
+    const hexOfNode = new Map();
+    for (const [k, loc] of nodeLoc) {
+      const h = landHex(loc);
+      if (!h) continue;
+      const hk = hexKey(...h);
+      hexOfNode.set(k, h);
+      inHex.set(hk, [...(inHex.get(hk) ?? []), k]);
+    }
+    for (const p of places) {
+      if (!POI.includes(p.type) || placeNode.has(p.id)) continue;
+      const h = landHex(p.loc);
+      if (!h) continue;
+      const k = node(`place:${p.id}`, p.loc), hk = hexKey(...h);
+      placeNode.set(p.id, k);
+      hexOfNode.set(k, h);
+      inHex.set(hk, [...(inHex.get(hk) ?? []), k]);
+    }
+    hx = { cell, factor, centre, around, inHex, hexOfNode, landHex, hexOf };
+    waterBodies = null;
+  }
+
+  /* ---------- What is at a point (the app's right-click menu): terrain, region, nearest road ---------- */
+  /** The terrain code of the 10 km hex at a [y, x] (src/atlas.yml `terrain`; "." sea, "~" shallows and lakes) */
+  const terrainAt = loc => (hx ? hx.cell(...hx.hexOf(loc)) : null);
+  /** The same on land: by a shore, the terrain of the nearest hex of land */
+  const landTerrainAt = loc => { const h = hx?.landHex(loc); return h ? hx.cell(...h) : null; };
+  /** The kind of water at a [y, x]: "ocean" (the largest body of sea and shallows on the hexes), "sea" (a
+     closed sea), "lake" (a small one), or null on land */
+  let waterBodies = null;
+  function waterAt(loc) {
+    if (!hx) return null;
+    const [i, j] = hx.hexOf(loc), wet = (a, b) => ".~".includes(hx.cell(a, b));
+    if (!wet(i, j)) return null;
+    if (!waterBodies) {
+      // the bodies of water, once: each hex's body and each body's size
+      const level = vector.hexes.levels.find(l => l.km === 10), C = level.cols, comp = new Int32Array(C * level.rows).fill(-1), sizes = [];
+      for (let b0 = 0; b0 < level.rows; b0++) for (let a0 = 0; a0 < C; a0++) {
+        if (comp[b0 * C + a0] >= 0 || !wet(a0, b0)) continue;
+        const id = sizes.length, stack = [[a0, b0]];
+        comp[b0 * C + a0] = id;
+        let n = 0;
+        while (stack.length) {
+          const [a, b] = stack.pop();
+          n++;
+          for (const [x, y] of hx.around(a, b)) {
+            if (x < 0 || y < 0 || x >= C || y >= level.rows || comp[y * C + x] >= 0 || !wet(x, y)) continue;
+            comp[y * C + x] = id;
+            stack.push([x, y]);
+          }
+        }
+        sizes.push(n);
+      }
+      waterBodies = { comp, sizes, C, ocean: sizes.indexOf(Math.max(...sizes)) };
+    }
+    const id = waterBodies.comp[j * waterBodies.C + i];
+    return id === waterBodies.ocean ? "ocean" : waterBodies.sizes[id] >= 1000 ? "sea" : "lake";
+  }
+  /** The region whose outline holds a [y, x] */
+  function regionAt(loc) {
+    const [y, x] = loc;
+    return regions.find(({ loc: poly }) => {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const [yi, xi] = poly[i], [yj, xj] = poly[j];
+        if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
+    }) ?? null;
+  }
+  /** The nearest road or trail of the map to a [y, x], within maxKm: { name (or null), kind, km } */
+  function nearestRoad(loc, maxKm = 30) {
+    let best = null, bd = Infinity;
+    for (const way of ways) {
+      const pts = way.points;
+      for (let i = 1; i < pts.length; i++) {
+        const [a, b] = [pts[i - 1], pts[i]], dy = b[0] - a[0], dx = b[1] - a[1], l2 = dy * dy + dx * dx;
+        const t = l2 ? Math.max(0, Math.min(1, ((loc[0] - a[0]) * dy + (loc[1] - a[1]) * dx) / l2)) : 0;
+        const q = [a[0] + t * dy, a[1] + t * dx], d = dist(q, loc);
+        if (d < bd) { bd = d; best = { way, at: q }; }
+      }
+    }
+    if (!best) return null;
+    const km = kmBetween(loc, best.at);
+    return km <= maxKm ? { name: best.way.name, kind: best.way.kind, km } : null;
+  }
+  /** The steps out of a node: its roads, and across country its hex's neighbours and what lies in it */
+  function* steps(k, W) {
+    if (!hx) { yield* graph.get(k) ?? []; return; }
+    if (k.startsWith("h:")) {
+      const [i, j] = k.slice(2).split(",").map(Number), f = hx.factor(i, j, W), c = hx.centre(i, j), t = hx.cell(i, j);
+      for (const [a, b] of hx.around(i, j)) {
+        const g = hx.factor(a, b, W);
+        if (g == null) continue;
+        const km = kmBetween(c, hx.centre(a, b));
+        yield { to: hexKey(a, b), km, w: km * (f + g) / 2, t };
+      }
+      for (const n of hx.inHex.get(k) ?? []) { const km = kmBetween(c, nodeLoc.get(n)); yield { to: n, km, w: km * f, t }; }
+      return;
+    }
+    yield* graph.get(k) ?? [];
+    const h = hx.hexOfNode.get(k);
+    const f = h && hx.factor(...h, W);
+    if (f != null) { const km = kmBetween(nodeLoc.get(k), hx.centre(...h)); yield { to: hexKey(...h), km, w: km * f, t: hx.cell(...h) }; }
+  }
+  /** How fast a terrain is crossed against a road (1) by a way of travelling: src/atlas.yml `terrain` (0: not at all) */
+  const speedOf = (t, mode) => { const f = t ? weightsFor(mode)[t] : 1; return f ? 1 / f : 0; };
+  const locOf = k => (k.startsWith("h:") ? hx.centre(...k.slice(2).split(",").map(Number)) : nodeLoc.get(k));
+
   const onRoad = id => placeNode.has(id);
-  /** Shortest route between two places → { points, length (km), stops [places], roads [names] } or null */
-  function route(fromId, toId) {
-    const a = placeNode.get(fromId), b = placeNode.get(toId);
+  /* An end of a route: a place id, or a point on the map "@y:x" (painting [y, x]: where the party is), which
+     joins the hexes there (null on the sea) */
+  function endNode(end) {
+    if (!end?.startsWith("@")) return placeNode.get(end);
+    const loc = end.slice(1).split(":").map(Number), h = hx?.landHex(loc);
+    if (!h || loc.some(Number.isNaN)) return null;
+    const k = `pt:${loc.join(":")}`, hk = hexKey(...h);
+    if (!graph.has(k)) {
+      node(k, loc);
+      hx.hexOfNode.set(k, h);
+      hx.inHex.set(hk, [...(hx.inHex.get(hk) ?? []), k]);
+    }
+    return k;
+  }
+  /** Shortest route between two places (or points on the map: endNode), for a way of travelling (mode: its
+     terrain weights) (the least effort: roads, and across country where it pays) →
+     { points, length (km), effort (km as a day's travel counts them), legs [{ points, off }], terrain { t: km }
+     (across country), terrainEffort { t: effort km }, road (km on roads), stops [places], stopAt [their index in points], at [per point: { km, effort, t, road }], roads [names] } or null */
+  function route(fromId, toId, { mode } = {}) {
+    const a = endNode(fromId), b = endNode(toId), W = weightsFor(mode);
     if (!a || !b) return null;
     const best = new Map([[a, 0]]), prev = new Map(), done = new Set();
-    const queue = [[0, a]];
-    while (queue.length) {
-      queue.sort((x, y) => x[0] - y[0]);
-      const [d, k] = queue.shift();
+    // a binary heap of [cost, key]
+    const heap = [[0, a]];
+    const push = item => {
+      heap.push(item);
+      for (let i = heap.length - 1; i > 0;) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; }
+    };
+    const pop = () => {
+      const top = heap[0], last = heap.pop();
+      if (heap.length) {
+        heap[0] = last;
+        for (let i = 0; ;) {
+          const l = 2 * i + 1, r = l + 1;
+          let m = i;
+          if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+          if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+          if (m === i) break;
+          [heap[m], heap[i]] = [heap[i], heap[m]];
+          i = m;
+        }
+      }
+      return top;
+    };
+    while (heap.length) {
+      const [d, k] = pop();
       if (done.has(k)) continue;
       done.add(k);
       if (k === b) break;
-      for (const e of graph.get(k) ?? []) {
+      for (const e of steps(k, W)) {
         const nd = d + e.w;
-        if (nd < (best.get(e.to) ?? Infinity)) { best.set(e.to, nd); prev.set(e.to, { from: k, road: e.road }); queue.push([nd, e.to]); }
+        if (nd < (best.get(e.to) ?? Infinity)) { best.set(e.to, nd); prev.set(e.to, { from: k, e }); push([nd, e.to]); }
       }
     }
     if (!best.has(b)) return null;
     const keys = [b], used = [];
-    for (let k = b; prev.has(k); k = prev.get(k).from) { keys.unshift(prev.get(k).from); used.unshift(prev.get(k).road); }
-    const ids = keys.flatMap(k => (k.startsWith("place:") ? [k.slice(6)] : placesAt.get(k) ?? []));
-    const stops = [...new Set(ids)].map(id => byId.get(id)?.place).filter(Boolean);
-    const names = used.map(r => r.name).filter((n, i, all) => n && n !== all[i - 1]);
-    return { points: keys.map(k => nodeLoc.get(k)), length: best.get(b), stops, roads: names };
+    for (let k = b; prev.has(k); k = prev.get(k).from) { keys.unshift(prev.get(k).from); used.unshift(prev.get(k).e); }
+    // the places along the way, with the km from the start to each
+    const cum = [0];
+    used.forEach((e, i) => cum.push(cum[i] + e.km));
+    const stops = [], stopAt = [], seen = new Set();
+    keys.forEach((k, i) => {
+      for (const id of k.startsWith("place:") ? [k.slice(6)] : placesAt.get(k) ?? []) {
+        const p = !seen.has(id) && byId.get(id)?.place;
+        seen.add(id);
+        if (p) { stops.push(p); stopAt.push(i); }
+      }
+    });
+    // at each point: km and effort from the start, and what the step to it crossed (a terrain, or a road)
+    const at = keys.map((k, i) => ({ km: cum[i], effort: best.get(k), t: used[i - 1]?.t ?? null, road: used[i - 1]?.road?.name ?? null }));
+    const names = [...new Set(used.map(e => e.road?.name).filter(Boolean))]; // in order, once (legs across country split a road)
+    const points = keys.map(locOf);
+    // the legs, on roads or across country (a step across country: one with a terrain)
+    const legs = [], terrain = {}, terrainEffort = {};
+    let road = 0;
+    used.forEach((e, i) => {
+      const off = !!e.t;
+      if (off) { terrain[e.t] = (terrain[e.t] ?? 0) + e.km; terrainEffort[e.t] = (terrainEffort[e.t] ?? 0) + e.w; }
+      else road += e.w;
+      const last = legs.at(-1);
+      if (last?.off === off) last.points.push(points[i + 1]);
+      else legs.push({ off, points: [points[i], points[i + 1]] });
+    });
+    for (const l of legs) if (l.off) l.points = smooth(l.points);
+    return { points, at, length: cum.at(-1), effort: best.get(b), legs, terrain, terrainEffort, road, stops, stopAt, roads: names };
+  }
+  // the zigzag from hex centre to hex centre, rounded (Chaikin, twice), the ends kept
+  function smooth(pts) {
+    for (let n = 0; n < 2 && pts.length > 2; n++) {
+      const out = [pts[0]];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [a, b] = [pts[i], pts[i + 1]];
+        out.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+      }
+      out.push(pts.at(-1));
+      pts = out;
+    }
+    return pts;
   }
 
   /** Route or measured line on the map (kind "route" or "measure"); null clears it. offset: see focus. */
-  function showLine(points, { fit = true, kind = "route", offset } = {}) {
-    const set = () => map.getSource("atlas-trace").setData(fc(points?.length > 1 ? [lineFeature(points, { kind })] : []));
+  function showLine(points, { fit = true, kind = "route", offset, legs, stops = [] } = {}) {
+    // legs: [{ points, off }] of a route, the ones across country dashed; stops: its stops, [{ loc, i, end }]
+    const lines = legs ? legs.map(l => lineFeature(l.points, { kind: l.off ? "off" : kind })) : points?.length > 1 ? [lineFeature(points, { kind })] : [];
+    const set = () => {
+      map.getSource("atlas-trace").setData(fc(lines));
+      map.getSource("atlas-trip-stops").setData(fc(stops.map(({ loc, ...p }) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: fromAtlas(loc) } }))));
+      map.getSource("atlas-trace-hover").setData(fc([]));
+    };
     map.getSource("atlas-trace") ? set() : map.once("load", set);
     if (points?.length > 1 && fit) fitPoints(points, offset);
     return points;
@@ -363,8 +612,8 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   const api = {
     ml, map, vector, data, ui, lang, places, roads, byId, scale, ready,
     on, emit, focus, select, clearFocus, search, nearby, regionName, roadStops, setVisible, isVisible,
-    card, cardImage, cardMeta, roadCard, popup, measure, length, kmPerPx, route, onRoad, showLine, fitPoints,
-    placeUrl, cityUrl, asset, fromAtlas, toAtlas, placeCenter, Z,
+    card, cardImage, cardMeta, roadCard, popup, measure, length, kmPerPx, route, onRoad, speedOf, showLine, fitPoints,
+    placeUrl, cityUrl, asset, fromAtlas, toAtlas, placeCenter, Z, terrainAt, landTerrainAt, waterAt, regionAt, nearestRoad, kmBetween,
   };
   return api;
 }

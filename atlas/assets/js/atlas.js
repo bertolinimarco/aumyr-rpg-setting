@@ -4,7 +4,8 @@
      #zoom/lat/lng the view on the planet (MapLibre zoom, as Google Maps; the painting-pixel #zoom/y/x of the
      first vector atlas and the Leaflet hashes still work); s style (m moderno, c classic, h hex, l legacy; o and y, the old names, still work); r=1 terrain (moderno);
      x=1 hex grid; on/off the layers shown or hidden unlike the defaults; p a place card; m a city map (city.js);
-     e=1 embedded (iframe).
+     r=<from>,<to>[,<mode>] a route (ends: place ids or @y:x points on the map; mode: horse, cart);
+     t=HHMM the hour of the day-night cycle (it turns the cycle on for that view); e=1 embedded (iframe).
    A URL with a view is complete (a shared link, a reload): what it leaves out is the default. Without one
    (the atlas opened from the home page) the style comes from the last visit.
    The long forms of the first atlas still work: ?place=<id>, ?style=<name>, &relief=1, &hex=1.
@@ -12,6 +13,7 @@
 import { createAtlas, esc, POI } from "./atlas-core.js";
 import { openCity } from "./city.js";
 import { CITY_MAX } from "./atlas-city.js";
+import { dayNight } from "./atlas-daynight.js";
 import { STYLE_NAMES, STYLE_ALIASES, LEAFLET_ZOOM, DEFAULT_STYLE, Z, fromAtlas } from "./atlas-map.js";
 
 const params = new URLSearchParams(location.search);
@@ -30,7 +32,7 @@ const linked = !!readHash();
 const embedded = params.get("e") === "1";
 // Reader settings (the settings dialog): kept in this browser, not in the URL
 const SETTINGS = "aumyr-atlas-settings";
-const settings = { units: "metric", globe: true, ...JSON.parse(localStorage.getItem(SETTINGS) ?? "{}") };
+const settings = { units: "metric", globe: true, daynight: false, ...JSON.parse(localStorage.getItem(SETTINGS) ?? "{}") };
 const atlas = createAtlas(maplibregl, document.getElementById("map"), {
   data: window.ATLAS,
   view: readHash(),
@@ -43,6 +45,11 @@ const atlas = createAtlas(maplibregl, document.getElementById("map"), {
   options: embedded ? { scrollZoom: false } : {},
 });
 const { map, ui, lang, byId, vector } = atlas;
+// day and night (the setting, or a link's t=HHMM): the hour at the middle of the continent
+const nowHour = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
+const urlHour = (params.get("t") ?? "").match(/^(\d{1,2})(\d{2})$/);
+const night = { on: !!urlHour || (!embedded && settings.daynight), manual: !!urlHour, hour: urlHour ? (+urlHour[1] + +urlHour[2] / 60) % 24 : nowHour() };
+const nightEngine = dayNight(map, vector);
 const languages = window.ATLAS.languages;
 const layerKeys = ["region", ...POI, "roads", "geography"].filter(k => k !== "roads" || atlas.roads.length);
 
@@ -68,8 +75,12 @@ function stateQuery({ place = openPlace(), embed = embedded } = {}) {
   if (off.length) q.set("off", off.join(","));
   if (place) q.set("p", place);
   if (city) q.set("m", city.place.id);
+  if (night.on && night.manual) q.set("t", clockText(night.hour).replace(":", ""));
+  // a route on the map: its ends (place ids, or @y:x points) and the way of travelling, if not the first
+  if (trip.from && trip.to && !panel.hidden && panel.querySelector(".atlas-trip")) q.set("r", [trip.from, trip.to, ...(trip.mode !== MODES[0] ? [trip.mode] : [])].join(","));
+  if (pin) q.set("pin", pin.end.slice(1));
   if (embed) q.set("e", "1");
-  return q.size ? `?${q.toString().replaceAll("%2C", ",")}` : "";
+  return q.size ? `?${q.toString().replaceAll("%2C", ",").replaceAll("%40", "@").replaceAll("%3A", ":")}` : "";
 }
 function viewHash() {
   const { lat, lng } = map.getCenter();
@@ -118,9 +129,15 @@ map.getContainer().append(panel);
 const narrow = matchMedia("(max-width: 600px)");
 // Pixels the panel covers: [left, bottom]
 const panelOffset = () => (panel.hidden ? null : narrow.matches ? [0, panel.offsetHeight] : [panel.offsetWidth + 20, 0]);
-const trip = { from: null, to: null };
+// directions: the ends (a place id, or "@y:x", a point on the map) and the way of travelling (src/atlas.yml
+// `travel`: foot, horse, cart), kept in this browser
+const MODES = Object.keys(window.ATLAS.config?.travel ?? {});
+let pin = null; // a pin on the map: setPin
+const trip = { from: null, to: null, mode: MODES.includes(settings.mode) ? settings.mode : MODES[0] ?? "foot" };
 
 const fmt = n => n.toLocaleString(lang, { maximumFractionDigits: n < 10 ? 1 : 0 });
+// short: "12 gg" (ui.dayShort), where room is tight (the terrain table, the tips along a route)
+const daysShort = d => `${Math.max(0.5, Math.round(d * 2) / 2).toLocaleString(lang)} ${ui.dayShort}`;
 const daysText = d => {
   const n = Math.max(0.5, Math.round(d * 2) / 2);
   return `${n.toLocaleString(lang)} ${n === 1 ? ui.day : ui.days}`;
@@ -130,12 +147,34 @@ const KM_PER_MI = 1.609344;
 /** km → [value, unit] in the units of the settings */
 const inUnits = v => (settings.units === "imperial" ? [v / KM_PER_MI, "mi"] : [v, "km"]);
 const distText = v => { const [n, u] = inUnits(v); return `${fmt(n)} ${u}`; };
-function travelHtml(kms) {
-  const m = atlas.measure(kms);
+/** The distance and the days of travel, one tile per way of travelling (src/atlas.yml `travel`); note: a line
+   under the distance */
+function travelHtml(kms, effort, note = "", { pick = false, days } = {}) {
+  const m = atlas.measure(kms ?? 0, effort);
   if (!m) return "";
-  return `<div class="atlas-distance"><strong>${esc(distText(m.value))}</strong>` +
-    `<ul>${Object.entries(m.days).map(([k, d]) => `<li><span>${esc(ui.travel?.[k] ?? k)}</span><span>${daysText(d)}</span></li>`).join("")}</ul></div>`;
+  // days: per way of travelling, each on its own route (directions), null where that way does not get there
+  if (days) m.days = days;
+  // pick: the tiles are buttons, the chosen one pressed (directions: it picks the route on the map, the table, the tips)
+  const tile = (k, d) => {
+    const inner = `<span class="atlas-mode atlas-mode-${esc(k)}" aria-hidden="true"></span><b>${d == null ? "—" : daysText(d)}</b><small>${esc(ui.travel?.[k] ?? k)}</small>`;
+    return pick ? `<li><button type="button" data-mode="${esc(k)}" aria-pressed="${k === trip.mode}">${inner}</button></li>` : `<li title="${esc(ui.travel?.[k] ?? k)}">${inner}</li>`;
+  };
+  return `<div class="atlas-distance">${kms == null ? "" : `<strong>${esc(distText(m.value))}</strong>`}${note ? `<small>${esc(note)}</small>` : ""}` +
+    `<ul class="atlas-modes${pick ? " is-pick" : ""}">${Object.entries(m.days).map(([k, d]) => tile(k, d)).join("")}</ul></div>`;
 }
+/* The pace across a terrain, the same in any rules: how far a day goes there with the chosen way of travelling
+   (src/atlas.yml: travel over the terrain's factor), and a word for it */
+const modeKm = () => atlas.data.config.travel?.[trip.mode] ?? null;
+const modeName = () => ui.travel?.[trip.mode] ?? trip.mode;
+const dayKm = t => (modeKm() ? modeKm() * atlas.speedOf(t, trip.mode) : null);
+const perDay = t => (dayKm(t) == null ? "" : fmt(inUnits(dayKm(t))[0])); // the number only: the unit is in the header
+const perDayText = t => (dayKm(t) == null ? "" : `${fmt(inUnits(dayKm(t))[0])} ${inUnits(1)[1]}/${ui.dayShort}`);
+function paceHtml(t) {
+  const f = 1 / atlas.speedOf(t, trip.mode), k = f < 1.3 ? "normal" : f < 2.2 ? "slow" : "verySlow";
+  return `${esc(perDay(t))} <span class="atlas-pace atlas-pace-${k}">${esc(ui.pace[k])}</span>`;
+}
+// terrain across country: the colours of the hex style (atlas-map.js HX), the road as the route's blue
+const TERRAIN_COLOR = { road: "#1a73e8", c: "#b8d97c", w: "#9dcb63", f: "#72a94a", h: "#e4c96d", m: "#b48a4d", d: "#f0dd95", s: "#a3cbb1", i: "#d5e1ea" };
 const iconOf = type => atlas.asset(`/assets/markers/icon-${POI.includes(type) ? type : "location"}.png`);
 
 function openPanel(html) {
@@ -277,34 +316,213 @@ atlas.on("road", ({ road }) => {
 });
 
 /* ---------- Directions (only with a scale in src/atlas.yml) ---------- */
+/* An end of a trip: a place id, or "@y:x", a point on the map (right-click or long press: "start here") named
+   after the nearest place */
+const isPoint = end => !!end?.startsWith("@");
+const pointLoc = end => end.slice(1).split(":").map(Number);
+const pointOf = lngLat => { const [y, x] = atlas.toAtlas(lngLat); return `@${y}:${x}`; };
+function nearestPlace(loc) {
+  let best = null, bd = Infinity;
+  for (const p of atlas.places) {
+    if (!POI.includes(p.type)) continue;
+    const d = (p.loc[0] - loc[0]) ** 2 + (p.loc[1] - loc[1]) ** 2;
+    if (d < bd) { bd = d; best = p; }
+  }
+  return best;
+}
+const endName = end => (!end ? "—" : isPoint(end) ? ui.nearPoint.replace("{name}", nearestPlace(pointLoc(end))?.name ?? "?") : byId.get(end)?.place.name ?? "—");
+const endButton = end => `<button type="button" ${isPoint(end) ? `data-point="${esc(end)}"` : `data-place="${esc(end ?? "")}"`}>${esc(endName(end))}</button>`;
+let tripText = "";
+let tripRoutes = { key: null, routes: {} };
+
 function showTrip() {
   const { from, to } = trip;
-  const name = id => (id ? esc(byId.get(id)?.place.name) : "—");
   let body = `<div class="atlas-panel-body"><h2>${esc(ui.directions)}</h2>` +
-    `<div class="atlas-trip"><div><small>${esc(ui.from)}</small><button type="button" data-place="${esc(from ?? "")}">${name(from)}</button></div>` +
+    `<div class="atlas-trip"><div><small>${esc(ui.from)}</small>${endButton(from)}</div>` +
     `<button type="button" class="atlas-trip-swap" data-swap title="⇅" aria-label="⇅">⇅</button>` +
-    `<div><small>${esc(ui.to)}</small><button type="button" data-place="${esc(to ?? "")}">${name(to)}</button></div></div>`;
+    `<div><small>${esc(ui.to)}</small>${endButton(to)}</div></div>`;
   let line = null;
+  tripText = "";
   if (from && to) {
-    const r = atlas.route(from, to);
-    if (!r) body += `<p class="atlas-muted">${esc(ui.noRoute)}</p>`;
+    // a route per way of travelling (a cart keeps to the roads where a walker cuts across), kept for these ends
+    const key = `${from}|${to}`;
+    if (tripRoutes.key !== key) tripRoutes = { key, routes: Object.fromEntries(MODES.map(m => [m, atlas.route(from, to, { mode: m })])) };
+    const { routes } = tripRoutes;
+    const days = Object.fromEntries(MODES.map(m => [m, routes[m] ? routes[m].effort / atlas.data.config.travel[m] : null]));
+    const r = routes[trip.mode];
+    if (!MODES.some(m => routes[m])) body += `<p class="atlas-muted">${esc(ui.noRoute)}</p>`;
+    else if (!r) body += travelHtml(null, null, "", { pick: true, days }) + `<p class="atlas-muted">${esc(ui.noRouteMode)}</p>`;
     else {
-      line = r.points;
-      body += travelHtml(r.length) +
-        (r.roads.length ? `<p class="atlas-muted">${esc(ui.layers.roads)}: ${r.roads.map(esc).join(", ")}</p>` : "") +
-        `<ol class="atlas-list atlas-stops">${r.stops.map(s => `<li><button type="button" data-place="${esc(s.id)}"><span>${esc(s.name)}</span><small>${esc(ui.types?.[s.type] ?? "")}</small></button></li>`).join("")}</ol>`;
+      line = r;
+      // what the route crosses: road, then each terrain across country, the longest first
+      const L = ui.legend, TERRAIN = { road: L.road, c: L.clear, w: L.woods, f: L.forest, h: L.hill, m: L.mountain, d: L.desert, s: L.swamp, i: L.ice };
+      // [terrain, km, effort]: the road, then the terrains, the longest first
+      const parts = [["road", r.road, r.road], ...Object.entries(r.terrain).sort((a, b) => b[1] - a[1]).map(([t, k]) => [t, k, r.terrainEffort[t]])]
+        .filter(([, k]) => k >= 1);
+      const off = Object.keys(r.terrain).length > 0;
+      // what the way crosses, and how fast: the parts as a share of the time, then each with its km, its days on
+      // foot and its speed
+      const bar = i => `<div class="atlas-terrain-bar">${parts.map(p => `<span style="flex:${p[i].toFixed(1)};background:${TERRAIN_COLOR[p[0]]}" title="${esc(TERRAIN[p[0]] ?? p[0])}"></span>`).join("")}</div>`;
+      const speed = modeKm();
+      const crossed = off ? `<section class="atlas-trip-section"><h3>${esc(L.terrain)}</h3>` +
+        bar(2) +
+        `<table class="atlas-terrain-key"><thead><tr><th></th><th>${inUnits(1)[1]}</th><th>${esc(modeName())}</th><th>${esc(`${inUnits(1)[1]}/${ui.dayShort}`)}</th></tr></thead><tbody>` +
+        parts.map(([t, k, e]) => `<tr><td><i style="background:${TERRAIN_COLOR[t]}"></i>${esc(TERRAIN[t] ?? t)}</td><td>${esc(fmt(inUnits(k)[0]))}</td>` +
+          `<td>${speed ? esc(daysShort(e / speed)) : ""}</td><td>${paceHtml(t === "road" ? null : t)}</td></tr>`).join("") +
+        `</tbody></table></section>` : "";
+      // the stops in between and the roads, in a line each (the stops are on the map: hover them, or the way)
+      const via = r.stops.filter(p => p.id !== from && p.id !== to);
+      body += travelHtml(r.length, r.effort, off && r.road >= 1 ? `${distText(r.road)} ${ui.onRoads}` : "", { pick: true, days }) +
+        `<div class="atlas-trip-via">` +
+        (via.length ? `<p><span>${esc(ui.via)}</span> ${via.map(p => `<button type="button" data-place="${esc(p.id)}">${esc(p.name)}</button>`).join(", ")}</p>` : "") +
+        (r.roads.length ? `<p><span>${esc(ui.layers.roads)}</span> ${r.roads.map(esc).join(", ")}</p>` : "") +
+        `<p class="atlas-muted atlas-hover-only">${esc(ui.routeHover)}</p></div>` + crossed;
+      // the same as text, for notes or a chat: the ends, distance and days, via, what it crosses, the link
+      const total = days[trip.mode];
+      tripText = [`${endName(from)} → ${endName(to)}`,
+        `${distText(r.length)}${total != null ? ` · ${daysText(total)} (${modeName().toLowerCase()})` : ""}`,
+        via.length ? `${ui.via} ${via.map(p => p.name).join(", ")}` : "",
+        off ? parts.map(([t, k]) => `${TERRAIN[t] ?? t} ${distText(k)}`).join(" · ") : "",
+      ].filter(Boolean).join("\n");
     }
   }
-  body += `<div class="atlas-panel-buttons"><button type="button" data-clear-trip>${esc(ui.clear)}</button></div></div>`;
+  body += `<div class="atlas-panel-buttons">${tripText ? `<button type="button" data-copy-trip>${esc(ui.copy)}</button>` : ""}<button type="button" data-clear-trip>${esc(ui.clear)}</button></div></div>`;
   openPanel(body);
   atlas.clearFocus();
-  atlas.showLine(line, { offset: panelOffset() });
+  tripRoute = line;
+  // on the map: the ends (filled) and the places on the way
+  const stops = !line ? [] : [
+    { loc: line.points[0], i: 0, id: isPoint(from) ? "" : from, end: true },
+    ...line.stops.filter(p => p.id !== from && p.id !== to).map(p => { const k = line.stops.indexOf(p); return { loc: line.points[line.stopAt[k]], i: line.stopAt[k], id: p.id, end: false }; }),
+    { loc: line.points.at(-1), i: line.points.length - 1, id: isPoint(to) ? "" : to, end: true },
+  ];
+  atlas.showLine(line?.points ?? null, { offset: panelOffset(), legs: line?.legs, stops });
+  writeUrl();
 }
+function clearTrip() {
+  trip.from = trip.to = null;
+  tripRoute = null;
+  hideRouteTip();
+  atlas.showLine(null);
+  writeUrl();
+}
+
+/* What is here: right-click on the map, or a long press on a phone. Where it is (the nearest place, how far and
+   which way, the region), the terrain and how fast it is crossed, the nearest road; then directions from or to
+   it (where the party is), a measure from it, and a link to it with a pin ("we are here") */
+const pointMenu = new maplibregl.Popup({ closeButton: false, className: "atlas-popup atlas-point-menu", offset: 6, maxWidth: "260px" });
+const bearing = (from, to) => ui.compass[Math.round((Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI / 45 + 8) % 8];
+/* Water at a point: the hexes tell ocean, closed sea and lake (atlas-core.js waterAt); the small lakes drawn on
+   the map (the "lakes" layer) are lakes too */
+function waterAt(lngLat, loc) {
+  const lakes = map.getStyle().layers.filter(l => l.id === "lakes").map(l => l.id);
+  const pt = map.project(lngLat);
+  if (lakes.length && map.queryRenderedFeatures(pt, { layers: lakes }).length) return "lake";
+  // the hexes are 10 km: by a shore the map itself says whether the point is on land
+  if (map.getLayer("land")) return map.queryRenderedFeatures(pt, { layers: ["land"] }).length ? null : atlas.waterAt(loc) ?? "lake";
+  return atlas.waterAt(loc);
+}
+function openPointMenu(lngLat) {
+  if (measuring) return;
+  const end = pointOf(lngLat), loc = pointLoc(end);
+  const L = ui.legend, TERRAIN = { c: L.clear, w: L.woods, f: L.forest, h: L.hill, m: L.mountain, d: L.desert, s: L.swamp, i: L.ice, "~": L.shallows, ".": ui.water };
+  const near = nearestPlace(loc), nearKm = near ? atlas.kmBetween(near.loc, loc) : 0;
+  const region = atlas.regionAt(loc), water = waterAt(lngLat, loc), t = water ? null : atlas.landTerrainAt(loc), land = !!t;
+  const road = land ? atlas.nearestRoad(loc) : null;
+  // the pace there with the chosen way of travelling, or that it does not go there (a cart in a forest)
+  const pace = !land ? "" : `<span class="atlas-mode atlas-mode-${esc(trip.mode)}" title="${esc(modeName())}"></span>` + (atlas.speedOf(t, trip.mode)
+    ? `${esc(perDayText(t))} ${paceHtml(t).replace(/^[^<]*/, "")}` : `<span class="atlas-pace atlas-pace-verySlow">${esc(ui.pace.none)}</span>`);
+  const rows = [
+    near ? `<div class="atlas-point-where">` +
+      (nearKm >= 1 ? `<small>${esc(ui.fromPlace.replace("{dist}", distText(nearKm)).replace("{dir}", bearing(near.loc, loc)))}</small> ` : "") +
+      `<button type="button" data-place="${esc(near.id)}">${esc(near.name)}</button>` +
+      (region ? `<div class="atlas-muted">${esc(region.name)}</div>` : "") + `</div>` : "",
+    water ? `<div class="atlas-point-row"><i style="background:${water === "lake" ? "#9fcfe3" : "#7fb3d8"}"></i><span>${esc(water === "lake" ? L.lake : ui.water[water])}</span></div>` : "",
+    t ? `<div class="atlas-point-row"><i style="background:${TERRAIN_COLOR[t] ?? "#9cc3e6"}"></i><span>${esc(TERRAIN[t] ?? t)}</span>` +
+      (pace ? `<small>${pace}</small>` : "") + `</div>` : "",
+    road ? `<div class="atlas-point-row"><i class="is-road"></i><span>${esc(road.name ?? (road.kind === "trail" ? L.trail : L.road))}</span><small>${esc(road.km < 1 ? ui.here : distText(road.km))}</small></div>` : "",
+  ];
+  const actions = [
+    ...(land && atlas.scale ? [["from", ui.routeFrom], ["to", ui.routeTo]] : []),
+    ["measure", ui.measureFrom], ["pin", ui.copyPoint],
+    ...(pin && pin.end === end ? [["unpin", ui.unpin]] : []),
+  ];
+  pointMenu.setLngLat(lngLat).setHTML(rows.join("") +
+    `<div class="atlas-point-actions">${actions.map(([k, label]) => `<button type="button" data-act="${k}">${esc(label)}</button>`).join("")}</div>`).addTo(map);
+  const el = pointMenu.getElement();
+  el.querySelector("[data-place]")?.addEventListener("click", e => { pointMenu.remove(); show(e.currentTarget.dataset.place); });
+  el.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", async () => {
+    const act = b.dataset.act;
+    if (act === "from" || act === "to") { trip[act] = end; pointMenu.remove(); return showTrip(); }
+    if (act === "measure") { pointMenu.remove(); stopMeasure(); document.querySelector(".atlas-ruler")?.classList.add("is-on"); return startMeasure(loc); }
+    if (act === "unpin") { setPin(null); return pointMenu.remove(); }
+    // the pin, and a link that opens the map on it
+    setPin(end);
+    const [lng, lat] = fromAtlas(loc);
+    const url = `${location.origin}/${lang}/${stateQuery({ place: null })}#${+map.getZoom().toFixed(2)}/${+lat.toFixed(4)}/${+lng.toFixed(4)}`;
+    try { await navigator.clipboard.writeText(url); } catch { return; }
+    b.textContent = ui.copied;
+    setTimeout(() => pointMenu.remove(), 1200);
+  }));
+}
+/* A pin on the map (?pin=y:x, `pin` with the trip): a link to a point, "we are here"; a click on it opens its menu */
+function setPin(end) {
+  pin?.marker.remove();
+  pin = end ? { end, marker: new maplibregl.Marker({ color: "#775200" }).setLngLat(fromAtlas(pointLoc(end))).addTo(map) } : null;
+  pin?.marker.getElement().addEventListener("click", e => { e.stopPropagation(); openPointMenu(pin.marker.getLngLat()); });
+  writeUrl();
+}
+map.on("contextmenu", e => openPointMenu(e.lngLat));
+// turning the view with the right button is not a request for the menu (on a Mac it opens as the drag starts)
+for (const ev of ["rotatestart", "pitchstart", "dragstart"]) map.on(ev, () => pointMenu.remove());
+let pressTimer = null;
+map.on("touchstart", e => {
+  clearTimeout(pressTimer);
+  if (e.points.length === 1) pressTimer = setTimeout(() => openPointMenu(e.lngLat), 600);
+});
+for (const ev of ["touchend", "touchmove", "touchcancel"]) map.on(ev, () => clearTimeout(pressTimer));
+
+/* Along the route: the mouse on the line shows how far and how long from the start to there, and what is
+   crossed there; on a stop, the place (a click opens it) */
+let tripRoute = null;
+const routeTip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "atlas-popup atlas-route-tip", offset: 10, maxWidth: "240px" });
+function hideRouteTip() {
+  routeTip.remove();
+  map.getSource("atlas-trace-hover")?.setData({ type: "FeatureCollection", features: [] });
+  map.getCanvas().style.cursor = "";
+}
+function routeTipAt(i, place) {
+  const r = tripRoute, a = r.at[i], ll = fromAtlas(r.points[i]);
+  const L = ui.legend, TERRAIN = { c: L.clear, w: L.woods, f: L.forest, h: L.hill, m: L.mountain, d: L.desert, s: L.swamp, i: L.ice };
+  const what = place ? `<strong>${esc(place.name)}</strong> <small>${esc(ui.types?.[place.type] ?? "")}</small>`
+    : `<strong>${esc(a.t ? TERRAIN[a.t] ?? a.t : a.road ?? L.road)}</strong> <small>${a.t ? `${esc(ui.offRoadShort)} · ` : ""}${esc(perDayText(a.t))}</small>`;
+  const days = modeKm() ? a.effort / modeKm() : null;
+  const when = i ? `${esc(distText(a.km))}${days != null ? ` · ${esc(daysShort(days))} ${esc(modeName().toLowerCase())}` : ""}` : esc(ui.from);
+  routeTip.setLngLat(ll).setHTML(`<div>${what}</div><div class="atlas-route-tip-when">${when}</div>`).addTo(map);
+  map.getSource("atlas-trace-hover")?.setData({ type: "FeatureCollection", features: place ? [] : [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: ll } }] });
+}
+map.on("mousemove", e => {
+  if (!tripRoute || measuring || !map.getLayer("atlas-trace-hit")) return;
+  const stop = map.queryRenderedFeatures(e.point, { layers: ["atlas-trip-stops"] })[0];
+  if (stop) {
+    map.getCanvas().style.cursor = "pointer";
+    const i = stop.properties.i, end = i === 0 ? trip.from : i === tripRoute.points.length - 1 ? trip.to : null;
+    return routeTipAt(i, byId.get(stop.properties.id)?.place ?? (end ? { name: endName(end), type: "" } : null));
+  }
+  if (!map.queryRenderedFeatures(e.point, { layers: ["atlas-trace-hit"] }).length) return hideRouteTip();
+  // the nearest point of the route to the mouse, on screen
+  let best = 0, bd = Infinity;
+  tripRoute.points.forEach((p, i) => { const q = map.project(fromAtlas(p)), d = (q.x - e.point.x) ** 2 + (q.y - e.point.y) ** 2; if (d < bd) { bd = d; best = i; } });
+  map.getCanvas().style.cursor = "";
+  routeTipAt(best);
+});
+map.on("mouseout", hideRouteTip);
+map.on("click", "atlas-trip-stops", e => { const id = e.features[0]?.properties.id; if (id) { hideRouteTip(); show(id); } });
 
 panel.addEventListener("click", async e => {
   const t = e.target.closest("button, a");
   if (!t) return;
-  if (t.classList.contains("atlas-panel-close")) { closePanel(); atlas.showLine(null); return; }
+  if (t.classList.contains("atlas-panel-close")) { closePanel(); clearTrip(); return; }
   if (t.dataset.share) return openShare();
   if (t.dataset.city) return enterCity(t.dataset.city);
   if (t.dataset.cityKey) return citySelect(t.dataset.cityKey);
@@ -314,7 +532,22 @@ panel.addEventListener("click", async e => {
     return showTrip();
   }
   if ("swap" in t.dataset) { [trip.from, trip.to] = [trip.to, trip.from]; return showTrip(); }
-  if ("clearTrip" in t.dataset) { trip.from = trip.to = null; atlas.showLine(null); return closePanel(); }
+  if ("clearTrip" in t.dataset) { clearTrip(); return closePanel(); }
+  if (t.dataset.mode) {
+    trip.mode = settings.mode = t.dataset.mode;
+    localStorage.setItem(SETTINGS, JSON.stringify(settings));
+    const top = panel.scrollTop;
+    showTrip();
+    panel.scrollTop = top;
+    return;
+  }
+  if ("copyTrip" in t.dataset) {
+    try { await navigator.clipboard.writeText(`${tripText}\n${shareUrl()}`); } catch { return; }
+    t.textContent = ui.copiedText;
+    setTimeout(() => { t.textContent = ui.copy; }, 1500);
+    return;
+  }
+  if (t.dataset.point) { const [y, x] = pointLoc(t.dataset.point); map.flyTo({ center: fromAtlas([y, x]), zoom: Math.max(map.getZoom(), Z(6)) }); return; }
   if (t.dataset.place) show(t.dataset.place);
 });
 
@@ -382,7 +615,7 @@ const layersBox = control("top-right", "atlas-layers");
 layersBox.innerHTML =
   `<button type="button" class="atlas-layers-toggle" aria-expanded="false" title="${esc(ui.mapLayers)}" aria-label="${esc(ui.mapLayers)}"></button>` +
   `<div class="atlas-layers-menu" hidden>` +
-  `<h3>${esc(ui.mapStyle)}</h3><div class="atlas-styles">${STYLE_NAMES.map(s => `<button type="button" data-map-style="${s}"><i class="atlas-style-${s}"></i><span>${esc(ui.styles?.[s] ?? s)}</span></button>`).join("")}</div>` +
+  `<div class="atlas-styles">${STYLE_NAMES.map(s => `<button type="button" data-map-style="${s}"><i class="atlas-style-${s}"></i><span>${esc(ui.styles?.[s] ?? s)}</span></button>`).join("")}</div>` +
   `<label class="atlas-switch" data-for="relief"><input type="checkbox" data-switch="relief"> ${esc(ui.relief)}</label>` +
   `<label class="atlas-switch" data-for="hex"><input type="checkbox" data-switch="hex"> <span>${esc(ui.hexes)}</span></label>` +
   `<h3>${esc(ui.show)}</h3>` +
@@ -557,8 +790,16 @@ const settingsDialog = dialog("atlas-settings-dialog", S.title,
     `<span>${esc(name)}</span><small>${code.toUpperCase()}</small></a></li>`).join("") + `</ul></fieldset>` +
   `<fieldset><legend>${esc(S.units)}</legend>` +
   ["metric", "imperial"].map(u => `<label class="atlas-choice"><input type="radio" name="units" value="${u}"${settings.units === u ? " checked" : ""}> <span>${esc(S[u])}</span></label>`).join("") +
-  `</fieldset>`);
+  `</fieldset>` +
+  `<fieldset><legend>${esc(S.daynight)}</legend><label class="atlas-choice"><input type="checkbox" name="daynight"${night.on ? " checked" : ""}> <span>${esc(S.daynight)}</span></label>` +
+  `<p class="atlas-hint">${esc(S.daynightHint)}</p></fieldset>`);
 settingsDialog.addEventListener("change", e => {
+  if (e.target.name === "daynight") {
+    settings.daynight = e.target.checked;
+    localStorage.setItem(SETTINGS, JSON.stringify(settings));
+    setNight(e.target.checked);
+    return;
+  }
   if (e.target.name !== "units") return;
   settings.units = e.target.value;
   localStorage.setItem(SETTINGS, JSON.stringify(settings));
@@ -568,21 +809,109 @@ settingsDialog.addEventListener("change", e => {
 });
 if (!embedded) button("top-right", "atlas-settings", S.title, () => settingsDialog.showModal());
 
+/* ---------- Day and night (atlas-daynight.js): a setting, Moderno only. One hour for the planet, at the middle of
+   the continent: the reader's own time, until the clock is moved (or a link gives one, t=HHMM) ---------- */
+function clockText(h) {
+  const m = Math.round(h * 60) % 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+function setNight(on) {
+  night.on = on;
+  if (!on) night.manual = false;
+  if (!night.manual) night.hour = nowHour();
+  nightEngine.set({ on, hour: night.hour });
+  syncClock();
+  writeUrl();
+}
+function syncClock() {
+  clock.hidden = !(night.on && vector.style === "moderno");
+  clockRange.value = Math.round(night.hour * 4) % 96;
+  clockOut.textContent = clockText(night.hour);
+  clockNow.hidden = !night.manual;
+  // the names turn light (atlas-map.css) when it is night at the centre of the view
+  const dark = night.on && vector.style === "moderno" && nightEngine.darkness() > 0.5;
+  clock.classList.toggle("is-night", dark);
+  map.getContainer().classList.toggle("is-night", dark);
+}
+const clock = control("bottom-left", "atlas-clock",
+  `<label><span class="atlas-clock-icon" aria-hidden="true"></span><output></output>` +
+  `<input type="range" min="0" max="95" step="1" title="${esc(ui.clock.title)}" aria-label="${esc(ui.clock.title)}"></label>` +
+  `<button type="button" class="atlas-clock-now" title="${esc(ui.clock.now)}" aria-label="${esc(ui.clock.now)}">↺</button>`);
+map.getContainer().append(clock); // at the bottom in the middle: the corners are full, and the panel covers the left
+const [clockRange, clockOut, clockNow] = ["input", "output", "button"].map(s => clock.querySelector(s));
+clockRange.addEventListener("input", () => {
+  night.manual = true;
+  night.hour = clockRange.value / 4;
+  nightEngine.set({ hour: night.hour });
+  syncClock();
+});
+clockRange.addEventListener("change", writeUrl);
+clockNow.addEventListener("click", () => { night.manual = false; setNight(true); });
+setInterval(() => { if (night.on && !night.manual) { night.hour = nowHour(); nightEngine.set({ hour: night.hour }); syncClock(); } }, 60000);
+map.on("moveend", () => night.on && syncClock());
+vector.on("change", () => syncClock());
+vector.on("ready", () => setNight(night.on));
+
 /* Guide and info: what the atlas is, how to use it (src/ui.yml `guide`: keep it up to date with the controls),
    links, license and credits. Its button is the last of the controls */
 const I = ui.info;
 const site = `https://www.aumyr.world/${lang === "it" ? "" : `${lang}/`}`;
-const infoDialog = dialog("atlas-info-dialog", ui.title,
-  `<p>${esc(I.about)}</p>` +
-  `<p class="atlas-info-links"><a href="${site}" target="_blank" rel="noopener">${esc(I.site)} ↗</a>` +
-  `<a href="https://github.com/bertolinimarco/aumyr-rpg-setting" target="_blank" rel="noopener">${esc(I.source)} ↗</a></p>` +
-  `<h3>${esc(ui.guide.title)}</h3><dl class="atlas-guide">` +
-  ui.guide.items.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("") + `</dl>` +
-  `<h3>${esc(I.credits)}</h3><ul class="atlas-info-credits">` +
-  `<li>${esc(I.license)}: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Marco Bertolini</li>` +
-  `<li>${esc(I.images)}</li>` +
-  `<li>${esc(I.software)}: <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre GL JS</a> · ${esc(I.font)}: <a href="https://fonts.google.com/specimen/Asul" target="_blank" rel="noopener">Asul</a></li>` +
-  `</ul>`);
+/* The guide in tabs (map, places, travel, more), each item with its key: a copy of the control it is about,
+   taken from the page when the dialog opens (so it is the same button, in the same style), or a small drawing */
+const G = ui.guide;
+const KEY_SVG = {
+  search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',
+  place: '<path d="M12 22s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z" fill="#c0392b" stroke="#a93226"/><path d="M12 6.3l1.1 2.4 2.6.3-1.9 1.8.5 2.6-2.3-1.3-2.3 1.3.5-2.6-1.9-1.8 2.6-.3z" fill="#fff" stroke="none"/>',
+  city: '<path d="M3 6.5l5.5-2.5 7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20z" stroke="#775200" fill="#f6ecd6"/><path d="M8.5 4v13.5M15.5 6.5V20" stroke="#775200"/>',
+  clock: '<circle cx="9" cy="12" r="4" fill="#f2b632" stroke="#e0a020"/><path d="M9 4.5v1.5M9 18v1.5M1.5 12H3M3.7 6.7l1 1M3.7 17.3l1-1M14.3 6.7l-1 1"/><path d="M15 6.5a6 6 0 1 0 6.5 8.5 5 5 0 0 1-6.5-8.5z" fill="#6b7bb0" stroke="#4c5a8f"/>',
+  drag: '<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',
+  rightclick: '<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v7M6 10h12"/><path d="M12.5 3.6a5.5 5.5 0 0 1 5 5.9V10h-5z" fill="#1a73e8" stroke="none"/>',
+  route: '<circle cx="5" cy="18" r="2.2" fill="#1a73e8" stroke="none"/><circle cx="19" cy="6" r="2.2" fill="#1a73e8" stroke="none"/><path d="M6.5 16.5C9 13 9 11 12 11" stroke="#1a73e8" stroke-width="2.4"/><path d="M12 11c3 0 3-2 5.5-3.5" stroke="#1a73e8" stroke-width="2.4" stroke-dasharray="2 2"/>',
+};
+const KEY_CONTROL = { layers: ".atlas-bar.atlas-layers", legend: ".atlas-bar.atlas-legend", "3d": ".atlas-bar.atlas-3d", compass: ".atlas-compass",
+  ruler: ".atlas-bar.atlas-ruler", share: ".atlas-bar.atlas-share", settings: ".atlas-bar.atlas-settings" };
+function guideKey(k) {
+  if (KEY_SVG[k]) return `<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${KEY_SVG[k]}</svg>`;
+  if (k === "keys") return `<kbd>/</kbd><kbd>Esc</kbd>`;
+  return "";
+}
+const guideTab = (t, i) => `<section class="atlas-guide-panel" role="tabpanel" id="atlas-guide-${i}" ${i ? "hidden" : ""}><ul class="atlas-guide">` +
+  t.items.map(([k, title, text]) => `<li><span class="atlas-guide-key" data-key="${esc(k)}" aria-hidden="true">${guideKey(k)}</span>` +
+    `<div><strong>${esc(title)}</strong><p>${esc(text)}</p></div></li>`).join("") + `</ul>` +
+  (i === G.tabs.length - 1 ? `<p class="atlas-guide-about">${esc(I.about)}</p>` +
+    `<p class="atlas-info-links"><a href="${site}" target="_blank" rel="noopener">${esc(I.site)} ↗</a>` +
+    `<a href="https://github.com/bertolinimarco/aumyr-rpg-setting" target="_blank" rel="noopener">${esc(I.source)} ↗</a></p>` +
+    `<h3>${esc(I.credits)}</h3><ul class="atlas-info-credits">` +
+    `<li>${esc(I.license)}: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Marco Bertolini</li>` +
+    `<li>${esc(I.images)}</li>` +
+    `<li>${esc(I.software)}: <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre GL JS</a> · ${esc(I.font)}: <a href="https://fonts.google.com/specimen/Asul" target="_blank" rel="noopener">Asul</a></li></ul>` : "") +
+  `</section>`;
+const infoDialog = dialog("atlas-info-dialog", G.title,
+  `<div class="atlas-guide-tabs" role="tablist">${G.tabs.map((t, i) => `<button type="button" role="tab" aria-controls="atlas-guide-${i}" aria-selected="${!i}">${esc(t.title)}</button>`).join("")}</div>` +
+  G.tabs.map(guideTab).join(""));
+infoDialog.querySelector(".atlas-guide-tabs").addEventListener("click", e => {
+  const tab = e.target.closest("[role=tab]");
+  if (!tab) return;
+  infoDialog.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", b === tab));
+  infoDialog.querySelectorAll("[role=tabpanel]").forEach(p => { p.hidden = p.id !== tab.getAttribute("aria-controls"); });
+});
+// the keys that are controls: a still copy of each, as it is on the map now
+function fillGuideKeys() {
+  for (const el of infoDialog.querySelectorAll(".atlas-guide-key")) {
+    const sel = KEY_CONTROL[el.dataset.key], src = sel && document.querySelector(sel);
+    if (!src) continue;
+    const copy = src.cloneNode(true);
+    copy.removeAttribute("id");
+    copy.hidden = false;
+    copy.querySelectorAll("[hidden], .atlas-layers-menu, .atlas-legend-menu").forEach(n => n.remove());
+    copy.classList.remove("is-open");
+    copy.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+    copy.tabIndex = -1;
+    copy.inert = true;
+    el.replaceChildren(copy);
+    el.classList.add(`is-${el.dataset.key}`);
+  }
+}
 for (const a of infoDialog.querySelectorAll("a")) a.target = "_blank";
 
 /* ---------- Embedded (e=1, the iframe of the share dialog): a link to the full atlas; the wheel zooms
@@ -781,10 +1110,24 @@ if (atlas.scale) {
 }
 
 /* ---------- Guide and info: the last button ---------- */
-button("top-right", "atlas-info", I.title, () => infoDialog.showModal());
+button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.showModal(); });
 
-function startMeasure() {
-  const pts = [];
+/* The order of the controls, by use: on the right what is seen (layers, legend), the tools of the table
+   (ruler, 3D), then the atlas (share, full screen, settings, guide), in groups; the view (zoom, and in 3D
+   tilt, turn and the compass) at the bottom right, where the panel on the left never covers it */
+{
+  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-ruler", "atlas-3d"], ["atlas-share", "atlas-fs", "atlas-settings", "atlas-info", "atlas-open"]];
+  const top = corner["top-right"];
+  for (const group of GROUPS) {
+    const els = group.map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
+    els.forEach((el, i) => { el.classList.toggle("atlas-group-start", i === 0 && group !== GROUPS[0]); top.append(el); });
+  }
+  const zoom = top.querySelector(":scope > .atlas-zoom");
+  if (zoom) corner["bottom-right"].prepend(zoom);
+}
+
+function startMeasure(from) {
+  const pts = from ? [from] : [];
   const box = document.createElement("div");
   box.className = "atlas-measure-box";
   corner["bottom-right"].append(box);
@@ -797,9 +1140,10 @@ function startMeasure() {
   // Clicking a place measures to it instead of opening its card
   atlas.intercept = entry => (entry.place.type !== "region" && push(entry.place.loc), true);
   map.getContainer().classList.add("is-measuring");
+  if (from) atlas.showLine(pts, { kind: "measure", fit: false });
   render();
   onUnits.push(render);
-  measuring = { stop: () => { onUnits.splice(onUnits.indexOf(render), 1); atlas.intercept = null; map.off("click", add); atlas.showLine(null); box.remove(); map.getContainer().classList.remove("is-measuring"); } };
+  measuring = { stop: () => { onUnits.splice(onUnits.indexOf(render), 1); atlas.intercept = null; map.off("click", add); (tripRoute = null, hideRouteTip(), atlas.showLine(null)); box.remove(); map.getContainer().classList.remove("is-measuring"); } };
 }
 function stopMeasure() {
   measuring?.stop();
@@ -815,7 +1159,7 @@ document.addEventListener("keydown", e => {
     if (measuring) stopMeasure();
     else if (!layersMenu.hidden) layersMenu.hidden = true;
     else if (!legendMenu.hidden) toggleLegend(false);
-    else if (!panel.hidden) { closePanel(); atlas.showLine(null); }
+    else if (!panel.hidden) { closePanel(); clearTrip(); }
   }
 });
 
@@ -824,12 +1168,27 @@ const wanted = params.get("p") ?? params.get("place");
 if (wanted && byId.has(wanted)) {
   // a link with a view: the card opens on that view, not on the place's own
   show(wanted, { animate: false, move: !linked });
-  // The road network comes with the map data: redraw the card once it is there
-  atlas.ready.then(() => {
-    if (panel.hidden || panel.dataset.place !== wanted) return;
-    openPanel(placePanel(byId.get(wanted).place));
-    panel.dataset.place = wanted;
-    writeUrl();
+}
+// The routes come with the map data (roads and terrain): a card opened before (from the link, or a click while
+// the map loads) is drawn again once they are there, with its directions
+atlas.ready.then(() => {
+  const id = panel.hidden ? null : panel.dataset.place;
+  if (!id || !byId.has(id)) return;
+  openPanel(placePanel(byId.get(id).place));
+  panel.dataset.place = id;
+  writeUrl();
+});
+
+// ?pin=y:x: a pin on a point of the map
+if (/^-?\d+(\.\d+)?:-?\d+(\.\d+)?$/.test(params.get("pin") ?? "")) atlas.ready.then(() => setPin(`@${params.get("pin")}`));
+
+// ?r=<from>,<to>[,<mode>]: a route, once the roads and the terrain are there
+{
+  const [from, to, mode] = (params.get("r") ?? "").split(",");
+  const valid = end => !!end && (isPoint(end) ? !pointLoc(end).some(Number.isNaN) : byId.has(end));
+  if (valid(from) && valid(to)) atlas.ready.then(() => {
+    Object.assign(trip, { from, to }, MODES.includes(mode) ? { mode } : {});
+    showTrip();
   });
 }
 

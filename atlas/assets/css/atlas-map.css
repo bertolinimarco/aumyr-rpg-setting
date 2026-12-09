@@ -554,3 +554,23 @@
 [data-style="legacy"] .lbl-cm-site span { display: none; }
 .lbl-cm.is-on span { text-decoration: underline; text-underline-offset: 3px; }
 .lbl-cm.is-on .lbl-cm-n { transform: scale(1.2); }
+
+/* Night (atlas-daynight.js, the day-night cycle, Moderno only): the names turn light on a dark halo when it
+   is night at the centre of the view */
+[data-style="moderno"].is-night .lbl {
+  color: #f1e8d6;
+  text-shadow: 0 0 2px #0b1226, 0 0 4px #0b1226, 0 0 7px rgb(8 14 32 / 85%);
+}
+[data-style="moderno"].is-night .lbl-region { color: #d2c6ae; text-shadow: 0 0 2px #0b1226, 0 0 5px #0b1226, 0 0 9px rgb(8 14 32 / 80%); }
+[data-style="moderno"].is-night .lbl-water { color: #9cccf0; }
+[data-style="moderno"].is-night .lbl-geo,
+[data-style="moderno"].is-night .lbl-island { color: #e6dccb; }
+[data-style="moderno"].is-night .lbl-forest { color: #8fdca6; }
+[data-style="moderno"].is-night .lbl-swamp { color: #7fd8c6; }
+[data-style="moderno"].is-night .lbl-mountain { color: #e8bf98; }
+[data-style="moderno"].is-night .lbl-hill { color: #dcd88a; }
+[data-style="moderno"].is-night .lbl-desert { color: #f3c776; }
+[data-style="moderno"].is-night .lbl-road { color: #c9cdd2; }
+[data-style="moderno"].is-night .lbl-cm-district { color: #ddd3c1; }
+[data-style="moderno"].is-night .lbl-cm-n { box-shadow: 0 0 0 2px #0b1226; }
+[data-style="moderno"].is-night .lbl-citymap { filter: drop-shadow(0 0 1px #0b1226) drop-shadow(0 0 1px #0b1226); }

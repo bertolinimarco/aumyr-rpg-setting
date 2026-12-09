@@ -129,6 +129,18 @@ function extras({ map: { center: [lng, lat], bbox: [w, s, e, n], ground } }, fea
     const hx = [0, 1, 2, 3, 4, 5, 0].map(k => at(x + sd * Math.cos(k * Math.PI / 3), y + sd * Math.sin(k * Math.PI / 3)));
     out.push({ type: "Feature", properties: { layer: "hexgrid", d: r }, geometry: { type: "LineString", coordinates: hx } });
   }
+  // the night (atlas-daynight.js): a lamp at two houses out of five, one in seven lit within; the same ones
+  // at every visit (a hash of the house's index)
+  features.forEach((f, i) => {
+    if (f.properties.layer !== "buildings") return;
+    const k = (Math.imul(i + 1, 2654435761) >>> 0) / 2 ** 32;
+    if (k > 0.4) return;
+    if (k < 0.14) f.properties.lit = 1;
+    const ring = f.geometry.type === "Polygon" ? f.geometry.coordinates[0] : f.geometry.coordinates[0][0];
+    const n = ring.length - 1 || 1;
+    const c = ring.slice(0, n).reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n], [0, 0]);
+    out.push({ type: "Feature", properties: { layer: "lamp", w: 0.6 + (Math.imul(i + 1, 40503) >>> 0) % 100 / 250 }, geometry: { type: "Point", coordinates: c } });
+  });
   return out;
 }
 

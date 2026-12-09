@@ -61,22 +61,35 @@ it:
   legend: {title: Legenda, places: Luoghi, routes: "Strade, acque e confini", terrain: Terreno, road: Strada, trail: Sentiero, sea: Rotta marittima, river: Fiume, border: Confine di regione, bridge: Ponte, mountain: Montagne, hill: Colline, forest: Foresta, desert: Deserto, swamp: Palude, lake: Lago, clear: Pianura, woods: Bosco rado, ice: Ghiacci, shallows: Acque basse}
   credits: Immagine di
   unknownLands: Terre ignote
-  settings: {title: Impostazioni, language: Lingua, units: Distanze, metric: "Sistema metrico (km)", imperial: "Sistema imperiale (miglia)"}
+  settings: {title: Impostazioni, language: Lingua, units: Distanze, metric: "Sistema metrico (km)", imperial: "Sistema imperiale (miglia)", daynight: "Ciclo giorno-notte", daynightHint: "Solo nello stile Moderno: il globo mostra dove è notte e di sera le città si accendono."}
+  clock: {title: "Ora del giorno", now: "Ora attuale"}
   info: {title: "Guida e informazioni", about: "L'atlante interattivo di Aumyr, il mondo fantasy di aumyr.world: luoghi, strade, distanze e tempi di viaggio, da esplorare e condividere.", site: Il sito di Aumyr, source: Codice sorgente, credits: Crediti, license: "Testi e mappe", images: "Le immagini dei luoghi sono degli artisti indicati su ogni scheda, usate con il loro permesso.", software: Mappa, font: Carattere}
   guide:
     title: "Come si usa"
-    items:
-      - ["Muoversi", "Trascina la mappa per spostarti; rotella, pizzico o i pulsanti + e − per lo zoom; doppio clic per avvicinarti."]
-      - ["Luoghi", "Clic su un nome per aprirne la scheda: descrizione, immagine, luoghi nei dintorni e link al sito. Per trovarne uno, scrivi il nome nella ricerca in alto a sinistra."]
-      - ["Indicazioni", "Dalla scheda, «Parti da qui» e poi «Vai qui» su un altro luogo: la strada più breve, con distanza e giorni di viaggio a piedi, a cavallo o con un carro."]
-      - ["Misura", "Il righello misura una distanza: clic sulla mappa per aggiungere punti, di nuovo il righello per finire. La scala è in basso a sinistra."]
-      - ["Livelli e legenda", "Il pulsante dei livelli sceglie lo stile della mappa (Moderno, Classico, Esagoni, Legacy), il rilievo, la griglia esagonale e cosa mostrare. La legenda spiega simboli e colori."]
-      - ["Città", "Avvicinandoti a una città compare la sua mappa, con edifici e strade. Clic sul nome o su «Mappa della città» nella scheda per entrarci: i numeri sono i suoi luoghi importanti, elencati nel pannello."]
-      - ["3D", "Nel mondo, il pulsante 3D mostra il pianeta come un globo quando allontani lo zoom. In una città mostra edifici e rilievi in 3D. In 3D puoi ruotare e inclinare la vista: trascina con il tasto destro (o Ctrl + trascina, o due dita sul telefono), usa Maiusc + frecce, o i pulsanti sopra la bussola."]
-      - ["Bussola", "Compare in basso a destra nella vista 3D, l'unica che si può ruotare: indica dov'è il nord e si inclina con la vista. Trascinala per ruotare (di lato) e inclinare (su e giù); clic per riportare il nord in alto."]
-      - ["Condividi", "Copia un link a questa vista, con lo stesso stile e gli stessi livelli, o il codice per incorporare la mappa in un'altra pagina. Anche l'indirizzo della pagina segue sempre la vista."]
-      - ["Impostazioni", "Lingua dell'atlante e unità di misura delle distanze (chilometri o miglia)."]
-      - ["Tastiera", "/ per cercare un luogo, Esc per chiudere la scheda, un menu o una finestra."]
+    tabs:
+      - title: Mappa
+        items:
+          - [drag, Muoversi, "Trascina per spostarti; rotella, pizzico o + e − per lo zoom."]
+          - [layers, Livelli, "Lo stile della mappa (Moderno, Classico, Esagoni, Legacy), il rilievo, la griglia e cosa mostrare."]
+          - [legend, Legenda, "Cosa vogliono dire simboli e colori nello stile in uso."]
+          - [3d, 3D, "Il pianeta diventa un globo; nelle città, edifici e rilievi in 3D. Ruota e inclina con il tasto destro, Ctrl + trascina o due dita."]
+          - [compass, Bussola, "In 3D: trascinala per ruotare e inclinare, clic per riportare il nord in alto."]
+          - [clock, Giorno e notte, "Da attivare nelle Impostazioni (stile Moderno): la notte avanza sul globo. Trascina l'orologio per cambiare ora."]
+      - title: Luoghi
+        items:
+          - [search, Cerca, "Scrivi il nome di un luogo, o premi / per iniziare."]
+          - [place, Schede, "Clic su un nome: descrizione, immagine, dintorni e link al sito."]
+          - [city, Città, "Avvicinati a una città per vederne la mappa; clic sul nome per entrarci e vedere i luoghi numerati."]
+      - title: Viaggi
+        items:
+          - [route, Indicazioni, "Dalla scheda «Parti da qui», poi «Vai qui» su un altro luogo. Scegli il mezzo: ognuno ha il suo percorso e i suoi giorni. Il tratteggio è fuori strada."]
+          - [rightclick, Cosa c'è qui, "Clic destro (o tieni premuto): luogo vicino, terreno, strada più vicina. Da lì partire, arrivare, misurare o copiare la posizione."]
+          - [ruler, Misura, "Clic sulla mappa per aggiungere punti; di nuovo il righello per finire."]
+      - title: Altro
+        items:
+          - [share, Condividi, "Un link a questa vista, o il codice per incorporare la mappa. Anche l'indirizzo della pagina segue la vista."]
+          - [settings, Impostazioni, "Lingua, chilometri o miglia, ciclo giorno-notte."]
+          - [keys, Tastiera, "/ per cercare, Esc per chiudere."]
   openAtlas: Apri nell'atlante
   close: Chiudi
   nearby: Nei dintorni
@@ -85,8 +98,24 @@ it:
   routeTo: Vai qui
   from: Partenza
   to: Arrivo
-  noRoute: Nessuna strada conosciuta tra questi luoghi
-  notOnRoad: Nessuna strada conosciuta passa da qui
+  noRoute: Nessun percorso via terra tra questi luoghi
+  notOnRoad: Nessun percorso via terra arriva qui
+  onRoads: su strada
+  via: Passando per
+  routeHover: "Passa il mouse sul percorso per distanze, tempi e tappe."
+  offRoadShort: fuori strada
+  dayShort: gg
+  nearPoint: "Vicino a {name}"
+  noRouteMode: "Con questo mezzo non ci si arriva: scegline un altro."
+  copiedText: Copiato
+  pace: {normal: normale, slow: lento, verySlow: molto lento, none: non si passa}
+  water: {ocean: Oceano, sea: Mare}
+  fromPlace: "{dist} a {dir} di"
+  here: qui
+  compass: [N, NE, E, SE, S, SO, O, NO]
+  measureFrom: Misura da qui
+  copyPoint: Copia posizione
+  unpin: Togli segnaposto
   measure: Misura una distanza
   measureHint: Clicca sulla mappa per aggiungere punti
   clear: Cancella
@@ -98,7 +127,6 @@ it:
   days: giorni
   explore: Clicca per esplorare la mappa
   mapLayers: Livelli
-  mapStyle: Stile
   show: Mostra
   styles:
     moderno: Moderno
@@ -169,22 +197,35 @@ en:
   legend: {title: Legend, places: Places, routes: "Roads, waters and borders", terrain: Terrain, road: Road, trail: Trail, sea: Sea route, river: River, border: Region border, bridge: Bridge, mountain: Mountains, hill: Hills, forest: Forest, desert: Desert, swamp: Swamp, lake: Lake, clear: Plains, woods: Light woods, ice: Ice, shallows: Shallows}
   credits: Image by
   unknownLands: Unknown lands
-  settings: {title: Settings, language: Language, units: Distances, metric: "Metric (km)", imperial: "Imperial (miles)"}
+  settings: {title: Settings, language: Language, units: Distances, metric: "Metric (km)", imperial: "Imperial (miles)", daynight: "Day-night cycle", daynightHint: "Modern style only: the globe shows where it is night, and cities light up in the evening."}
+  clock: {title: "Time of day", now: "Current time"}
   info: {title: "Guide and about", about: "The interactive atlas of Aumyr, the fantasy world of aumyr.world: places, roads, distances and travel times, to explore and share.", site: The Aumyr website, source: Source code, credits: Credits, license: "Texts and maps", images: "Place images are by the artists credited on each card, used with their permission.", software: Map, font: Typeface}
   guide:
     title: "How to use it"
-    items:
-      - ["Moving around", "Drag the map to move; scroll wheel, pinch or the + and − buttons to zoom; double-click to zoom in."]
-      - ["Places", "Click a name to open its card: description, image, nearby places and a link to the website. To find one, type its name in the search box at the top left."]
-      - ["Directions", "On a card, “Start here”, then “Go here” on another place: the shortest road, with distance and days of travel on foot, on horseback or by cart."]
-      - ["Measure", "The ruler measures a distance: click on the map to add points, the ruler again to finish. The scale is at the bottom left."]
-      - ["Layers and legend", "The layers button picks the map style (Modern, Classic, Hex, Legacy), relief, the hex grid and what is shown. The legend explains symbols and colours."]
-      - ["Cities", "Zoom in on a city and its map appears, with buildings and streets. Click its name, or “City map” on its card, to enter it: the numbers are its notable places, listed in the panel."]
-      - ["3D", "In the world, the 3D button shows the planet as a globe when you zoom out. In a city it shows buildings and relief in 3D. In 3D you can turn and tilt the view: drag with the right button (or Ctrl + drag, or two fingers on a phone), use Shift + arrows, or the buttons above the compass."]
-      - ["Compass", "It appears at the bottom right in the 3D view, the only one that can turn: it shows where north is and leans with the view. Drag it to turn (sideways) and tilt (up and down); click it to put north up again."]
-      - ["Share", "Copy a link to this view, with the same style and layers, or the code to embed the map in another page. The page address always follows the view, too."]
-      - ["Settings", "The atlas language and the distance units (kilometres or miles)."]
-      - ["Keyboard", "/ to search for a place, Esc to close the card, a menu or a dialog."]
+    tabs:
+      - title: Map
+        items:
+          - [drag, Moving around, "Drag to move; scroll wheel, pinch or + and − to zoom."]
+          - [layers, Layers, "The map style (Modern, Classic, Hex, Legacy), relief, the grid and what is shown."]
+          - [legend, Legend, "What the symbols and colours of the style in use mean."]
+          - [3d, 3D, "The planet becomes a globe; in cities, buildings and relief in 3D. Turn and tilt with the right button, Ctrl + drag or two fingers."]
+          - [compass, Compass, "In 3D: drag it to turn and tilt, click it to put north up again."]
+          - [clock, Day and night, "Turn it on in the Settings (Modern style): night moves over the globe. Drag the clock to change the hour."]
+      - title: Places
+        items:
+          - [search, Search, "Type the name of a place, or press / to start."]
+          - [place, Cards, "Click a name: description, image, nearby places and a link to the website."]
+          - [city, Cities, "Zoom in on a city to see its map; click its name to enter and see its numbered places."]
+      - title: Travel
+        items:
+          - [route, Directions, "On a card, “Start here”, then “Go here” on another place. Pick how you travel: each way has its own route and days. Dashed means across country."]
+          - [rightclick, What's here, "Right-click (or press and hold): nearby place, terrain, nearest road. From there start, end, measure or copy the location."]
+          - [ruler, Measure, "Click on the map to add points; the ruler again to finish."]
+      - title: More
+        items:
+          - [share, Share, "A link to this view, or the code to embed the map. The page address follows the view too."]
+          - [settings, Settings, "Language, kilometres or miles, day-night cycle."]
+          - [keys, Keyboard, "/ to search, Esc to close."]
   openAtlas: Open in the atlas
   close: Close
   nearby: Nearby
@@ -193,8 +234,24 @@ en:
   routeTo: Go here
   from: From
   to: To
-  noRoute: No known road between these places
-  notOnRoad: No known road passes here
+  noRoute: No way over land between these places
+  notOnRoad: No way over land reaches here
+  onRoads: on roads
+  via: Via
+  routeHover: "Hover the route for distances, times and stops."
+  offRoadShort: off road
+  dayShort: d
+  nearPoint: "Near {name}"
+  noRouteMode: "This way of travelling does not get there: pick another."
+  copiedText: Copied
+  pace: {normal: normal, slow: slow, verySlow: very slow, none: no way through}
+  water: {ocean: Ocean, sea: Sea}
+  fromPlace: "{dist} {dir} of"
+  here: here
+  compass: [N, NE, E, SE, S, SW, W, NW]
+  measureFrom: Measure from here
+  copyPoint: Copy location
+  unpin: Remove pin
   measure: Measure a distance
   measureHint: Click on the map to add points
   clear: Clear
@@ -206,7 +263,6 @@ en:
   days: days
   explore: Click to explore the map
   mapLayers: Layers
-  mapStyle: Style
   show: Show
   styles:
     moderno: Modern
@@ -277,22 +333,35 @@ fr:
   legend: {title: Légende, places: Lieux, routes: "Routes, eaux et frontières", terrain: Terrain, road: Route, trail: Sentier, sea: Route maritime, river: Rivière, border: Frontière de région, bridge: Pont, mountain: Montagnes, hill: Collines, forest: Forêt, desert: Désert, swamp: Marais, lake: Lac, clear: Plaine, woods: Bois clairsemé, ice: Glaces, shallows: Hauts-fonds}
   credits: Image de
   unknownLands: Terres inconnues
-  settings: {title: Paramètres, language: Langue, units: Distances, metric: "Système métrique (km)", imperial: "Système impérial (miles)"}
+  settings: {title: Paramètres, language: Langue, units: Distances, metric: "Système métrique (km)", imperial: "Système impérial (miles)", daynight: "Cycle jour-nuit", daynightHint: "Style Moderne uniquement : le globe montre où il fait nuit et le soir les villes s'allument."}
+  clock: {title: "Heure du jour", now: "Heure actuelle"}
   info: {title: "Guide et informations", about: "L'atlas interactif d'Aumyr, le monde fantastique d'aumyr.world : lieux, routes, distances et temps de voyage, à explorer et à partager.", site: Le site d'Aumyr, source: Code source, credits: Crédits, license: "Textes et cartes", images: "Les images des lieux sont des artistes crédités sur chaque fiche, utilisées avec leur permission.", software: Carte, font: Police}
   guide:
     title: "Mode d'emploi"
-    items:
-      - ["Se déplacer", "Faites glisser la carte pour vous déplacer ; molette, pincement ou boutons + et − pour le zoom ; double-clic pour vous rapprocher."]
-      - ["Lieux", "Cliquez sur un nom pour ouvrir sa fiche : description, image, lieux à proximité et lien vers le site. Pour en trouver un, tapez son nom dans la recherche en haut à gauche."]
-      - ["Itinéraire", "Sur une fiche, « Partir d'ici », puis « Aller ici » sur un autre lieu : la route la plus courte, avec la distance et les jours de voyage à pied, à cheval ou en chariot."]
-      - ["Mesurer", "La règle mesure une distance : cliquez sur la carte pour ajouter des points, à nouveau sur la règle pour terminer. L'échelle est en bas à gauche."]
-      - ["Calques et légende", "Le bouton des calques choisit le style de la carte (Moderne, Classique, Hexagones, Legacy), le relief, la grille hexagonale et ce qui est affiché. La légende explique symboles et couleurs."]
-      - ["Villes", "En vous rapprochant d'une ville, sa carte apparaît, avec bâtiments et rues. Cliquez sur son nom, ou sur « Plan de la ville » dans sa fiche, pour y entrer : les numéros sont ses lieux importants, listés dans le panneau."]
-      - ["3D", "Dans le monde, le bouton 3D montre la planète comme un globe en dézoomant. Dans une ville, il montre bâtiments et relief en 3D. En 3D, vous pouvez tourner et incliner la vue : faites glisser avec le bouton droit (ou Ctrl + glisser, ou deux doigts sur un téléphone), utilisez Maj + flèches, ou les boutons au-dessus de la boussole."]
-      - ["Boussole", "Elle apparaît en bas à droite dans la vue 3D, la seule qui peut tourner : elle indique le nord et s'incline avec la vue. Faites-la glisser pour tourner (de côté) et incliner (de haut en bas) ; cliquez pour remettre le nord en haut."]
-      - ["Partager", "Copiez un lien vers cette vue, avec le même style et les mêmes calques, ou le code pour intégrer la carte dans une autre page. L'adresse de la page suit aussi toujours la vue."]
-      - ["Paramètres", "Langue de l'atlas et unités de distance (kilomètres ou miles)."]
-      - ["Clavier", "/ pour chercher un lieu, Échap pour fermer la fiche, un menu ou une fenêtre."]
+    tabs:
+      - title: Carte
+        items:
+          - [drag, Se déplacer, "Faites glisser pour vous déplacer ; molette, pincement ou + et − pour le zoom."]
+          - [layers, Calques, "Le style de la carte (Moderne, Classique, Hexagones, Legacy), le relief, la grille et ce qui est affiché."]
+          - [legend, Légende, "Ce que veulent dire symboles et couleurs dans le style en cours."]
+          - [3d, 3D, "La planète devient un globe ; dans les villes, bâtiments et relief en 3D. Tournez et inclinez avec le bouton droit, Ctrl + glisser ou deux doigts."]
+          - [compass, Boussole, "En 3D : faites-la glisser pour tourner et incliner, clic pour remettre le nord en haut."]
+          - [clock, Jour et nuit, "À activer dans les Paramètres (style Moderne) : la nuit avance sur le globe. Faites glisser l'horloge pour changer l'heure."]
+      - title: Lieux
+        items:
+          - [search, Rechercher, "Tapez le nom d'un lieu, ou appuyez sur / pour commencer."]
+          - [place, Fiches, "Clic sur un nom : description, image, alentours et lien vers le site."]
+          - [city, Villes, "Approchez-vous d'une ville pour voir son plan ; clic sur son nom pour y entrer et voir ses lieux numérotés."]
+      - title: Voyages
+        items:
+          - [route, Itinéraire, "Sur une fiche, « Partir d'ici », puis « Aller ici » sur un autre lieu. Choisissez le moyen : chacun a son itinéraire et ses jours. Les pointillés sont hors route."]
+          - [rightclick, Qu'y a-t-il ici, "Clic droit (ou appui long) : lieu proche, terrain, route la plus proche. De là partir, arriver, mesurer ou copier la position."]
+          - [ruler, Mesurer, "Clic sur la carte pour ajouter des points ; à nouveau la règle pour terminer."]
+      - title: Plus
+        items:
+          - [share, Partager, "Un lien vers cette vue, ou le code pour intégrer la carte. L'adresse de la page suit aussi la vue."]
+          - [settings, Paramètres, "Langue, kilomètres ou miles, cycle jour-nuit."]
+          - [keys, Clavier, "/ pour rechercher, Échap pour fermer."]
   openAtlas: Ouvrir dans l'atlas
   close: Fermer
   nearby: À proximité
@@ -301,8 +370,24 @@ fr:
   routeTo: Aller ici
   from: Départ
   to: Arrivée
-  noRoute: Aucune route connue entre ces lieux
-  notOnRoad: Aucune route connue ne passe par ici
+  noRoute: Aucun chemin par voie de terre entre ces lieux
+  notOnRoad: Aucun chemin par voie de terre n'arrive ici
+  onRoads: sur route
+  via: En passant par
+  routeHover: "Survolez l'itinéraire pour les distances, les temps et les étapes."
+  offRoadShort: hors route
+  dayShort: j
+  nearPoint: "Près de {name}"
+  noRouteMode: "Ce moyen de voyage n'y arrive pas : choisissez-en un autre."
+  copiedText: Copié
+  pace: {normal: normal, slow: lent, verySlow: très lent, none: impraticable}
+  water: {ocean: Océan, sea: Mer}
+  fromPlace: "{dist} au {dir} de"
+  here: ici
+  compass: [N, NE, E, SE, S, SO, O, NO]
+  measureFrom: Mesurer d'ici
+  copyPoint: Copier la position
+  unpin: Retirer l'épingle
   measure: Mesurer une distance
   measureHint: Cliquez sur la carte pour ajouter des points
   clear: Effacer
@@ -314,7 +399,6 @@ fr:
   days: jours
   explore: Cliquez pour explorer la carte
   mapLayers: Calques
-  mapStyle: Style
   show: Afficher
   styles:
     moderno: Moderne

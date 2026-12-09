@@ -1078,6 +1078,8 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   const api = {
     map, on, labelOf, places,
     get style() { return styleName; }, get relief() { return reliefOn; }, get hex() { return hexOn; },
+    // the terrain of the hexes (maps/vector/hexes.json): routes across country (atlas-core.js)
+    get hexes() { return hexData; },
     setStyle: applyStyle, setRelief, setHex, setBorders, setGlobe, declutter, legend,
     // the cities whose maps are loaded (the map editor edits their layers); after an edit, their data again
     cities: () => cities?.loaded() ?? [],
