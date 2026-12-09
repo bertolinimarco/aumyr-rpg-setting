@@ -60,7 +60,7 @@ Le "quartier qui ne dort jamais" est un grand marché en perpétuelle activité.
 
 ### Lieux importants
 
-#### Académie Griga
+#### Académie Grise
 
 C'est la plus importante école de magie au monde. Construite sur les cendres du bâtiment que Normod lui-même avait ouvert quelques siècles plus tôt, elle peut accueillir plusieurs centaines d'étudiants chaque année. La cour devant l'établissement est célèbre pour être le théâtre de duels magiques, mais elle est également utilisée comme auditorium pour des discours publics ou des pièces de théâtre.
 

@@ -60,7 +60,7 @@ Il “quartiere che non dorme mai” è un grande mercato perennemente attivo. P
 
 ### Luoghi Importanti
 
-#### Accademia Griga
+#### Accademia Grigia
 
 E’ la scuola di magia più importante del mondo. Sorta sulle ceneri della costruzione che lo stesso Normod aprì un paio di secoli prima, la struttura è in grado di ospitare diverse centinaia di studenti ogni anno. Il cortile antistante è famoso per essere teatro di duelli di magia, ma viene utilizzato anche come auditorio per sentenze pubbliche o rappresentazioni teatrali.
 
