@@ -24,7 +24,7 @@ Les Cinq sont vénérés dans le Valdarn, mais aussi et surtout le Grand Père, 
 
 ### Brean
 
-![Brean](/images/map-brean-en.jpg)
+<AtlasMap place="brean" city height="480px" />
 
 La ville de Brean est bien visible, même de loin, grâce à sa haute Tour Céleste. Cette structure représente le centre gouvernemental de la région et les différents niveaux intérieurs abritent le cœur de l'administration des marchands. Les habitations de la ville sont construites avec une pierre spéciale aux veines verdâtres, extraite des montagnes d'Émeraude. L'aspect de la ville au coucher du soleil est donc celui d'un tourbillon de couleurs et de lumières qui suscite l'émerveillement et la sérénité du visiteur. Presque tout le monde est impliqué dans le commerce de la pierre dès son plus jeune âge, de l'extraction à la transformation en excellentes pierres précieuses. Les nombreux ateliers d'artisanat qui parsèment la ville sont souvent familiaux, l'art se transmettant le plus souvent au sein de la famille.
 
@@ -77,6 +77,8 @@ Cette structure délabrée est célèbre dans toute la région pour être l'un d
 ## Ville
 
 ### Daxxos
+
+<AtlasMap place="daxxos" city height="480px" />
 
 Le grand avant-poste des Dents de l'Orne est constitué de plates-formes de terre ferreuse reliées par des ponts d'énergie, suspendues comme par magie au-dessus de geysers naturels et de bassins d'acide. C'est un endroit très dangereux et plusieurs personnes sont mortes en tombant de ces hauteurs autopropulsées. Toute la région est traversée par de fortes rafales de vent acide qui corrodent la pierre, les maisons et les textiles de toutes sortes en l'espace de quelques années, ce qui fait qu'il est très difficile d'y rester longtemps. En raison de la nature extrême de cet endroit, le gouvernement local et la Confrérie n'exercent qu'une surveillance limitée, ce qui permet au commerce illicite et aux marchés noirs de prospérer.
 

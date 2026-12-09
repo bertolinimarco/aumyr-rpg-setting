@@ -24,7 +24,7 @@ Laangor vénère les Cinq et les divinités indigènes et n'érige que rarement 
 
 ### Highpine
 
-![Highpine](/images/map-highpine-en.jpg)
+<AtlasMap place="highpine" city height="480px" />
 
 Le nom de la capitale est dérivé du nom de la dernière grande maison, aujourd'hui tombée en décadence. Les Highpines étaient une puissante famille dynastique qui a régné sur la région de Laangor pendant de nombreuses années avant d'être submergée par la décadence de la noblesse et la transformation politique de la culture de la région qui s'en est suivie. Aujourd'hui, le château est la résidence de la noblesse et le siège de l'Assemblée, une fabuleuse forteresse largement inexplorée qui domine le paysage environnant, formé par la ville elle-même, avec ses quartiers riches et les nombreux champs cultivés des fermes environnantes.
 
@@ -85,6 +85,8 @@ C'est l'un des ports du Nord. C'est d'ici que partent les expéditions vers les 
 C'est une ville née du commerce entre Highpine, accessible par la forêt de Beloras, et les villages environnants. Riche et sans gouvernement apparent, c'est une ville indépendante fondée sur le commerce des caravanes. C'est un point important sur la route des caravanes.
 
 ### Raven's Cove
+
+<AtlasMap place="raven-s-cove" city height="480px" />
 
 S'il est vrai qu'il n'y a pas de crime important à Laangor, c'est parce qu'il est concentré dans cette ville. Dans les temps anciens, Raven's Cove était un point de jonction central pour les messages des corbeaux ou des pigeons voyageurs. Aujourd'hui, c'est un comptoir commercial où l'on trouve en permanence des aventuriers prêts à mourir pour quelques coffres d'or, mais aussi des coupe-jarrets et des personnes aptes à exercer des métiers louches.
 

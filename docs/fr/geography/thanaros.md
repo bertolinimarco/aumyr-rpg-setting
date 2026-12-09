@@ -24,7 +24,7 @@ A Thanaros, les Cinq sont vénérés. En raison de la présence de nombreuses tr
 
 ### Pendor
 
-![Name](/images/map-pendor-en.jpg)
+<AtlasMap place="pendor" city height="480px" />
 
 Pendor, l'ancienne capitale de Thanaros, est un triomphe de l'architecture du passé: palais aux lignes doucement incurvées, flèches ornées, fontaines au style raffiné et décorations réalisées par des mains expertes sont autant d'éléments communs à cette vieille ville. Le quartier populaire, récemment restauré et caractérisé par un commerce florissant, mérite une attention particulière. Aujourd'hui, presque tous les bâtiments gouvernementaux sont vides ou transformés en somptueux palais pour les nobles ou les marchands.
 
@@ -76,7 +76,7 @@ A toute heure du jour et de la nuit, on peut voir une file d'attente pour achete
 
 ### Viriana
 
-![Name](/images/map-viriana-en.jpg)
+<AtlasMap place="viriana" city height="480px" />
 
 Viriana, la nouvelle capitale de Thanaros, se dresse sur les rives du golfe cristallin qui lui a donné son nom. Reconstruite dans cette zone pour mieux garnir la région et faciliter le commerce avec la route des caravanes vers le nord, Viriana est le résultat d'un projet architectural commun à plusieurs races. En se promenant dans l'une de ses rues, on peut rencontrer des palais semblables à ceux des villes du nord ou des maisons basses à toit plat typiques du sud. Cependant, la plupart des bâtiments les plus importants reprennent la forme des grands toits ronds utilisés à Pendor.
 

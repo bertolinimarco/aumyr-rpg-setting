@@ -24,7 +24,7 @@ a religion joue un rôle important et complexe au sein de la société amérindi
 
 ### Khoralis
 
-![Kaphnur](/images/map-khoralis-en.jpg)
+<AtlasMap place="khoralis" city height="480px" />
 
 Il s'agit de la ville dédiée au Grand Père, située sur un affleurement rocheux météorique dans la partie nord de l'île d'Inkari. Elle ressemble à un amas apparent de maisons superposées, mais il s'agit en réalité d'une conception ingénieuse qui permet à de nombreux habitants de partager les ressources de base de la ville tout en évitant autant que possible le gaspillage. La partie centrale de la ville, également connue sous le nom de "cercle de force", est d'une grande importance: il s'agit d'un espace public où chacun peut mettre fin à divers litiges en défiant un autre citoyen en combat mortel. Il s'agit d'une coutume largement pratiquée lors de querelles concernant les biens, l'héritage, la famille, la tribu, la punition, la vengeance, etc.
 
@@ -76,7 +76,7 @@ Ce petit atelier appartient à un vieux forgeron. À toute heure du jour ou de l
 
 ### Meentum
 
-![Kaphnur](/images/map-meentum-en.jpg)
+<AtlasMap place="meentum" city height="480px" />
 
 Meentum, la deuxième capitale d'Inkari, n'est accessible que depuis la surface, par un système complexe de plates-formes d'ascension verticale actionnées par magie. Elle est située dans une immense grotte naturelle, et l'ensemble de la zone, de la forme des maisons aux splendides fontaines, en passant par les jardins de fougères multicolores, rappelle le credo et la doctrine de la Grande Mère. Les bibliothèques abritent des rayonnages entiers de volumes anciens et parfaitement conservés, fruit du travail patient de centaines de magiciens et de sages autochtones qui préservent les précieux fragments perdus de la Connaissance et de la Tradition.
 

@@ -24,7 +24,7 @@ Bien que l'on trouve des temples de toutes les divinités à Atanis et dans les 
 
 ### Atanis
 
-![Atanis](/images/map-atanis-en.jpg)
+<AtlasMap place="atanis" city height="480px" />
 
 Atanis, la capitale d'Aumar, est située sur une petite colline au milieu d'un carrefour fluvial, à l'endroit où la rivière Ator et la rivière Mor forment le Grand Fleuve. Elle se compose d'une myriade de petites maisons en bois et en pierre et presque tous les habitants possèdent un petit lopin de terre adjacent à leur maison. La population se consacre presque entièrement aux activités agricoles et, chaque année, de nombreuses foires sont consacrées à la célébration des activités agricoles. Cela n'empêche pas Atanis d'être le centre culturel de toute une région, avec de nombreux temples et entreprises qui surplombent les plaines environnantes.
 

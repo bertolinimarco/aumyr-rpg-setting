@@ -24,7 +24,7 @@ Bien que la plupart des habitants soient fidèles au culte des Cinq, quelques cu
 
 ### Feldris
 
-![Feldris](/images/map-feldris-en.jpg)
+<AtlasMap place="feldris" city height="480px" />
 
 Située au milieu d'une grande plaine mais pas très loin des rives de la mer de la Nuit, la capitale de Kessen bénéficie d'un climat presque toujours doux grâce à quelques vents chauds provenant des gorges des Monts Brumeux. Les quartiers de la ville accueillent un important flux de marchands, venant à la fois des villes côtières voisines et de celles de la vallée voisine. Les grandes étendues environnantes offrent de petites collines et des pâturages avec de nombreuses fermes et des villages disséminés un peu partout.
 

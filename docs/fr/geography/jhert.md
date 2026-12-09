@@ -24,7 +24,7 @@ La région est traditionnellement vouée à Melian: de nombreux temples sont con
 
 ### Silverstone
 
-![Silverstone](/images/map-silverstone-en.jpg)
+<AtlasMap place="silverstone" city height="480px" />
 
 Cette ville côtière abrite la majeure partie de la population qui a fui les îles des Morts après la catastrophe de 110 EC. Elle est entourée d'un réseau de monolithes appelés Veil Runes qui la protègent des attaques des morts-vivants. Les habitants craignent que la ville ne soit encore soumise à des raids impies. C'est pourquoi une garnison de la Confrérie rouge s'est installée depuis longtemps dans la capitale.
 

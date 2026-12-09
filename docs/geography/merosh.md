@@ -24,7 +24,7 @@ A Merosh vengono adorati tutte le divinità, ma solo recentemente il Parlamento 
 
 ### Veloras
 
-![Veloras](/images/map-veloras.jpg)
+<AtlasMap place="veloras" city height="480px" />
 
 Entrando a Veloras passando dall’ampia strada pedemontana, si ha l’impressione di trovarsi in uno dei luoghi più belli dell’intera regione. La vista delle Cascate, onnipresente per chi percorre la strada salendo verso il centro della città, è stupefacente e l’intero paesaggio sembra essere un quadro appena disegnato da un pittore di talento. La città è spesso punteggiata da piccoli chioschi e da molti visitatori: le attività commerciali fanno a gara su come ottenere monete extra dal prossimo cliente. La criminalità dilaga, soprattutto nella parte ovest della costa, nonostante la guardia cittadina sorvegli costantemente.
 

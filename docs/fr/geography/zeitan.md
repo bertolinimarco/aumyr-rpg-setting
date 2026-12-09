@@ -24,7 +24,7 @@ La population vénère tous les dieux, mais la proportion d'impies est plus éle
 
 ### Nordur
 
-![Nordur](/images/map-nordur-en.jpg)
+<AtlasMap place="nordur" city height="480px" />
 
 Également connue sous le nom de "Ville sur poteaux" ou "Ville suspendue", Nordur est une grande colonie peuplée principalement de demi-elfes, de halflings et de métis. Elle est constituée de grandes barges reliées entre elles et suspendues au-dessus des marais par des pieux et de gros troncs d'arbres centenaires. En raison de la nature imperméable du terrain, qui empêche toute attaque par voie terrestre, il n'y a pas de murs d'enceinte extérieurs et les annales ne font état d'aucune attaque contre la ville. La population aisée est concentrée dans le centre de la ville, laissant les pauvres à la périphérie de la ville pour former un quartier de cabanes délabrées appelé "le District", qui est cependant aussi le véritable cœur de la ville.
 

@@ -24,7 +24,7 @@ Melian (dominio dell’Aria) e Savas (dominio dell’Acqua) costituiscono il gro
 
 ### Damodar
 
-![Damodar](/images/map-damodar.jpg)
+<AtlasMap place="damodar" city height="480px" />
 
 Damodar, il porto principale sulla Costa Splendente, è un caleidoscopio di colori e di strutture propri di un grande avamposto mercantile. Dalla Corte del Mare alle alla Porta Ovest, Damodar è stata da sempre teatro di moltissime avventure e racconti. In molti pensano che sia la seconda città più popolata del continente, subito dopo Fivestar. La città è anche il simbolo della potenza navale del Consorzio, un’associazione che ha contribuito a plasmarne l’aspetto attuale.
 

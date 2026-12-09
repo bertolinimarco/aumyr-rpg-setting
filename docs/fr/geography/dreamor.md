@@ -24,7 +24,7 @@ Culte des Cinq: (Hardon, Melian, Normod, Vel-Shar, Savas), incluant le Grand Pè
 
 ### Fivestar
 
-![Fivestar](/images/map-fivestar-en.jpg)
+<AtlasMap place="fivestar" city height="480px" />
 
 Fivestar est la plus grande ville du monde connu, avec ses grands temples, ses tours millénaires et ses palais anciens. La légende veut que la ville se trouve à l'endroit exact où les Cinq sont arrivés sur Aumyr, sur un promontoire de lave au milieu de la mer de la Nuit.
 

@@ -24,7 +24,7 @@ La popolazione venera tutti gli dèi, ma in questa regione vi sono percentuali d
 
 ### Nordur
 
-![Nordur](/images/map-nordur.jpg)
+<AtlasMap place="nordur" city height="480px" />
 
 Conosciuta anche come la “Città sui Pali” o “La Città Sospesa”, Nordur è un grosso insediamento popolato principalmente da mezzelfi, halfling e razze miste. E’ formata da grosse chiatte collegate tra loro e sospese sulla palude con palafitte e grossi tronchi centenari. Data la natura impervia del terreno che impedisce qualsiasi attacco via terra, non vi sono mura perimetrali esterne e negli annali non vi è traccia di un qualche evento storico di attacco alla città. La popolazione ricca si concentra nel centro cittadino, lasciando i poveri ai margini della città a costituire un quartiere di baracche fatiscenti chiamato “il Distretto”, che tuttavia è anche il vero cuore della città.
 

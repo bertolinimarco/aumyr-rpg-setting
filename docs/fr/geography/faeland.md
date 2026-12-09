@@ -24,7 +24,7 @@ La région vénère les Cinq et toutes les religions (à l'exception des religio
 
 ### Elerin
 
-![Elerin](/images/map-elerin-en.jpg)
+<AtlasMap place="elerin" city height="480px" />
 
 Elerin est connue sous le nom de ville-miroir. La structure octogonale contient en son centre le grand "Nucleus", une structure fortifiée circulaire. Cette zone constitue également le centre de la ville, où se trouvent les activités commerciales. Le miroir est une illusion que l'on ressent en regardant la ville du haut des montagnes voisines: si l'on divisait idéalement les deux côtés de la ville en deux et qu'on les superposait, un côté coïnciderait parfaitement avec l'autre moitié, comme s'il s'agissait de deux parties dupliquées. Souvent, dans les tavernes, on demande aux bardes de chanter Les deux visages, une sorte de poème philosophique sur l'importance de l'équité.
 

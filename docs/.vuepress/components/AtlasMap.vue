@@ -4,6 +4,8 @@
     <AtlasMap place="dunmere,nordur" />          several places: the map fits them all
     <AtlasMap place="nordavind" />               a region: its borders
     <AtlasMap route="dunmere,nordur" />          the route over the known roads
+    <AtlasMap place="nordur" city />             a city's own map (its vector map on the planet, place.map in
+                                                 maps/cities): the view fits the city, its sites and districts named
   Options: zoom (painting zooms 4…10 as in the first atlas, default 7.4; the old -3…1 still works), height (default 360px),
   map-style (moderno, classic, hex, legacy; default moderno).
   MapLibre and the map load only in the browser and only on pages that use the widget; the vector
@@ -20,6 +22,7 @@ const props = defineProps({
   zoom: { type: [Number, String], default: 7.4 },
   height: { type: String, default: "360px" },
   mapStyle: { type: String, default: "moderno" },
+  city: { type: Boolean, default: false },
 });
 
 const ATLAS = __ATLAS_URL__;
@@ -47,10 +50,11 @@ function activate() {
 }
 
 onMounted(async () => {
-  const [{ default: ml }, { createAtlas }, data] = await Promise.all([
+  const [{ default: ml }, { createAtlas }, data, { CITY_MAX }] = await Promise.all([
     import("maplibre-gl"),
     import("../../../atlas/assets/js/atlas-core.js"),
     fetch(`/atlas/atlas.${lang}.json`).then(r => r.json()),
+    import("../../../atlas/assets/js/atlas-city.js"),
     import("maplibre-gl/dist/maplibre-gl.css"),
     import("../../../atlas/assets/css/atlas-core.css"),
   ]);
@@ -82,7 +86,13 @@ onMounted(async () => {
     atlas.fitPoints(route.points);
   } else if (wanted.length === 1) {
     const { place } = wanted[0];
-    if (place.type === "region") {
+    if (props.city && place.map?.bbox) {
+      // into the city: past the world's zoom cap, the bbox of its map in view
+      const [w, s, e, n] = place.map.bbox;
+      map.setMaxZoom(CITY_MAX);
+      href.value = `${ATLAS}/${lang}/aumyr.html?m=${encodeURIComponent(place.id)}`; // the atlas opens inside the city
+      map.fitBounds([[w, s], [e, n]], { padding: 10, animate: false });
+    } else if (place.type === "region") {
       atlas.setVisible("region", true);
       atlas.focus(place.id, { animate: false });
     } else map.jumpTo({ center: atlas.fromAtlas(place.loc), zoom });

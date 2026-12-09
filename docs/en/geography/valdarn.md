@@ -24,7 +24,7 @@ In Valdarn, the Five are adored, but also and above all the Great Father, for hi
 
 ### Brean
 
-![Brean](/images/map-brean-en.jpg)
+<AtlasMap place="brean" city height="480px" />
 
 The city of Brean is also clearly visible from great distances, given its high Celestial Tower. This structure represents the government center of the region and the various internal levels host the heart of the Merchants administration. The town houses are built using a particular stone with greenish shades, obtained from the Emerald Mountains. The city's appearance at sunset is a twisting of colors and lights that inspires a sense of wonder and tranquility to the visitor. Almost everyone in the city has been involved in the trade of stones from an early age, from extraction to transformation into excellent gemstones. The numerous artisan workshops in the city are often family business, since art is transmitted mainly to the family.
 
@@ -77,6 +77,8 @@ This dilapidated structure is famous throughout the region for being one of the 
 ## Cities
 
 ### Daxxos
+
+<AtlasMap place="daxxos" city height="480px" />
 
 The large outpost on the Jaws is made up of ferrous earth platforms connected by energy bridges, magically suspended over natural geysers and acid ponds. It is a very dangerous place and not a few have died by falling from its self-propelled hills. The whole territory is crossed by strong bursts of acid wind that corrodes stone, houses and fabrics of all kinds in a few years, making it very difficult to live in this place for a long time. Due to the extreme nature of this place, little surveillance can be found by both the local government and the Council, which allows the flourishing of illicit trade and black market.
 

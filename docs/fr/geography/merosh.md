@@ -24,7 +24,7 @@ Toutes les divinités sont vénérées à Merosh, mais le Parlement n'a que réc
 
 ### Veloras
 
-![Veloras](/images/map-veloras-en.jpg)
+<AtlasMap place="veloras" city height="480px" />
 
 En arrivant à Veloras par la large route de piémont, on a l'impression de se trouver dans l'un des plus beaux endroits de toute la région. La vue sur les cascades, omniprésentes pour ceux qui remontent la route vers le centre ville, est époustouflante et l'ensemble du paysage semble être un tableau tout juste dessiné par un peintre de talent. La ville est souvent parsemée de petits kiosques et de nombreux visiteurs: les commerces rivalisent d'ingéniosité pour obtenir des pièces supplémentaires de la part du prochain client. La criminalité est endémique, surtout dans la partie ouest de la côte, bien que la garde municipale veille constamment.
 

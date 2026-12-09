@@ -24,7 +24,7 @@ L'empereur Hakkan III est généralement tolérant à l'égard de tout type de c
 
 ### Kaphnur
 
-![Kaphnur](/images/map-kaphnur-en.jpg)
+<AtlasMap place="kaphnur" city height="480px" />
 
 Kaphnur, la capitale du Gwaldur, a toujours attiré les visiteurs fascinés par les propriétés changeantes de l'élément feu. Toute la région a été construite sur une rivière de lave solidifiée au fil des siècles, qui a formé une vallée surréaliste au sol noirâtre. Les montagnes voisines produisent constamment de nouveaux torrents de magma qui s'écoulent vers l'océan. La ville compte de nombreuses structures en verre et en briques, fusionnées avec une variété de sable gris-blanc généré par la rencontre géologique entre les volcans et les eaux de l'océan. Le contraste saisissant entre les bâtiments blancs et le sol noir crée un paysage presque étranger qui fascine quiconque pose le pied dans la ville pour la première fois.
 

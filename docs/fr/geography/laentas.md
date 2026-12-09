@@ -24,7 +24,7 @@ Melian (domaine de l'air) et Savas (domaine de l'eau) constituent l'essentiel de
 
 ### Damodar
 
-![Damodar](/images/map-damodar-en.jpg)
+<AtlasMap place="damodar" city height="480px" />
 
 Damodar, le principal port de la Côte brillante, est un kaléidoscope de couleurs et de structures typiques d'un grand avant-poste marchand. De la Cour maritime à la Porte ouest, Damodar a toujours été le théâtre de nombreuses aventures et histoires. Nombreux sont ceux qui pensent qu'il s'agit de la deuxième ville la plus peuplée du continent, juste après Fivestar. La ville est également un symbole de la puissance navale du Consortium, une association qui a contribué à façonner son apparence actuelle.
 

@@ -24,7 +24,7 @@ Anche se la maggior parte degli abitanti è fedele al culto dei Cinque, è nota 
 
 ### Feldris
 
-![Feldris](/images/map-feldris.jpg)
+<AtlasMap place="feldris" city height="480px" />
 
 Posta nel mezzo di una grande pianura ma non troppo distante dalle coste del Mare della Notte, la capitale di Kessen è favorita da un clima quasi sempre mite per via alcuni venti caldi provenienti dalle gole delle Montagne Nebbiose. I quartieri cittadini sostengono un grande flusso di traffico mercantile, proveniente sia dai paesi vicini della costa sia da quelli della vicina valle. Le grandi distese circostanti offrono piccole colline e pascoli con numerose fattorie e villaggi sparsi ovunque.
 

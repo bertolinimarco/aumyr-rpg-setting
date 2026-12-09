@@ -24,11 +24,9 @@ Les Nordavind connaissent les Cinq, mais la plupart des croyants préfèrent ren
 
 ### Dunmere
 
-![Dunmere](/images/map-dunmere-en.jpg)
+<AtlasMap place="dunmere" city height="480px" />
 
 Dunmere est une grande colonie de maisons pentues aux toits pointus, une oasis de civilisation dans les montagnes sauvages. Situé dans une gorge naturelle qui le protège des incursions de la plupart des créatures des montagnes voisines, les habitants de Dunmere se concentrent sur la culture de la terre, mais se battent aussi dans des arènes publiques pour prouver leur bravoure, font du commerce ou boivent simplement de l'hydromel.
-
-<AtlasMap place="dunmere" />
 
 #### Histoire
 

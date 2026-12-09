@@ -24,7 +24,7 @@ Laendil aderisce al culto dei Cinque e degli Dei Nativi, come le altre regioni. 
 
 ### Nayalis
 
-![Nayalis](/images/map-nayalis.jpg)
+<AtlasMap place="nayalis" city height="480px" />
 
 Anche se molti elfi sostengono che la capitale di Laendil sarebbe dovuta sorgere a Mistdeep, la città di Nayalis è sempre stata considerata il “Centro della Foresta”. La zona è un grosso insieme di stradine in salita e in discesa, piccoli altari, stagni, laghetti, illuminati da bulbi vegetali dorati. La popolazione è protetta da una milizia armata costituita principalmente da ranger, druidi e guerrieri. Savas è richiamato ovunque e quasi tutti possiedono almeno una statua della divinità tra le mura domestiche. Il centro cittadino vero e proprio è contrassegnato da una grande fontana dove ponticelli e rampicanti si uniscono a sculture androgine dalla sublime bellezza: il tutto in un’elegante e mai esagerato connubio tra natura e vita.
 

@@ -24,7 +24,7 @@ Tradizionalmente, la regione è devota a Melian: molti dei suoi templi sono cost
 
 ### Silverstone
 
-![Silverstone](/images/map-silverstone.jpg)
+<AtlasMap place="silverstone" city height="480px" />
 Questa città costiera ospita la maggior parte della popolazione fuggita dalle Isole dei Morti dopo il disastro del 110 EC. E’ circondata da una rete di monoliti detti Rune del Velo che proteggono la città dagli attacchi dei non-morti. Gli abitanti temono che la città possa essere ancora oggetto di empie incursioni. A tal proposito una guarnigione della Fratellanza Rossa si è da tempo insediata nella capitale.
 
 #### Storia

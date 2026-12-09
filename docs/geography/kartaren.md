@@ -24,7 +24,7 @@ La regione crede nei Cinque ma la maggioranza della popolazione fa affidamento a
 
 ### Kartar
 
-![Kartar ](/images/map-kartar.jpg)
+<AtlasMap place="kartar" city height="480px" />
 
 Kartar, la capitale di Kartaren, è posta su un crocevia e riveste un ruolo importante per il commercio con le regioni circostanti. Al centro della città è possibile trovare la Fortezza, il palazzo del governo. Molto ben difesa, la Fortezza è uno dei posti più sorvegliati della regione: evadere dalle sue prigioni sotterranee è un’impresa anche per i migliori ladri di tutto il continente.
 

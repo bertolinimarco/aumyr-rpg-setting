@@ -24,11 +24,9 @@ Il Nordavind conosce i Cinque, ma la maggior parte dei credenti preferisce rende
 
 ### Dunmere
 
-![Dunmere](/images/map-dunmere.jpg)
+<AtlasMap place="dunmere" city height="480px" />
 
 Dunmere è un grosso insediamento di case dal tetto spiovente e appuntito, un’oasi di civiltà nelle montagne selvagge. Situata in una gola naturale che la protegge dalle incursioni della maggior parte delle creature delle montagne vicine, a Dunmere la gente si concentra a coltivare la terra, ma anche a combattere in arene pubbliche per dimostrare il proprio valore, commerciare o semplicemente bere idromele.
-
-<AtlasMap place="dunmere" />
 
 #### Storia
 

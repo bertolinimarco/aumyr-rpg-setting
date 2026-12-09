@@ -247,6 +247,13 @@ function bundleCity(id) {
  * images to copy.
  */
 const CITY_PARTS = { distretti: "districts", "luoghi importanti": "sites" };
+// The painting of a city (the Legacy style), once the site's pages show the vector map instead: the site's
+// image by its name, /images/map-<id>.jpg, and its English version (-en) for the other languages if there is one
+function painting(id, lang) {
+  const names = lang === "it" ? [`map-${id}.jpg`] : [`map-${id}-en.jpg`, `map-${id}.jpg`];
+  const name = names.find(n => fs.existsSync(path.join(SITE, ".vuepress/public/images", n)));
+  return name ? `/images/${name}` : null;
+}
 function cityMaps(pages, matched, out, warn) {
   const images = new Set();
   for (const [id, hit] of matched) {
@@ -271,7 +278,7 @@ function cityMaps(pages, matched, out, warn) {
     for (const [lang, list] of Object.entries(out)) {
       const page = pages[hit.page][lang];
       const hs = page && !page.misaligned ? page.headings : it;
-      const img = hs[hit.i].map ?? it[hit.i].map;
+      const img = hs[hit.i].map ?? it[hit.i].map ?? painting(id, lang);
       if (img) images.add(img);
       const entry = (key, j) => {
         // by name, else (a site renamed since the map was drawn: Nordur's 5) by its number in the legend, the

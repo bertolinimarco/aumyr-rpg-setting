@@ -24,7 +24,7 @@ Anche se ad Atanis e nelle città è possibile trovare templi di ogni divinità,
 
 ### Atanis
 
-![Atanis](/images/map-atanis.jpg)
+<AtlasMap place="atanis" city height="480px" />
 
 Atanis, capitale di Aumar è posta su una piccola zona collinare al centro di un crocevia fluviale, nel punto dove il Fiume Ator e il Fiume Mor formano il Grande Fiume. E’ costituita da una miriade di piccole case di legno e pietra e quasi tutti gli abitanti possiedono un piccolo pezzo di terra adiacente la propria abitazione. La popolazione si dedica quasi completamente ad attività contadine e ogni anno si tengono numerose fiere dedicate alla celebrazione delle attività agricole. Questo non impedisce comunque ad Atanis di essere il centro culturale di un’intera regione, con numerosi templi e attività commerciali che sovrastano le pianure circostanti.
 

@@ -25,7 +25,7 @@ Laangor worships the Fives and Native Gods and only rarely the temples are dedic
 
 ### Highpine
 
-![Highpine](/images/map-highpine-en.jpg)
+<AtlasMap place="highpine" city height="480px" />
 
 The name of the capital derives from the name of the last great family, now decayed. The Highpine House were a powerful dynastic family that ruled the Laangor for many years, before being overwhelmed by the decline of the noble regime and the subsequent political transformation of the region's culture. Today the Castle is the residence of the nobles and seat of the Assembly, a fabulous fortress still largely unexplored and towering on the surrounding landscape, formed by the city itself, with its rich neighborhoods and the numerous cultivated fields of the surrounding farms.
 
@@ -86,6 +86,8 @@ It is one of the North Ports. From here, you may embark to the glaciers or more 
 It is a city formed as a result of exchanges and trades between Highpine, which can be reached through the Beloras Forest, and the surrounding villages. Rich and without an apparent government, it stands as an independent city based on caravan exchanges. It is an important node on the Caravan Route.
 
 ### Raven's Cove
+
+<AtlasMap place="raven-s-cove" city height="480px" />
 
 If it is true that in Laangor criminality rate is low, it depends on the fact that it is all concentrated in this town. In ancient times, Raven's Cove was a central point of communication for messages from travelling ravens. Today it is an exchange point where you can constantly find adventurers ready to die for some gold coins, but also thieves and people suitable for illegal jobs.
 

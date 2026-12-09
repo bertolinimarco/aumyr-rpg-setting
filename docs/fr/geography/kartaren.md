@@ -24,7 +24,7 @@ La région croit aux Cinq, mais la majorité de la population s'en remet au pouv
 
 ### Kartar
 
-![Kartar ](/images/map-kartar-en.jpg)
+<AtlasMap place="kartar" city height="480px" />
 
 Kartar, la capitale de Kartaren, est située à un carrefour et joue un rôle important dans le commerce avec les régions environnantes. Au centre de la ville se trouve la Forteresse, le bâtiment du gouvernement. Très bien défendue, la Forteresse est l'un des lieux les plus surveillés de la région: s'échapper de ses donjons souterrains relève de l'exploit, même pour les meilleurs voleurs du continent.
 
