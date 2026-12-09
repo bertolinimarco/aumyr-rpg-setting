@@ -10,12 +10,16 @@
 [build.environment]
   NODE_VERSION = "24"
 
-# The map widgets of aumyr.world load the vector data and the tiles from here (WebGL needs CORS)
+# The map widgets of aumyr.world load the vector data, the tiles and the city maps from here (WebGL needs CORS)
 [[headers]]
   for = "/maps/*"
   [headers.values]
     Access-Control-Allow-Origin = "*"
 [[headers]]
   for = "/assets/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+[[headers]]
+  for = "/data/*"
   [headers.values]
     Access-Control-Allow-Origin = "*"
