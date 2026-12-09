@@ -1,0 +1,7 @@
+{
+  "size": [4800, 3200],
+  "lng0": 0,
+  "midLat": 45,
+  "radPerPx": 0.0002226951718,
+  "calibration": { "a": [304, 1712], "b": [449, 2106], "km": 500, "note": "Irem - Jalamai, 500 km as the crow flies" }
+}

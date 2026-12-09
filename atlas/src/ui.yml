@@ -1,0 +1,325 @@
+# Interface strings for the atlas, per language
+it:
+  language: Italiano
+  title: Atlante di Aumyr
+  brand: Atlante
+  description: Mappa interattiva di Aumyr, il mondo fantasy di aumyr.world
+  layers:
+    region: Regioni
+    capital: Capitali
+    city: Città
+    keep: Fortezze
+    village: Villaggi
+    location: Luoghi
+    ruin: Rovine
+    observatory: Osservatori
+    portal: Portali
+    roads: Strade
+    geography: Nomi geografici
+  types:
+    capital: Capitale
+    city: Città
+    keep: Fortezza
+    village: Villaggio
+    location: Luogo
+    ruin: Rovina
+    observatory: Osservatorio
+    portal: Portale
+    road: Strada
+    mountain: Montagna
+    island: Isola
+    water: Acque
+    hill: Colline
+    forest: Foresta
+    desert: Deserto
+    swamp: Palude
+  search: Cerca un luogo…
+  notFound: Nessun luogo trovato
+  readMore: Continua su aumyr.world
+  site: Il sito di Aumyr
+  home: Atlante
+  fullscreen: Schermo intero
+  fullscreenExit: Esci da schermo intero
+  zoomIn: Ingrandisci
+  zoomOut: Riduci
+  north: "Bussola: clic per il nord in alto; in 3D trascinala per ruotare e inclinare"
+  globe: "Vista 3D: il pianeta come un globo, allontanando lo zoom"
+  cityMap: Mappa della città
+  city: {title: Mappa della città, open: Mappa della città, places: luoghi, sites: Luoghi importanti, districts: Distretti, site: Luogo importante, district: Distretto, back: "Torna alla mappa di Aumyr", path: Percorso, view3d: Vista 3D, view2d: "Vista dall'alto", tiltUp: Inclina, tiltDown: Raddrizza, turnLeft: Ruota a sinistra, turnRight: Ruota a destra}
+  copyLink: Copia il link a questo luogo
+  copied: Link copiato
+  share: Condividi
+  shareLink: Invia un link
+  shareEmbed: Incorpora una mappa
+  shareHint: Il link apre l'atlante in italiano, su questa vista, con lo stesso stile e gli stessi livelli.
+  shareWithPlace: Con la scheda del luogo
+  shareMore: Altre app…
+  copy: Copia
+  copyHtml: Copia HTML
+  embedSize: Dimensioni
+  sizes: {small: Piccola, medium: Media, large: Grande, custom: Personalizzata}
+  legend: {title: Legenda, places: Luoghi, routes: "Strade, acque e confini", terrain: Terreno, road: Strada, trail: Sentiero, sea: Rotta marittima, river: Fiume, border: Confine di regione, bridge: Ponte, mountain: Montagne, hill: Colline, forest: Foresta, desert: Deserto, swamp: Palude, lake: Lago, clear: Pianura, woods: Bosco rado, ice: Ghiacci, shallows: Acque basse}
+  credits: Immagine di
+  unknownLands: Terre ignote
+  settings: {title: Impostazioni, language: Lingua, units: Distanze, metric: "Sistema metrico (km)", imperial: "Sistema imperiale (miglia)"}
+  info: {title: "Guida e informazioni", about: "L'atlante interattivo di Aumyr, il mondo fantasy di aumyr.world: luoghi, strade, distanze e tempi di viaggio, da esplorare e condividere.", site: Il sito di Aumyr, source: Codice sorgente, credits: Crediti, license: "Testi e mappe", images: "Le immagini dei luoghi sono degli artisti indicati su ogni scheda, usate con il loro permesso.", software: Mappa, font: Carattere}
+  guide:
+    title: "Come si usa"
+    items:
+      - ["Muoversi", "Trascina la mappa per spostarti; rotella, pizzico o i pulsanti + e − per lo zoom; doppio clic per avvicinarti."]
+      - ["Luoghi", "Clic su un nome per aprirne la scheda: descrizione, immagine, luoghi nei dintorni e link al sito. Per trovarne uno, scrivi il nome nella ricerca in alto a sinistra."]
+      - ["Indicazioni", "Dalla scheda, «Parti da qui» e poi «Vai qui» su un altro luogo: la strada più breve, con distanza e giorni di viaggio a piedi, a cavallo o con un carro."]
+      - ["Misura", "Il righello misura una distanza: clic sulla mappa per aggiungere punti, di nuovo il righello per finire. La scala è in basso a sinistra."]
+      - ["Livelli e legenda", "Il pulsante dei livelli sceglie lo stile della mappa (Moderno, Classico, Esagoni, Legacy), il rilievo, la griglia esagonale e cosa mostrare. La legenda spiega simboli e colori."]
+      - ["Città", "Avvicinandoti a una città compare la sua mappa, con edifici e strade. Clic sul nome o su «Mappa della città» nella scheda per entrarci: i numeri sono i suoi luoghi importanti, elencati nel pannello."]
+      - ["3D", "Nel mondo, il pulsante 3D mostra il pianeta come un globo quando allontani lo zoom. In una città mostra edifici e rilievi in 3D. In 3D puoi ruotare e inclinare la vista: trascina con il tasto destro (o Ctrl + trascina, o due dita sul telefono), usa Maiusc + frecce, o i pulsanti sopra la bussola."]
+      - ["Bussola", "Compare in basso a destra nella vista 3D, l'unica che si può ruotare: indica dov'è il nord e si inclina con la vista. Trascinala per ruotare (di lato) e inclinare (su e giù); clic per riportare il nord in alto."]
+      - ["Condividi", "Copia un link a questa vista, con lo stesso stile e gli stessi livelli, o il codice per incorporare la mappa in un'altra pagina. Anche l'indirizzo della pagina segue sempre la vista."]
+      - ["Impostazioni", "Lingua dell'atlante e unità di misura delle distanze (chilometri o miglia)."]
+      - ["Tastiera", "/ per cercare un luogo, Esc per chiudere la scheda, un menu o una finestra."]
+  openAtlas: Apri nell'atlante
+  close: Chiudi
+  nearby: Nei dintorni
+  directions: Indicazioni
+  routeFrom: Parti da qui
+  routeTo: Vai qui
+  from: Partenza
+  to: Arrivo
+  noRoute: Nessuna strada conosciuta tra questi luoghi
+  notOnRoad: Nessuna strada conosciuta passa da qui
+  measure: Misura una distanza
+  measureHint: Clicca sulla mappa per aggiungere punti
+  clear: Cancella
+  travel:
+    foot: A piedi
+    horse: A cavallo
+    cart: Con un carro
+  day: giorno
+  days: giorni
+  explore: Clicca per esplorare la mappa
+  mapLayers: Livelli
+  mapStyle: Stile
+  show: Mostra
+  styles:
+    moderno: Moderno
+    classic: Classico
+    hex: Esagoni
+    legacy: Legacy
+  relief: Rilievo
+  hexes: Griglia esagonale
+en:
+  language: English
+  title: Aumyr Atlas
+  brand: Atlas
+  description: Interactive map of Aumyr, the fantasy world of aumyr.world
+  layers:
+    region: Regions
+    capital: Capitals
+    city: Cities
+    keep: Keeps
+    village: Villages
+    location: Places
+    ruin: Ruins
+    observatory: Observatories
+    portal: Portals
+    roads: Roads
+    geography: Geography
+  types:
+    capital: Capital
+    city: City
+    keep: Keep
+    village: Village
+    location: Place
+    ruin: Ruin
+    observatory: Observatory
+    portal: Portal
+    road: Road
+    mountain: Mountain
+    island: Island
+    water: Waters
+    hill: Hills
+    forest: Forest
+    desert: Desert
+    swamp: Swamp
+  search: Search a place…
+  notFound: No place found
+  readMore: Read more on aumyr.world
+  site: The Aumyr website
+  home: Atlas
+  fullscreen: Fullscreen
+  fullscreenExit: Exit fullscreen
+  zoomIn: Zoom in
+  zoomOut: Zoom out
+  north: "Compass: click for north up; in 3D drag it to rotate and tilt"
+  globe: "3D view: the planet as a globe when zoomed out"
+  cityMap: City map
+  city: {title: City map, open: City map, places: places, sites: Important places, districts: Districts, site: Important place, district: District, back: "Back to the map of Aumyr", path: Path, view3d: 3D view, view2d: Top-down view, tiltUp: Tilt, tiltDown: Tilt back, turnLeft: Rotate left, turnRight: Rotate right}
+  copyLink: Copy a link to this place
+  copied: Link copied
+  share: Share
+  shareLink: Send a link
+  shareEmbed: Embed a map
+  shareHint: The link opens the atlas in English, on this view, with the same style and layers.
+  shareWithPlace: With the place card
+  shareMore: More apps…
+  copy: Copy
+  copyHtml: Copy HTML
+  embedSize: Size
+  sizes: {small: Small, medium: Medium, large: Large, custom: Custom}
+  legend: {title: Legend, places: Places, routes: "Roads, waters and borders", terrain: Terrain, road: Road, trail: Trail, sea: Sea route, river: River, border: Region border, bridge: Bridge, mountain: Mountains, hill: Hills, forest: Forest, desert: Desert, swamp: Swamp, lake: Lake, clear: Plains, woods: Light woods, ice: Ice, shallows: Shallows}
+  credits: Image by
+  unknownLands: Unknown lands
+  settings: {title: Settings, language: Language, units: Distances, metric: "Metric (km)", imperial: "Imperial (miles)"}
+  info: {title: "Guide and about", about: "The interactive atlas of Aumyr, the fantasy world of aumyr.world: places, roads, distances and travel times, to explore and share.", site: The Aumyr website, source: Source code, credits: Credits, license: "Texts and maps", images: "Place images are by the artists credited on each card, used with their permission.", software: Map, font: Typeface}
+  guide:
+    title: "How to use it"
+    items:
+      - ["Moving around", "Drag the map to move; scroll wheel, pinch or the + and − buttons to zoom; double-click to zoom in."]
+      - ["Places", "Click a name to open its card: description, image, nearby places and a link to the website. To find one, type its name in the search box at the top left."]
+      - ["Directions", "On a card, “Start here”, then “Go here” on another place: the shortest road, with distance and days of travel on foot, on horseback or by cart."]
+      - ["Measure", "The ruler measures a distance: click on the map to add points, the ruler again to finish. The scale is at the bottom left."]
+      - ["Layers and legend", "The layers button picks the map style (Modern, Classic, Hex, Legacy), relief, the hex grid and what is shown. The legend explains symbols and colours."]
+      - ["Cities", "Zoom in on a city and its map appears, with buildings and streets. Click its name, or “City map” on its card, to enter it: the numbers are its notable places, listed in the panel."]
+      - ["3D", "In the world, the 3D button shows the planet as a globe when you zoom out. In a city it shows buildings and relief in 3D. In 3D you can turn and tilt the view: drag with the right button (or Ctrl + drag, or two fingers on a phone), use Shift + arrows, or the buttons above the compass."]
+      - ["Compass", "It appears at the bottom right in the 3D view, the only one that can turn: it shows where north is and leans with the view. Drag it to turn (sideways) and tilt (up and down); click it to put north up again."]
+      - ["Share", "Copy a link to this view, with the same style and layers, or the code to embed the map in another page. The page address always follows the view, too."]
+      - ["Settings", "The atlas language and the distance units (kilometres or miles)."]
+      - ["Keyboard", "/ to search for a place, Esc to close the card, a menu or a dialog."]
+  openAtlas: Open in the atlas
+  close: Close
+  nearby: Nearby
+  directions: Directions
+  routeFrom: Start here
+  routeTo: Go here
+  from: From
+  to: To
+  noRoute: No known road between these places
+  notOnRoad: No known road passes here
+  measure: Measure a distance
+  measureHint: Click on the map to add points
+  clear: Clear
+  travel:
+    foot: On foot
+    horse: On horseback
+    cart: By cart
+  day: day
+  days: days
+  explore: Click to explore the map
+  mapLayers: Layers
+  mapStyle: Style
+  show: Show
+  styles:
+    moderno: Modern
+    classic: Classic
+    hex: Hex
+    legacy: Legacy
+  relief: Terrain
+  hexes: Hex grid
+fr:
+  language: Français
+  title: Atlas d'Aumyr
+  brand: Atlas
+  description: Carte interactive d'Aumyr, le monde fantastique d'aumyr.world
+  layers:
+    region: Régions
+    capital: Capitales
+    city: Villes
+    keep: Forteresses
+    village: Villages
+    location: Lieux
+    ruin: Ruines
+    observatory: Observatoires
+    portal: Portails
+    roads: Routes
+    geography: Géographie
+  types:
+    capital: Capitale
+    city: Ville
+    keep: Forteresse
+    village: Village
+    location: Lieu
+    ruin: Ruine
+    observatory: Observatoire
+    portal: Portail
+    road: Route
+    mountain: Montagne
+    island: Île
+    water: Eaux
+    hill: Collines
+    forest: Forêt
+    desert: Désert
+    swamp: Marais
+  search: Chercher un lieu…
+  notFound: Aucun lieu trouvé
+  readMore: Lire la suite sur aumyr.world
+  site: Le site d'Aumyr
+  home: Atlas
+  fullscreen: Plein écran
+  fullscreenExit: Quitter le plein écran
+  zoomIn: Zoom avant
+  zoomOut: Zoom arrière
+  north: "Boussole : clic pour le nord en haut ; en 3D, faites-la glisser pour tourner et incliner"
+  globe: "Vue 3D : la planète en globe, en dézoomant"
+  cityMap: Plan de la ville
+  city: {title: Plan de la ville, open: Plan de la ville, places: lieux, sites: Lieux importants, districts: Quartiers, site: Lieu important, district: Quartier, back: "Retour à la carte d'Aumyr", path: Chemin, view3d: Vue 3D, view2d: Vue du dessus, tiltUp: Incliner, tiltDown: Redresser, turnLeft: Tourner à gauche, turnRight: Tourner à droite}
+  copyLink: Copier le lien vers ce lieu
+  copied: Lien copié
+  share: Partager
+  shareLink: Envoyer un lien
+  shareEmbed: Intégrer une carte
+  shareHint: "Le lien ouvre l'atlas en français, sur cette vue, avec le même style et les mêmes calques."
+  shareWithPlace: Avec la fiche du lieu
+  shareMore: Autres applis…
+  copy: Copier
+  copyHtml: Copier le HTML
+  embedSize: Taille
+  sizes: {small: Petite, medium: Moyenne, large: Grande, custom: Personnalisée}
+  legend: {title: Légende, places: Lieux, routes: "Routes, eaux et frontières", terrain: Terrain, road: Route, trail: Sentier, sea: Route maritime, river: Rivière, border: Frontière de région, bridge: Pont, mountain: Montagnes, hill: Collines, forest: Forêt, desert: Désert, swamp: Marais, lake: Lac, clear: Plaine, woods: Bois clairsemé, ice: Glaces, shallows: Hauts-fonds}
+  credits: Image de
+  unknownLands: Terres inconnues
+  settings: {title: Paramètres, language: Langue, units: Distances, metric: "Système métrique (km)", imperial: "Système impérial (miles)"}
+  info: {title: "Guide et informations", about: "L'atlas interactif d'Aumyr, le monde fantastique d'aumyr.world : lieux, routes, distances et temps de voyage, à explorer et à partager.", site: Le site d'Aumyr, source: Code source, credits: Crédits, license: "Textes et cartes", images: "Les images des lieux sont des artistes crédités sur chaque fiche, utilisées avec leur permission.", software: Carte, font: Police}
+  guide:
+    title: "Mode d'emploi"
+    items:
+      - ["Se déplacer", "Faites glisser la carte pour vous déplacer ; molette, pincement ou boutons + et − pour le zoom ; double-clic pour vous rapprocher."]
+      - ["Lieux", "Cliquez sur un nom pour ouvrir sa fiche : description, image, lieux à proximité et lien vers le site. Pour en trouver un, tapez son nom dans la recherche en haut à gauche."]
+      - ["Itinéraire", "Sur une fiche, « Partir d'ici », puis « Aller ici » sur un autre lieu : la route la plus courte, avec la distance et les jours de voyage à pied, à cheval ou en chariot."]
+      - ["Mesurer", "La règle mesure une distance : cliquez sur la carte pour ajouter des points, à nouveau sur la règle pour terminer. L'échelle est en bas à gauche."]
+      - ["Calques et légende", "Le bouton des calques choisit le style de la carte (Moderne, Classique, Hexagones, Legacy), le relief, la grille hexagonale et ce qui est affiché. La légende explique symboles et couleurs."]
+      - ["Villes", "En vous rapprochant d'une ville, sa carte apparaît, avec bâtiments et rues. Cliquez sur son nom, ou sur « Plan de la ville » dans sa fiche, pour y entrer : les numéros sont ses lieux importants, listés dans le panneau."]
+      - ["3D", "Dans le monde, le bouton 3D montre la planète comme un globe en dézoomant. Dans une ville, il montre bâtiments et relief en 3D. En 3D, vous pouvez tourner et incliner la vue : faites glisser avec le bouton droit (ou Ctrl + glisser, ou deux doigts sur un téléphone), utilisez Maj + flèches, ou les boutons au-dessus de la boussole."]
+      - ["Boussole", "Elle apparaît en bas à droite dans la vue 3D, la seule qui peut tourner : elle indique le nord et s'incline avec la vue. Faites-la glisser pour tourner (de côté) et incliner (de haut en bas) ; cliquez pour remettre le nord en haut."]
+      - ["Partager", "Copiez un lien vers cette vue, avec le même style et les mêmes calques, ou le code pour intégrer la carte dans une autre page. L'adresse de la page suit aussi toujours la vue."]
+      - ["Paramètres", "Langue de l'atlas et unités de distance (kilomètres ou miles)."]
+      - ["Clavier", "/ pour chercher un lieu, Échap pour fermer la fiche, un menu ou une fenêtre."]
+  openAtlas: Ouvrir dans l'atlas
+  close: Fermer
+  nearby: À proximité
+  directions: Itinéraire
+  routeFrom: Partir d'ici
+  routeTo: Aller ici
+  from: Départ
+  to: Arrivée
+  noRoute: Aucune route connue entre ces lieux
+  notOnRoad: Aucune route connue ne passe par ici
+  measure: Mesurer une distance
+  measureHint: Cliquez sur la carte pour ajouter des points
+  clear: Effacer
+  travel:
+    foot: À pied
+    horse: À cheval
+    cart: En chariot
+  day: jour
+  days: jours
+  explore: Cliquez pour explorer la carte
+  mapLayers: Calques
+  mapStyle: Style
+  show: Afficher
+  styles:
+    moderno: Moderne
+    classic: Classique
+    hex: Hexagones
+    legacy: Legacy
+  relief: Relief
+  hexes: Grille hexagonale

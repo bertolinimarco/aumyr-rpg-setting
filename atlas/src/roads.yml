@@ -1,0 +1,3 @@
+# Roads of the world map, drawn with the editor (/it/aumyr.html?edit=roads → "Copy YAML").
+# points: [y, x] or {place: <id>}; label: id of the "road" place that names it on the map.
+[]

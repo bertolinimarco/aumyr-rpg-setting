@@ -28,6 +28,8 @@ Il Nordavind conosce i Cinque, ma la maggior parte dei credenti preferisce rende
 
 Dunmere è un grosso insediamento di case dal tetto spiovente e appuntito, un’oasi di civiltà nelle montagne selvagge. Situata in una gola naturale che la protegge dalle incursioni della maggior parte delle creature delle montagne vicine, a Dunmere la gente si concentra a coltivare la terra, ma anche a combattere in arene pubbliche per dimostrare il proprio valore, commerciare o semplicemente bere idromele.
 
+<AtlasMap place="dunmere" />
+
 #### Storia
 
 - **231 EC** Alcuni esploratori della Guardia del Lupo scoprono che la zona è il dominio di Orog-Mar, un potente capo orchesco delle montagne.

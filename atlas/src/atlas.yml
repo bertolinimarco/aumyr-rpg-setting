@@ -1,0 +1,20 @@
+# Maps and units of the atlas. Where the painted map lies on the planet: maps/source/frame.json.
+
+maps:
+  # The world map: [height, width] in map units (= pixels of the image); places use [y, x] in this space
+  world:
+    image: /maps/aumyr/aumyr.webp
+    size: [3200, 4800]
+
+# The painting's nominal scale, for the hex grid (drawn on the painting: 160/40/10 km hexes are true at the
+# latitude of Irem and Jalamai, smaller to the north). Distances, routes and the scale bar are true
+# great-circle km on the planet.
+scale:
+  unit: km
+  perUnit: 0.8397   # Irem–Jalamai: 419.8 map units = 500 km as the crow flies
+
+# Distance per day of travel, in km
+travel:
+  foot: 30
+  horse: 50
+  cart: 25

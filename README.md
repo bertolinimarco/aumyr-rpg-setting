@@ -26,7 +26,11 @@ Or open a new issue on GitHub.
 
 Dev:
 
-`npm install && npm docs:dev`
+`npm install && npm run docs:dev`
+
+## Atlas
+
+The interactive atlas ([atlas.aumyr.world](https://atlas.aumyr.world)) lives in [`atlas/`](atlas/README.md): a separate MapLibre app with its own Netlify project, built from the texts in `docs/`.
 
 ---
 

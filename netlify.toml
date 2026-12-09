@@ -1,6 +1,10 @@
 [build]
   command = "npm run docs:build"
   publish = "docs/.vuepress/dist"
+  # The atlas (atlas/) has its own Netlify project; the site uses only its data (src/), its
+  # map code (assets/js/atlas-{core,map}.js, assets/css/atlas-{core,map}.css, pins, markers) and tools/sync.mjs;
+  # the widgets load the vector data and tiles from atlas.aumyr.world
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)atlas' atlas/src atlas/tools atlas/assets/js/atlas-core.js atlas/assets/js/atlas-map.js atlas/assets/css/atlas-core.css atlas/assets/css/atlas-map.css atlas/assets/pins atlas/assets/markers"
 
 [build.environment]
   NODE_VERSION = "24"

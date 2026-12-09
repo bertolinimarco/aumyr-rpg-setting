@@ -1,0 +1,556 @@
+/* Names on the map: HTML labels (assets/js/atlas-map.js), so no glyph server is needed */
+.lbl {
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: "Asul", serif;
+  color: #3b2a1a;
+  text-shadow: 0 0 2px #f3e8cc, 0 0 3px #f3e8cc, 0 0 5px #f3e8cc;
+  transition: opacity 0.2s;
+}
+.lbl-capital {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lbl-city {
+  font-weight: 700;
+  font-size: 13px;
+}
+.lbl-village,
+.lbl-location,
+.lbl-keep,
+.lbl-observatory,
+.lbl-portal {
+  font-size: 12px;
+}
+.lbl-ruin {
+  font-size: 12px;
+  font-style: italic;
+  color: #5a3a22;
+}
+.lbl-region {
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgb(122 31 18 / 55%);
+  text-shadow: none;
+}
+.lbl-geo {
+  font-style: italic;
+  font-size: 13px;
+  color: #4a3a28;
+}
+.lbl-water {
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: #2c4c63;
+  text-shadow: none;
+}
+.lbl-road {
+  font-size: 11px;
+  font-style: italic;
+  color: #6b4a2a;
+}
+.lbl-pit {
+  font-weight: 700;
+  font-size: 13px;
+  font-style: italic;
+  color: #3a1a0a;
+}
+
+/* Importance by zoom */
+.far .lbl-village,
+.far .lbl-location,
+.far .lbl-keep,
+.far .lbl-observatory,
+.far .lbl-portal,
+.far .lbl-ruin,
+.far .lbl-road,
+.far .lbl-city,
+.far .lbl-geo,
+.far .lbl-water-inland,
+.mid .lbl-water-inland,
+.mid .lbl-village,
+.mid .lbl-location,
+.mid .lbl-road {
+  visibility: hidden;
+}
+/* hidden where it would touch a more important name (app.js, declutter) */
+.lbl.lbl-hidden {
+  opacity: 0 !important; /* MapLibre sets an inline opacity on markers */
+}
+/* rivers and lakes: smaller than seas and bays */
+.lbl-water-inland {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.lbl-water-sea {
+  font-size: 15px;
+  letter-spacing: 0.18em;
+}
+.near .lbl-region {
+  opacity: 0.35;
+}
+.far .lbl-region {
+  font-size: 16px;
+}
+.far .lbl-capital {
+  font-size: 12px;
+}
+
+/* Labels per style */
+/* Classic: black ink. As on the printed 80s RPG maps, names sit on a patch of clean paper that knocks
+   out the terrain marks under them (a tight box, not a glow); regions and seas stay open lettering */
+[data-style="classic"] .lbl {
+  padding: 0 3px 1px;
+  border-radius: 2px;
+  background: rgb(253 252 247 / 94%);
+  color: #1b1a17;
+  text-shadow: none;
+  font-weight: 700;
+}
+[data-style="classic"] .lbl-village,
+[data-style="classic"] .lbl-location,
+[data-style="classic"] .lbl-keep,
+[data-style="classic"] .lbl-observatory,
+[data-style="classic"] .lbl-portal,
+[data-style="classic"] .lbl-ruin {
+  font-size: 12.5px;
+}
+[data-style="classic"] .lbl-region,
+[data-style="classic"] .lbl-water,
+[data-style="classic"] .lbl-geo,
+[data-style="classic"] .lbl-road {
+  background: none;
+  color: #1b1a17;
+  text-shadow: 0 0 2px #fdfcf7, 0 0 2px #fdfcf7, 0 0 4px #fdfcf7, 0 0 6px #fdfcf7, 0 0 9px #fdfcf7;
+}
+[data-style="classic"] .lbl-region {
+  color: rgb(27 26 23 / 70%);
+}
+[data-style="classic"] .lbl-geo,
+[data-style="classic"] .lbl-road {
+  font-weight: 400;
+}
+/* Modern */
+[data-style="moderno"] .lbl {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #333;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff;
+}
+[data-style="moderno"] .lbl-capital {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+/* Modern, but still Aumyr: Asul for regions, waters and natural places */
+[data-style="moderno"] .lbl-region,
+[data-style="moderno"] .lbl-water,
+[data-style="moderno"] .lbl-geo,
+[data-style="moderno"] .lbl-pit {
+  font-family: "Asul", serif;
+}
+[data-style="moderno"] .lbl-region {
+  color: #857863;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 7px rgb(255 255 255 / 80%);
+}
+[data-style="moderno"] .lbl-water {
+  color: #2a6fa8;
+}
+/* Natural places sit on the shaded relief: darker ink and a wider halo keep them readable */
+[data-style="moderno"] .lbl-geo,
+[data-style="moderno"] .lbl-road {
+  color: #4e463a;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px rgb(255 255 255 / 85%);
+}
+/* Names coloured by what they name, as on Google Maps: green woods, brown heights, ochre sand */
+[data-style="moderno"] .lbl-forest { color: #13803a; }
+[data-style="moderno"] .lbl-swamp { color: #137a6a; }
+[data-style="moderno"] .lbl-mountain { color: #7d5230; }
+[data-style="moderno"] .lbl-hill { color: #6e6a12; }
+[data-style="moderno"] .lbl-desert { color: #a86a08; }
+[data-style="moderno"] .lbl-island { color: #4e463a; }
+[data-style="moderno"] .lbl-road { color: #5f6368; }
+
+/* Place icons (pins/*.svg): old-school map symbols centred on the place, modern pins with the tip on it */
+.lbl:has(.lbl-ico) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.lbl-ico {
+  flex: none;
+  background: center / contain no-repeat;
+}
+[data-style="classic"] .lbl-ico {
+  width: 15px;
+  height: 15px;
+  margin-left: -7.5px;
+}
+[data-style="classic"] .lbl:has(.lbl-ico) {
+  margin-left: -3px; /* the paper box padding */
+}
+[data-style="classic"] .lbl-capital .lbl-ico {
+  width: 17px;
+  height: 17px;
+  margin-left: -8.5px;
+}
+[data-style="classic"] .lbl-village .lbl-ico {
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+}
+[data-style="moderno"] .lbl:has(.lbl-ico) {
+  margin-top: -15px; /* tip of the pin on the place */
+}
+[data-style="moderno"] .lbl-ico {
+  width: 20px;
+  height: 25px;
+  margin-left: -10px;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 35%));
+}
+[data-style="moderno"] .lbl-capital .lbl-ico {
+  width: 24px;
+  height: 30px;
+  margin-left: -12px;
+}
+[data-style="moderno"] .lbl-village:has(.lbl-ico),
+[data-style="moderno"] .lbl-location:has(.lbl-ico) {
+  margin-top: 0;
+}
+[data-style="moderno"] .lbl-village .lbl-ico,
+[data-style="moderno"] .lbl-location .lbl-ico {
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  filter: none;
+}
+[data-style="classic"] .lbl-capital .lbl-ico { background-image: url("../pins/classic-capital.svg"); }
+[data-style="classic"] .lbl-city .lbl-ico { background-image: url("../pins/classic-city.svg"); }
+[data-style="classic"] .lbl-village .lbl-ico { background-image: url("../pins/classic-village.svg"); }
+[data-style="classic"] .lbl-keep .lbl-ico { background-image: url("../pins/classic-keep.svg"); }
+[data-style="classic"] .lbl-ruin .lbl-ico { background-image: url("../pins/classic-ruin.svg"); }
+[data-style="classic"] .lbl-observatory .lbl-ico { background-image: url("../pins/classic-observatory.svg"); }
+[data-style="classic"] .lbl-portal .lbl-ico { background-image: url("../pins/classic-portal.svg"); }
+[data-style="classic"] .lbl-location .lbl-ico { background-image: url("../pins/classic-location.svg"); }
+[data-style="moderno"] .lbl-capital .lbl-ico { background-image: url("../pins/moderno-capital.svg"); }
+[data-style="moderno"] .lbl-city .lbl-ico { background-image: url("../pins/moderno-city.svg"); }
+[data-style="moderno"] .lbl-village .lbl-ico { background-image: url("../pins/moderno-village.svg"); }
+[data-style="moderno"] .lbl-keep .lbl-ico { background-image: url("../pins/moderno-keep.svg"); }
+[data-style="moderno"] .lbl-ruin .lbl-ico { background-image: url("../pins/moderno-ruin.svg"); }
+[data-style="moderno"] .lbl-observatory .lbl-ico { background-image: url("../pins/moderno-observatory.svg"); }
+[data-style="moderno"] .lbl-portal .lbl-ico { background-image: url("../pins/moderno-portal.svg"); }
+[data-style="moderno"] .lbl-location .lbl-ico { background-image: url("../pins/moderno-location.svg"); }
+
+/* Hex: black lettering on the colour hexes (a thin light halo keeps it readable on the browns),
+   black settlement symbols as in classic */
+[data-style="hex"] .lbl {
+  color: #14110d;
+  font-weight: 700;
+  text-shadow: 0 0 2px rgb(255 255 245 / 90%), 0 0 4px rgb(255 255 245 / 70%);
+}
+[data-style="hex"] .lbl-region {
+  color: #14110d;
+  letter-spacing: 0.25em;
+  text-shadow: 0 0 3px rgb(255 255 245 / 90%), 0 0 6px rgb(255 255 245 / 70%);
+}
+[data-style="hex"] .lbl-water {
+  color: #f4f8fc;
+  text-shadow: 0 0 2px #24527e, 0 0 4px #24527e;
+}
+[data-style="hex"] .lbl-geo,
+[data-style="hex"] .lbl-road {
+  font-weight: 400;
+}
+[data-style="hex"] .lbl-ico {
+  width: 15px;
+  height: 15px;
+  margin-left: -7.5px;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+}
+[data-style="hex"] .lbl-capital .lbl-ico {
+  width: 17px;
+  height: 17px;
+  margin-left: -8.5px;
+}
+[data-style="hex"] .lbl-village .lbl-ico {
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+}
+[data-style="hex"] .lbl-capital .lbl-ico { background-image: url("../pins/classic-capital.svg"); }
+[data-style="hex"] .lbl-city .lbl-ico { background-image: url("../pins/classic-city.svg"); }
+[data-style="hex"] .lbl-village .lbl-ico { background-image: url("../pins/classic-village.svg"); }
+[data-style="hex"] .lbl-keep .lbl-ico { background-image: url("../pins/classic-keep.svg"); }
+[data-style="hex"] .lbl-ruin .lbl-ico { background-image: url("../pins/classic-ruin.svg"); }
+[data-style="hex"] .lbl-observatory .lbl-ico { background-image: url("../pins/classic-observatory.svg"); }
+[data-style="hex"] .lbl-portal .lbl-ico { background-image: url("../pins/classic-portal.svg"); }
+[data-style="hex"] .lbl-location .lbl-ico { background-image: url("../pins/classic-location.svg"); }
+
+/* Hex close up (10 km hexes): each place takes its hex, the symbol nearly as big as the hex */
+.hex-places .lbl-ico {
+  --size: calc(var(--hex) * 0.75);
+  width: var(--size) !important;
+  height: var(--size) !important;
+  margin-left: calc(var(--size) / -2) !important;
+}
+.hex-places .lbl-capital .lbl-ico {
+  --size: calc(var(--hex) * 0.85);
+}
+.hex-places .lbl-city .lbl-ico {
+  --size: calc(var(--hex) * 0.8);
+}
+.hex-places .lbl-village .lbl-ico,
+.hex-places .lbl-location .lbl-ico {
+  --size: calc(var(--hex) * 0.55);
+}
+.hex-places .lbl:has(.lbl-ico) {
+  gap: calc(var(--hex) * 0.15);
+}
+
+/* Elevations (moderno, relief switch on): summits as a small triangle with the height in metres, named ones
+   with the height under the name; the highest from farther away (lbl-peak-0), all of them close up */
+.lbl-tri,
+.lbl-ele,
+.lbl-peak {
+  display: none;
+}
+.relief-on[data-style="moderno"] .lbl-ele {
+  display: inline;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0;
+  color: #6d6455;
+}
+.relief-on[data-style="moderno"] .lbl-tri {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: 3px;
+  border: 4px solid transparent;
+  border-top: 0;
+  border-bottom: 7px solid #5d5546;
+  vertical-align: 1px;
+}
+.relief-on[data-style="moderno"] .lbl-peak {
+  display: block;
+  margin-left: -4px; /* the triangle, not the label's edge, on the summit */
+  font-size: 10px;
+  color: #6d6455;
+}
+.relief-on[data-style="moderno"].far .lbl-peak,
+.relief-on[data-style="moderno"].mid .lbl-peak-1,
+.relief-on[data-style="moderno"].mid .lbl-peak-2,
+.relief-on[data-style="moderno"].near:not(.close) .lbl-peak-2 {
+  display: none;
+}
+
+/* Legacy: the painted map of the first atlas, with its marker icons.
+   The painting is busy (forests, dunes, sea texture): light names with a dark outline read on all of it */
+[data-style="legacy"] .lbl {
+  color: #fff8e8;
+  text-shadow:
+    -1px -1px 0 #2a1a0e, 1px -1px 0 #2a1a0e, -1px 1px 0 #2a1a0e, 1px 1px 0 #2a1a0e,
+    0 0 3px #2a1a0e, 0 0 6px rgb(42 26 14 / 70%);
+}
+[data-style="legacy"] .lbl-capital { font-size: 16px; }
+[data-style="legacy"] .lbl-city { font-size: 14px; }
+[data-style="legacy"] .lbl-village,
+[data-style="legacy"] .lbl-location,
+[data-style="legacy"] .lbl-keep,
+[data-style="legacy"] .lbl-observatory,
+[data-style="legacy"] .lbl-portal,
+[data-style="legacy"] .lbl-ruin {
+  font-size: 13px;
+  font-weight: 700;
+}
+[data-style="legacy"] .lbl-ruin { color: #f1dcc0; }
+[data-style="legacy"] .lbl-region {
+  color: rgb(255 240 210 / 80%);
+  text-shadow: 0 0 2px rgb(42 26 14 / 90%), 0 0 6px rgb(42 26 14 / 60%);
+}
+[data-style="legacy"] .lbl-geo,
+[data-style="legacy"] .lbl-road { color: #f6ead2; }
+[data-style="legacy"] .lbl-water {
+  color: #b5e0fb;
+  text-shadow:
+    -1px -1px 0 #0d2638, 1px -1px 0 #0d2638, -1px 1px 0 #0d2638, 1px 1px 0 #0d2638,
+    0 0 3px #0d2638, 0 0 6px rgb(13 38 56 / 70%);
+}
+/* Names coloured by what they name (as on Google Maps), light tints over the dark outline */
+[data-style="legacy"] .lbl-forest {
+  color: #bfe8a6;
+  text-shadow:
+    -1px -1px 0 #12280f, 1px -1px 0 #12280f, -1px 1px 0 #12280f, 1px 1px 0 #12280f,
+    0 0 3px #12280f, 0 0 6px rgb(18 40 15 / 70%);
+}
+[data-style="legacy"] .lbl-swamp { color: #a9e0cf; }
+[data-style="legacy"] .lbl-mountain { color: #ecd6b6; }
+[data-style="legacy"] .lbl-hill { color: #e8e1a6; }
+[data-style="legacy"] .lbl-desert { color: #f7d784; }
+[data-style="legacy"] .lbl-road { color: #e2ddd5; }
+/* Markers at their own size (32x37), a bit smaller from far away; a shadow lifts them off the painting */
+[data-style="legacy"] .lbl-ico {
+  width: 32px;
+  height: 37px;
+  margin-left: -16px;
+  margin-top: -33px; /* the tip of the marker on the place */
+  margin-right: 1px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 60%));
+}
+[data-style="legacy"] .lbl-village .lbl-ico,
+[data-style="legacy"] .lbl-location .lbl-ico,
+[data-style="legacy"].far .lbl-ico {
+  width: 26px;
+  height: 30px;
+  margin-left: -13px;
+  margin-top: -27px;
+}
+[data-style="legacy"] .lbl-capital .lbl-ico { background-image: url("../markers/icon-capital.png"); }
+[data-style="legacy"] .lbl-city .lbl-ico { background-image: url("../markers/icon-city.png"); }
+[data-style="legacy"] .lbl-village .lbl-ico { background-image: url("../markers/icon-village.png"); }
+[data-style="legacy"] .lbl-keep .lbl-ico { background-image: url("../markers/icon-keep.png"); }
+[data-style="legacy"] .lbl-ruin .lbl-ico { background-image: url("../markers/icon-ruin.png"); }
+[data-style="legacy"] .lbl-observatory .lbl-ico { background-image: url("../markers/icon-observatory.png"); }
+[data-style="legacy"] .lbl-portal .lbl-ico { background-image: url("../markers/icon-portal.png"); }
+[data-style="legacy"] .lbl-location .lbl-ico { background-image: url("../markers/icon-location.png"); }
+
+/* Bridges (named "road" places, symbol: bridge): the symbol on the crossing, turned along the road
+   (--turn, atlas-map.js); shown as soon as the keeps are, not only close up as the road names */
+.mid .lbl-bridge {
+  visibility: visible;
+}
+/* Moderno: only close up, as on a street map (hidden, so declutter keeps no room for them),
+   except the one in focus, which marks the place picked */
+[data-style="moderno"]:not(.close) .lbl-bridge:not(.lbl-pinned) {
+  visibility: hidden;
+}
+.lbl.lbl-bridge:has(.lbl-ico) {
+  margin-top: 0;
+  font-style: normal;
+}
+.lbl-bridge .lbl-ico {
+  rotate: var(--turn, 0deg);
+}
+[data-style] .lbl-bridge .lbl-ico {
+  width: 26px;
+  height: 26px;
+  margin: 0 -2px 0 -13px;
+  filter: none;
+}
+[data-style="moderno"] .lbl-bridge .lbl-ico { background-image: url("../pins/moderno-bridge.svg"); }
+[data-style="classic"] .lbl-bridge .lbl-ico,
+[data-style="hex"] .lbl-bridge .lbl-ico { background-image: url("../pins/classic-bridge.svg"); }
+[data-style="hex"] .lbl-bridge .lbl-ico { filter: drop-shadow(0 0 1px #fff); }
+/* Legacy: the painting has its own bridge, the name goes beside it */
+[data-style="legacy"] .lbl-bridge .lbl-ico { background: none; }
+
+/* Places with a card: the icon and the name are clickable */
+.lbl.is-link {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.lbl.is-link:hover > span,
+.lbl-geo.is-link:hover,
+.lbl-water.is-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.lbl.lbl-hidden {
+  pointer-events: none;
+}
+/* Hidden layers (layer menu): the container gets hide-<group> */
+.hide-geography .lbl-geo,
+.hide-geography .lbl-water,
+.hide-geography .lbl-road,
+.hide-geography .lbl-pit,
+.hide-capital .lbl-capital,
+.hide-city .lbl-city,
+.hide-keep .lbl-keep,
+.hide-village .lbl-village,
+.hide-location .lbl-location,
+.hide-ruin .lbl-ruin,
+.hide-observatory .lbl-observatory,
+.hide-portal .lbl-portal {
+  display: none;
+}
+/* The place in focus: a halo on its icon, its name always shown */
+.lbl.atlas-focus {
+  z-index: 2;
+  opacity: 1 !important;
+}
+.lbl.atlas-focus .lbl-ico {
+  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #e8a317) !important;
+}
+.lbl.atlas-focus > span {
+  text-decoration: underline;
+  text-decoration-color: #e8a317;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* The rest of the planet (not drawn yet): a name over the ocean, only when the whole planet is in view */
+.lbl-unknown {
+  display: none;
+  font-family: var(--title);
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+.planet .lbl-unknown { display: block; }
+[data-style="classic"] .lbl-unknown { color: rgba(27, 26, 23, 0.45); }
+/* The whole planet: only the capitals and the unknown lands keep a name */
+.planet .lbl:not(.lbl-unknown):not(.lbl-capital) { display: none; }
+
+/* A city with its own map (city.js): a folded-map sign after the name; a click on it opens the map */
+.lbl-citymap {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 4px;
+  vertical-align: -2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f6e7c1' stroke='%23775200' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.5 9 4l6 2.5L21.5 4v13.5L15 20l-6-2.5L2.5 20z'/%3E%3Cpath d='M9 4v13.5M15 6.5V20' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.lbl-citymap:hover {
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #b17900);
+}
+
+/* City names (atlas-map.js, syncCityNames): the numbered sites and the districts of a city's own map, at
+   city zoom only; the city's name on the world map gives way to them */
+.lbl-cm { display: none; }
+.city-zoom .lbl-cm { display: flex; align-items: center; gap: 5px; pointer-events: auto; cursor: pointer; }
+.city-zoom .lbl-incity { display: none; }
+[data-style="legacy"] .lbl-cm-district { display: none; } /* painted on the city's painting (its numbers stay: they open the panel) */
+.lbl-cm-site { font-size: 13px; font-weight: 700; margin-left: -10px; }
+.lbl-cm-n {
+  display: grid; place-items: center; flex: none;
+  width: 20px; height: 20px; border-radius: 50%;
+  font: 700 11px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-style: normal;
+  color: #fff; background: #7a1f12; box-shadow: 0 0 0 2px #fdfcf7; text-shadow: none;
+}
+.lbl-cm-district {
+  font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; font-style: italic;
+  color: rgb(59 42 26 / 75%);
+}
+.lbl-cm:hover span { text-decoration: underline; }
+[data-style="moderno"] .lbl-cm-n { background: #c0392b; box-shadow: 0 0 0 2px #fff; }
+[data-style="moderno"] .lbl-cm-district { font-style: normal; color: #6b6458; }
+[data-style="classic"] .lbl-cm-n,
+[data-style="hex"] .lbl-cm-n { background: #1b1a17; box-shadow: 0 0 0 2px #fdfcf7; }
+[data-style="legacy"] .lbl-cm-site span { display: none; }
+.lbl-cm.is-on span { text-decoration: underline; text-underline-offset: 3px; }
+.lbl-cm.is-on .lbl-cm-n { transform: scale(1.2); }

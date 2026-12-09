@@ -1,0 +1,2292 @@
+# Places on the atlas map. Coordinates are [y, x] on the 4800x3200 map.
+# name/pop: fallbacks — `npm run sync` takes them from the site when the place has a section there.
+# A name identical in it and en is a proper noun and is used as is in fr.
+# symbol: bridge draws a "road" place as a bridge: its name goes on the nearest painted bridge (maps/vector/bridges.geojson).
+# site: <page>#<anchor> links a place to a site section when its Italian name differs from the heading.
+
+- id: nordavind
+  type: region
+  loc: [[2818, 380], [3060, 792], [3042, 1320], [2872, 1412], [2774, 1368], [2798, 1194], [2644, 1116], [2506, 1114], [2266, 938], [2148, 820], [2329, 571], [2276, 362], [2574, 286], [2734, 230]]
+  name: {it: Nordavind, en: Nordavind}
+
+- id: valdarn
+  type: region
+  loc: [[2506, 1114], [2496, 1246], [2268, 1450], [2290, 1558], [2572, 1930], [2662, 2166], [2820, 2454], [3180, 2298], [3198, 1996], [2945.725511187239, 1372.1014880633766], [2872, 1412], [2774, 1368], [2798, 1194], [2644, 1116]]
+  name: {it: Valdarn, en: Valdarn}
+
+- id: zeitan
+  type: region
+  loc: [[3180, 2298], [3196, 3412], [2836.0402523280263, 3787.596275157705], [2792, 3662], [2654.153488972011, 3537.8356765123176], [2528, 3420], [2566, 3244], [2444, 2928], [2722, 2734], [2734, 2484], [2820, 2454]]
+  name: {it: Zeitan, en: Zeitan}
+
+- id: laangor
+  type: region
+  loc: [[2836.0402523280263, 3787.596275157705], [2990, 4009], [2900, 4378], [2932, 4610], [2872, 4734], [2638, 4770], [2292, 4686], [2088, 4542], [1982, 4444], [2054, 4250], [2206, 4258], [2324.4910282049514, 4009.7817253982485], [2542, 3566], [2654.153488972011, 3537.8356765123176], [2792, 3662]]
+  name: {it: Laangor, en: Laangor}
+
+- id: jhert
+  type: region
+  loc: [[2324.4910282049514, 4009.7817253982485], [2192, 3882], [2100, 3840], [2028, 3666], [1896, 3690], [1592, 3768], [1292, 3994], [1606, 4378], [1982, 4444], [2054, 4250], [2206, 4258]]
+  name: {it: Jhert, en: Jhert}
+
+- id: merosh
+  type: region
+  loc: [[2444, 2928], [2066, 2734], [1974, 3072], [2034, 3254], [1968.16, 3676.88], [2028, 3666], [2100, 3840], [2192, 3882], [2324.4910282049514, 4009.7817253982485], [2542, 3566], [2654.153488972011, 3537.8356765123176], [2528, 3420], [2528, 3420], [2566, 3244]]
+  name: {it: Merosh, en: Merosh}
+
+- id: aumar
+  type: region
+  loc: [[2268, 1450], [1936, 1614], [1850, 1702], [2134, 2490], [2064, 2582], [2066, 2734], [2444, 2928], [2722, 2734], [2734, 2484], [2820, 2454], [2662, 2166], [2572, 1930], [2290, 1558]]
+  name: {it: Aumar, en: Aumar}
+
+- id: kartaren
+  type: region
+  loc: [[1850, 1702], [1686, 1526], [1712, 1050], [1906, 894], [2010, 890], [2148, 820], [2266, 938], [2506, 1114], [2496, 1246], [2268, 1450], [1936, 1614]]
+  name: {it: Kartaren, en: Kartaren}
+
+- id: laentas
+  type: region
+  loc: [[1712, 1050], [1576, 646], [1716, 350], [2036, 106], [2206, 210], [2276, 362], [2329, 571], [2148, 820], [2010, 890], [1906, 894]]
+  name: {it: Laentas, en: Laentas}
+
+- id: faeland
+  type: region
+  loc: [[1850, 1702], [1626, 1810], [1592, 1916], [1380, 2242], [1114, 1734], [978, 1754], [954, 1278], [976, 936], [1576, 646], [1712, 1050], [1686, 1526]]
+  name: {it: Faeland, en: Faeland}
+
+- id: kessen
+  type: region
+  loc: [[1380, 2242], [1214, 2506], [1354, 2770], [1482, 2712], [2000.7209961860676, 2973.829383577273], [2066, 2734], [2064, 2582], [2134, 2490], [1850, 1702], [1626, 1810], [1592, 1916]]
+  name: {it: Kessen, en: Kessen}
+
+- id: dreamor
+  type: region
+  loc: [[1354, 2770], [1142, 2828], [958, 2766], [668, 2762], [560, 2854], [662, 3134], [754, 3198], [780, 3382], [600, 3780], [684, 3912], [838, 3932], [872, 4110], [976, 4142], [1292, 3994], [1592, 3768], [1896, 3690], [1968.16, 3676.88], [2034, 3254], [1974, 3072], [2000.7209961860676, 2973.829383577273], [1482, 2712]]
+  name: {it: Dreamor, en: Dreamor}
+
+- id: inkari
+  type: region
+  loc: [[872, 4110], [826, 4162], [404, 4158], [274, 3912], [64, 3810], [16, 4070], [182, 4698], [922, 4770], [1090, 4800], [1360, 4804], [1548, 4750], [1606, 4378], [1292, 3994], [976, 4142]]
+  name: {it: Inkari, en: Inkari}
+
+- id: gwaldur
+  type: region
+  loc: [[668, 2762], [758, 2534], [704, 2456], [378, 2458], [202, 2678], [8, 3150], [20, 3728], [64, 3810], [274, 3912], [404, 4158], [826, 4162], [872, 4110], [838, 3932], [684, 3912], [600, 3780], [780, 3382], [754, 3198], [662, 3134], [560, 2854]]
+  name: {it: Gwaldur, en: Gwaldur}
+
+- id: laendil
+  type: region
+  loc: [[704, 2456], [748, 2242], [820, 2120], [910, 1858], [978, 1754], [1114, 1734], [1380, 2242], [1214, 2506], [1354, 2770], [1142, 2828], [958, 2766], [668, 2762], [758, 2534]]
+  name: {it: Laendil, en: Laendil}
+
+- id: thanaros
+  type: region
+  loc: [[976, 936], [704, 938], [370, 1128], [70, 1440], [36, 1906], [290, 2402], [378, 2458], [704, 2456], [748, 2242], [820, 2120], [910, 1858], [978, 1754], [954, 1278]]
+  name: {it: Thanaros, en: Thanaros}
+
+- id: dunmere
+  type: capital
+  loc: [2687, 475]
+  name: {it: Dunmere, en: Dunmere}
+  img: /images/capitals/dunmere.jpg
+  copy: https://www.deviantart.com/memod/art/Frogster-game-concept-05-318588125
+  copyBy: memod
+  pop: {it: 'Dunmere è un grosso insediamento di case dal tetto spiovente e appuntito, un’oasi di civiltà nelle montagne selvagge.', en: 'The city is a large settlement of steep and pointed rooftop houses, an oasis of civilization in the wild mountains.'}
+
+- id: brean
+  type: capital
+  loc: [2856.5, 2122]
+  name: {it: Brean, en: Brean}
+  img: /images/capitals/brean.jpg
+  copy: https://www.andreasrocha.com
+  copyBy: andreasrocha
+  pop: {it: 'La città di Brean risulta ben visibile anche da grosse distanze, data la sua alta Torre Celeste.', en: 'The city of Brean is also clearly visible from great distances, given its high Celestial Tower.'}
+
+- id: nordur
+  type: capital
+  loc: [2911.452, 2806.47]
+  name: {it: Nordur, en: Nordur}
+  img: /images/capitals/nordur.jpg
+  copy: https://www.deviantart.com/eliott-chacoco/art/Swamp-City-741285341
+  copyBy: eliott-chacoco
+  pop: {it: 'Conosciuta anche come la “Città sui Pali” o “La Città Sospesa”, Nordur è un grosso insediamento popolato principalmente da mezzelfi, halfling e razze miste.', en: 'Also known as the "City on the Stakes" or "The Suspended City", Nordur is a large settlement populated mainly by half-elves, halflings and mixed races.'}
+
+- id: highpine
+  type: capital
+  loc: [2719, 3937]
+  name: {it: Highpine, en: Highpine}
+  img: /images/capitals/highpine.jpg
+  copy: https://www.deviantart.com/winterkeep/art/City-of-Baldur-s-Gate-760888253
+  copyBy: winterkeep
+  pop: {it: 'Highpine, con i suoi ricchi quartieri e i numerosi campi coltivati delle fattorie circostanti, è una perfetta città fortificata, dimora dei nobili e dell''Assemblea.', en: 'Highpine, with its rich neighbourhoods and numerous cultivated fields of the surrounding farms, is a perfect fortified city, home of the nobles and the Assembly.'}
+
+- id: silverstone
+  type: capital
+  loc: [1856.241, 4344.634]
+  name: {it: Silverstone, en: Silverstone}
+  img: /images/capitals/silverstone.jpg
+  copy: https://www.deviantart.com/antonkurbatov/art/Dark-Coast-733234767
+  copyBy: antonkurbatov
+  pop: {it: E’ circondata da una rete di monoliti detti Rune del Velo che proteggono la città dagli attacchi dei non-morti., en: The city is surrounded by a network of monoliths called the Veiled Runes that protect the city from the attacks of the undead.}
+
+- id: khoralis
+  type: capital
+  loc: [1254, 4465]
+  name: {it: Khoralis, en: Khoralis}
+  img: /images/capitals/khoralis.jpg
+  copy: https://www.deviantart.com/nele-diel/art/City-in-the-Lowlands-693529688
+  copyBy: nele-diel
+  pop: {it: 'E’ la città dedicata al Grande Padre, posta su uno sperone di roccia meteorica nella parte nord dell’isola di Inkari.', en: 'It is the city dedicated to the Great Father, situated on a spur of meteoric rock in the northern part of the island. '}
+
+- id: meentum
+  type: capital
+  loc: [629, 4566]
+  name: {it: Meentum, en: Meentum}
+  img: /images/capitals/meentum.jpg
+  copy: https://www.deviantart.com/micahvanzandt/art/Follow-the-lights-371889364
+  copyBy: micahvanzandt
+  pop: {it: 'E’ posta in un’immensa grotta naturale e tutta l’area, dalla forma delle case, alle splendide fontane, ai giardini di felci multicolori, ricorda il credo e la dottrina della Grande Madre.', en: 'It is located in an immense natural cave and the whole area, from the shape of the houses, to the splendid fountains, to the multicolored ferns gardens, reminds us of the creed and doctrine of the Great Mother.'}
+
+- id: atanis
+  type: capital
+  loc: [2462, 2254]
+  name: {it: Atanis, en: Atanis}
+  img: /images/capitals/atanis.jpg
+  copy: https://www.deviantart.com/chrisostrowski/art/Town-of-Beginnings-601163686
+  copyBy: chrisostrowski
+  pop: {it: 'Atanis, capitale di Aumar è posta su una piccola zona collinare al centro di un crocevia fluviale, nel punto dove il Fiume Ator e il Fiume Mor formano il Grande Fiume. ', en: 'Atanis is situated on a small hilly area in the middle of a river crossroads, where the Ator River and the Mor River form the Great River.'}
+
+- id: feldris
+  type: capital
+  loc: [1375, 2497]
+  name: {it: Feldris, en: Feldris}
+  img: /images/capitals/feldris.jpg
+  copy: https://www.deviantart.com/iidanmrak/art/Main-town-339292813
+  copyBy: iidanmrak
+  pop: {it: 'Posta nel mezzo di una grande pianura ma non troppo distante dalle coste del Mare della Notte, la capitale di Kessen è favorita da un clima quasi sempre mite per via alcuni venti caldi provenienti dalle gole delle Montagne Nebbiose.', en: 'Located in the middle of a large plain but not too far from the coast of the Night Sea, Kessen''s capital city is blessed by a mild climate almost always due to some warm winds from the gorges of the Cloud Mountains.'}
+
+- id: fivestar
+  type: capital
+  loc: [1498, 3070]
+  name: {it: Fivestar, en: Fivestar}
+  img: /images/capitals/fivestar.jpg
+  copy: https://www.deviantart.com/jbrown67/art/Fantasy-City-722552486
+  copyBy: jbrown67
+  pop: {it: 'Fivestar è la più grande città del mondo conosciuto, con i suoi grandi templi, le sue torri millenarie e i suoi palazzi antichi.', en: 'Fivestar is the world''s largest known city, with its large temples, ancient towers and ancient palaces, nestled in a lava rock promontory in the middle of the Night Sea.'}
+
+- id: veloras
+  type: capital
+  loc: [2362.057, 3424.378]
+  name: {it: Veloras, en: Veloras}
+  img: /images/capitals/veloras.jpg
+  copy: https://www.deviantart.com/alcoholichamster/art/Dorwinion-791603645
+  copyBy: alcoholichamster
+  pop: {it: 'Entrando a Veloras passando dall’ampia strada pedemontana, si ha l’impressione di trovarsi in uno dei luoghi più belli dell’intera regione.', en: 'Entering Veloras via the wide foothill road, you get the impression that you are in one of the most beautiful places in the region.'}
+
+- id: kaphnur
+  type: capital
+  loc: [459.779, 3897.564]
+  name: {it: Kaphnur, en: Kaphnur}
+  img: /images/capitals/kaphnur.jpg
+  copy: https://www.deviantart.com/chriscold/art/Veins-435003842
+  copyBy: chriscold
+  pop: {it: 'L’intera zona è stata costruita su un fiume di lava solidificato nel corso dei secoli, che ha formato una vallata surreale dal terreno nerastro.', en: 'The entire area has been built on a river of solidified lava over the centuries, which has formed a surreal valley with blackish soil. '}
+
+- id: pendor
+  type: capital
+  loc: [687, 2308]
+  name: {it: Pendor, en: Pendor}
+  img: /images/capitals/pendor.jpg
+  copy: https://www.deviantart.com/marktarrisse/art/City-in-the-desert-490024968
+  copyBy: marktarrisse
+  pop: {it: 'Pendor, la Vecchia capitale di Thanaros, rappresenta un trionfo di architettura del passato: palazzi dalle morbide linee ricurve, guglie decorate, fontane dallo stile ricercato e decorazioni frutto di mani esperte sono visioni molto comuni in tutta questa vecchia città. ', en: 'Pendor, the old capital of Thanaros, represents a triumph of architecture from the past: palaces with soft curved lines, decorated spires, fountains with a refined style and decorations made by expert hands are very common visions throughout this old capital.'}
+
+- id: viriana
+  type: capital
+  loc: [462.18, 1247.519]
+  name: {it: Viriana, en: Viriana}
+  img: /images/capitals/viriana.jpg
+  copy: https://www.deviantart.com/ravirr17/art/Desert-port-city-349001309
+  copyBy: ravirr17
+  pop: {it: 'Viriana è frutto di un progetto architettonico congiunto tra varie razze e percorrendo una delle sue strade è possibile imbattersi in palazzi simili a quelli delle città del nord, o in case basse e dal tetto pianeggiante tipiche del sud.', en: 'Viriana is the result of a joint architectural project between various races and along one of its streets you can come across buildings similar to those of the cities of the north, or low, flat-roofed houses typical of the south. '}
+
+- id: nayalis
+  type: capital
+  loc: [921, 2219]
+  name: {it: Nayalis, en: Nayalis}
+  img: /images/capitals/nayalis.jpg
+  copy: https://www.deviantart.com/adampaquette/art/Setessa-THEROS-393109436
+  copyBy: adampaquette
+  pop: {it: 'Anche se molti elfi sostengono che la capitale di Laendil sarebbe dovuta sorgere a Mistdeep, la città di Nayalis è sempre stata considerata il “Centro della Foresta”.', en: 'Although many elves claim that Laendil''s capital was supposed to rise in Mistdeep, the city of Nayalis has always been considered the "Forest Center"'}
+
+- id: elerin
+  type: capital
+  loc: [1553.57, 1080.436]
+  name: {it: Elerin, en: Elerin}
+  img: /images/capitals/elerin.jpg
+  copy: https://www.deviantart.com/jbrown67/art/Turkish-Fantasy-City-539386187
+  copyBy: jbrown67
+  pop: {it: Elerin è conosciuta come La Città a Specchio. La struttura ad ottagono contiene al centro il grande “Nucleo” una struttura fortificata di forma circolare., en: 'Elerin is known as the "Mirror City". The octagon structure contains the large "Nucleus", a fortified circular structure in the middle.'}
+
+- id: kartar
+  type: capital
+  loc: [2259, 1126]
+  name: {it: Kartar, en: Kartar}
+  img: /images/capitals/kartar.jpg
+  copy: https://www.deviantart.com/robertcrescenzio/art/Fantasy-City-602736457
+  copyBy: robertcrescenzio
+  pop: {it: 'Kartar, la capitale di Kartaren, è posta su un crocevia e riveste un ruolo importante per il commercio con le regioni circostanti. ', en: 'Kartar, the capital of Kartaren, is situated at a crossroads and plays an important role in trade with the surrounding regions.'}
+
+- id: damodar
+  type: capital
+  loc: [1775, 784]
+  name: {it: Damodar, en: Damodar}
+  img: /images/capitals/damodar.jpg
+  copy: https://www.deviantart.com/gerezon/art/City-by-the-sea-526852101
+  copyBy: gerezon
+  pop: {it: 'Damodar, il porto principale sulla Costa Splendente, è un caleidoscopio di colori e di strutture propri di un grande avamposto mercantile. ', en: 'Damodar, the Port on the Splendent Coast, is a kaleidoscope of colors and structures typical of a large merchant outpost. '}
+
+- id: hilden
+  type: city
+  loc: [2473.5, 457.5]
+  name: {it: Hilden, en: Hilden}
+
+- id: endur
+  type: city
+  loc: [2328.5, 400.5]
+  name: {it: Endur, en: Endur}
+
+- id: icegate
+  type: city
+  loc: [2510.5, 863.5]
+  name: {it: Icegate, en: Icegate}
+
+- id: meremar
+  type: city
+  loc: [2881, 1171.5]
+  name: {it: Meremar, en: Meremar}
+
+- id: daxxos
+  type: city
+  loc: [2678, 1331]
+  name: {it: Daxxos, en: Daxxos}
+
+- id: zaldar
+  type: city
+  loc: [2924, 2645]
+  name: {it: Zaldar, en: Zaldar}
+
+- id: fel-doras
+  type: city
+  loc: [3029, 3187]
+  name: {it: Fel-Doras, en: Fel-Doras}
+
+- id: innerdale
+  type: city
+  loc: [2737, 3537]
+  name: {it: Innerdale, en: Innerdale}
+
+- id: hundres
+  type: city
+  loc: [2457, 3814]
+  name: {it: Hundres, en: Hundres}
+
+- id: trailstone
+  type: city
+  loc: [2461, 4245]
+  name: {it: Trailstone, en: Trailstone}
+
+- id: ariadne
+  type: city
+  loc: [2702.5, 4457]
+  name: {it: Ariadne, en: Ariadne}
+
+- id: sailwind
+  type: city
+  loc: [2538, 4666]
+  name: {it: Sailwind, en: Sailwind}
+
+- id: thoras
+  type: city
+  loc: [2254, 4532]
+  name: {it: Thoras, en: Thoras}
+
+- id: raven-s-cove
+  type: city
+  loc: [2054, 4389]
+  name: {it: Raven's Cove, en: Raven's Cove}
+
+- id: pindar
+  type: city
+  loc: [1867, 3901]
+  name: {it: Pindar, en: Pindar}
+
+- id: molos
+  type: city
+  loc: [1480, 4049]
+  name: {it: Molos, en: Molos}
+
+- id: jundarai
+  type: city
+  loc: [1274, 4254]
+  name: {it: Jundarai, en: Jundarai}
+
+- id: radaris
+  type: city
+  loc: [977, 4390]
+  name: {it: Radaris, en: Radaris}
+
+- id: geldast
+  type: city
+  loc: [688, 4370]
+  name: {it: Geldast, en: Geldast}
+
+- id: heldar
+  type: city
+  loc: [599, 4324]
+  name: {it: Heldar, en: Heldar}
+
+- id: nimirdaz
+  type: city
+  loc: [279, 4270]
+  name: {it: Nimirdaz, en: Nimirdaz}
+
+- id: hang-dar
+  type: city
+  loc: [186, 3969]
+  name: {it: Hang-Dar, en: Hang-Dar}
+
+- id: gamaran
+  type: city
+  loc: [2565, 2825]
+  name: {it: Gamaran, en: Gamaran}
+
+- id: lakeside
+  type: city
+  loc: [2648, 2657]
+  name: {it: Lakeside, en: Lakeside}
+
+- id: lamora
+  type: city
+  loc: [2164, 2545]
+  name: {it: Lamora, en: Lamora}
+
+- id: erth
+  type: city
+  loc: [2686, 2304]
+  name: {it: Erth, en: Erth}
+
+- id: opur
+  type: city
+  loc: [1600, 2658]
+  name: {it: Opur, en: Opur}
+
+- id: qadris
+  type: city
+  loc: [1790, 3640]
+  name: {it: Qadris, en: Qadris}
+
+- id: morun
+  type: city
+  loc: [1343, 3419]
+  name: {it: Morun, en: Morun}
+
+- id: greenriver
+  type: city
+  loc: [1336, 3829]
+  name: {it: Greenriver, en: Greenriver}
+
+- id: kinderun
+  type: city
+  loc: [1140, 3338]
+  name: {it: Kinderun, en: Kinderun}
+
+- id: lonestar
+  type: city
+  loc: [748, 2965]
+  name: {it: Lonestar, en: Lonestar}
+
+- id: zarhia
+  type: city
+  loc: [468, 3612]
+  name: {it: Zarhia, en: Zarhia}
+
+- id: vardanos
+  type: city
+  loc: [450, 3239]
+  name: {it: Vardanos, en: Vardanos}
+
+- id: eathos
+  type: city
+  loc: [70, 3192]
+  name: {it: Eathos, en: Eathos}
+
+- id: nur-batosh
+  type: city
+  loc: [396, 2940]
+  name: {it: Nur-Batosh, en: Nur-Batosh}
+
+- id: jademar
+  type: city
+  loc: [716, 2384]
+  name: {it: Jademar, en: Jademar}
+
+- id: sorosh
+  type: city
+  loc: [428, 2379]
+  name: {it: Sorosh, en: Sorosh}
+
+- id: jesper
+  type: city
+  loc: [1154, 2692]
+  name: {it: Jesper, en: Jesper}
+
+- id: tamalen
+  type: city
+  loc: [1241, 2183]
+  name: {it: Tamalen, en: Tamalen}
+
+- id: mistdeep
+  type: city
+  loc: [1044, 2065]
+  name: {it: Mistdeep, en: Mistdeep}
+
+- id: devine
+  type: city
+  loc: [1413, 1672]
+  name: {it: Devine, en: Devine}
+
+- id: iratar
+  type: city
+  loc: [1133, 1686]
+  name: {it: Iratar, en: Iratar}
+
+- id: oloruth
+  type: city
+  loc: [1201, 1483]
+  name: {it: Oloruth, en: Oloruth}
+
+- id: riordan
+  type: city
+  loc: [1322, 999]
+  name: {it: Riordan, en: Riordan}
+
+- id: stormvale
+  type: city
+  loc: [1938, 1571]
+  name: {it: Stormvale, en: Stormvale}
+
+- id: adaren
+  type: city
+  loc: [1956, 1007]
+  name: {it: Adaren, en: Adaren}
+
+- id: weldun
+  type: city
+  loc: [2421, 1238]
+  name: {it: Weldun, en: Weldun}
+
+- id: kantias
+  type: city
+  loc: [1799, 1081]
+  name: {it: Kantias, en: Kantias}
+
+- id: yaras
+  type: city
+  loc: [2056, 619]
+  name: {it: Yaras, en: Yaras}
+
+- id: thiros
+  type: city
+  loc: [1776, 459]
+  name: {it: Thiros, en: Thiros}
+
+- id: selvane
+  type: city
+  loc: [1723, 740]
+  name: {it: Selvane, en: Selvane}
+
+- id: torregrigia
+  type: keep
+  loc: [2712, 738]
+  name: {it: Torregrigia, en: Greytower}
+  img: /images/keeps/torregrigia.jpg
+  copy: https://www.deviantart.com/behindspace99/art/EVER-ROCK-KEEP-694969710
+  copyBy: behindspace99
+  pop: {it: 'Questa fortezza un tempo era il luogo da dove Beonur, uno dei guerrieri più forti di tutto Aumyr, riunì i Clan sotto un unico stendardo. ', en: 'This fortress was once the place from where Beonur, one of the strongest warriors of all Aumyr, gathered the Clans under one banner.'}
+
+- id: faux-edge
+  type: keep
+  loc: [3142, 2412]
+  name: {it: Faux Edge, en: Faux Edge}
+  img: /images/keeps/faux-edge.jpg
+  copy: https://www.deviantart.com/markbulahao/art/Watermill-Monastery-176206926
+  copyBy: markbulahao
+  pop: {it: 'Questa enorme struttura che si erge nel punto più settentrionale tutto il continente, si vocifera essere un antico Monastero.', en: 'This large structure that stands in the northernmost point of the whole continent, it is rumored to be an ancient monastery.'}
+
+- id: cittadella-del-vuoto
+  type: keep
+  loc: [2679, 3335]
+  name: {it: Cittadella del Vuoto, en: Void Citadel}
+  img: /images/keeps/cittadella-del-vuoto.jpg
+  copy: https://www.deviantart.com/legendary-memory/art/Dark-Castle-429351752
+  copyBy: legendary-memory
+  pop: {it: 'Situata su un promontorio in mezzo ai picchi della Valle di Samard, la Cittadella del Vuoto è un’insediamento fortificato formato da un bastione di basalto nero e ossidiana, con numerose torri a punta che svettano minacciose sopra il panorama circostante. ', en: 'Located on a promontory in the middle of the Samard Valley peaks, the Void Citadel is a fortified settlement formed by a bastion of black and obsidian basalt, with numerous pointed towers that rise threateningly above the surrounding landscape.'}
+
+- id: castello-darkwind
+  type: keep
+  loc: [2765, 3799]
+  name: {it: Castello Darkwind, en: Darkwind Castle}
+  img: /images/keeps/castello-darkwind.jpg
+  copy: https://www.deviantart.com/jeremypaillotin/art/Fortress-of-the-Arch-584740275
+  copyBy: jeremypaillotin
+  pop: {it: 'Un tempo una fortezza perfino più grande di Highpine e sede del Casato Darkwind, ora il castello è di proprietà di un nobile locale che usa la fortezza come luogo di intrattenimenti e banchetti esclusivi per i suoi ospiti famosi. ', en: 'Once an even larger fortress than Highpine and home to the Darkwind family, the castle is now owned by a noble local who uses the fortress as a place of entertainment and often exclusive banquets for his famous guests. '}
+
+- id: angor
+  type: keep
+  loc: [3156, 4422]
+  name: {it: Angor, en: Angor}
+  img: /images/keeps/angor.jpg
+  copy: https://www.deviantart.com/allrichart/art/Glacier-Castle-722878412
+  copyBy: allrichart
+  pop: {it: 'La fortezza è il punto conosciuto più a nord di Aumyr. Raggiungerla è difficile: intrappolata nel ghiaccio e sferzata da forti venti, è l''unico punto segnato sulle mappe, oltre al villaggio di Norn.', en: 'The fortress is the northernmost known point of Aumyr. Reaching it is difficult: trapped in the ice and lashed by strong winds, it is the only point marked on the maps, besides the village of Norn.'}
+
+- id: sale-del-tramonto
+  type: keep
+  loc: [2154, 3924]
+  name: {it: Sale del Tramonto, en: Sunset Halls}
+  img: /images/keeps/sale-del-tramonto.jpg
+  copy: https://www.deviantart.com/guang-yang/art/Prison-set-sketches-124879910
+  copyBy: guang-yang
+  pop: {it: Ai margini di un lago al centro delle Piane di Erthell si apre una cava collegata ad una vecchia fortezza. Nei pressi della cava sorge un avamposto ormai abbandonato circondato da una palizzata eretta da alcuni avventurieri intenzionati ad esplorare la fortezza., en: 'At the edge of a lake in the centre of the Planes, a quarry opens, connected to an old fortress. Near the quarry there is an abandoned outpost surrounded by a palisade built by some adventurers willing to explore the fortress.'}
+
+- id: sale-dei-ricordi
+  type: keep
+  loc: [527, 4430]
+  name: {it: Sale dei Ricordi, en: Halls of Memories}
+  img: /images/keeps/sale-dei-ricordi.jpg
+  copy: https://www.deviantart.com/irbeus/art/Mountain-Fortress-446189425
+  copyBy: irbeus
+  pop: {it: 'Interamente scavata nel fianco della montagna, questa struttura rappresenta uno dei punti massimi della sapienza artistica e culturale degli Askari. Grandiose sale dalle volte ancora parzialmente affrescate e numerosi bassorilievi raccontano quasi tutto quello che sappiamo su questa civiltà perduta.', en: 'Entirely carved into the mountainside, this structure is one of the highest points of the artistic and cultural wisdom of the Askari. Grandius halls with vaults still partially frescoed and numerous engravings tell almost everything we know about this lost civilization. '}
+
+- id: felmalein
+  type: keep
+  loc: [1351, 2306]
+  name: {it: Felmalein, en: Felmalein}
+  img: /images/keeps/felmalein.jpg
+  copy: https://www.deviantart.com/blindlynx82/art/Sunken-Village-459477981
+  copyBy: blindlynx82
+  pop: {it: 'Si tratta di una roccaforte quasi completamente sommersa: le creature che infestano questa zona non lasciano mai l’area circostante e raramente si intravedono in superficie, tanto da far pensare che un qualche potere possa essere ancora vivo nelle sue profondità invase dall’acqua.', en: 'It is an almost completely submerged stronghold: the creatures that infest this area never leave the surrounding area and rarely glimpse on the surface, so much so as to suggest that some power can still be alive in its depths invaded by water.'}
+
+- id: amakur
+  type: keep
+  loc: [1432, 2822]
+  name: {it: Amakur, en: Amakur}
+  img: /images/keeps/amakur.jpg
+  copy: https://www.deviantart.com/ron-faure/art/Island-Castle-635705313
+  copyBy: ron-faure
+  pop: {it: L’antica fortezza di Amakur è stato per anni sede di una organizzazione della Confraternita dedita al pattugliamento del Mare della Notte in cerca di attività criminale e di contrabbando., en: The ancient fortress of Amakur has for years been the seat of an organization of the Council dedicated to patrolling the Night Sea in search of criminal activity and smuggling.}
+
+- id: torre-solitaria
+  type: keep
+  loc: [776, 3593]
+  name: {it: Torre Solitaria, en: The Lone Tower}
+  img: /images/keeps/torre-solitaria.jpg
+  copy: https://www.deviantart.com/moskuito/art/Lost-In-Magic-565417869
+  copyBy: moskuito
+  pop: {it: 'Un tempo dimora di un qualche potente stregone, è una grossa struttura dalle forme inusuali che non sembra restare nel proprio posto per molto tempo.', en: 'Once the home of some powerful sorcerer, it is a large structure with unusual shapes that doesn''t seem to remain in your place for a long time. It is so old that it is considered to be a permanent attraction of the region. '}
+
+- id: torre-di-morganis
+  type: keep
+  loc: [569, 4075]
+  name: {it: Torre di Morganis, en: Morganis' Tower}
+  img: /images/keeps/torre-di-morganis.jpg
+  copy: https://www.deviantart.com/nm-art/art/Volcanic-area-653911888
+  copyBy: nm-art
+  pop: {it: 'Dimora di un anziano stregone, la sua morte ha portato numerose creature ad invadere le stanze di questa struttura in pietra lavica.', en: 'A dwelling place of an elderly sorcerer, his death has led numerous creatures to invade the rooms of this structure in lava stone.'}
+
+- id: fortezza-di-oduur
+  type: keep
+  loc: [455, 2767]
+  name: {it: Fortezza di Oduur, en: Oduur Keep}
+  img: /images/keeps/fortezza-di-oduur.jpg
+  copy: https://www.deviantart.com/tomedwardsconcepts/art/Dark-Moon-Pass-328109633
+  copyBy: tomedwardsconcepts
+  pop: {it: Questa roccaforte di pietra arenaria e basalto posta su un fianco della montagna ricorda al viaggiatore la bellezza e il mistero della regione di Gwaldur., en: This sandstone and basalt stronghold on one side of the mountain reminds the traveler of the beauty and mystery of the Gwaldur region.}
+
+- id: jalamai
+  type: keep
+  loc: [449, 2106]
+  name: {it: Jalamai, en: Jalamai}
+  img: /images/keeps/jalamai.jpg
+  copy: https://www.deviantart.com/ravenseyetravislacey/art/Palace-backed-in-silver-211992256
+  copyBy: ravenseyetravislacey
+  pop: {it: 'Il Palazzo di Jalamai è un grosso complesso fortificato costruito sulle montagne rosse e desertiche della Costa delle Sabbie. Poco si sa di questa zona, considerando anche la sua posizione solitaria.', en: 'The Palace of Jalamai is a large fortified complex built on the red and desert mountains of the Sand Coast. Little is known about this area, even considering its solitary position.'}
+
+- id: blackraven
+  type: keep
+  loc: [710, 1287]
+  name: {it: Blackraven, en: Blackraven}
+  img: /images/keeps/blackraven.jpg
+  copy: https://www.deviantart.com/piotrdura/art/Ankh-amon-Citadel-574225291
+  copyBy: piotrdura
+  pop: {it: Il Castello di Blackraven era stato eretto come rifugio estremo per i Dieci Anziani di Viriana in caso di attacco marittimo., en: Blackraven Castle was erected as an extreme refuge for the Ten Elders of Viriana in the event of a maritime attack.}
+
+- id: fortezza-di-orianur
+  type: keep
+  loc: [894, 2738]
+  name: {it: Fortezza di Orianur, en: Orianur Keep}
+  img: /images/keeps/fortezza-di-orianur.jpg
+  copy: https://www.deviantart.com/papayoufr/art/Castle-509750991
+  copyBy: papayoufr
+  pop: {it: 'Conosciuta anche come La Fortezza Senza Mura, questa singolare struttura è formata da un grosso torrione quadrato del tutto privo di fortificazioni.', en: 'Also known as "The Keep Without Walls", this unusual structure is formed by a large square tower completely without fortifications.'}
+
+- id: guardianera
+  type: keep
+  loc: [1157, 1861]
+  name: {it: Guardianera, en: Blackguard}
+  img: /images/keeps/guardianera.jpg
+  copy: https://www.deviantart.com/jjcanvas/art/Castle-landscape-sketch-533169991
+  copyBy: jjcanvas
+  pop: {it: 'Struttura storica, eretta tempo addietro dai primi membri fondatori della Guardia del Lupo, questa fortezza si erge sul confine della foresta e per due secoli ha rappresentato un avamposto di guardia inespugnabile.', en: 'Historical structure, erected by the first founding members of the Wolfguard, this fortress stands on the forest boundary and for two centuries has been an impregnable outpost.'}
+
+- id: citta-dell-alba
+  type: keep
+  loc: [1444, 1876]
+  name: {it: Città dell'Alba, en: City of Dawn}
+  img: /images/keeps/citta-dell-alba.jpg
+  copy: https://www.deviantart.com/jjcanvas/art/The-old-dark-Haunted-Castle-196139050
+  copyBy: jjcanvas
+  pop: {it: 'Sebbene il nome possa evocare immagini di un magnifico castello splendente, Città dell’Alba è un luogo molto pericoloso. La dea Vel-Shar scelse questo luogo due secoli fa per erigere una maestosa dimora simbolo del suo potere sulla non-morte.', en: 'Although the name may evoke images of a magnificent shining castle, the City of the Dawn is a very dangerous place. The goddess Vel-Shar chose this place two centuries ago to erect a majestic dwelling, symbol of her power over the undead.'}
+
+- id: fortezza-di-myrdar
+  type: keep
+  loc: [1124, 1371]
+  name: {it: Fortezza di Myrdar, en: Myrdar Fortress}
+  img: /images/keeps/fortezza-di-myrdar.jpg
+  copy: https://www.deviantart.com/cury/art/Castle-Ruins-393139045
+  copyBy: cury
+  pop: {it: 'Più che una vera e propria fortezza, Myrdar è ora un insieme di grosse pietre e rovine.', en: 'Unlike than a fortress, Myrdar is now a collection of large stones and ruins. '}
+
+- id: castello-firemag
+  type: keep
+  loc: [1497, 1313]
+  name: {it: Castello Firemag, en: Firemag Castle}
+  img: /images/keeps/castello-firemag.jpg
+  copy: https://www.deviantart.com/tituslunter/art/Fortress-397177044
+  copyBy: tituslunter
+  pop: {it: 'Questo antico castello di pietra lavica si erge ancora intatto sulle pendici delle montagne. E’ possibile vederlo da grandi distanze, e la sua sinistra fama lo rende un luogo temibile anche per gli avventurieri più esperti.', en: 'This ancient lava stone castle still stands intact on the slopes of the mountains. It is possible to see it from great distances, and its fame makes it a fearsome place for even the most experienced adventurers.'}
+
+- id: exus
+  type: keep
+  loc: [611.5, -1179.9]
+  name: {it: Exus, en: Exus}
+  img: /images/keeps/exus.jpg
+  copy: https://www.deviantart.com/guang-yang/art/Nightmare-Tower-109930829
+  copyBy: guang-yang
+  pop: {it: 'In una posizione imprecisata, molto al di là dei confini Ovest di Faeland e oltre il Mare delle Anime, si trova il complesso chiamato Isole di Exus. L’intera area è avvolta da un campo di forza magico costituito da una moltitudine di incantesimi mantenuti da un’amalgama di magia e tecnologia degli Askari.', en: 'In an undisclosed location, far beyond the west borders of Faeland and beyond the Sea of Souls, lies the complex called Exus Islands. The whole area is surrounded by a magic force field consisting of a multitude of spells maintained by an amalgam of magic and technology of the Askari.'}
+
+- id: treskor
+  type: village
+  loc: [2474, 372]
+  name: {it: Treskor, en: Treskor}
+
+- id: odinport
+  type: village
+  loc: [2342, 724]
+  name: {it: Odinport, en: Odinport}
+
+- id: laskhan
+  type: village
+  loc: [2648, 892]
+  name: {it: Laskhan, en: Laskhan}
+
+- id: waybridge
+  type: village
+  loc: [2358, 928]
+  name: {it: Waybridge, en: Waybridge}
+
+- id: respirion
+  type: village
+  loc: [2578, 1053]
+  name: {it: Respirion, en: Respirion}
+
+- id: lodoss
+  type: village
+  loc: [2831, 1020]
+  name: {it: Lodoss, en: Lodoss}
+
+- id: urgul
+  type: village
+  loc: [2855, 1321]
+  name: {it: Urgul, en: Urgul}
+
+- id: vast
+  type: village
+  loc: [2204, 746]
+  name: {it: Vast, en: Vast}
+
+- id: yrodsun
+  type: village
+  loc: [2473, 1406.5]
+  name: {it: Yrodsun, en: Yrodsun}
+
+- id: kemerin
+  type: village
+  loc: [2647, 1449]
+  name: {it: Kemerin, en: Kemerin}
+
+- id: stonebeard
+  type: village
+  loc: [2675, 1684.5]
+  name: {it: Stonebeard, en: Stonebeard}
+
+- id: cynosur
+  type: village
+  loc: [2820.5, 1560]
+  name: {it: Cynosur, en: Cynosur}
+
+- id: farpoint
+  type: village
+  loc: [2949, 1807]
+  name: {it: Farpoint, en: Farpoint}
+
+- id: algese
+  type: village
+  loc: [2887, 2043]
+  name: {it: Algese, en: Algese}
+
+- id: namzar
+  type: village
+  loc: [2710, 2074]
+  name: {it: Namzar, en: Namzar}
+
+- id: mur-dalmaz
+  type: village
+  loc: [2786, 2346]
+  name: {it: Mur-Dalmaz, en: Mur-Dalmaz}
+
+- id: aaris
+  type: village
+  loc: [2780, 2614]
+  name: {it: Aaris, en: Aaris}
+
+- id: deepdelve
+  type: village
+  loc: [2892, 2926]
+  name: {it: Deepdelve, en: Deepdelve}
+
+- id: opur-village
+  type: village
+  loc: [3006, 2768]
+  name: {it: Opur, en: Opur}
+
+- id: rentel
+  type: village
+  loc: [2652, 2971]
+  name: {it: Rentel, en: Rentel}
+
+- id: novilun
+  type: village
+  loc: [3079, 3059]
+  name: {it: Novilun, en: Novilun}
+
+- id: aesir
+  type: village
+  loc: [2899, 3199]
+  name: {it: Aesir, en: Aesir}
+
+- id: valna
+  type: village
+  loc: [3076, 3444]
+  name: {it: Valna, en: Valna}
+
+- id: pornis
+  type: village
+  loc: [2910, 3494]
+  name: {it: Pornis, en: Pornis}
+
+- id: kaimon
+  type: village
+  loc: [2805, 3987]
+  name: {it: Kaimon, en: Kaimon}
+
+- id: jewelon
+  type: village
+  loc: [2694, 4041]
+  name: {it: Jewelon, en: Jewelon}
+
+- id: ur-dazur
+  type: village
+  loc: [2638, 4124]
+  name: {it: Ur-Dazur, en: Ur-Dazur}
+
+- id: glaciern
+  type: village
+  loc: [2719, 4263]
+  name: {it: Glaciern, en: Glaciern}
+
+- id: skedarn
+  type: village
+  loc: [2677, 3615]
+  name: {it: Skedarn, en: Skedarn}
+
+- id: roteran
+  type: village
+  loc: [2358, 4109]
+  name: {it: Roteran, en: Roteran}
+
+- id: medolis
+  type: village
+  loc: [2555, 4379]
+  name: {it: Medolis, en: Medolis}
+
+- id: norn
+  type: village
+  loc: [2993, 4482]
+  name: {it: Norn, en: Norn}
+
+- id: dawnsea
+  type: village
+  loc: [2143, 4478]
+  name: {it: Dawnsea, en: Dawnsea}
+
+- id: bemea
+  type: village
+  loc: [2070, 4124]
+  name: {it: Bemea, en: Bemea}
+
+- id: ansar
+  type: village
+  loc: [1999, 3956]
+  name: {it: Ansar, en: Ansar}
+
+- id: miradon
+  type: village
+  loc: [1920, 4335]
+  name: {it: Miradon, en: Miradon}
+
+- id: valenq
+  type: village
+  loc: [1666, 3830]
+  name: {it: Valenq, en: Valenq}
+
+- id: nimeria
+  type: village
+  loc: [1670, 4141]
+  name: {it: Nimeria, en: Nimeria}
+
+- id: shieldbane
+  type: village
+  loc: [1546, 4095]
+  name: {it: Shieldbane, en: Shieldbane}
+
+- id: fieldgrave
+  type: village
+  loc: [1348, 4454]
+  name: {it: Fieldgrave, en: Fieldgrave}
+
+- id: thymar
+  type: village
+  loc: [1172, 4378]
+  name: {it: Thymar, en: Thymar}
+
+- id: hunteron
+  type: village
+  loc: [1219, 4593]
+  name: {it: Hunteron, en: Hunteron}
+
+- id: bhalair
+  type: village
+  loc: [1002, 4487]
+  name: {it: Bhalair, en: Bhalair}
+
+- id: veo-thrash
+  type: village
+  loc: [1021, 4661]
+  name: {it: Veo-Thrash, en: Veo-Thrash}
+
+- id: hypnos
+  type: village
+  loc: [709, 4511]
+  name: {it: Hypnos, en: Hypnos}
+
+- id: gaormer
+  type: village
+  loc: [638, 4203]
+  name: {it: Gaormer, en: Gaormer}
+
+- id: yard
+  type: village
+  loc: [257, 4135]
+  name: {it: Yard, en: Yard}
+
+- id: vohn
+  type: village
+  loc: [83, 4033]
+  name: {it: Vohn, en: Vohn}
+
+- id: orkus
+  type: village
+  loc: [174, 4330]
+  name: {it: Orkus, en: Orkus}
+
+- id: freshale
+  type: village
+  loc: [2428, 2071]
+  name: {it: Freshale, en: Freshale}
+
+- id: kar-magol
+  type: village
+  loc: [2218, 1484]
+  name: {it: Kar-Magol, en: Kar-Magol}
+
+- id: gorasun
+  type: village
+  loc: [2340, 2208]
+  name: {it: Gorasun, en: Gorasun}
+
+- id: nertel
+  type: village
+  loc: [2266, 2384]
+  name: {it: Nertel, en: Nertel}
+
+- id: lemaru
+  type: village
+  loc: [2369, 1913]
+  name: {it: Lemaru, en: Lemaru}
+
+- id: tuskdorn
+  type: village
+  loc: [2108, 2117]
+  name: {it: Tuskdorn, en: Tuskdorn}
+
+- id: greatdale
+  type: village
+  loc: [1977, 1944]
+  name: {it: Greatdale, en: Greatdale}
+
+- id: uramel
+  type: village
+  loc: [2207, 1690]
+  name: {it: Uramel, en: Uramel}
+
+- id: bangor
+  type: village
+  loc: [1955, 2214]
+  name: {it: Bangor, en: Bangor}
+
+- id: felgen
+  type: village
+  loc: [1549, 2063]
+  name: {it: Felgen, en: Felgen}
+
+- id: baurus
+  type: village
+  loc: [1296, 2470]
+  name: {it: Baurus, en: Baurus}
+
+- id: elchidon
+  type: village
+  loc: [1295, 2548]
+  name: {it: Elchidon, en: Elchidon}
+
+- id: nomodril
+  type: village
+  loc: [1387, 2674]
+  name: {it: Nomodril, en: Nomodril}
+
+- id: halgon
+  type: village
+  loc: [1732, 2560]
+  name: {it: Halgon, en: Halgon}
+
+- id: imaltar
+  type: village
+  loc: [1796, 2709]
+  name: {it: Imaltar, en: Imaltar}
+
+- id: yartar
+  type: village
+  loc: [1976, 2756]
+  name: {it: Yartar, en: Yartar}
+
+- id: emmeros
+  type: village
+  loc: [1538, 2442]
+  name: {it: Emmeros, en: Emmeros}
+
+- id: deepwood
+  type: village
+  loc: [1933, 3225]
+  name: {it: Deepwood, en: Deepwood}
+
+- id: doaeris
+  type: village
+  loc: [1822, 3462]
+  name: {it: Doaeris, en: Doaeris}
+
+- id: demeriah
+  type: village
+  loc: [1734, 3220]
+  name: {it: Demeriah, en: Demeriah}
+
+- id: archbridge
+  type: village
+  loc: [1623, 3223]
+  name: {it: Archbridge, en: Archbridge}
+
+- id: nesos
+  type: village
+  loc: [1388, 2817]
+  name: {it: Nesos, en: Nesos}
+
+- id: aleburg
+  type: village
+  loc: [1569, 3391]
+  name: {it: Aleburg, en: Aleburg}
+
+- id: gavrin
+  type: village
+  loc: [1601, 3604]
+  name: {it: Gavrin, en: Gavrin}
+
+- id: imyren
+  type: village
+  loc: [1475, 3741]
+  name: {it: Imyren, en: Imyren}
+
+- id: valygar
+  type: village
+  loc: [1320, 3549]
+  name: {it: Valygar, en: Valygar}
+
+- id: sarisa
+  type: village
+  loc: [1251, 3710]
+  name: {it: Sarisa, en: Sarisa}
+
+- id: therem
+  type: village
+  loc: [1153, 3514]
+  name: {it: Therem, en: Therem}
+
+- id: demunor
+  type: village
+  loc: [1154, 3938]
+  name: {it: Demunor, en: Demunor}
+
+- id: treemask
+  type: village
+  loc: [1094, 3854]
+  name: {it: Treemask, en: Treemask}
+
+- id: rivershed
+  type: village
+  loc: [1031, 4028]
+  name: {it: Rivershed, en: Rivershed}
+
+- id: refuge
+  type: village
+  loc: [825, 3801]
+  name: {it: Refuge, en: Refuge}
+
+- id: myron
+  type: village
+  loc: [947, 3514]
+  name: {it: Myron, en: Myron}
+
+- id: melikos
+  type: village
+  loc: [914, 3219]
+  name: {it: Melikos, en: Melikos}
+
+- id: baathor
+  type: village
+  loc: [958, 3119]
+  name: {it: Baathor, en: Baathor}
+
+- id: mahog
+  type: village
+  loc: [1016, 2947]
+  name: {it: Mahog, en: Mahog}
+
+- id: blumer
+  type: village
+  loc: [885, 4062]
+  name: {it: Blumer, en: Blumer}
+
+- id: gerinth
+  type: village
+  loc: [622, 3806]
+  name: {it: Gerinth, en: Gerinth}
+
+- id: nomaders
+  type: village
+  loc: [2415, 3064]
+  name: {it: Nomaders, en: Nomaders}
+
+- id: searun
+  type: village
+  loc: [2088, 3021]
+  name: {it: Searun, en: Searun}
+
+- id: arten
+  type: village
+  loc: [2476, 3671]
+  name: {it: Arten, en: Arten}
+
+- id: khem
+  type: village
+  loc: [575, 3667]
+  name: {it: Khem, en: Khem}
+
+- id: karduk
+  type: village
+  loc: [354, 3687]
+  name: {it: Karduk, en: Karduk}
+
+- id: pilard
+  type: village
+  loc: [252, 3759]
+  name: {it: Pilard, en: Pilard}
+
+- id: femen
+  type: village
+  loc: [185, 3548]
+  name: {it: Femen, en: Femen}
+
+- id: tresdor
+  type: village
+  loc: [687, 3388]
+  name: {it: Tresdor, en: Tresdor}
+
+- id: jordul
+  type: village
+  loc: [277, 3371]
+  name: {it: Jordul, en: Jordul}
+
+- id: otton
+  type: village
+  loc: [155, 3251]
+  name: {it: Otton, en: Otton}
+
+- id: rubel
+  type: village
+  loc: [351, 3072]
+  name: {it: Rubel, en: Rubel}
+
+- id: eukand
+  type: village
+  loc: [266, 3131]
+  name: {it: Eukand, en: Eukand}
+
+- id: vestal
+  type: village
+  loc: [624, 2744]
+  name: {it: Vestal, en: Vestal}
+
+- id: murden
+  type: village
+  loc: [380, 2671]
+  name: {it: Murden, en: Murden}
+
+- id: omniros
+  type: village
+  loc: [490, 2456]
+  name: {it: Omniros, en: Omniros}
+
+- id: tamaz
+  type: village
+  loc: [549, 2379]
+  name: {it: Tamaz, en: Tamaz}
+
+- id: nur-shai
+  type: village
+  loc: [486, 2149]
+  name: {it: Nur-Shai, en: Nur-Shai}
+
+- id: oasi-di-thanduun
+  type: village
+  loc: [627, 1799]
+  name: {it: Oasi di Thanduun, en: Thanduun Oasis, fr: Oasis de Thanduun}
+
+- id: amodrar
+  type: village
+  loc: [947, 1612]
+  name: {it: Amodrar, en: Amodrar}
+
+- id: zoldanur
+  type: village
+  loc: [638, 1463]
+  name: {it: Zoldanur, en: Zoldanur}
+
+- id: helion
+  type: village
+  loc: [487, 1209]
+  name: {it: Helion, en: Helion}
+
+- id: shadeven
+  type: village
+  loc: [647, 1193]
+  name: {it: Shadeven, en: Shadeven}
+
+- id: feldun
+  type: village
+  loc: [777, 1189]
+  name: {it: Feldun, en: Feldun}
+
+- id: lightcross
+  type: village
+  loc: [941, 1314]
+  name: {it: Lightcross, en: Lightcross}
+
+- id: merron
+  type: village
+  loc: [1046, 2668]
+  name: {it: Merron, en: Merron}
+
+- id: anhang
+  type: village
+  loc: [989, 2456]
+  name: {it: Anhang, en: Anhang}
+
+- id: windale
+  type: village
+  loc: [857, 2310]
+  name: {it: Windale, en: Windale}
+
+- id: sheagrave
+  type: village
+  loc: [1028, 1771]
+  name: {it: Sheagrave, en: Sheagrave}
+
+- id: tornur
+  type: village
+  loc: [1676, 1213]
+  name: {it: Tornur, en: Tornur}
+
+- id: brannek
+  type: village
+  loc: [1623, 1128]
+  name: {it: Brannek, en: Brannek}
+
+- id: cliffside
+  type: village
+  loc: [1596, 1354]
+  name: {it: Cliffside, en: Cliffside}
+
+- id: littlewing
+  type: village
+  loc: [1631, 1657]
+  name: {it: Littlewing, en: Littlewing}
+
+- id: myrdon
+  type: village
+  loc: [1486, 1116]
+  name: {it: Myrdon, en: Myrdon}
+
+- id: bozern
+  type: village
+  loc: [1393, 1042]
+  name: {it: Bozern, en: Bozern}
+
+- id: demorn
+  type: village
+  loc: [1220, 1146]
+  name: {it: Demorn, en: Demorn}
+
+- id: mirabar
+  type: village
+  loc: [1054, 1180]
+  name: {it: Mirabar, en: Mirabar}
+
+- id: westorn
+  type: village
+  loc: [994, 1332]
+  name: {it: Westorn, en: Westorn}
+
+- id: oberin
+  type: village
+  loc: [1289, 1268]
+  name: {it: Oberin, en: Oberin}
+
+- id: lumens
+  type: village
+  loc: [1260, 1329]
+  name: {it: Lumens, en: Lumens}
+
+- id: avan
+  type: village
+  loc: [1357, 1723]
+  name: {it: Avan, en: Avan}
+
+- id: goldrun
+  type: village
+  loc: [1320, 2003]
+  name: {it: Goldrun, en: Goldrun}
+
+- id: qomorn
+  type: village
+  loc: [2220, 1026]
+  name: {it: Qomorn, en: Qomorn}
+
+- id: noomber
+  type: village
+  loc: [1956, 1218]
+  name: {it: Noomber, en: Noomber}
+
+- id: jherdos
+  type: village
+  loc: [1926, 1491]
+  name: {it: Jherdos, en: Jherdos}
+
+- id: peaknur
+  type: village
+  loc: [2113, 549]
+  name: {it: Peaknur, en: Peaknur}
+
+- id: moonborne
+  type: village
+  loc: [2096, 345]
+  name: {it: Moonborne, en: Moonborne}
+
+- id: sunaras
+  type: village
+  loc: [1899, 397]
+  name: {it: Sunaras, en: Sunaras}
+
+- id: brownstone
+  type: village
+  loc: [1891, 620]
+  name: {it: Brownstone, en: Brownstone}
+
+- id: madrask
+  type: village
+  loc: [1826, 618]
+  name: {it: Madrask, en: Madrask}
+
+- id: tahnur
+  type: village
+  loc: [2056, 755]
+  name: {it: Tahnur, en: Tahnur}
+
+- id: valimar
+  type: ruin
+  loc: [2343, 246.5]
+  name: {it: Valimar, en: Valimar}
+  img: /images/ruins/valimar.jpg
+  copy: https://www.deviantart.com/lostsoul12a1/art/Underwater-City-50119438
+  copyBy: lostsoul121
+  pop: {it: 'Valimar è l’argomento preferito dalla gente di mare. Pare che esista una gigantesca città sottomarina al largo delle coste tra Laentas e Nordavind. ', en: 'Valimar is the favourite topic for seafarers. There seems to be a gigantic underwater city off the coast between Laentas and Nordavind. '}
+
+- id: zimara
+  type: ruin
+  loc: [2993, 1990]
+  name: {it: Zimara, en: Zimara}
+  img: /images/ruins/zimara.jpg
+  copy: https://www.deviantart.com/piotrdura/art/Crystal-cave-583595876
+  copyBy: piotrdura
+  pop: {it: 'Zimara è il sogno proibito di ogni cercatore di tesori. Primo punto di scavo nelle profondità delle montagne, questa città degli Askari è stata ricavata da una serie di miniere e gallerie scavate con tecniche sconosciute, corridoi resi perfettamente lisci e tondi tramite la tecnologia antica. ', en: 'Zimara is the forbidden dream of every treasure hunter. The first excavation point in the depths of the mountains, this Askari town has been carved from a series of mines and tunnels excavated with unknown techniques, corridors made perfectly smooth and round through ancient technology. '}
+
+- id: gherzul
+  type: ruin
+  loc: [1705, 4032]
+  name: {it: Gherzul, en: Gherzul}
+  img: /images/ruins/gherzul.jpg
+  copy: https://www.deviantart.com/asahisuperdry/art/Ruins-underground-587621742
+  copyBy: asahisuperdry
+  pop: {it: 'Conosciuta anche come “La Necropoli”, Gherzul è un grande rovina Askari sotterranea formata da centinaia di catacombe connesse sia da piccoli cunicoli che da grandi tunnel. ', en: 'Also known as "The Ancient Necropolis" is a large underground city formed by hundreds of catacombs connected by small tunnels and large tunnels. '}
+
+- id: xartar
+  type: ruin
+  loc: [2124, 1872]
+  name: {it: Xartar, en: Xartar}
+  img: /images/ruins/xartar.jpg
+  copy: https://www.deviantart.com/chriscold/art/Dragonfel-575557275
+  copyBy: chriscold
+  pop: {it: 'Ex metropoli e probabilmente capitale degli Askari, Xartar è il più grande complesso sotterraneo conosciuto, formato da svariati dungeon collegati che si snodano nelle profondità della terra.', en: 'Former metropolis and probably the capital of Askari, Xartar is the largest known underground complex, formed by several connected dungeons that wind through the depths of the earth. '}
+
+- id: perdol
+  type: ruin
+  loc: [764, 4024]
+  name: {it: Perdol, en: Perdol}
+  img: /images/ruins/perdol.jpg
+  copy: https://www.deviantart.com/mirojohannes/art/Old-Mine-339872828
+  copyBy: mirojohannes
+  pop: {it: 'Si dice che ben pochi abbiano sofferto quanto gli abitanti dell’antica città di Perdol. Alcune testimonianze trovate in superficie mostrano i resti di un insediamento splendente e ricchissimo, nel quale era possibile trovare ogni sorta di benessere materiale o spirituale.', en: 'It is said that very few have suffered as much as the inhabitants of the ancient city of Perdol. Some of the testimonies found on the surface show the remains of a splendid and very rich settlement, in which it was possible to find all sorts of material and spiritual wellbeing. '}
+
+- id: lheng
+  type: ruin
+  loc: [111, 3467]
+  name: {it: Lheng, en: Lheng}
+  img: /images/ruins/lheng.jpg
+  copy: https://www.deviantart.com/anthonyavon/art/Abyss-563560299
+  copyBy: anthonyavon
+  pop: {it: 'Il modo migliore per descrivere Lheng è immaginarsi una torre rovesciata, o un cratere circolare, che si apre nel terreno, largo trecento metri e profondo almeno cinque volte tanto.', en: 'The best way to describe Lheng is to imagine an inverted tower, or a circular crater, which opens into the ground, three hundred meters wide and at least five times deep. '}
+  site: README#irem
+
+- id: kandros
+  type: ruin
+  loc: [1822, 2363]
+  name: {it: Kandros, en: Kandros}
+  img: /images/ruins/kandros.jpg
+  copy: https://www.deviantart.com/vandervals/art/Matte-painting-lava-city-214303673
+  copyBy: vandervals
+  pop: {it: 'Kandros è considerata la Fucina del Mondo. Situata all’interno del più grande complesso vulcanico di Aumyr, è un dedalo di stanze di pietra lavica e ossidiana, temprate dal fuoco e dal magma.', en: 'Kandros is considered the Forge of the World. Situated inside the largest volcanic complex in Aumyr, it is a maze of lava and obsidian stone rooms, tempered by fire and magma.'}
+
+- id: lornat
+  type: ruin
+  loc: [2446, 3309]
+  name: {it: Lornat, en: Lornat}
+  img: /images/ruins/lornat.jpg
+  copy: https://www.deviantart.com/azot2019/art/Sacred-Ruins-765930168
+  copyBy: azot2019
+  pop: {it: 'Una grande fontana, ora prosciugata, costituisce tutto ciò che resta dell’antica città di Lornat, al centro dei monti di Merosh. ', en: 'A large fountain, now drained, is all that remains of the ancient city in the middle of the Merosh Mountains.'}
+
+- id: irem
+  type: ruin
+  loc: [304, 1712]
+  name: {it: Irem, en: Irem}
+  img: /images/ruins/irem.jpg
+  copy: https://www.deviantart.com/alynspiller/art/Desert-754355938
+  copyBy: alynspiller
+  pop: {it: 'Nessuno è in grado di stabilire dove si trovi con certezza. Avventurieri narrano di spedizioni nel deserto alla ricerca di questa favolosa “Città dalle Mille Colonne”, e l’unica testimonianza di un luogo simile è giunta tramite degli scritti di un avventuriero reso pazzo dai pericoli mortali del deserto. ', en: 'Nobody can determine where it is with certainty. Adventurers tell of expeditions to the desert in search of this fabulous "City of Thousand Pillars", and the only testimony of such a place came through the writings of an adventurer made crazy by the deadly dangers of the desert. '}
+
+- id: olovar
+  type: ruin
+  loc: [498, 988]
+  name: {it: Olovar, en: Olovar}
+  img: /images/ruins/olovar.jpg
+  copy: https://www.deviantart.com/nele-diel/art/Floating-City-671391082
+  copyBy: nele-diel
+  pop: {it: 'Questa città-dungeon volante è in realtà un ammasso di roccia gigantesco che, sfruttando il potere antico di enormi cristalli posti alla base si sposta costantemente sospinta dal vento, in ogni angolo di Aumyr. ', en: 'This flying city-dungeon is actually a mass of giant rock that, exploiting the ancient power of huge crystals placed at the base, moves constantly pushed by the wind, in every corner of Aumyr.'}
+
+- id: picco-di-kharnat
+  type: location
+  loc: [2464, 630]
+  name: {it: Picco di Kharnat, en: Kharnat Peak}
+  img: /images/locations/picco-di-karnat.jpg
+  copy: https://www.deviantart.com/butteredbap/art/Peak-393505404
+  copyBy: butteredbap
+  pop: {it: 'Come monte più alto dei Picchi del Gelo, Kharnat è conosciuto per essere il nido di svariate creature, grifoni, draghi e forse anche qualcosa di più antico, nascosto all’interno della montagna inaccessibile.', en: 'As the highest mountain of the Frost Peaks, Kharnat is known to be the nest of various creatures, griffins, dragons and perhaps even something older, hidden inside the inaccessible mountain.'}
+
+- id: pietre-parlanti
+  type: location
+  loc: [2723, 1533]
+  name: {it: Pietre Parlanti, en: Talking Stones}
+  img: /images/locations/pietre-parlanti.jpg
+  copy: https://www.deviantart.com/kaeriya/art/Standing-stones-528629299
+  copyBy: kaeriya
+  pop: {it: Questo complesso di pietre megalitiche potrebbe essere un tempio antico o una qualche costruzione risalente alle epoche pre-colonizzazione., en: 'This complex of megalithic stones could be an ancient temple or some building dating back to pre-colonization years. '}
+
+- id: morius
+  type: location
+  loc: [2940, 2534]
+  name: {it: Morius, en: Morius}
+  img: /images/locations/morius.jpg
+  copy: https://www.deviantart.com/demonplay/art/Ancient-Stone-565477405
+  copyBy: demonplay
+  pop: {it: 'Molti avventurieri affermano che chiunque si immerga nelle acque di una sorgente sul fondo di una grotta segreta, a sua volta in fondo ad un pericoloso dungeon sotto i Picchi della Mente chiamato Morius, diventi immune a qualsiasi danno per diversi giorni. ', en: 'Many adventurers claim that anyone who plunges into the waters of a spring at the bottom of a secret cave, at the end of a dangerous dungeon under the Mind Peaks called Morius, becomes immune to any damage for several days. '}
+
+- id: valle-dell-eco
+  type: location
+  loc: [3007, 3299]
+  name: {it: Valle dell'Eco, en: Echo Valley, fr: "Vallée de l'Écho"}
+  img: /images/locations/valle-dell-eco.jpg
+  copy: https://www.deviantart.com/sketchling/art/River-Valley-6045383
+  copyBy: sketchling
+  pop: {it: Da qualche parte nella valle esiste un posto dove i suoni rimbalzano sulle pareti creando degli effetti singolari., en: Somewhere in the valley there is a place where sounds bounce off the walls creating unique effects.}
+
+- id: campoverde
+  type: location
+  loc: [2581, 3989]
+  name: {it: Campoverde, en: Campoverde}
+  img: /images/locations/campoverde.jpg
+  copy: https://www.deviantart.com/chillay/art/Clearing-447285898
+  copyBy: chillay
+  pop: {it: 'Punto di ritrovo carovaniero, Campoverde è esattamente quello che ci si aspetta: verdi prati sedi di numerosi accampamenti mercantili.', en: 'A meeting point for caravans, Greenfield is exactly what is expected: green meadows home to numerous merchant camps.'}
+
+- id: cava-delle-pietre-rosse
+  type: location
+  loc: [2316, 4378]
+  name: {it: Cava delle Pietre Rosse, en: Redstones Cave}
+  img: /images/locations/cava-pietre-rosse.jpg
+  copy: https://www.deviantart.com/ultragriffy/art/Cavernous-425102241
+  copyBy: ultragriffy
+  pop: {it: 'E’ la principale miniera della regione, da cui si estraggono le famose pietre con venature color rosso fuoco.', en: 'It is the main mine in the region, from which the famous stones with fire red veins are extracted.'}
+
+- id: ghar-melon
+  type: location
+  loc: [159, 4075]
+  name: {it: Ghar-Melon, en: Ghar-Melon}
+  img: /images/locations/ghar-melon.jpg
+  copy: https://www.deviantart.com/jeffchendesigns/art/Ancient-Temple-704500269
+  copyBy: jeffchendesigns
+  pop: {it: 'Anche se il nome significa “La Prima Casa”, nella lingua del continente, è oggetto di controversie il fatto che una fortezza così antica e non di origine Nativa possa trovarsi in queste zone.', en: 'Even if the name means "The First Home", in the language of the continent, it is controversial that a fortress so ancient and not of native origin can be found in these areas.'}
+
+- id: bocca-di-pietra
+  type: location
+  loc: [1097, 4602]
+  name: {it: Bocca di Pietra, en: Stonemouth}
+  img: /images/locations/bocca-di-pietra.jpg
+  copy: https://www.deviantart.com/allrichart/art/Ancient-Monolith-676322075
+  copyBy: allrichart
+  pop: {it: 'Uno dei luoghi più sacri di Inkari, la Bocca di Pietra è un’ampia radura nota per la presenza di un grande monolite di pietra levigata, provvisto di un foro centrale ad altezza d’uomo.', en: 'One of Inkari''s most sacred sites, the Stone Mouth is a large clearing known for the presence of a large polished stone monolith, equipped with a central hole at human height.'}
+
+- id: radura-di-bel-vor
+  type: location
+  loc: [2380, 1713]
+  name: {it: Radura di Bel-Vor, en: Bel-Vor Clearing}
+  img: /images/locations/radura-di-bel-vor.jpg
+  copy: https://www.deviantart.com/wildweasel339/art/Clearing-196297583
+  copyBy: wildweasel339
+  pop: {it: Questo spazio brullo a nord della foresta è uno dei pochi punti nella regione completamente privo di vegetazione., en: This barren area north of the forest is one of the few points in the region completely devoid of vegetation.}
+
+- id: oldcross
+  type: location
+  loc: [2377, 2799]
+  name: {it: Oldcross, en: Oldcross}
+  img: /images/locations/oldcross.jpg
+  copy: https://www.deviantart.com/artofjonathanpowell/art/Riverside-Revisited-445512985
+  copyBy: artofjonathanpowell
+  pop: {it: 'Distrutta e ricostruita più volte, Oldcross è spesso oggetto di raid da parte delle creature selvagge provenienti dalle vicine Colline di Thomulard.', en: 'Destroyed and reconstructed several times, Oldcross is often raided by wild creatures from nearby Thomulard Hills.'}
+
+- id: fonte-lucente
+  type: location
+  loc: [2076, 2454]
+  name: {it: Fonte Lucente, en: Shining Source}
+  img: /images/locations/fonte-lucente.jpg
+  copy: https://www.deviantart.com/umbatman/art/hidden-view-783380300
+  copyBy: umbatman
+  pop: {it: 'Il luogo consiste in una piccola vallata attraversata da uno degli affluenti del Grande Fiume. ', en: 'The place consists of a small valley crossed by one of the tributaries of the Great River. '}
+
+- id: torre-di-pietra
+  type: location
+  loc: [1792, 1782]
+  name: {it: Torre di Pietra, en: Stonetower}
+  img: /images/locations/torre-di-pietra.jpg
+  copy: https://www.deviantart.com/jjpeabody/art/Stone-Valley-468947700
+  copyBy: jjpeabody
+  pop: {it: 'Molti credono che questo ammasso di pietre gigantesche sia una grande tomba all’aperto per alcuni antichi sovrani nanici. ', en: Many believe that this pile of giant stones is a large open-air tomb for some ancient dwarf rulers.}
+
+- id: uduel
+  type: location
+  loc: [1534, 2192]
+  name: {it: Uduel, en: Uduel}
+  img: /images/locations/uduel.jpg
+  copy: https://www.deviantart.com/lyno3ghe/art/Environment-Mines-182189728
+  copyBy: lyno3ghe
+  pop: {it: 'Un tempo scavo archeologico protetto dalla Confraternita, oggi è costituito da un dungeon con diverse camere sotterranee.', en: 'Once an archaeological excavation protected by the Council, today it consists of a dungeon with several underground chambers. '}
+
+- id: uvarth
+  type: location
+  loc: [1918, 2840]
+  name: {it: Uvarth, en: Uvarth}
+  img: /images/locations/uvarth.jpg
+  copy: https://www.deviantart.com/sebastianwagner/art/Dungeon-359390614
+  copyBy: sebastianwagner
+  pop: {it: 'Questo insediamento elfico sorgeva un tempo nelle zone acquitrinose oggi conosciute come Palude del Pianto ed era uno dei più fulgidi esempi di architettura organica elfica: case che “crescevano” e che si espandevano con il susseguirsi delle stagioni.', en: 'This elliptical settlement once stood in the marshy areas now known as the Wailing Swamp and was one of the most shining examples of elite organic architecture: houses that "grows" and expand with the succession of seasons.'}
+
+- id: grotte-di-balur
+  type: location
+  loc: [1029, 3260]
+  name: {it: Grotte di Balur, en: Balur Caves}
+  img: /images/locations/grotte-di-balur.jpg
+  copy: https://www.deviantart.com/ewkn/art/Cave-114377268
+  copyBy: ewkn
+  pop: {it: Spesso i pescatori che transitano davanti all’entrata della grotta sostengono di intravedere qualcosa di gigantesco muoversi sopra le acque al suo interno., en: Fishermen who pass through the entrance of the cave often claim to see something gigantic moving over the waters inside the cave.}
+
+- id: cascate-degli-amanti
+  type: location
+  loc: [2370, 3467]
+  name: {it: Cascate degli Amanti, en: Lovers Falls}
+  img: /images/locations/cascate-degli-amanti.jpg
+  copy: https://www.deviantart.com/mittmac/art/Victoria-falls-192183580
+  copyBy: mittmac
+  pop: {it: 'Tappa quasi obbligata durante la visita della regione, le Cascate sono uno spettacolo naturale che ha contribuito alla fama della regione, oltre che al suo stendardo.', en: 'Almost obligatory stop during the visit of the region, the Falls are a natural spectacle that has contributed to the fame of the region, as well as its banner. '}
+
+- id: grotte-delle-ossa
+  type: location
+  loc: [2005, 3645]
+  name: {it: Grotte delle Ossa, en: Cave of Bones}
+  img: /images/locations/grotte-delle-ossa.jpg
+  copy: https://www.deviantart.com/shahabalizadeh/art/Oni-Temple-529957309
+  copyBy: shahabalizadeh
+  pop: {it: Si crede che in passato queste grotte naturali siano state utilizzate dalle popolazioni Native come luogo di preghiera e di tumulazione., en: It is believed that in the past these natural caves have been used by the Native people as a place of prayer and burial.}
+
+- id: pozzo-delle-anime
+  type: location
+  loc: [480, 3028]
+  name: {it: Pozzo delle Anime, en: Well of Souls}
+  img: /images/locations/pozzo-delle-anime.jpg
+  copy: https://www.deviantart.com/mingrutu/art/Abyss-457328812
+  copyBy: mingrutu
+  pop: {it: 'Alcune oscure leggende narrano che nel dungeon conosciuto come Pozzo delle Anime, vi sia sepolta una camera contenente un’Altare degli Askari, dai poteri straordinari.', en: 'Some obscure legends tell that in the dungeon known as Well of Souls, there is buried a chamber containing an Askari Altar, with extraordinary powers.'}
+
+- id: miniere-profonde
+  type: location
+  loc: [508, 2592]
+  name: {it: Miniere Profonde, en: Deep Mines}
+  img: /images/locations/miniere-profonde.jpg
+  copy: https://www.deviantart.com/alynspiller/art/Dungeon-Passage-280728956
+  copyBy: alynspiller
+  pop: {it: 'Un tempo ricche di minerali preziosi, le Miniere Profonde sono ora un grande complesso sotterraneo di caverne e cunicoli, molti dei quali erosi dal tempo.', en: 'Once rich in precious minerals, the mines are now a large underground cave and passageways complex, many of which have been eroded over time.'}
+
+- id: miniere-fontescura
+  type: location
+  loc: [1508, 1603]
+  name: {it: Miniere Fontescura, en: Blackspring Mines}
+  img: /images/locations/miniere-fontescura.jpg
+  copy: https://www.deviantart.com/namkoart/art/Mine-426436319
+  copyBy: namkoart
+  pop: {it: 'Antica miniera elfica d’oro e di argento, Fontescura è ora una rete di gallerie allagate e abbandonate.', en: 'An ancient gold and silver elf mine, Blackspring Mine is now a network of flooded and abandoned galleries.'}
+
+- id: grotte-di-azumai
+  type: location
+  loc: [1723, 1445]
+  name: {it: Grotte di Azumai, en: Azumai Caves}
+  img: /images/locations/grotte-di-azumai.jpg
+  copy: https://www.deviantart.com/snowskadi/art/Crystal-mines-194115622
+  copyBy: snowskadi
+  pop: {it: 'Nella parte più a sud della regione, un insieme di canyon e pozzi a cielo aperto formano la catena di Grotte di Azumai. ', en: 'In the southernmost part of the region, a set of canyons and open pit wells form the Azumai Caves.'}
+
+- id: avaranth
+  type: location
+  loc: [2119, 969]
+  name: {it: Avaranth, en: Avaranth}
+  img: /images/locations/avaranth.jpg
+  copy: https://www.deviantart.com/allrichart/art/Trail-of-Ruins-688484316
+  copyBy: allrichart
+  pop: {it: 'Lo scavo di Avaranth e più in generale l’intera area collinare denominata Colline Windarn è uno dei siti più singolari dell’intera regione. ', en: The Avaranth excavation site and more generally the entire hilly area called Windarn Hills is one of the most unique sites in the entire region.}
+
+- id: golgos
+  type: location
+  loc: [2463, 1130]
+  name: {it: Golgos, en: Golgos}
+  img: /images/locations/golgos.jpg
+  copy: https://www.deviantart.com/christiangerth/art/Swamp-450639052
+  copyBy: christiangerth
+  pop: {it: 'Si dice che chiunque visiti Golgos e vi rimanga per più di qualche giorno, inizi ad avvertire un senso pesante di stanchezza e depressione. ', en: 'It is said that anyone who visits Golgos and stays there for more than a few days, begins to feel a heavy sense of fatigue and depression.'}
+
+- id: osservatorio-gaulur
+  type: observatory
+  loc: [308, 2710]
+  name: {it: Osservatorio Gaulur, en: Gaulur Observatory}
+  img: /images/observatories/engulfed.jpg
+  copy: https://www.deviantart.com/tomtc/art/Engulfed-807654564
+  copyBy: tomtc
+  pop: {it: 'Antiche meraviglie archeologiche, gli Osservatori costituiscono uno dei misteri più grandi per gli studiosi degli Askari. Si compongono di grandi camere dal soffitto semicircolare, coperte di simboli arcani, incluse in saloni immensi pieni di macchinari per l’osservazione astronomica.', en: 'Ancient archaeological wonders, the Observatories constitute one of the greatest mysteries for the scholars of the Askari. They consist of large rooms with semicircular ceilings, covered with arcane symbols, included in immense halls full of machinery for astronomical observation.'}
+  site: README#osservatori
+
+- id: osservatorio-nembus
+  type: observatory
+  loc: [2827, 4615]
+  name: {it: Osservatorio Nembus, en: Nembus Observatory}
+  img: /images/observatories/engulfed.jpg
+  copy: https://www.deviantart.com/tomtc/art/Engulfed-807654564
+  copyBy: tomtc
+  pop: {it: 'Antiche meraviglie archeologiche, gli Osservatori costituiscono uno dei misteri più grandi per gli studiosi degli Askari. Si compongono di grandi camere dal soffitto semicircolare, coperte di simboli arcani, incluse in saloni immensi pieni di macchinari per l’osservazione astronomica.', en: 'Ancient archaeological wonders, the Observatories constitute one of the greatest mysteries for the scholars of the Askari. They consist of large rooms with semicircular ceilings, covered with arcane symbols, included in immense halls full of machinery for astronomical observation.'}
+  site: README#osservatori
+
+- id: osservatorio-akar
+  type: observatory
+  loc: [1378, 880]
+  name: {it: Osservatorio Akar, en: Akar Observatory}
+  img: /images/observatories/engulfed.jpg
+  copy: https://www.deviantart.com/tomtc/art/Engulfed-807654564
+  copyBy: tomtc
+  pop: {it: 'Antiche meraviglie archeologiche, gli Osservatori costituiscono uno dei misteri più grandi per gli studiosi degli Askari. Si compongono di grandi camere dal soffitto semicircolare, coperte di simboli arcani, incluse in saloni immensi pieni di macchinari per l’osservazione astronomica.', en: 'Ancient archaeological wonders, the Observatories constitute one of the greatest mysteries for the scholars of the Askari. They consist of large rooms with semicircular ceilings, covered with arcane symbols, included in immense halls full of machinery for astronomical observation.'}
+  site: README#osservatori
+
+- id: portale-di-fivestar
+  type: portal
+  loc: [1543, 3045]
+  name: {it: Portale di Fivestar, en: Fivestar Portal}
+  pop: {it: 'Detto anche “il Centro” si trova su una piccola collina nelle vicinanze di Fivestar. ', en: 'Also called "the Center" is located on a small hill near Fivestar. The Portal is the main hub for business within the capital and surrounding regions, and is crossed every day by thousands of people who travel to other cities or other parts of the continent, who for work, who for adventure.'}
+  site: README#portali
+
+- id: portale-di-highpine
+  type: portal
+  loc: [2747, 3892]
+  name: {it: Portale di Highpine, en: Highpine Portal}
+  pop: {it: 'Andare al “Nord” è un’espressione piuttosto comune per i viaggiatori che attraversano un Portale diretti a Highpine, nel Laangor.', en: '"Goin'' to the North" is a fairly common expression for travelers crossing a Portal to Highpine, in Laangor. For those coming from the South, it is advisable to pay attention to the sudden change in temperature and climate due to the northern position of the region'}
+  site: README#portali
+
+- id: portale-di-geldast
+  type: portal
+  loc: [731, 4393]
+  name: {it: Portale di Geldast, en: Geldast Portal}
+  pop: {it: 'E’ spesso meta di avventurieri e cercatori di misteri, visto che le giungle e i paesaggi dell’isola di Inkari sono ancora largamente inesplorati.', en: 'If you cross a Portal to Geldast, you go "to the Island", and rarely travel alone. It is often a destination for adventurers and mysterious seekers, as the jungles and landscapes of Inkari Island are still largely unexplored.'}
+  site: README#portali
+
+- id: portale-di-westorn
+  type: portal
+  loc: [1013, 1294]
+  name: {it: Portale di Westorn, en: Westorn Portal}
+  pop: {it: 'Se la meta del proprio viaggio con il Portale è a Westorn, si va a “Sud” o nelle “Terre calde”.', en: 'If the destination of your trip with the Portal is Westorn, you go to "South" or to the "Hot Lands". The Portal is not close to any of the main cities but is an important hub for trade routes, allowing travelers to quickly reach many different territories such as the adjacent Portal Bay, the Thanaros desert to the south, the Faeland plains to the north, the Nayalis Forest to the east'}
+  site: README#portali
+
+- id: portale-di-damodar
+  type: portal
+  loc: [1876, 715]
+  name: {it: Portale di Damodar, en: Damodar Portal}
+  pop: {it: 'Una tratta molto popolare per chi viene dal Centro, è uno dei portali più utilizzati per il commercio di grandi carichi e carovane.', en: 'Simply called "the West", the Portal is just a day''s walk from Damodar, in Laentas. A very popular route for those coming from the Centre, it is one of the most used portals for the trade of large loads and caravans.'}
+  site: README#portali
+
+- id: via-delle-pietre
+  type: road
+  loc: [2570, 1634]
+  name: {it: Via delle Pietre, en: The Stone Way, fr: Route des Pierres}
+
+- id: via-delle-carovane
+  type: road
+  loc: [2336, 3848]
+  name: {it: Via delle Carovane, en: The Caravan Way, fr: Route des Caravanes}
+
+- id: via-dell-ovest
+  type: road
+  loc: [2124, 2314]
+  name: {it: Via dell'Ovest, en: The West Way, fr: "Route de l'Ouest"}
+
+- id: strada-lunga
+  type: road
+  loc: [1886, 1696]
+  name: {it: Strada Lunga, en: The Long Street, fr: Longue Route}
+
+- id: cammino-dei-cinque
+  type: road
+  loc: [1712, 3492.5]
+  name: {it: Cammino dei Cinque, en: Path of the Five, fr: Chemin des Cinq}
+
+- id: ponte-orros
+  type: road
+  symbol: bridge
+  loc: [2021, 2639.5]
+  name: {it: Ponte Orros, en: Orros Bridge}
+
+- id: strada-del-sud
+  type: road
+  loc: [608, 2572]
+  name: {it: Strada del Sud, en: South Way, fr: Route du Sud}
+
+- id: via-della-sete
+  type: road
+  loc: [659, 1877]
+  name: {it: Via della Sete, en: Thirst Way, fr: Route de la Soif}
+
+- id: via-dorata
+  type: road
+  loc: [1276, 1920]
+  name: {it: Via Dorata, en: Golden Way, fr: Route Dorée}
+
+- id: ponte-spezzato
+  type: road
+  symbol: bridge
+  loc: [1814, 524]
+  name: {it: Ponte Spezzato, en: Broken Bridge}
+
+- id: passo-skard
+  type: mountain
+  loc: [2591, 531.5]
+  name: {it: Passo Skard, en: Skard Pass}
+
+- id: picchi-del-gelo
+  type: mountain
+  loc: [2531, 647]
+  name: {it: Picchi del Gelo, en: Frost Peaks, fr: Pics du Gel}
+
+- id: fauci-di-orne
+  type: mountain
+  loc: [2662, 1272]
+  name: {it: Fauci di Orne, en: Orne Jaws}
+
+- id: dorso-del-serpente
+  type: mountain
+  loc: [2746, 2143]
+  name: {it: Dorso del Serpente, en: Serpent Back Mountains, fr: Échine du Serpent}
+
+- id: monti-di-smeraldo
+  type: mountain
+  loc: [2950, 2167]
+  name: {it: Monti di Smeraldo, en: Emerald Mountains, fr: "Monts d'Émeraude"}
+
+- id: picchi-della-mente
+  type: mountain
+  loc: [2980, 2488]
+  name: {it: Picchi della Mente, en: Mind Peaks, fr: "Pics de l'Esprit"}
+
+- id: corni-delle-tempeste
+  type: mountain
+  loc: [3000, 3404]
+  name: {it: Corni delle Tempeste, en: Tempest Horns, fr: Cornes des Tempêtes}
+
+- id: montagne-della-luna
+  type: mountain
+  loc: [2178, 4374]
+  name: {it: Montagne della Luna, en: Moon Mountains, fr: Montagnes de la Lune}
+
+- id: montagne-nebbiose
+  type: mountain
+  loc: [1690, 2232]
+  name: {it: Montagne Nebbiose, en: Cloud Mountains}
+
+- id: passo-dei-venti
+  type: mountain
+  loc: [2066, 3685]
+  name: {it: Passo dei Venti, en: Wind Pass}
+
+- id: picchi-di-kaphnur
+  type: mountain
+  loc: [588, 3960]
+  name: {it: Picchi di Kaphnur, en: Kaphnur Peaks}
+
+- id: sorgenti-del-magma
+  type: mountain
+  loc: [405, 3817]
+  name: {it: Sorgenti del Magma, en: Magma Sources}
+
+- id: monte-atros
+  type: mountain
+  loc: [697, 2722]
+  name: {it: Monte Atros, en: Atros Peak}
+
+- id: montagne-dorso-di-fiamma
+  type: mountain
+  loc: [772, 1990]
+  name: {it: Montagne Dorso di Fiamma, en: Flameback Mountains}
+
+- id: cresta-del-mattino
+  type: mountain
+  loc: [878, 1393]
+  name: {it: Cresta del Mattino, en: The Morning Crest}
+
+- id: penisola-di-voros
+  type: island
+  loc: [2734, 1013]
+  name: {it: Penisola di Voros, en: Voros Peninsula}
+
+- id: bariaur
+  type: island
+  loc: [2894, 1524]
+  name: {it: Bariaur, en: Bariaur}
+
+- id: dusken
+  type: island
+  loc: [2018.5, 191.5]
+  name: {it: Dusken, en: Dusken}
+
+- id: sunwatch
+  type: island
+  loc: [2138, 316.5]
+  name: {it: Sunwatch, en: Sunwatch}
+
+- id: skyreel
+  type: island
+  loc: [2145, 511]
+  name: {it: Skyreel, en: Skyreel}
+
+- id: lightbringer
+  type: island
+  loc: [1937.5, 364.5]
+  name: {it: Lightbringer, en: Lightbringer}
+
+- id: deadmor
+  type: island
+  loc: [1490, 3897]
+  name: {it: Deadmor, en: Deadmor}
+
+- id: etheris
+  type: island
+  loc: [1366, 3992]
+  name: {it: Etheris, en: Etheris}
+
+- id: acque-profonde
+  type: water
+  loc: [2557, 114]
+  name: {it: Acque Profonde, en: Deep Waters, fr: Eaux Profondes}
+
+- id: scogli-di-yldur
+  type: water
+  loc: [2329, 571]
+  name: {it: Scogli di Yldur, en: Yldur Cliffs, fr: "Récifs d'Yldur"}
+
+- id: golfo-dei-giganti
+  type: water
+  loc: [2687, 608]
+  name: {it: Golfo dei Giganti, en: Giants Gulf, fr: Golfe des Géants}
+
+- id: denti-del-drago
+  type: water
+  loc: [2805, 754]
+  name: {it: Denti del Drago, en: Dragons Teeth, fr: Dents du Dragon}
+
+- id: baia-dei-lupi-solitari
+  type: water
+  loc: [2504, 1156]
+  name: {it: Baia dei Lupi Solitari, en: Lone Wolf Bay, fr: Baie des Loups Solitaires}
+
+- id: costa-dei-diamanti
+  type: water
+  loc: [2996, 1720]
+  name: {it: Costa dei Diamanti, en: Diamond Coast, fr: Côte des Diamants}
+
+- id: baia-del-wyrm
+  type: water
+  loc: [2999, 2338]
+  name: {it: Baia del Wyrm, en: Wyrm Bay, fr: Baie du Wyrm}
+
+- id: golfo-di-nordur
+  type: water
+  loc: [3100, 2829]
+  name: {it: Golfo di Nordur, en: Nordur Gulf, fr: Golfe de Nordur}
+
+- id: fiume-brosk
+  type: water
+  loc: [2735, 2809]
+  name: {it: Fiume Brosk, en: Brosk River, fr: Fleuve Brosk}
+
+- id: lago-belit
+  type: water
+  loc: [2776, 2909]
+  name: {it: Lago Belit, en: Lake Belit, fr: Lac Belit}
+
+- id: mare-dei-ghiacci-perenni
+  type: water
+  loc: [2990, 4009]
+  name: {it: Mare dei Ghiacci Perenni, en: Frozen Ice Sea, fr: Mer des Glaces Éternelles}
+
+- id: baia-di-acquerosse
+  type: water
+  loc: [2310, 4578]
+  name: {it: Baia di Acquerosse, en: Redwaters Bay, fr: Baie des Eaux Rouges}
+
+- id: mare-del-tramonto
+  type: water
+  loc: [1782, 4604]
+  name: {it: Mare del Tramonto, en: Sunset Sea}
+
+- id: isole-dei-morti
+  type: water
+  loc: [1424, 3926]
+  name: {it: Isole dei Morti, en: Dead Islands, fr: Îles des Morts}
+
+- id: stretto-di-korush
+  type: water
+  loc: [570, 4152]
+  name: {it: Stretto di Korush, en: Strait of Korush, fr: Détroit de Korush}
+
+- id: costa-selvaggia
+  type: water
+  loc: [350, 4132]
+  name: {it: Costa Selvaggia, en: Savage Coast, fr: Côte Sauvage}
+
+- id: costa-solitaria
+  type: water
+  loc: [70, 4254]
+  name: {it: Costa Solitaria, en: Solitary Coast, fr: Côte Solitaire}
+
+- id: lago-thun
+  type: water
+  loc: [2608, 2691]
+  name: {it: Lago Thun, en: Lake Thun}
+
+- id: lago-magmoor
+  type: water
+  loc: [2353, 2520]
+  name: {it: Lago Magmoor, en: Lake Magmoor}
+
+- id: fiume-ator
+  type: water
+  loc: [2481, 2161]
+  name: {it: Fiume Ator, en: Ator River, fr: Fleuve Ator}
+
+- id: fiume-mor
+  type: water
+  loc: [2551, 2346]
+  name: {it: Fiume Mor, en: Mor River, fr: Fleuve Mor}
+
+- id: grande-fiume
+  type: water
+  loc: [2102, 2605]
+  name: {it: Grande Fiume, en: Great River, fr: Grand Fleuve}
+
+- id: lago-meras
+  type: water
+  loc: [2200, 2004]
+  name: {it: Lago Meras, en: Lake Meras}
+
+- id: mare-della-notte
+  type: water
+  loc: [1192, 3046]
+  name: {it: Mare della Notte, en: Night Sea}
+
+- id: baia-del-drago
+  type: water
+  loc: [300, 3470]
+  name: {it: Baia del Drago, en: Dragon Bay, fr: Baie du Dragon}
+
+- id: lagoprofondo
+  type: water
+  loc: [333, 3178]
+  name: {it: Lagoprofondo, en: Deeplake, fr: Lac Profond}
+
+- id: costa-del-riposo
+  type: water
+  loc: [269, 2877]
+  name: {it: Costa del Riposo, en: Rest Coast, fr: Côte du Repos}
+
+- id: golfo-della-visione
+  type: water
+  loc: [427, 2527]
+  name: {it: Golfo della Visione, en: Gulf of Visions, fr: Golfe de la Vision}
+
+- id: costa-delle-sabbie
+  type: water
+  loc: [276, 1985]
+  name: {it: Costa delle Sabbie, en: Sands Coast, fr: Côte des Sables}
+
+- id: baia-del-nulla
+  type: water
+  loc: [214, 1560]
+  name: {it: Baia del Nulla, en: Bay of Nothingness, fr: Baie du Néant}
+
+- id: golfo-di-viriana
+  type: water
+  loc: [500, 1418]
+  name: {it: Golfo di Viriana, en: Gulf of Viriana, fr: Golfe de Viriana}
+
+- id: costa-ombrosa
+  type: water
+  loc: [666, 1078]
+  name: {it: Costa Ombrosa, en: Shadow Coast, fr: Côte Ombreuse}
+
+- id: fiume-della-notte
+  type: water
+  loc: [1011, 1986]
+  name: {it: Fiume della Notte, en: Night River, fr: Fleuve de la Nuit}
+
+- id: baia-di-myrdon
+  type: water
+  loc: [1325, 1144]
+  name: {it: Baia di Myrdon, en: Myrdon Bay, fr: Baie de Myrdon}
+
+- id: baia-del-portale
+  type: water
+  loc: [929, 1213]
+  name: {it: Baia del Portale, en: Portal Bay, fr: Baie du Portail}
+
+- id: costa-splendente
+  type: water
+  loc: [1826, 968]
+  name: {it: Costa Splendente, en: Shining Coast, fr: Côte Resplendissante}
+
+- id: fiume-hor
+  type: water
+  loc: [2022, 1022]
+  name: {it: Fiume Hor, en: Hor River, fr: Fleuve Hor}
+
+- id: fiume-yator
+  type: water
+  loc: [2369, 1224]
+  name: {it: Fiume Yator, en: Yator River, fr: Fleuve Yator}
+
+- id: fiumi-denteblu
+  type: water
+  loc: [1860, 489]
+  name: {it: Fiumi Denteblu, en: Bluetooth Rivers}
+
+- id: fiumerosso
+  type: water
+  loc: [1765, 707]
+  name: {it: Fiumerosso, en: Redriver, fr: Rivière Rouge}
+
+- id: fiume-moros
+  type: water
+  loc: [1993, 681]
+  name: {it: Fiume Moros, en: Moros River, fr: Fleuve Moros}
+
+- id: golfo-di-acquescure
+  type: water
+  loc: [1675, 654]
+  name: {it: Golfo di Acquescure, en: Gulf of Darkwaters, fr: Golfe des Eaux Sombres}
+
+- id: isole-dell-alba
+  type: water
+  loc: [2022, 290]
+  name: {it: Isole dell'Alba, en: Sunrise Islands, fr: "Îles de l'Aube"}
+
+- id: isole-di-exus
+  type: water
+  loc: [672.7, -1231.8]
+  name: {it: Isole di Exus, en: Exus Islands, fr: "Îles d'Exus"}
+
+- id: colline-sandmarsh
+  type: hill
+  loc: [2561, 1830]
+  name: {it: Colline Sandmarsh, en: Sandmarsh Hills}
+
+- id: valle-di-samard
+  type: hill
+  loc: [2600, 3205]
+  name: {it: Valle di Samard, en: Samard Valley, fr: Vallée de Samard}
+
+- id: piane-di-erthell
+  type: hill
+  loc: [2187, 4111]
+  name: {it: Piane di Erthell, en: Erthell Plains}
+
+- id: pianure-di-eldeen
+  type: hill
+  loc: [2514, 2502]
+  name: {it: Pianure di Eldeen, en: Eldeen Plains, fr: "Plaines d'Eldeen"}
+
+- id: colline-del-corno
+  type: hill
+  loc: [1546, 1876]
+  name: {it: Colline del Corno, en: Horn Hills}
+
+- id: colline-del-silenzio
+  type: hill
+  loc: [831, 3658]
+  name: {it: Colline del Silenzio, en: Silence Hills}
+
+- id: pianure-del-riposo
+  type: hill
+  loc: [2056, 3457]
+  name: {it: Pianure del Riposo, en: Rest Plains}
+
+- id: colline-di-thomulard
+  type: hill
+  loc: [2181, 2963]
+  name: {it: Colline di Thomulard, en: Thomulard Hills}
+
+- id: colline-mantogrigio
+  type: hill
+  loc: [2284, 3264]
+  name: {it: Colline Mantogrigio, en: Greymantle Hills}
+
+- id: pianure-di-hethan
+  type: hill
+  loc: [2095, 1277]
+  name: {it: Pianure di Hethan, en: Hethan Plains}
+
+- id: colline-windarn
+  type: hill
+  loc: [2097, 890]
+  name: {it: Colline Windarn, en: Windarn Hills, fr: Collines de Windarn}
+
+- id: foresta-di-beloras
+  type: forest
+  loc: [2582, 3834]
+  name: {it: Foresta di Beloras, en: Beloras Forest}
+
+- id: giungle-del-cacciatore
+  type: forest
+  loc: [1304, 4660]
+  name: {it: Giungle del Cacciatore, en: Hunter Jungles}
+
+- id: bosco-della-prova
+  type: forest
+  loc: [1035, 4270]
+  name: {it: Bosco della Prova, en: Wood of Trials}
+
+- id: giungle-di-mardok
+  type: forest
+  loc: [320, 4550]
+  name: {it: Giungle di Mardok, en: Mardok Jungles}
+
+- id: foresta-della-voce
+  type: forest
+  loc: [2146, 1759]
+  name: {it: Foresta della Voce, en: Forest of the Voice}
+
+- id: valle-dei-tre-fiumi
+  type: forest
+  loc: [1584, 2476]
+  name: {it: Valle dei Tre Fiumi, en: Three River's Valley, fr: Vallée des Trois Fleuves}
+
+- id: boscoscuro
+  type: forest
+  loc: [1856, 3233]
+  name: {it: Boscoscuro, en: Darkwood}
+
+- id: bosco-della-moneta
+  type: forest
+  loc: [898, 2979]
+  name: {it: Bosco della Moneta, en: Moneywoods}
+
+- id: foresta-ombrosa
+  type: forest
+  loc: [643, 3291]
+  name: {it: Foresta Ombrosa, en: Shadow Forest}
+
+- id: foresta-di-ebor
+  type: forest
+  loc: [152, 3145]
+  name: {it: Foresta di Ebor, en: Ebor Forest}
+
+- id: selva-tagliente
+  type: forest
+  loc: [821, 1090]
+  name: {it: Selva Tagliente, en: Sharp Woods, fr: Forêt Tranchante}
+
+- id: foresta-di-nayalis
+  type: forest
+  loc: [942, 2087]
+  name: {it: Foresta di Nayalis, en: Nayalis Forest}
+
+- id: bosco-delle-pietre
+  type: forest
+  loc: [2325, 1275.5]
+  name: {it: Bosco delle Pietre, en: Stone Forest}
+
+- id: foresta-dorata
+  type: forest
+  loc: [1975, 770]
+  name: {it: Foresta Dorata, en: Golden Forest}
+
+- id: distese-del-vuoto
+  type: desert
+  loc: [524, 1839]
+  name: {it: Distese del Vuoto, en: Void Expanses}
+
+- id: ultima-speranza
+  type: desert
+  loc: [401, 1664]
+  name: {it: Ultima Speranza, en: The Last Hope}
+
+- id: paludi-moorson
+  type: swamp
+  loc: [2816, 2769]
+  name: {it: Paludi Moorson, en: Moorson Swamps, fr: Marais de Moorson}
+
+- id: selvafiamma
+  type: swamp
+  loc: [1794, 3899]
+  name: {it: Selvafiamma, en: Flamewoods}
+
+- id: palude-nera
+  type: swamp
+  loc: [822, 4380]
+  name: {it: Palude Nera, en: The Black Swamp}
+
+- id: acquitrino-di-moor
+  type: swamp
+  loc: [387, 4289]
+  name: {it: Acquitrino di Moor, en: Moor Marshes}
+
+- id: palude-del-pianto
+  type: swamp
+  loc: [1898, 2728]
+  name: {it: Palude del Pianto, en: Weeping Marhses}
+
+- id: palude-del-marshir
+  type: swamp
+  loc: [565, 2855]
+  name: {it: Palude del Marshir, en: Marshir Swamps, fr: Marais du Marshir}
+
+- id: paludi-velate
+  type: swamp
+  loc: [454, 2315]
+  name: {it: Paludi Velate, en: Veiled Swamps}

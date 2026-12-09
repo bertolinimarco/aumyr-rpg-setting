@@ -3,6 +3,20 @@ import { viteBundler } from "@vuepress/bundler-vite";
 import { defaultTheme } from "@vuepress/theme-default";
 import { searchPlugin } from "@vuepress/plugin-search";
 import { pwaPlugin } from "@vuepress/plugin-pwa";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import { atlasData, placeLinks } from "../../atlas/tools/sync.mjs";
+
+// Atlas files generated from atlas/src at every build and dev start (gitignored):
+// - atlas-links.json: which headings are places on atlas.aumyr.world ("see on the map" links, client.js)
+// - atlas/atlas.<lang>.json: the map data of the <AtlasMap> widgets (components/AtlasMap.vue)
+const SITE = fileURLToPath(new URL("..", import.meta.url));
+const PUBLIC = fileURLToPath(new URL("./public/", import.meta.url));
+fs.writeFileSync(`${PUBLIC}atlas-links.json`, JSON.stringify(placeLinks(SITE)));
+fs.mkdirSync(`${PUBLIC}atlas`, { recursive: true });
+for (const [lang, data] of Object.entries(atlasData(SITE).data)) {
+  fs.writeFileSync(`${PUBLIC}atlas/atlas.${lang}.json`, JSON.stringify(data));
+}
 
 // Back to top, medium zoom, active header links, external link icon and git (last updated)
 // are included in the default theme.
@@ -12,6 +26,9 @@ export default defineUserConfig({
   bundler: viteBundler({
     viteOptions: { ssr: { noExternal: ["@vuepress/theme-helper"] } },
   }),
+
+  // Where the "see on the map" links and the map widgets point (ATLAS_URL to test against a local atlas)
+  define: { __ATLAS_URL__: process.env.ATLAS_URL ?? "https://atlas.aumyr.world" },
 
   // The PWA service worker already caches the assets
   shouldPrefetch: false,

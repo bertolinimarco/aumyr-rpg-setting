@@ -399,3 +399,19 @@ h6,
     flex-basis: 100%;
   }
 }
+
+/* "See on the map" link next to places shown on atlas.aumyr.world (added by client.js) */
+.vp-doc .aumyr-map-link {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 0.4em;
+  padding: 3px;
+  border-radius: 6px;
+  color: var(--vp-c-brand);
+  opacity: 0.55;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+.vp-doc .aumyr-map-link:hover {
+  opacity: 1;
+  background: var(--vp-c-brand-soft);
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="https://atlas.aumyr.world/{{lang}}/" />
+    <link rel="canonical" href="https://atlas.aumyr.world/{{lang}}/" />
+    <meta property="og:image" content="https://atlas.aumyr.world/assets/img/og-atlas.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {{alternates}}
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-icon-180x180.png" />
+    <meta name="theme-color" content="#2b4a6b" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Asul:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/vendors/maplibre/maplibre-gl.css" />
+    <link rel="stylesheet" href="/assets/css/atlas-core.css?v={{version}}" />
+    <link rel="stylesheet" href="/assets/css/atlas.css?v={{version}}" />
+  </head>
+  <body>
+    <main id="map" aria-label="{{title}}"></main>
+    <aside id="atlas-panel" class="atlas-panel" hidden></aside>
+
+    <script src="/assets/vendors/maplibre/maplibre-gl.js"></script>
+    <script src="/data/atlas.{{lang}}.js?v={{version}}"></script>
+    <script type="module" src="/assets/js/atlas.js?v={{version}}"></script>
+  </body>
+</html>

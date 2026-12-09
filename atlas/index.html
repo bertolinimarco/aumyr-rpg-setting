@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aumyr Atlas</title>
+    <meta name="description" content="Atlante interattivo di Aumyr · Interactive atlas of Aumyr · Atlas interactif d'Aumyr" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aumyr Atlas" />
+    <meta property="og:description" content="Atlante interattivo di Aumyr · Interactive atlas of Aumyr · Atlas interactif d'Aumyr" />
+    <meta property="og:url" content="https://atlas.aumyr.world/" />
+    <meta property="og:image" content="https://atlas.aumyr.world/assets/img/og-atlas.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-icon-180x180.png" />
+    <meta name="theme-color" content="#2b4a6b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Asul:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/home.css" />
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="/assets/img/logo-aumyr-atlas.svg" alt="" />
+      <h1>Aumyr Atlas</h1>
+      <nav class="langs" aria-label="Lingua · Language · Langue">
+        <a href="/it/" hreflang="it" lang="it"><strong>Italiano</strong><span>Apri l'atlante</span></a>
+        <a href="/en/" hreflang="en" lang="en"><strong>English</strong><span>Open the atlas</span></a>
+        <a href="/fr/" hreflang="fr" lang="fr"><strong>Français</strong><span>Ouvrir l'atlas</span></a>
+      </nav>
+      <p class="site"><a href="https://www.aumyr.world">aumyr.world ↗</a></p>
+    </main>
+    <footer>
+      CC BY 4.0 · Marco Bertolini · <a href="https://www.aumyr.world">aumyr.world</a> ·
+      <a href="https://maplibre.org">MapLibre</a> · Background
+      <a href="https://www.deviantart.com/raphael-lacoste/art/Landscape-341719204">@raphael-lacoste</a>
+    </footer>
+    <script>
+      // Highlight the visitor's language
+      const lang = (navigator.language || "").slice(0, 2);
+      document.querySelector(`.langs a[hreflang="${lang}"]`)?.classList.add("preferred");
+    </script>
+  </body>
+</html>

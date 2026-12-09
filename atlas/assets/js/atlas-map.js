@@ -1,0 +1,1097 @@
+/* Aumyr Atlas map: MapLibre GL over the vector data of the world map (maps/vector, made by
+   tools/vector/*.py from the PSDs of the painted map), in four styles over the same data:
+     moderno    Google Maps-like: land cover, terrain on demand (relief, contours, summits in metres)
+     classic    black ink on white, like the wilderness maps of the early RPGs, hexes on demand
+     hex        colour hexes, one terrain per hex, like the hexcrawl maps of the 80s
+     legacy     the painted map of the first atlas (maps/aumyr/aumyr.webp, as tiles: tools/vector/painted.py)
+   Names are HTML labels (no glyphs needed), decluttered by importance.
+
+   createMap(maplibregl, element, { data, base, style, relief, hex, options }) → api
+     data     the generated data of one language (places, config, lang)
+     base     URL of the atlas for its assets ("" on atlas.aumyr.world itself)
+   Coordinates: the painted map lies on the planet Aumyr as a Mercator map (maps/source/frame.json, see
+   tools/vector/frame.py): painting pixels ↔ lng/lat by ll / toPx; atlas places are [y, x] painting pixels
+   with y from the bottom (fromAtlas / toAtlas).
+   Zooms: the styles are written in "painting zooms", the zooms of the first flat atlas (20° wide, K below):
+   shiftZoom() turns their stops into MapLibre zooms when a layer is added; pz() is the painting zoom now. */
+import { cityLayers, cityLoader, CITY_IN, CITY_MAX } from "./atlas-city.js";
+
+export const W = 4800, H = 3200, K = 20 / W;
+const frame = { lng0: 0, midLat: 45, radPerPx: 0.0002226951718 }; // as maps/source/frame.json (setFrame)
+let MY0, ZS;
+/** The frame of the painting (config.frame, from maps/source/frame.json) */
+export function setFrame(f) {
+  Object.assign(frame, f ?? {});
+  MY0 = Math.log(Math.tan(Math.PI / 4 + frame.midLat * Math.PI / 360));
+  ZS = Math.log2(frame.radPerPx / (K * Math.PI / 180));
+}
+setFrame();
+const DEG = 180 / Math.PI;
+/** Painting pixel (y from the top) → [lng, lat] */
+export const ll = (x, y) => [frame.lng0 + (x - W / 2) * frame.radPerPx * DEG, Math.atan(Math.sinh(MY0 + (H / 2 - y) * frame.radPerPx)) * DEG];
+/** [lng, lat] → painting pixel [x, y] (y from the top) */
+export const toPx = ([lng, lat]) => [(lng - frame.lng0) / DEG / frame.radPerPx + W / 2,
+  H / 2 - (Math.log(Math.tan(Math.PI / 4 + lat / DEG / 2)) - MY0) / frame.radPerPx];
+export const fromAtlas = ([y, x]) => ll(x, H - y);
+export const toAtlas = ({ lng, lat }) => { const [x, y] = toPx([lng, lat]); return [Math.round(H - y), Math.round(x)]; };
+/** Painting zoom → MapLibre zoom, and back */
+export const Z = z => z - ZS;
+export const pz = map => map.getZoom() + ZS;
+/** Screen px per painting px at a painting zoom */
+export const screenPx = z => K * 512 / 360 * 2 ** z;
+/** Great-circle distance in km (the planet has the Earth's radius, as MapLibre and GIS tools) */
+export function km([l1, p1], [l2, p2]) {
+  const r = Math.PI / 180, h = Math.sin((p2 - p1) * r / 2) ** 2 + Math.cos(p1 * r) * Math.cos(p2 * r) * Math.sin((l2 - l1) * r / 2) ** 2;
+  return 2 * 6371.0088 * Math.asin(Math.sqrt(h));
+}
+/** A style layer written in painting zooms → MapLibre zooms (minzoom, maxzoom, zoom stops of
+    interpolate and step expressions) */
+export function shiftZoom(layer) {
+  const isZoom = e => Array.isArray(e) && e.length === 1 && e[0] === "zoom";
+  const walk = e => {
+    if (!Array.isArray(e)) return e;
+    if (typeof e[0] === "string" && e[0].startsWith("interpolate") && isZoom(e[2]))
+      return e.map((v, i) => (i > 2 ? (i % 2 ? Z(v) : walk(v)) : v));
+    if (e[0] === "step" && isZoom(e[1])) return e.map((v, i) => (i > 2 ? (i % 2 ? Z(v) : walk(v)) : i === 2 ? walk(v) : v));
+    return e.map(walk);
+  };
+  const out = { ...layer };
+  if (out.minzoom != null) out.minzoom = Math.max(0, Z(out.minzoom));
+  if (out.maxzoom != null) out.maxzoom = out.maxzoom >= 24 ? 24 : Z(out.maxzoom);
+  for (const k of ["paint", "layout"]) if (out[k]) out[k] = Object.fromEntries(Object.entries(out[k]).map(([p, v]) => [p, walk(v)]));
+  return out;
+}
+/** Painting zoom of the first atlas (Leaflet CRS.Simple, 1 unit = 2^z px) */
+export const LEAFLET_ZOOM = 7.4;
+export const STYLE_NAMES = ["moderno", "classic", "hex", "legacy"];
+// The names of the first atlas (shared links, saved views, map-style in the site widgets)
+export const STYLE_ALIASES = { oldschool: "classic", mystara: "hex" };
+export const DEFAULT_STYLE = "moderno";
+const ERA_FILE = ["antica", "oggi"];
+const RELIEF_ON = 0.9, RELIEF_OFF = 0.35;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+/* ---------- Symbols drawn on canvas: black ink (classic), and a light set for the modern style ---------- */
+function icon(w, h, draw, r = 2) {
+  const c = document.createElement("canvas");
+  c.width = w * r;
+  c.height = h * r;
+  const g = c.getContext("2d");
+  g.scale(r, r);
+  g.lineJoin = g.lineCap = "round";
+  draw(g);
+  return { image: g.getImageData(0, 0, c.width, c.height), pixelRatio: r };
+}
+const PAPER = "#fdfcf7", INK = "#1b1a17";
+const CL = { ink: INK, lit: PAPER, shade: PAPER, hatch: "rgba(27,26,23,.85)" };
+const LIGHT = { ink: "#6f8f5a", leaf: "#a9cc8c", leaf2: "#93bd74" };
+const tree = p => icon(16, 20, g => {
+  g.beginPath(); g.moveTo(8, 12); g.lineTo(8, 18); g.strokeStyle = p.ink; g.lineWidth = 1.4; g.stroke();
+  g.beginPath(); g.arc(8, 8, 6, 0, Math.PI * 2); g.fillStyle = p.leaf; g.fill();
+  g.beginPath(); g.arc(9.5, 9.5, 4.2, 0, Math.PI * 2); g.fillStyle = p.leaf2; g.fill();
+  g.beginPath(); g.arc(8, 8, 6, 0, Math.PI * 2); g.strokeStyle = p.ink; g.lineWidth = 1.2; g.stroke();
+});
+// Classic trees: a round "cloud" tree and a fir, outlined in ink, white inside
+const cloudTree = () => icon(18, 22, g => {
+  g.beginPath(); g.moveTo(9, 13); g.lineTo(9, 20.5); g.strokeStyle = INK; g.lineWidth = 1.3; g.stroke();
+  const lobes = [[9, 8.5, 5.2], [5.2, 10, 3.4], [12.8, 10, 3.4], [6.5, 5.5, 3.2], [11.5, 5.5, 3.2], [9, 4, 3]];
+  for (const [x, y, r] of lobes) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.strokeStyle = INK; g.lineWidth = 2.4; g.stroke(); }
+  for (const [x, y, r] of lobes) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = PAPER; g.fill(); }
+  g.strokeStyle = INK; g.lineWidth = 0.7;
+  for (const [x, y] of [[11.5, 9], [13, 7.5], [10.5, 11.5]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 1.6, y + 1.2); g.stroke(); }
+}, 3);
+const fir = () => icon(16, 22, g => {
+  g.beginPath(); g.moveTo(8, 17); g.lineTo(8, 21); g.strokeStyle = INK; g.lineWidth = 1.3; g.stroke();
+  for (const [top, base, half] of [[1.5, 8, 3.6], [5, 12.5, 5], [8.5, 17.5, 6.5]]) {
+    g.beginPath(); g.moveTo(8, top); g.lineTo(8 + half, base); g.lineTo(8 - half, base); g.closePath();
+    g.fillStyle = PAPER; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.1; g.stroke();
+  }
+  g.lineWidth = 0.6;
+  for (const y of [7, 11, 15.5]) { g.beginPath(); g.moveTo(9, y - 1.5); g.lineTo(11, y); g.stroke(); }
+}, 3);
+const dune = p => icon(24, 10, g => {
+  g.beginPath(); g.moveTo(2, 8); g.quadraticCurveTo(9, 1, 14, 3); g.quadraticCurveTo(18, 5, 22, 8);
+  g.strokeStyle = p.ink; g.lineWidth = 1.1; g.stroke();
+  g.beginPath(); g.moveTo(14, 3); g.quadraticCurveTo(13, 6, 10, 8); g.lineWidth = 0.7; g.stroke();
+});
+// Marsh, as on the 80s RPG maps: broken strokes of standing water with tufts of reeds rising from them
+const marsh = () => icon(24, 12, g => {
+  g.strokeStyle = INK;
+  g.lineWidth = 1;
+  for (const [y, segs] of [[11, [[2, 9], [11, 22]]], [8, [[5, 13], [15, 19]]]]) for (const [a, b] of segs) { g.beginPath(); g.moveTo(a, y); g.lineTo(b, y); g.stroke(); }
+  g.lineWidth = 0.9;
+  for (const [x, h] of [[8, 6], [10.5, 7.5], [13, 6.2], [16.5, 4.5]]) {
+    g.beginPath(); g.moveTo(x, 8); g.lineTo(x + (x - 11) * 0.18, 8 - h); g.stroke();
+  }
+}, 3);
+// A rounded hill seen from the side, lit from the left (illustrated hills come in dense clusters)
+const bump = (b = { shade: "#c8a35e", lit: "#ecd59e", hatch: "rgba(90,62,30,.7)", ink: "#6b4c26" }) => icon(24, 14, g => {
+  const path = () => { g.beginPath(); g.moveTo(1.5, 12.5); g.bezierCurveTo(4, 1, 19, 1, 22.5, 12.5); };
+  path(); g.fillStyle = b.shade; g.fill();
+  g.save(); path(); g.clip(); g.beginPath(); g.ellipse(9, 9, 8, 9, -0.3, 0, Math.PI * 2); g.fillStyle = b.lit; g.fill(); g.restore();
+  g.strokeStyle = b.hatch; g.lineWidth = 0.7;
+  for (const x of [15, 17.5, 20]) { g.beginPath(); g.moveTo(x, 6 + (x - 15) * 0.6); g.lineTo(x - 1, 12); g.stroke(); }
+  path(); g.strokeStyle = b.ink; g.lineWidth = 1.2; g.stroke();
+}, 3);
+// One peak of a mountain range: jagged ridges, lit face on the left, hatched shadow face on the right,
+// feet fading out (the peaks in front cover them). Nine shapes (v): three heights (v / 3: low and broad
+// foothills, middle peaks, tall sharp summits, picked by tools/relief.py) with three outlines each.
+const crag = (p, v, snow) => icon(44, 40, g => {
+  const rnd = seeded(v * 7 + 3), base = 38, tall = Math.floor(v / 3);
+  const ax = 20 + rnd() * 5, ay = [17, 9, 2][tall] + rnd() * 4;
+  const x0 = 2 + rnd() * 5, x1 = 42 - rnd() * 5;
+  const ridge = (x, n, side) => {
+    const pts = [[ax, ay]];
+    for (let i = 1; i < n; i++) {
+      const t = i / n;
+      pts.push([ax + (x - ax) * t + (rnd() - 0.5) * 2.4, ay + (base - ay) * Math.pow(t, 0.9) - (i % 2 ? rnd() * 2.2 : 0)]);
+    }
+    pts.push([x, base]);
+    return pts;
+  };
+  const L = ridge(x0, 4 + Math.floor(rnd() * 2)), R = ridge(x1, 4 + Math.floor(rnd() * 2));
+  // first call starts the path, the next ones continue it
+  const trace = (pts, go = false) => pts.forEach(([x, y], i) => (i || go ? g.lineTo(x, y) : g.moveTo(x, y)));
+  // silhouette, lit
+  g.beginPath(); trace([...L].reverse()); trace(R.slice(1), true); g.closePath(); g.fillStyle = p.lit; g.fill();
+  // shadow face: from the apex down a crease to the base, then along the right ridge
+  const cx = ax + 2 + rnd() * 3;
+  const crease = [[ax, ay], [ax + 1 + rnd(), ay + (base - ay) * 0.35], [cx, ay + (base - ay) * 0.7], [cx + 1, base]];
+  g.beginPath(); trace(crease); trace([...R].reverse().slice(0, -1), true); g.closePath(); g.fillStyle = p.shade; g.fill();
+  // hatching on the shadow face
+  g.strokeStyle = p.hatch; g.lineWidth = 0.6;
+  for (let i = 1; i < 9; i++) {
+    const y = ay + (base - ay) * (i / 9);
+    const xa = ax + (cx - ax) * (i / 9) + 1, xb = xa + (x1 - ax) * (i / 9) * 0.55;
+    g.beginPath(); g.moveTo(xa, y); g.lineTo(xb, y + 2.2); g.stroke();
+  }
+  // a couple of strokes on the lit face
+  g.strokeStyle = p.hatch; g.lineWidth = 0.5;
+  for (let i = 0; i < 2; i++) { const t = 0.35 + i * 0.25; const [lx, ly] = L[Math.min(L.length - 2, 1 + i)]; g.beginPath(); g.moveTo(lx + 1, ly + 1); g.lineTo(lx + (ax - lx) * 0.4 + 1, ly + (base - ly) * t); g.stroke(); }
+  if (snow) {
+    const sy = ay + (base - ay) * 0.28;
+    g.save(); g.beginPath(); trace([...L].reverse()); trace(R.slice(1), true); g.closePath(); g.clip();
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(44, 0); g.lineTo(44, sy);
+    for (let x = 44; x >= 0; x -= 3) g.lineTo(x, sy + (x % 6 ? 2.5 : -1) + rnd() * 1.5);
+    g.closePath(); g.fillStyle = "rgba(255,255,255,.95)"; g.fill(); g.restore();
+  }
+  // outline of the ridges (not the feet)
+  g.beginPath(); trace([...L].reverse()); trace(R.slice(1), true); g.strokeStyle = p.ink; g.lineWidth = 1.3; g.stroke();
+  g.beginPath(); trace(crease.slice(0, 3)); g.lineWidth = 0.8; g.stroke();
+  // fade the feet
+  g.globalCompositeOperation = "destination-out";
+  const fade = g.createLinearGradient(0, base - 9, 0, base + 1);
+  fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgba(0,0,0,1)");
+  g.fillStyle = fade; g.fillRect(0, base - 9, 44, 12);
+}, 3);
+// Seamless pattern tiles drawn on canvas: every shape is drawn at its wrapped copies too
+function pattern(size, draw, ratio = 2) {
+  const c = document.createElement("canvas");
+  c.width = c.height = size * ratio;
+  const g = c.getContext("2d");
+  g.scale(ratio, ratio);
+  g.lineJoin = g.lineCap = "round";
+  const wrapped = (x, y, r, fn) => {
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size])
+      if (x + dx > -r && x + dx < size + r && y + dy > -r && y + dy < size + r) fn(x + dx, y + dy);
+  };
+  draw(g, wrapped, seeded(size));
+  return { image: g.getImageData(0, 0, c.width, c.height), pixelRatio: ratio };
+}
+function seeded(seed) {
+  let a = seed * 9301 + 49297;
+  return () => ((a = (a * 9301 + 49297) % 233280) / 233280);
+}
+// Little hand-drawn strokes on the plains, dots on deserts, hatching on ice
+const strokes = (size, n, color, draw) => pattern(size, (g, wrapped, rnd) => {
+  g.strokeStyle = g.fillStyle = color;
+  for (let i = 0; i < n; i++) { const x = rnd() * size, y = rnd() * size, k = rnd(); wrapped(x, y, 8, (px, py) => draw(g, px, py, k)); }
+});
+// Strokes in clumps of 1-4 of varied size, with bare ground between (grass tufts, sea ripples): two of these
+// tiles with coprime sizes are laid over each other, so the plains and the sea never show a visible repeat
+const clumps = (size, n, color, draw, spread = [16, 7]) => pattern(size, (g, wrapped, rnd) => {
+  g.strokeStyle = g.fillStyle = color;
+  for (let i = 0; i < n; i++) {
+    const cx = rnd() * size, cy = rnd() * size, m = 1 + Math.floor(rnd() * rnd() * 4);
+    for (let t = 0; t < m; t++) {
+      const x = cx + (rnd() - 0.5) * spread[0], y = cy + (rnd() - 0.5) * spread[1], k = rnd(), sc = 0.75 + rnd() * 0.5;
+      wrapped(x, y, 10, (px, py) => { g.save(); g.translate(px, py); g.scale(sc, sc); draw(g, 0, 0, k * 1.5); g.restore(); });
+    }
+  }
+});
+const tuftStroke = (g, x, y, k) => { g.lineWidth = 0.75; for (const a of [-0.55, 0, 0.55]) { g.beginPath(); g.moveTo(x + a * 1.5, y); g.lineTo(x + a * 3.2, y - 3 - k); g.stroke(); } g.beginPath(); g.moveTo(x - 2.5, y); g.lineTo(x + 2.5, y); g.stroke(); };
+// Marsh mark of the topographic maps: a short line of water with three reeds
+const marshStroke = (g, x, y) => { g.lineWidth = 0.8; g.beginPath(); g.moveTo(x - 4, y); g.lineTo(x + 4, y); g.moveTo(x - 1.5, y); g.lineTo(x - 2.2, y - 3); g.moveTo(x, y); g.lineTo(x, y - 4); g.moveTo(x + 1.5, y); g.lineTo(x + 2.2, y - 3); g.stroke(); };
+const waveStroke = (g, x, y) => { g.lineWidth = 0.7; g.beginPath(); g.moveTo(x - 4, y); g.quadraticCurveTo(x - 2, y - 2, x, y); g.quadraticCurveTo(x + 2, y - 2, x + 4, y); g.stroke(); };
+const hatchStroke = (g, x, y) => { g.lineWidth = 0.6; g.beginPath(); g.moveTo(x - 6, y); g.lineTo(x + 6, y); g.stroke(); };
+const dotStroke = (g, x, y, k) => { g.beginPath(); g.arc(x, y, 0.35 + k * 0.35, 0, Math.PI * 2); g.fill(); };
+
+
+export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE, relief = false, hex = false, borders = false, globe = false, options = {} } = {}) {
+  const { places, lang = "it", config = {} } = data;
+  setFrame(config.frame);
+  const origin = base || location.origin;
+  const root = `${origin}/maps/vector`, source = `${origin}/maps/source`;
+  // the tile URL template keeps its braces
+  const tileUrls = name => [`${root}/tiles/${name}/{z}/{x}/{y}.webp`];
+  let era = 1; // eras on hold: today only
+  style = STYLE_ALIASES[style] ?? style;
+  let styleName = STYLE_NAMES.includes(style) ? style : DEFAULT_STYLE;
+  let hexOn = hex;
+  let globeOn = globe;
+  let reliefOn = relief;
+  let loaded = false;
+  const KM_PER_PX = config.scale?.perUnit ?? 0.8397;
+  const labelOf = new Map(); // place id → { el, marker, place }
+
+  const map = new ml.Map({
+    container: element,
+    style: { version: 8, sources: {}, layers: [], projection: { type: globe ? "globe" : "mercator" } }, // set from the start: switching later moves the view
+    ...(options.center ? {} : { bounds: [ll(0, H), ll(W, 0)] }), // a start view (options.center) or the whole map
+    minZoom: 0,
+    maxZoom: options.zoom > Z(10) ? CITY_MAX : Z(10), // a link into a city (the loader sets it from then on)
+    renderWorldCopies: false,
+    attributionControl: false,
+    dragRotate: false,
+    pitchWithRotate: true, // only once dragRotate is on: the 3D view of a city (atlas.js)
+    ...options,
+  });
+  const mapLoaded = new Promise(r => map.once("load", r));
+  map.touchZoomRotate.disableRotation();
+  map.keyboard.disableRotation();
+  const container = map.getContainer();
+  container.classList.add("atlas-map");
+  container.dataset.style = styleName;
+
+  /* ---------- Events: "ready", "change" (style, relief, hex), "zoom" ---------- */
+  const handlers = {};
+  const on = (name, fn) => ((handlers[name] ??= []).push(fn), api);
+  const emit = (name, ...args) => handlers[name]?.forEach(fn => fn(...args));
+
+  /* ---------- Helpers for the styles ---------- */
+  const inEra = () => ["all", ["<=", ["coalesce", ["get", "from"], -1], era], [">=", ["coalesce", ["get", "to"], 99], era]];
+  const kind = k => ["==", ["get", "kind"], k];
+  const z = (a, b) => ["interpolate", ["exponential", 1.6], ["zoom"], 5, a, 9, b, 10, b * 1.4];
+  const fill = (id, source, filter, paint) => ({ id, type: "fill", source, ...(filter ? { filter } : {}), paint });
+  const line = (id, source, filter, paint, layout = {}) => ({ id, type: "line", source, ...(filter ? { filter } : {}), paint, layout: { "line-cap": "round", "line-join": "round", ...layout } });
+  const zones = (colors, opacity = 0.7) => Object.entries(colors).map(([k, c]) =>
+    fill(`zone-${k}`, "zones", kind(k), typeof c === "string" && c.startsWith("tex:") ? { "fill-pattern": c.slice(4), "fill-opacity": opacity } : { "fill-color": c, "fill-opacity": opacity }));
+  const pit = (color, opacity, edge) => [
+    fill("pit", "eras", ["all", kind("pit"), inEra()], { "fill-color": color, "fill-opacity": opacity }),
+    line("pit-edge", "eras", ["all", kind("pit"), inEra()], { "line-color": edge, "line-width": z(1, 2.5), "line-dasharray": [1, 1.5] }),
+  ];
+  // Ripples along the coast, out to sea (tools/relief.py: lines at fixed distances, rounded at the corners)
+  const RIPPLE_SWITCH = 7.6;
+  const coastLines = color => ["far", "near"].map(set => ({
+    ...line(`coast-${set}`, "ripples", ["==", ["get", "set"], set], {
+      "line-color": color, "line-width": z(0.6, 1), "line-opacity": ["match", ["get", "i"], 0, 1, 1, 0.7, 0.4],
+    }),
+    ...(set === "far" ? { maxzoom: RIPPLE_SWITCH } : { minzoom: RIPPLE_SWITCH }),
+  }));
+  // Symbols come in ranks (tools/relief.py): rank 0 from far, the next ranks fill in closer up, so the
+  // density on screen stays readable at every zoom
+  const RANK_ZOOM = [0, 6.9, 7.9, 8.9];
+  // Icon scale per kind at these zooms (crags overlap their neighbours about twice over: a range)
+  const SIZE_ZOOMS = [5, 6.5, 7.4, 8.4, 9.4, 10];
+  const SIZE = {
+    tree: [0.36, 0.72, 0.95, 1.2, 1.45, 1.55],
+    grass: [0.5, 0.8, 1, 1.25, 1.5, 1.6],
+    dune: [0.5, 0.8, 1, 1.25, 1.5, 1.6],
+    marsh: [0.5, 1, 1.25, 1.55, 1.85, 2],
+    bump: [0.5, 1, 1.25, 1.55, 1.85, 2],
+    crag: [0.48, 0.95, 1.3, 1.95, 2.5, 2.8],
+    mountain: [0.46, 0.8, 1, 1.33, 1.6, 1.7],
+  };
+  const sizeAt = i => ["*", ["get", "size"], ["match", ["get", "kind"],
+    "tree", SIZE.tree[i], "grass", SIZE.grass[i], "dune", SIZE.dune[i], "bump", SIZE.bump[i], "marsh", SIZE.marsh[i],
+    ["crag", "crag-snow"], SIZE.crag[i], SIZE.mountain[i]]];
+  // Classic: firs on the higher ground, round trees lower down (tools/relief.py), one ink set for crags with or without snow
+  const iconImage = set => ["match", ["get", "kind"],
+    "dune", `dune${set}`, "bump", `bump${set}`, "marsh", `marsh${set}`,
+    ["crag", "crag-snow"], ["concat", `crag${set}-`, ["to-string", ["get", "v"]]],
+    set === "-cl" ? ["case", ["==", ["get", "fir"], 1], "fir-cl", "tree-cl"] : `tree${set}`];
+  function symbolLayer(id, kinds, minzoom, set, rank) {
+    return {
+      id, type: "symbol", source: "symbols", minzoom,
+      filter: ["all", kinds, ["==", ["get", "rank"], rank], inEra()],
+      metadata: { kinds, rank },
+      layout: {
+        "icon-image": iconImage(set),
+        "icon-size": ["interpolate", ["linear"], ["zoom"], ...SIZE_ZOOMS.flatMap((zz, i) => [zz, sizeAt(i)])],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-anchor": "bottom",
+        "symbol-z-order": "source",
+      },
+      // Each rank fades in over half a zoom level; from far away only ranges and forests (hill arcs come in at 6)
+      paint: { "icon-opacity": rank
+        ? ["interpolate", ["linear"], ["zoom"], minzoom, 0, minzoom + 0.5, 1]
+        : ["interpolate", ["linear"], ["zoom"], 5.9, ["match", ["get", "kind"], "bump", 0, 1], 6.4, 1] },
+    };
+  }
+  const symbols = (set, kinds) => RANK_ZOOM.map((zoom, rank) => symbolLayer(`symbols-${rank}`, kinds, zoom, set, rank));
+  // The classic terrain marks: mountain ranges, hill arcs, dunes, trees (packed in forests, sparse in woods)
+  const TERRAIN = ["match", ["get", "kind"], ["crag", "crag-snow", "bump", "dune", "tree", "marsh"], true, false];
+
+  /* ---------- Hex grid (classic wilderness maps), geographic: hexes are real distances ---------- */
+  // Flat-topped hexes in columns; the grid changes step with the zoom so hexes stay readable on screen
+  const HEX = [{ km: 160, min: 0, max: 7.6 }, { km: 40, min: 7.6, max: 9.6 }, { km: 10, min: 9.6, max: 24 }];
+  /* The hex grids cover the whole planet, not only the painting: the same flat grid (painting px, so the
+     hexes shrink in true km towards the poles, as the flat map does) from -180° to 180° and up to ±85°.
+     Only the hexes around the view are built (the view and half of it on every side), again when the view
+     leaves them. */
+  const WORLD = (() => {
+    const [x0] = toPx([-180, 0]), [x1] = toPx([180, 0]), [, y0] = toPx([0, 85]), [, y1] = toPx([0, -85]);
+    return { x0, x1, y0, y1 };
+  })();
+  function viewPx() {
+    const b = map.getBounds(), w = b.getWest(), e = b.getEast(), n = Math.min(b.getNorth(), 85), so = Math.max(b.getSouth(), -85);
+    const [x0, y0] = toPx([Math.max(w, -180), n]), [x1, y1] = toPx([Math.min(e, 180), so]);
+    const mx = (x1 - x0) / 2, my = (y1 - y0) / 2;
+    return { x0: Math.max(x0 - mx, WORLD.x0), x1: Math.min(x1 + mx, WORLD.x1), y0: Math.max(y0 - my, WORLD.y0), y1: Math.min(y1 + my, WORLD.y1) };
+  }
+  // the columns and rows of a grid of size d over a box of painting px
+  function hexRange(d, { x0, x1, y0, y1 }) {
+    const s = d / Math.sqrt(3);
+    return { i0: Math.floor(x0 / (1.5 * s)) - 1, i1: Math.ceil(x1 / (1.5 * s)) + 1, j0: Math.floor(y0 / d) - 1, j1: Math.ceil(y1 / d) + 1, box: { x0, x1, y0, y1 } };
+  }
+  // does a level built over r still hold the view?
+  const holds = (r, v) => r && v.x0 >= r.box.x0 && v.x1 <= r.box.x1 && v.y0 >= r.box.y0 && v.y1 <= r.box.y1;
+  function hexGrid(km, { i0, i1, j0, j1 }) {
+    const d = km / KM_PER_PX, s = d / Math.sqrt(3), h = d; // centre to centre = flat to flat = d
+    const lines = [];
+    for (let i = i0; i <= i1; i++) {
+      const x = i * 1.5 * s, off = i % 2 ? h / 2 : 0, zig = [], tops = [];
+      for (let j = j0; j <= j1; j++) {
+        const cy = j * h + off;
+        zig.push(ll(x - s / 2, cy - h / 2), ll(x - s, cy));
+        tops.push([ll(x - s / 2, cy - h / 2), ll(x + s / 2, cy - h / 2)]);
+      }
+      lines.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: zig } });
+      lines.push({ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: tops } });
+    }
+    return { type: "FeatureCollection", features: lines };
+  }
+  const EMPTY = { type: "FeatureCollection", features: [] };
+  // Hex style: a place's own symbol takes its hex (no terrain mark there); which places count depends on the hex size
+  const HEX_PLACES = { 160: ["capital"], 40: ["capital", "city", "keep", "ruin", "observatory", "portal"] };
+  const PLACE_TYPES = ["capital", "city", "keep", "ruin", "observatory", "portal", "village", "location"];
+  const placePx = p => [p.loc[1], H - p.loc[0]];
+  // nearest hex centre of the grid of size d (flat-topped columns): [i, j, x, y] in image px
+  function hexAt(px, py, d) {
+    const s = d / Math.sqrt(3);
+    let best, bd = Infinity;
+    for (const i of [Math.floor(px / (1.5 * s)), Math.ceil(px / (1.5 * s))]) {
+      const off = i % 2 ? d / 2 : 0;
+      for (const j of [Math.floor((py - off) / d), Math.ceil((py - off) / d)]) {
+        const x = i * 1.5 * s, y = j * d + off, dd = (x - px) ** 2 + (y - py) ** 2;
+        if (dd < bd) { bd = dd; best = [i, j, x, y]; }
+      }
+    }
+    return best;
+  }
+  // hexes held by a place at this grid size ("i,j")
+  const placeHexes = km => new Set(places.filter(p => (HEX_PLACES[km] ?? PLACE_TYPES).includes(p.type))
+    .map(p => hexAt(...placePx(p), km / KM_PER_PX).slice(0, 2).join(",")));
+  const hexLayers = (color, width) => HEX.map(g => ({
+    ...line(`hex-${g.km}`, `hex-${g.km}`, null, { "line-color": color, "line-width": width }, { visibility: hexOn ? "visible" : "none" }),
+    minzoom: g.min, maxzoom: g.max,
+  }));
+  function setHex(on) {
+    hexOn = on;
+    syncHex();
+    emit("change");
+  }
+  // Grid lines are built lazily per level: a plain overlay in classic and moderno (the hex style draws its own hexes)
+  function syncHex() {
+    if (!loaded) return;
+    const vis = (id, on) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    const grid = hexOn && styleName !== "hex"; // the hex style draws its own hexes
+    if (styleName === "hex") loadHexMap();
+    const v = (grid || styleName === "hex") && viewPx(), zoom = pz(map); // the levels are in painting zooms
+    for (const g of HEX) {
+      if (grid && zoom >= g.min && zoom < g.max && !holds(g.range, v)) {
+        g.range = hexRange(g.km / KM_PER_PX, v);
+        map.getSource(`hex-${g.km}`).setData(hexGrid(g.km, g.range));
+      }
+      vis(`hex-${g.km}`, grid);
+    }
+  }
+  map.on("moveend", syncHex);
+  // Region borders: drawn only with the "Regions" layer on
+  let bordersOn = borders;
+  function syncBorders() {
+    if (map.getLayer("borders")) map.setLayoutProperty("borders", "visibility", bordersOn ? "visible" : "none");
+  }
+  function setBorders(on) {
+    bordersOn = on;
+    syncBorders();
+  }
+  function setRelief(on) {
+    reliefOn = on;
+    if (map.getLayer("relief")) map.setPaintProperty("relief", "raster-opacity", on ? RELIEF_ON : RELIEF_OFF);
+    for (const id of ELE_LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    container.classList.toggle("relief-on", on);
+    declutter();
+    emit("change");
+  }
+  /* ---------- Hex: the colour hex maps of the 80s hexcrawls: one flat terrain colour per hex ---------- */
+  // Terrain per hex from tools/relief.py (data/hexes.json): . sea, ~ shallows, c clear, w woods, f forest,
+  // h hills, m mountains, d desert, s swamp, i ice
+  const HX = { "~": "#8fc3ea", c: "#b8d97c", w: "#9dcb63", f: "#72a94a", h: "#e4c96d", m: "#b48a4d", d: "#f0dd95", s: "#a3cbb1", i: "#f1f5f8" };
+  const HX_SEA = "#5c9ed8", HX_EDGE = "#24527e";
+  const HX_MARK = { m: { w: 34, h: 26, fill: 0.78 }, h: { w: 30, h: 16, fill: 0.7 }, f: { w: 30, h: 24, fill: 0.74 },
+    w: { w: 26, h: 22, fill: 0.66 }, d: { w: 24, h: 14, fill: 0.62 }, s: { w: 26, h: 16, fill: 0.66 }, i: { w: 24, h: 14, fill: 0.6 } };
+  // Finer than the other styles (the colour maps keep small hexes even for whole continents); marks only once
+  // a hex is big enough to hold one
+  const HX_LEVELS = [{ km: 160, min: 0, max: 5.8, marks: 0 }, { km: 40, min: 5.8, max: 8.4, marks: 6.8 }, { km: 10, min: 8.4, max: 24, marks: 8.9 }];
+  let hexData = null;
+  const hexRing = (x, y, s) => [0, 1, 2, 3, 4, 5, 0].map(k => ll(x + s * Math.cos(k * Math.PI / 3), y + s * Math.sin(k * Math.PI / 3)));
+  // neighbour across the edge from corner k to corner k+1 (corners clockwise from the right; odd columns sit half a hex lower)
+  const NEIGHBOUR = [(i, j, o) => [i + 1, j + o], (i, j) => [i, j + 1], (i, j, o) => [i - 1, j + o],
+    (i, j, o) => [i - 1, j + o - 1], (i, j) => [i, j - 1], (i, j, o) => [i + 1, j + o - 1]];
+  // land beyond the painting (lands drawn there since, as the Exus islands): rings in painting px, plain "c"
+  let landOut = [];
+  function setLandOut(land) {
+    landOut = [];
+    for (const f of land.features) {
+      const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [];
+      for (const p of polys) {
+        const rings = p.map(r => r.map(toPx));
+        if (rings[0].some(([x, y]) => x < 0 || y < 0 || x > W || y > H)) landOut.push(rings);
+      }
+    }
+  }
+  const inRing = (x, y, r) => {
+    let c = false;
+    for (let a = 0, b = r.length - 1; a < r.length; b = a++)
+      if ((r[a][1] > y) !== (r[b][1] > y) && x < ((r[b][0] - r[a][0]) * (y - r[a][1])) / (r[b][1] - r[a][1]) + r[a][0]) c = !c;
+    return c;
+  };
+  const outLand = (x, y) => landOut.some(([outer, ...holes]) => inRing(x, y, outer) && !holes.some(h => inRing(x, y, h)));
+  function hexMapLevel({ km, cols, rows, cells }, { i0, i1, j0, j1 }) {
+    const d = km / KM_PER_PX, s = d / Math.sqrt(3), taken = placeHexes(km);
+    const inData = (i, j) => i >= 0 && j >= 0 && i < cols && j < rows;
+    const outside = new Map(); // cells beyond the painting's grid: sea, or the land drawn there
+    const at = (i, j) => {
+      if (inData(i, j)) return cells[j * cols + i];
+      const k = `${i},${j}`;
+      if (!outside.has(k)) outside.set(k, landOut.length && outLand(i * 1.5 * s, j * d + (i % 2 ? d / 2 : 0)) ? "c" : ".");
+      return outside.get(k);
+    };
+    const wet = c => c === "." || c === "~";
+    const fills = [], marks = [], coast = [];
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
+      const t = at(i, j);
+      const x = i * 1.5 * s, y = j * d + (i % 2 ? d / 2 : 0), ring = hexRing(x, y, s);
+      fills.push({ type: "Feature", properties: { t }, geometry: { type: "Polygon", coordinates: [ring] } });
+      if (HX_MARK[t] && !taken.has(`${i},${j}`)) marks.push({ type: "Feature", properties: { t, v: (i * 7 + j * 13) % 3 }, geometry: { type: "Point", coordinates: ll(x, y) } });
+      if (wet(t)) continue;
+      NEIGHBOUR.forEach((n, k) => { if (wet(at(...n(i, j, i % 2)))) coast.push([ring[k], ring[k + 1]]); });
+    }
+    const fc = features => ({ type: "FeatureCollection", features });
+    return { fills: fc(fills), marks: fc(marks), coast: fc([{ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: coast } }]) };
+  }
+  function loadHexMap() {
+    if (!hexData) return;
+    const v = viewPx(), zoom = pz(map);
+    for (const g of HX_LEVELS) {
+      if (zoom < g.min || zoom >= g.max || holds(g.range, v)) continue;
+      const level = hexData.levels.find(l => l.km === g.km);
+      g.range = hexRange(g.km / KM_PER_PX, v);
+      const { fills, marks, coast } = hexMapLevel(level, g.range);
+      map.getSource(`hx-${g.km}`).setData(fills);
+      map.getSource(`hxm-${g.km}`).setData(marks);
+      map.getSource(`hxc-${g.km}`).setData(coast);
+    }
+  }
+  // Terrain marks, small and centred as on the colour hex maps
+  const hxMark = (t, v) => {
+    const c = HX_MARK[t];
+    return icon(c.w, c.h, g => {
+      const ink = (col, w) => { g.strokeStyle = col; g.lineWidth = w; g.stroke(); };
+      if (t === "m") {
+        for (const [x, b, h, w] of v === 1 ? [[11, 24, 17, 10], [22, 24, 21, 11]] : v === 2 ? [[10, 24, 20, 10], [23, 24, 15, 9]] : [[12, 24, 19, 11], [23, 24, 16, 9]]) {
+          g.beginPath(); g.moveTo(x - w, b); g.lineTo(x, b - h); g.lineTo(x + w, b); g.closePath(); g.fillStyle = "#e2c28c"; g.fill();
+          g.beginPath(); g.moveTo(x, b - h); g.lineTo(x + w, b); g.lineTo(x + 1, b); g.closePath(); g.fillStyle = "#7a5426"; g.fill();
+          g.beginPath(); g.moveTo(x - w, b); g.lineTo(x, b - h); g.lineTo(x + w, b); ink("#4a3016", 1.3);
+        }
+      } else if (t === "h") {
+        for (const [x, y] of [[9, 13], [21, 13]]) {
+          g.beginPath(); g.arc(x, y + 2, 7, Math.PI * 1.1, Math.PI * 1.9); ink("#7d5a20", 1.8);
+          g.beginPath(); g.moveTo(x + 1, y - 3); g.lineTo(x + 3, y + 1); ink("#7d5a20", 1);
+        }
+      } else if (t === "f") {
+        for (const [x, b] of [[8, 21], [22, 21], [15, 23]]) {
+          g.beginPath(); g.moveTo(x, b - 17); g.lineTo(x + 6, b - 3); g.lineTo(x - 6, b - 3); g.closePath(); g.fillStyle = "#2c5f24"; g.fill();
+          g.beginPath(); g.moveTo(x, b - 3); g.lineTo(x, b); ink("#2c5f24", 1.6);
+        }
+      } else if (t === "w") {
+        for (const [x, y] of [[8, 9], [18, 11]]) {
+          g.beginPath(); g.moveTo(x, y + 4); g.lineTo(x, y + 10); ink("#355f22", 1.5);
+          g.beginPath(); g.arc(x, y, 5.5, 0, Math.PI * 2); g.fillStyle = "#3e7b2c"; g.fill();
+        }
+      } else if (t === "d") {
+        g.fillStyle = "#a9873e";
+        for (const [x, y] of [[4, 4], [11, 3], [18, 5], [7, 9], [15, 10], [21, 11], [3, 12]]) { g.beginPath(); g.arc(x, y, 1.2, 0, Math.PI * 2); g.fill(); }
+      } else if (t === "s") {
+        for (const x of [6, 13, 20]) { g.beginPath(); g.moveTo(x - 3, 10); g.lineTo(x - 1, 3); g.moveTo(x, 10); g.lineTo(x, 2); g.moveTo(x + 3, 10); g.lineTo(x + 1, 3); ink("#2f6a4a", 1.1); }
+        g.beginPath(); g.moveTo(2, 13); g.lineTo(24, 13); ink("#3f7fb5", 1.2);
+      } else if (t === "i") {
+        for (const [x, y] of [[3, 4], [12, 3], [6, 9], [15, 8], [10, 12]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6, y); ink("#8fa9bb", 1.2); }
+      }
+    }, 3);
+  };
+  const hxMarkSize = g => {
+    const px0 = (g.km / KM_PER_PX) * K * 512 / 360;
+    const at = zz => ["match", ["get", "t"], ...Object.entries(HX_MARK).flatMap(([t, c]) => [t, c.fill * px0 * 2 ** zz / Math.max(c.w, c.h * 1.15)]), 1];
+    const lo = Math.max(g.min, 4), hi = Math.min(g.max, 11);
+    return ["interpolate", ["exponential", 2], ["zoom"], lo, at(lo), hi, at(hi)];
+  };
+  const hexMapLayers = () => HX_LEVELS.flatMap(g => [
+    { ...fill(`hx-fill-${g.km}`, `hx-${g.km}`, null, { "fill-color": ["match", ["get", "t"], ...Object.entries(HX).flat(), HX_SEA],
+      "fill-outline-color": ["match", ["get", "t"], [".", "~"], "rgba(255,255,255,.28)", "rgba(40,40,20,.22)"] }), minzoom: g.min, maxzoom: g.max },
+  ]);
+  const hexMapOver = () => HX_LEVELS.flatMap(g => [
+    { ...line(`hx-coast-${g.km}`, `hxc-${g.km}`, null, { "line-color": HX_EDGE, "line-width": z(1.1, 2.2) }), minzoom: g.min, maxzoom: g.max },
+  ]);
+  const hexMapMarks = () => HX_LEVELS.map(g => ({
+    id: `hx-marks-${g.km}`, type: "symbol", source: `hxm-${g.km}`, minzoom: Math.max(g.min, g.marks), maxzoom: g.max,
+    layout: {
+      "icon-image": ["concat", "hx-", ["get", "t"], ["case", ["==", ["get", "t"], "m"], ["concat", "-", ["to-string", ["get", "v"]]], ""]],
+      "icon-size": hxMarkSize(g), "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-anchor": "center",
+    },
+  }));
+  const riverWidth = (a, b) => {
+    const f = ["interpolate", ["linear"], ["get", "len"], 60, 0.55, 400, 1, 1200, 1.6];
+    return ["interpolate", ["exponential", 1.6], ["zoom"], 5, ["*", a, f], 10, ["*", b, f]];
+  };
+  // Elevation (relief switch, as on web maps' terrain): contours every 1000 m, then 500 and 250 m closer up,
+  // each labelled in metres along the line; the summits are HTML labels (see labels())
+  const metres = m => `${m.toLocaleString(lang)} m`;
+  const ELE_LAYERS = [];
+  function contourLayers() {
+    ELE_LAYERS.length = 0;
+    const vis = { visibility: reliefOn ? "visible" : "none" };
+    const step = (n, r) => ["==", ["%", ["get", "m"], n], r];
+    const ink = "rgba(110,100,85,";
+    const ls = [
+      { ...line("contours", "contours", step(1000, 0), { "line-color": `${ink}.38)`, "line-width": z(0.5, 1.1) }, vis), minzoom: 6.8 },
+      { ...line("contours-500", "contours", step(1000, 500), { "line-color": `${ink}.24)`, "line-width": z(0.4, 0.8) }, vis), minzoom: 7.8 },
+      { ...line("contours-250", "contours", step(500, 250), { "line-color": `${ink}.16)`, "line-width": z(0.3, 0.7) }, vis), minzoom: 8.6 },
+      ...[["contour-labels", step(1000, 0), 7.6], ["contour-labels-500", step(1000, 500), 8.6]].map(([id, filter, minzoom]) => ({
+        id, type: "symbol", source: "contours", filter, minzoom,
+        layout: { ...vis, "symbol-placement": "line", "symbol-spacing": 380, "icon-image": ["concat", "ele-", ["to-string", ["get", "m"]]],
+          "icon-rotation-alignment": "map", "icon-keep-upright": true, "icon-padding": 4 },
+      })),
+    ];
+    ELE_LAYERS.push(...ls.map(l => l.id));
+    return ls;
+  }
+  // A contour label: the elevation in small grey type with a halo of the background
+  function eleLabel(m) {
+    const font = "500 9.5px system-ui, -apple-system, sans-serif", text = metres(m);
+    const g0 = document.createElement("canvas").getContext("2d");
+    g0.font = font;
+    const w = Math.ceil(g0.measureText(text).width) + 6;
+    return icon(w, 13, g => {
+      g.font = font; g.textBaseline = "middle"; g.textAlign = "center";
+      g.strokeStyle = "rgba(244,242,234,.95)"; g.lineWidth = 3; g.strokeText(text, w / 2, 6.5);
+      g.fillStyle = "#857a68"; g.fillText(text, w / 2, 6.5);
+    });
+  }
+  const raster = (id, opacity) => ({ id, type: "raster", source: id, paint: { "raster-opacity": opacity, "raster-fade-duration": 0 } });
+
+  /* ---------- The two styles: same data, different look ---------- */
+  const STYLES = {
+    classic: {
+      label: "Classic",
+      // Black ink on white, like the wilderness maps of the early RPGs: chains of hatched peaks, hill arcs,
+      // round trees and firs, grass tufts, desert dots, marsh reeds, ripples along the coast; hexes on demand
+      layers: () => {
+        const GREY = "rgba(27,26,23,.55)";
+        return [
+          { id: "bg", type: "background", paint: { "background-color": PAPER } },
+          ...["a", "b"].map(t => ({ id: `bg-waves-${t}`, type: "background", paint: { "background-pattern": `os-waves-${t}`, "background-opacity": ["interpolate", ["linear"], ["zoom"], 5.5, 0, 6.5, 1] } })),
+          fill("land", "land", null, { "fill-color": PAPER }),
+          ...["a", "b"].map(t => fill(`land-tufts-${t}`, "land", null, { "fill-pattern": `os-tufts-${t}`, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6.5, 0, 7.5, 1] })),
+          fill("desert-dots", "zones", kind("desert"), { "fill-pattern": "os-dots" }),
+          fill("swamp", "swamps", null, { "fill-color": PAPER }),
+          fill("ice", "zones", kind("ice"), { "fill-color": PAPER }),
+          fill("ice-hatch", "zones", kind("ice"), { "fill-pattern": "os-hatch" }),
+          // forests get a clean ground (no tufts) under the packed trees
+          fill("forest", "zones", kind("forest"), { "fill-color": PAPER }),
+          fill("pit", "eras", ["all", kind("pit"), inEra()], { "fill-pattern": "os-hatch" }),
+          line("pit-edge", "eras", ["all", kind("pit"), inEra()], { "line-color": INK, "line-width": z(1, 2.5), "line-dasharray": [1, 1.5] }),
+          line("rivers", "rivers", null, { "line-color": INK, "line-width": riverWidth(0.7, 3) }),
+          line("borders", "borders", null, { "line-color": GREY, "line-width": z(1, 2.4), "line-dasharray": [5, 2, 1, 2] }),
+          { ...line("roads-casing", "roads", kind("road"), { "line-color": PAPER, "line-width": z(2, 5) }), minzoom: 5 },
+          { ...line("roads", "roads", kind("road"), { "line-color": INK, "line-width": z(0.8, 1.8), "line-dasharray": [3, 1.8] }), minzoom: 5 },
+          { ...line("trails", "roads", kind("trail"), { "line-color": INK, "line-width": z(0.7, 1.4), "line-dasharray": [0.6, 2.2] }), minzoom: 5.5 },
+          ...symbols("-cl", TERRAIN),
+          // Water over the symbols (they are placed to fit on land, tools/relief.py; this only tidies the shores)
+          ...coastLines("rgba(27,26,23,.6)"),
+          { ...line("sea-routes", "roads", kind("sea"), { "line-color": GREY, "line-width": z(0.8, 1.6), "line-dasharray": [0.5, 3] }), minzoom: 5.5 },
+          line("coast", "land", null, { "line-color": INK, "line-width": z(1.2, 2.6) }),
+          fill("lakes", "lakes", null, { "fill-color": PAPER }),
+          fill("lakes-hatch", "lakes", null, { "fill-pattern": "os-hatch" }),
+          line("lakes-edge", "lakes", null, { "line-color": INK, "line-width": z(0.9, 1.8) }),
+          ...cityLayers("classic", { paper: PAPER, ink: INK }),
+          ...hexLayers("rgba(27,26,23,.34)", z(0.5, 0.9)),
+        ];
+      },
+    },
+    hex: {
+      label: "Hex",
+      // The colour hex maps of the Known World: the hexes are the map (flat terrain colours, a mark per hex),
+      // coast along the hex edges, light-blue rivers with a dark edge, red borders, black settlements
+      layers: () => [
+        { id: "bg", type: "background", paint: { "background-color": HX_SEA } },
+        ...hexMapLayers(),
+        fill("pit", "eras", ["all", kind("pit"), inEra()], { "fill-color": "#3b2a1c", "fill-opacity": 0.55 }),
+        fill("lakes", "lakes", null, { "fill-color": HX["~"] }),
+        line("lakes-edge", "lakes", null, { "line-color": HX_EDGE, "line-width": z(0.8, 1.6) }),
+        line("rivers-casing", "rivers", null, { "line-color": HX_EDGE, "line-width": riverWidth(1.5, 5.4) }),
+        line("rivers", "rivers", null, { "line-color": HX["~"], "line-width": riverWidth(0.9, 4.2) }),
+        ...hexMapMarks(),
+        ...cityLayers("hex", { paper: PAPER, ink: INK }),
+        ...hexMapOver(),
+        { ...line("sea-routes", "roads", kind("sea"), { "line-color": "rgba(255,255,255,.75)", "line-width": z(0.8, 1.6), "line-dasharray": [1, 2.5] }), minzoom: 5.5 },
+        line("borders", "borders", null, { "line-color": "#d0331c", "line-width": z(1.4, 3), "line-opacity": 0.85 }),
+        { ...line("roads", "roads", kind("road"), { "line-color": "#33241a", "line-width": z(1, 2.4) }), minzoom: 5 },
+        { ...line("trails", "roads", kind("trail"), { "line-color": "#33241a", "line-width": z(0.7, 1.5), "line-dasharray": [2, 1.6] }), minzoom: 5.5 },
+      ],
+    },
+    moderno: {
+      label: "Moderno",
+      layers: () => [
+        { id: "bg", type: "background", paint: { "background-color": "#9fcfe3" } },
+        line("coast-shallow-2", "land", null, { "line-color": "#b4dbea", "line-width": z(18, 80), "line-blur": z(2, 8) }),
+        line("coast-shallow-1", "land", null, { "line-color": "#c6e4ef", "line-width": z(8, 34), "line-blur": z(1, 4) }),
+        fill("land", "land", null, { "fill-color": "#f1eee3" }),
+        raster("landcover", 1),
+        fill("marsh", "swamps", null, { "fill-pattern": "mod-marsh", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0, 7, 1] }),
+        // Terrain: faint when the switch is off (the ranges still read, as on web maps), full when on
+        { ...raster("relief", 1), paint: { "raster-opacity": reliefOn ? RELIEF_ON : RELIEF_OFF, "raster-fade-duration": 0 } },
+        ...contourLayers(),
+        ...pit("#7d6b5a", 0.25, "#8a7a6a"),
+        line("coast", "land", null, { "line-color": "#86b7cc", "line-width": z(0.6, 1.2) }),
+        fill("lakes", "lakes", null, { "fill-color": "#9fcfe3" }),
+        line("rivers", "rivers", null, { "line-color": "#86c0dc", "line-width": riverWidth(0.9, 4.2) }),
+        line("borders", "borders", null, { "line-color": "#a39aa6", "line-width": z(0.8, 1.6), "line-dasharray": [4, 2] }),
+        { ...line("roads-casing", "roads", kind("road"), { "line-color": "#d8cfbf", "line-width": z(2, 6) }), minzoom: 5 },
+        { ...line("roads", "roads", kind("road"), { "line-color": "#ffffff", "line-width": z(1, 4) }), minzoom: 5 },
+        { ...line("trails", "roads", kind("trail"), { "line-color": "#a99c86", "line-width": z(0.7, 1.6), "line-dasharray": [2, 2] }), minzoom: 5.5 },
+        ...symbols("-light", kind("tree")).slice(1),
+        ...cityLayers("moderno"),
+        ...hexLayers("rgba(50,50,70,.5)", z(0.6, 1.1)),
+      ],
+    },
+    legacy: {
+      label: "Legacy",
+      // The painted map of the first atlas, with the same names and icons over it
+      layers: () => [
+        { id: "bg", type: "background", paint: { "background-color": "#3f6f8c" } },
+        raster("painted", 1),
+        ...hexLayers("rgba(40,30,20,.45)", z(0.6, 1.1)),
+      ],
+    },
+  };
+
+  /* ---------- Cities (atlas-city.js): over a city the view goes deeper than the world map; there the world's
+     roads and symbols give way to the city's own ---------- */
+  const CITY_GIVES_WAY = /^(roads|trails|symbols|sea-routes|coast-shallow)/; // the shallows: the city draws its own shore
+  const cityZoom = l => (l.metadata?.mlZoom ? l : { ...shiftZoom(l), ...(CITY_GIVES_WAY.test(l.id) ? { maxzoom: CITY_IN + 0.8 } : {}) });
+  let cities = null;
+
+  /* ---------- Load once: sources and images; styles only swap layers ---------- */
+  let added = [];
+  function applyStyle(name) {
+    name = STYLE_ALIASES[name] ?? name;
+    styleName = STYLES[name] ? name : DEFAULT_STYLE;
+    if (!loaded) return;
+    for (const id of added) if (map.getLayer(id)) map.removeLayer(id);
+    added = [];
+    // under the atlas overlays (regions, roads, routes: layers "atlas-*"), which stay across styles
+    const before = map.getStyle().layers.find(l => l.id.startsWith("atlas-"))?.id;
+    for (const l of STYLES[styleName].layers().map(cityZoom)) { map.addLayer(l, before); added.push(l.id); }
+    container.dataset.style = styleName;
+    cities?.paintings(styleName === "legacy");
+    syncBorders();
+    syncHex();
+    if (placeMarkers.length) { snapPlaces(); requestAnimationFrame(declutter); }
+    emit("change");
+  }
+
+  /* ---------- Globe: the planet when zoomed out, flat close up (MapLibre's own transition) ---------- */
+  function setGlobe(on) {
+    globeOn = on;
+    container.classList.toggle("is-globe", on);
+    map.setProjection({ type: on ? "globe" : "mercator" });
+  }
+  container.classList.toggle("is-globe", globeOn);
+
+  /* ---------- Labels (HTML markers in the prototype) ---------- */
+  const GEO = new Set(["mountain", "island", "hill", "forest", "desert", "swamp"]);
+  function label(text, lnglat, cls, extra = "") {
+    const el = document.createElement("div");
+    el.className = `lbl ${cls}`;
+    el.innerHTML = extra + text;
+    // names stay readable over the roofs and slopes of a city's 3D view (MapLibre dims what the relief covers)
+    const marker = new ml.Marker({ element: el, anchor: extra ? "left" : "center", opacityWhenCovered: "1" }).setLngLat(lnglat).addTo(map);
+    const r = { el, marker, on: true };
+    allLabels.add(r);
+    return r;
+  }
+  /* Only the names near the view are on the map: MapLibre moves every marker at every frame, and the ~450
+     names of the planet cost most of a frame (13 ms → 1.4 ms per camera move with only those in view). The
+     others are detached and come back before they enter the view (a margin of half the view around it). */
+  const allLabels = new Set();
+  function unlabel(r) { r.marker.remove(); allLabels.delete(r); }
+  // by the bounds of the view, not map.project: with a city's terrain on, each projection reads the relief
+  // (0.12 ms a name, 49 ms for all of them)
+  function cull() {
+    const b = map.getBounds(), w = b.getWest(), e = b.getEast(), so = b.getSouth(), n = b.getNorth();
+    const dx = (e - w) / 2, dy = (n - so) / 2, wrap = e - w >= 300; // the whole planet in view: all of them
+    for (const r of allLabels) {
+      const { lng, lat } = r.marker.getLngLat();
+      const near = wrap || (lng > w - dx && lng < e + dx && lat > so - dy && lat < n + dy);
+      if (near !== r.on) { r.on = near; near ? r.marker.addTo(map) : r.marker.remove(); }
+    }
+  }
+  let culled = 0;
+  map.on("move", () => { const t = performance.now(); if (t - culled > 150) { culled = t; cull(); } });
+  // Hex style, finest hexes: each place takes its hex, its symbol on the hex centre (as on the colour hex maps)
+  const placeMarkers = [];
+  let snapped = null;
+  function snapPlaces() {
+    const level = HX_LEVELS[HX_LEVELS.length - 1];
+    const on = styleName === "hex" && pz(map) >= level.min;
+    // the symbols fill most of their hex (style.css reads the hex height in screen px)
+    const c = map.getContainer();
+    c.classList.toggle("hex-places", on);
+    if (on) c.style.setProperty("--hex", `${(level.km / KM_PER_PX) * screenPx(pz(map))}px`);
+    if (on === snapped) return;
+    snapped = on;
+    const d = level.km / KM_PER_PX;
+    for (const { marker, place } of placeMarkers) {
+      if (!on) { marker.setLngLat(fromAtlas(place.loc)); continue; }
+      const [, , x, y] = hexAt(...placePx(place), d);
+      marker.setLngLat(ll(x, y));
+    }
+  }
+  map.on("zoom", snapPlaces);
+  const perdol = {};
+  // Waters by where they are, not by name (works in every language): on land a river or a lake, near the
+  // coast a bay, a coast or a strait, out at sea a sea
+  function waterKinds(land) {
+    const S = 1 / 8, c = document.createElement("canvas");
+    c.width = W * S; c.height = H * S;
+    const g = c.getContext("2d");
+    // lakes (small holes in the land) count as land, their names are inland waters; inner seas (big holes) stay sea
+    const px = p => toPx(p).map(v => v * S);
+    const area = ring => Math.abs(ring.reduce((a, p, k) => { const q = ring[(k + 1) % ring.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0) / 2);
+    for (const f of land.features) {
+      g.beginPath();
+      f.geometry.coordinates.forEach((ring, r) => {
+        const pts = ring.map(px);
+        if (r > 0 && area(pts) < 40000 * S * S) return; // a lake: leave it filled
+        pts.forEach(([x, y], k) => g[k ? "lineTo" : "moveTo"](x, y));
+      });
+      g.fill("evenodd");
+    }
+    const a = g.getImageData(0, 0, c.width, c.height).data;
+    const isLand = (x, y) => { x = Math.round(x * S); y = Math.round(y * S); return x >= 0 && y >= 0 && x < c.width && y < c.height && a[(y * c.width + x) * 4 + 3] > 127; };
+    return p => {
+      const [x, y] = placePx(p);
+      if (isLand(x, y)) return "inland";
+      for (let r = 16; r <= 90; r += 16) for (let t = 0; t < 16; t++)
+        if (isLand(x + r * Math.cos(t * Math.PI / 8), y + r * Math.sin(t * Math.PI / 8))) return "coastal";
+      return "sea";
+    };
+  }
+  // Which name wins when two collide (lower first); regions are background lettering and never collide
+  const PRIORITY = { capital: 1, sea: 2, pit: 3, city: 3, keep: 4, observatory: 4, portal: 4, coastal: 5,
+    geo: 6, ruin: 6, inland: 7, village: 8, location: 9, road: 10, peak: 11 };
+  const decluttered = [];
+  // The painted bridges (bridges.geojson, the symbol turned along the road): a named one carries its name
+  function nearestBridge(lnglat, bridges) {
+    let best = null;
+    const [x, y] = toPx(lnglat);
+    for (const f of bridges.features) {
+      const [fx, fy] = toPx(f.geometry.coordinates), d = Math.hypot(fx - x, fy - y);
+      if (d < 60 && (!best || d < best.d)) best = { d, f };
+    }
+    return best?.f;
+  }
+  // On the vector map a bridge goes where its road crosses the river (within 15 px of the painted one),
+  // turned along that road: the painted symbol and the extracted lines are a few px apart
+  function snapBridges(bridges, roads, rivers) {
+    const R = 15; // painting px: the intersections are computed on the painting
+    const segs = (fc, kinds) => fc.features.filter(f => f.geometry.type === "LineString" && (!kinds || kinds.includes(f.properties.kind)))
+      .flatMap(f => { const c = f.geometry.coordinates.map(toPx); return c.slice(1).map((q, k) => [c[k], q, c]); });
+    const rs = segs(rivers), ws = segs(roads, ["road", "trail"]);
+    for (const f of bridges.features) {
+      const p = toPx(f.geometry.coordinates), near = ([a]) => Math.abs(a[0] - p[0]) < R * 3 && Math.abs(a[1] - p[1]) < R * 3;
+      let best = null;
+      for (const [a, b, line] of ws.filter(near)) for (const [c, d] of rs.filter(near)) {
+        const den = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]);
+        if (!den) continue;
+        const t = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / den;
+        const u = ((c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])) / den;
+        if (t < 0 || t > 1 || u < 0 || u > 1) continue;
+        const x = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])], dist = Math.hypot(x[0] - p[0], x[1] - p[1]);
+        if (dist > R || (best && dist >= best.dist)) continue;
+        // the road's direction over a few px each side, not one short segment
+        const k = line.indexOf(a), q0 = line[Math.max(0, k - 2)], q1 = line[Math.min(line.length - 1, k + 3)];
+        best = { x: ll(...x), dist, angle: Math.atan2(q1[1] - q0[1], q1[0] - q0[0]) * 180 / Math.PI }; // clockwise, as CSS rotate and bridges.geojson
+      }
+      if (best) { f.geometry.coordinates = best.x; f.properties.angle = best.angle; }
+    }
+  }
+  function bridge(f, text = "") {
+    const r = label(text && `<span>${text}</span>`, f.geometry.coordinates, "lbl-road lbl-bridge", '<i class="lbl-ico"></i>');
+    r.el.style.setProperty("--turn", `${f.properties.angle}deg`);
+    return r;
+  }
+  function labels(land, peaks, bridges, roads, rivers) {
+    const water = waterKinds(land);
+    snapBridges(bridges, roads, rivers);
+    const named = new Set();
+    const summits = new Map(peaks.features.filter(f => f.properties.id).map(f => [f.properties.id, f.properties.m]));
+    const add = (pri, r) => { decluttered.push({ pri, el: r.el }); return r; };
+    const own = (p, r) => { r.el.dataset.place = p.id; labelOf.set(p.id, { ...r, place: p }); return r; };
+    for (const p of places) {
+      if (p.type === "region") {
+        const pts = p.loc.map(fromAtlas);
+        const c = pts.reduce((a, b) => [a[0] + b[0] / pts.length, a[1] + b[1] / pts.length], [0, 0]);
+        own(p, label(esc(p.name), c, "lbl-region"));
+      } else if (p.type === "water") {
+        const k = water(p);
+        own(p, add(PRIORITY[k], label(esc(p.name), fromAtlas(p.loc), `lbl-water lbl-water-${k}`)));
+      } else if (p.type === "road" && p.symbol === "bridge") {
+        const f = nearestBridge(fromAtlas(p.loc), bridges) ?? { geometry: { coordinates: fromAtlas(p.loc) }, properties: { angle: 0 } };
+        named.add(f);
+        own(p, add(PRIORITY.keep, bridge(f, esc(p.name))));
+      } else if (p.type === "road") own(p, add(PRIORITY.road, label(esc(p.name), fromAtlas(p.loc), "lbl-road")));
+      else if (GEO.has(p.type)) {
+        // a named summit: a triangle and its elevation under the name when the relief is on
+        const m = summits.get(p.id);
+        own(p, add(PRIORITY.geo, label(m ? `<i class="lbl-tri"></i>${esc(p.name)}<span class="lbl-ele"><br>${metres(m)}</span>` : esc(p.name), fromAtlas(p.loc), `lbl-geo lbl-${p.type}${m ? " lbl-summit" : ""}`)));
+      }
+      else {
+        const m = summits.get(p.id); // a site on a summit (Picco di Kharnat): its elevation under the name
+        // a city with its own map (the capitals of the site): a map sign after the name opens it
+        const sign = p.map ? `<i class="lbl-citymap" title="${esc(data.ui?.cityMap ?? "")}"></i>` : "";
+        const name = m ? `<span>${esc(p.name)}${sign}<span class="lbl-ele"><br>${metres(m)}</span></span>` : `<span>${esc(p.name)}${sign}</span>`;
+        const { el, marker } = own(p, add(PRIORITY[p.type] ?? 9, label(name, fromAtlas(p.loc), `lbl-${p.type}`, '<i class="lbl-ico"></i>')));
+        placeMarkers.push({ marker, place: p });
+        if (p.id === "perdol") perdol.el = el;
+      }
+    }
+    // the bridges with no name: the symbol only
+    for (const f of bridges.features) if (!named.has(f)) bridge(f);
+    // the other summits: elevation only, the highest from farther away
+    for (const f of peaks.features) if (!f.properties.id)
+      add(PRIORITY.peak + f.properties.rank, label(metres(f.properties.m), f.geometry.coordinates, `lbl-peak lbl-peak-${f.properties.rank}`, '<i class="lbl-tri"></i>'));
+    perdol.pit = add(PRIORITY.pit, label("La Frattura", ll(4004, 2490), "lbl-pit")).el;
+    // the rest of the planet, not drawn yet
+    if (data.ui?.unknownLands) for (const at of [[-75, 35], [90, 40], [10, -15]]) label(esc(data.ui.unknownLands), at, "lbl-unknown");
+    decluttered.sort((a, b) => a.pri - b.pri);
+    zoomClass();
+    snapPlaces();
+    declutter();
+  }
+  // No two names on top of each other: in order of importance, a name that touches one already shown is hidden
+  function declutter() {
+    cull();
+    const shown = [], pad = 3;
+    for (const l of decluttered) l.el.classList.remove("lbl-hidden");
+    // names of the places in focus are never hidden (they go first)
+    const first = decluttered.filter(l => l.el.classList.contains("lbl-pinned")), rest = decluttered.filter(l => !l.el.classList.contains("lbl-pinned"));
+    const order = [...first, ...rest];
+    const boxes = order.map(l => l.el.checkVisibility({ visibilityProperty: true }) ? l.el.getBoundingClientRect() : null);
+    order.forEach((l, i) => {
+      const r = boxes[i];
+      if (!r || !r.width) return;
+      if (shown.some(b => r.left < b.right + pad && r.right > b.left - pad && r.top < b.bottom + pad && r.bottom > b.top - pad)) l.el.classList.add("lbl-hidden");
+      else shown.push(r);
+    });
+  }
+  map.on("moveend", declutter);
+
+  /* ---------- City names: the numbered sites and the districts of the loaded cities (place.map), shown at
+     city zoom in place of the city's own name on the world map ---------- */
+  const cityNames = new Map(); // city id → its labels
+  function cityName(p, it, key, pri, cls, extra = "") {
+    const r = label(`<span>${esc(it.name)}</span>`, it.ll, cls, extra);
+    Object.assign(r.el.dataset, { city: p.id, key });
+    r.el.addEventListener("click", e => { e.stopPropagation(); emit("citysite", { id: p.id, key }); });
+    decluttered.push({ pri, el: r.el });
+    return r;
+  }
+  function syncCityNames(ids) {
+    for (const [id, ls] of cityNames) {
+      if (ids.includes(id)) continue;
+      for (const l of ls) { unlabel(l); decluttered.splice(decluttered.findIndex(d => d.el === l.el), 1); }
+      labelOf.get(id)?.el.classList.remove("lbl-incity");
+      cityNames.delete(id);
+    }
+    for (const id of ids) {
+      if (cityNames.has(id)) continue;
+      const p = places.find(q => q.id === id), ls = [];
+      p.map.sites.forEach((it, i) => it.ll && ls.push(cityName(p, it, `s${i}`, 0.5, "lbl-cm lbl-cm-site", `<i class="lbl-cm-n">${it.n ?? ""}</i>`)));
+      p.map.districts.forEach((it, i) => it.ll && ls.push(cityName(p, it, `d${i}`, 0.6, "lbl-cm lbl-cm-district")));
+      labelOf.get(id)?.el.classList.add("lbl-incity");
+      cityNames.set(id, ls);
+    }
+    decluttered.sort((a, b) => a.pri - b.pri);
+    declutter();
+  }
+
+  function zoomClass() {
+    const zz = pz(map), c = map.getContainer();
+    c.classList.toggle("far", zz < 6.4);
+    c.classList.toggle("mid", zz >= 6.4 && zz < 7.4);
+    c.classList.toggle("near", zz >= 7.4);
+    c.classList.toggle("close", zz >= 8.4);
+    c.classList.toggle("planet", zz < 4.6); // the whole planet in view
+    c.classList.toggle("city-zoom", map.getZoom() >= CITY_IN + 0.5); // inside a city: its own names
+  }
+  map.on("zoom", zoomClass);
+  map.on("zoomend", () => emit("zoom"));
+
+  /* ---------- Eras ---------- */
+  function setEra(e) {
+    era = e;
+    if (!map.getSource("relief")) return;
+    map.getSource("relief").setTiles(tileUrls(`relief-${ERA_FILE[e]}`));
+    map.getSource("landcover").setTiles(tileUrls(`landcover-${ERA_FILE[e]}`));
+    for (const id of RANK_ZOOM.map((_, r) => `symbols-${r}`)) {
+      const l = map.getLayer(id);
+      if (l) map.setFilter(id, ["all", l.metadata.kinds, ["==", ["get", "rank"], l.metadata.rank], inEra()]);
+    }
+    for (const id of ["pit", "pit-edge"]) if (map.getLayer(id)) map.setFilter(id, ["all", kind("pit"), inEra()]);
+    // Perdol: a living city before the Frattura, ruins today
+    if (perdol.el) {
+      perdol.el.className = `lbl ${e === 0 ? "lbl-city" : "lbl-ruin"}`;
+      perdol.pit.style.display = e === 0 ? "none" : "";
+    }
+  }
+  async function load() {
+    // the map's own data (maps/source, edited by hand or with ?edit=map) and what tools/vector/build.py makes of it
+    const SOURCE = new Set(["land", "lakes", "rivers", "zones", "swamps", "roads", "bridges", "borders"]);
+    const get = name => fetch(`${SOURCE.has(name) ? source : root}/${name}.geojson`).then(r => r.json());
+    const names = ["land", "lakes", "rivers", "zones", "swamps", "roads", "bridges", "borders", "symbols", "eras", "contours", "ripples", "peaks"];
+    await mapLoaded;
+    const data = Object.fromEntries(names.map((n, i) => [n, null]));
+    await Promise.all(names.map(async n => (data[n] = await get(n))));
+    // Symbols drawn north to south: the lower ones overlap the ones behind
+    data.symbols.features.sort((a, b) => b.geometry.coordinates[1] - a.geometry.coordinates[1]);
+
+    const add = (id, { image, pixelRatio }) => map.addImage(id, image, { pixelRatio });
+    add("tree-light", tree(LIGHT));
+    add("tree-cl", cloudTree());
+    add("fir-cl", fir());
+    add("dune-cl", dune(CL));
+    add("marsh-cl", marsh());
+    add("bump-cl", bump({ shade: PAPER, lit: PAPER, hatch: "rgba(27,26,23,.8)", ink: INK }));
+    for (let v = 0; v < 9; v++) add(`crag-cl-${v}`, crag(CL, v, false));
+    add("os-waves-a", clumps(353, 13, "rgba(27,26,23,.35)", waveStroke, [22, 12]));
+    add("os-waves-b", clumps(487, 24, "rgba(27,26,23,.35)", waveStroke, [22, 12]));
+    add("mod-marsh", clumps(211, 22, "rgba(70,140,150,.75)", marshStroke, [14, 4]));
+    add("os-tufts-a", clumps(337, 16, "rgba(27,26,23,.5)", tuftStroke));
+    add("os-tufts-b", clumps(461, 26, "rgba(27,26,23,.5)", tuftStroke));
+    add("os-dots", strokes(40, 20, "rgba(27,26,23,.6)", dotStroke));
+    add("os-hatch", strokes(24, 6, "rgba(27,26,23,.45)", hatchStroke));
+    for (let m = 250; m <= 6000; m += 250) add(`ele-${m}`, eleLabel(m));
+
+    for (const [id, d] of Object.entries(data)) map.addSource(id, { type: "geojson", data: d });
+    for (const g of HEX) for (const k of ["hx", "hxm", "hxc"]) map.addSource(`${k}-${g.km}`, { type: "geojson", data: EMPTY });
+    for (const t of Object.keys(HX_MARK)) for (const v of t === "m" ? [0, 1, 2] : [null]) add(v === null ? `hx-${t}` : `hx-${t}-${v}`, hxMark(t, v));
+    hexData = await fetch(`${root}/hexes.json`).then(r => r.json());
+    // Relief: raster tiles (tools/relief.py), 2x resolution, zoom 4-10
+    // tile zooms as tools/vector/tiles.py cuts them (painting zooms 4-10, or 4-9)
+    const tiled = (name, zmax = 10) => ({ type: "raster", tiles: tileUrls(name), tileSize: 256, minzoom: Math.floor(Z(4)), maxzoom: Math.ceil(Z(zmax)), bounds: [...ll(0, H), ...ll(W, 0)] });
+    map.addSource("relief", tiled(`relief-${ERA_FILE[era]}`));
+    map.addSource("landcover", tiled(`landcover-${ERA_FILE[era]}`, 9));
+    map.addSource("painted", tiled("painted", 9));
+    for (const g of HEX) map.addSource(`hex-${g.km}`, { type: "geojson", data: EMPTY });
+    map.addSource("cities", { type: "geojson", data: EMPTY });
+
+    loaded = true;
+    applyStyle(styleName);
+    container.classList.toggle("relief-on", reliefOn);
+    setLandOut(data.land);
+    labels(data.land, data.peaks, data.bridges, data.roads, data.rivers);
+    document.fonts.ready.then(declutter); // name sizes change once Asul is in
+    map.once("idle", declutter);
+    setEra(era);
+    cities = cityLoader(map, places.filter(p => p.map?.bbox), { base: origin, worldMax: Z(10), onChange: ids => { syncCityNames(ids); emit("cities", ids); },
+      ml, on3d: on => emit("city3d", on) });
+    cities.paintings(styleName === "legacy");
+    cities.update();
+    emit("ready", data);
+  }
+
+
+
+  /* ---------- Legend: what the lines and terrain marks of a style mean (atlas.js draws it; the place
+     icons it takes from the same CSS as the map) ---------- */
+  const toUrl = ({ image }) => {
+    const c = document.createElement("canvas");
+    c.width = image.width; c.height = image.height;
+    c.getContext("2d").putImageData(image, 0, 0);
+    return c.toDataURL();
+  };
+  // a line: strokes drawn one over the other, { c colour, w width, d dash (in px) }, or { bg, strokes } on a ground colour
+  const LEGEND = {
+    moderno: () => ({
+      lines: { road: [{ c: "#d8cfbf", w: 6 }, { c: "#fff", w: 3.6 }], trail: [{ c: "#a99c86", w: 1.6, d: "3 3" }],
+        river: [{ c: "#86c0dc", w: 3 }], border: [{ c: "#a39aa6", w: 1.6, d: "6 3" }] },
+      terrain: { forest: { img: [toUrl(tree(LIGHT))], swatch: "#dfe9cf" }, swamp: { pattern: toUrl(clumps(211, 22, "rgba(70,140,150,.75)", marshStroke, [14, 4])), swatch: "#f1eee3" } },
+    }),
+    classic: () => ({
+      lines: { road: [{ c: PAPER, w: 5 }, { c: INK, w: 1.8, d: "5 3" }], trail: [{ c: INK, w: 1.4, d: "1 3" }],
+        sea: [{ c: "rgba(27,26,23,.55)", w: 1.6, d: "1 4" }], river: [{ c: INK, w: 2 }], border: [{ c: "rgba(27,26,23,.55)", w: 2, d: "8 3 2 3" }] },
+      terrain: { mountain: { img: [toUrl(crag(CL, 0, false))] }, hill: { img: [toUrl(bump({ shade: PAPER, lit: PAPER, hatch: "rgba(27,26,23,.8)", ink: INK }))] },
+        forest: { img: [toUrl(cloudTree()), toUrl(fir())] }, desert: { img: [toUrl(dune(CL))] }, swamp: { img: [toUrl(marsh())] },
+        lake: { pattern: toUrl(strokes(24, 6, "rgba(27,26,23,.45)", hatchStroke)), swatch: PAPER, edge: INK } },
+    }),
+    hex: () => ({
+      lines: { road: [{ c: "#33241a", w: 2.4 }], trail: [{ c: "#33241a", w: 1.5, d: "3 2.4" }], sea: { bg: HX_SEA, strokes: [{ c: "#fff", w: 1.6, d: "1.6 4" }] },
+        river: [{ c: HX_EDGE, w: 5 }, { c: HX["~"], w: 3.4 }], border: [{ c: "#d0331c", w: 3 }] },
+      terrain: Object.fromEntries(["c", "w", "f", "h", "m", "d", "s", "i", "~"].map(t =>
+        [`hx-${t}`, { swatch: HX[t], hex: true, img: HX_MARK[t] ? [toUrl(hxMark(t, t === "m" ? 0 : null))] : [] }])),
+    }),
+    legacy: () => ({
+      // on a patch of painted grassland, as they show on the map
+      lines: { road: { bg: "#6e7a44", strokes: [{ c: "rgba(236,226,200,.9)", w: 4 }] }, trail: { bg: "#6e7a44", strokes: [{ c: "rgba(236,226,200,.9)", w: 3, d: "3 4" }] },
+        river: { bg: "#6e7a44", strokes: [{ c: "#16324f", w: 5 }, { c: "#3f86c8", w: 3.2 }] } },
+      terrain: {},
+    }),
+  };
+  const legendCache = {};
+  const legend = (name = styleName) => (legendCache[name] ??= LEGEND[name]());
+
+  load();
+  const api = {
+    map, on, labelOf, places,
+    get style() { return styleName; }, get relief() { return reliefOn; }, get hex() { return hexOn; },
+    setStyle: applyStyle, setRelief, setHex, setBorders, setGlobe, declutter, legend,
+    // the cities whose maps are loaded (the map editor edits their layers); after an edit, their data again
+    cities: () => cities?.loaded() ?? [],
+    refreshCity: (id, features) => cities?.replace(id, features),
+    // the 3D view of the cities: extruded buildings on their relief (atlas-city.js)
+    setCity3d: on => cities?.set3d(on),
+    get city3d() { return !!cities?.three; },
+    // the hex size in true km here: the grid is drawn on the painting, so its hexes shrink to the north
+    hexKm: () => {
+      const g = HEX.find(g => pz(map) >= g.min && pz(map) < g.max);
+      if (!g) return null;
+      const { lng, lat } = map.getCenter(), [x, y] = toPx([lng, lat]);
+      return Math.round(g.km / KM_PER_PX * km(ll(x - 50, y), ll(x + 50, y)) / 100);
+    },
+  };
+  return api;
+}
