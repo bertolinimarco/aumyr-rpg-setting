@@ -45,7 +45,7 @@ it:
   north: "Bussola: clic per il nord in alto; in 3D trascinala per ruotare e inclinare"
   globe: "Vista 3D: il pianeta come un globo, allontanando lo zoom"
   cityMap: Mappa della città
-  city: {title: Mappa della città, open: Mappa della città, places: luoghi, sites: Luoghi importanti, districts: Distretti, site: Luogo importante, district: Distretto, back: "Torna alla mappa di Aumyr", path: Percorso, view3d: Vista 3D, view2d: "Vista dall'alto", tiltUp: Inclina, tiltDown: Raddrizza, turnLeft: Ruota a sinistra, turnRight: Ruota a destra}
+  city: {title: Mappa della città, maps: Mappe delle città, open: Mappa della città, places: luoghi, sites: Luoghi importanti, districts: Distretti, site: Luogo importante, district: Distretto, back: "Torna alla mappa di Aumyr", path: Percorso, view3d: Vista 3D, view2d: "Vista dall'alto", tiltUp: Inclina, tiltDown: Raddrizza, turnLeft: Ruota a sinistra, turnRight: Ruota a destra}
   copyLink: Copia il link a questo luogo
   copied: Link copiato
   share: Condividi
@@ -79,7 +79,7 @@ it:
         items:
           - [search, Cerca, "Scrivi il nome di un luogo, o premi / per iniziare."]
           - [place, Schede, "Clic su un nome: descrizione, immagine, dintorni e link al sito."]
-          - [city, Città, "Avvicinati a una città per vederne la mappa; clic sul nome per entrarci e vedere i luoghi numerati."]
+          - [city, Città, "Avvicinati a una città per vederne la mappa; dalla sua scheda, «Mappa della città» per entrarci e vedere i luoghi numerati."]
       - title: Viaggi
         items:
           - [route, Indicazioni, "Dalla scheda «Parti da qui», poi «Vai qui» su un altro luogo. Scegli il mezzo: ognuno ha il suo percorso e i suoi giorni. Il tratteggio è fuori strada."]
@@ -181,7 +181,7 @@ en:
   north: "Compass: click for north up; in 3D drag it to rotate and tilt"
   globe: "3D view: the planet as a globe when zoomed out"
   cityMap: City map
-  city: {title: City map, open: City map, places: places, sites: Important places, districts: Districts, site: Important place, district: District, back: "Back to the map of Aumyr", path: Path, view3d: 3D view, view2d: Top-down view, tiltUp: Tilt, tiltDown: Tilt back, turnLeft: Rotate left, turnRight: Rotate right}
+  city: {title: City map, maps: City maps, open: City map, places: places, sites: Important places, districts: Districts, site: Important place, district: District, back: "Back to the map of Aumyr", path: Path, view3d: 3D view, view2d: Top-down view, tiltUp: Tilt, tiltDown: Tilt back, turnLeft: Rotate left, turnRight: Rotate right}
   copyLink: Copy a link to this place
   copied: Link copied
   share: Share
@@ -215,7 +215,7 @@ en:
         items:
           - [search, Search, "Type the name of a place, or press / to start."]
           - [place, Cards, "Click a name: description, image, nearby places and a link to the website."]
-          - [city, Cities, "Zoom in on a city to see its map; click its name to enter and see its numbered places."]
+          - [city, Cities, "Zoom in on a city to see its map; on its card, “City map” to enter and see its numbered places."]
       - title: Travel
         items:
           - [route, Directions, "On a card, “Start here”, then “Go here” on another place. Pick how you travel: each way has its own route and days. Dashed means across country."]
@@ -317,7 +317,7 @@ fr:
   north: "Boussole : clic pour le nord en haut ; en 3D, faites-la glisser pour tourner et incliner"
   globe: "Vue 3D : la planète en globe, en dézoomant"
   cityMap: Plan de la ville
-  city: {title: Plan de la ville, open: Plan de la ville, places: lieux, sites: Lieux importants, districts: Quartiers, site: Lieu important, district: Quartier, back: "Retour à la carte d'Aumyr", path: Chemin, view3d: Vue 3D, view2d: Vue du dessus, tiltUp: Incliner, tiltDown: Redresser, turnLeft: Tourner à gauche, turnRight: Tourner à droite}
+  city: {title: Plan de la ville, maps: Plans des villes, open: Plan de la ville, places: lieux, sites: Lieux importants, districts: Quartiers, site: Lieu important, district: Quartier, back: "Retour à la carte d'Aumyr", path: Chemin, view3d: Vue 3D, view2d: Vue du dessus, tiltUp: Incliner, tiltDown: Redresser, turnLeft: Tourner à gauche, turnRight: Tourner à droite}
   copyLink: Copier le lien vers ce lieu
   copied: Lien copié
   share: Partager
@@ -351,7 +351,7 @@ fr:
         items:
           - [search, Rechercher, "Tapez le nom d'un lieu, ou appuyez sur / pour commencer."]
           - [place, Fiches, "Clic sur un nom : description, image, alentours et lien vers le site."]
-          - [city, Villes, "Approchez-vous d'une ville pour voir son plan ; clic sur son nom pour y entrer et voir ses lieux numérotés."]
+          - [city, Villes, "Approchez-vous d'une ville pour voir son plan ; sur sa fiche, « Plan de la ville » pour y entrer et voir ses lieux numérotés."]
       - title: Voyages
         items:
           - [route, Itinéraire, "Sur une fiche, « Partir d'ici », puis « Aller ici » sur un autre lieu. Choisissez le moyen : chacun a son itinéraire et ses jours. Les pointillés sont hors route."]

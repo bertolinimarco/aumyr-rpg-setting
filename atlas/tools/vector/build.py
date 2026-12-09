@@ -52,7 +52,8 @@ def jit_normal(x, y, sd, k=0):
 
 
 def to_lnglat(x, y):
-    return frame.to_lnglat(x, y)
+    # 4 decimals: about 10 m, well under a pixel of the painting (about 1.2 km); the files stay light
+    return frame.to_lnglat(x, y, nd=4)
 
 
 def geojson(name):

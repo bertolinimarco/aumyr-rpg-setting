@@ -156,7 +156,7 @@ function travelHtml(kms, effort, note = "", { pick = false, days } = {}) {
   if (days) m.days = days;
   // pick: the tiles are buttons, the chosen one pressed (directions: it picks the route on the map, the table, the tips)
   const tile = (k, d) => {
-    const inner = `<span class="atlas-mode atlas-mode-${esc(k)}" aria-hidden="true"></span><b>${d == null ? "—" : daysText(d)}</b><small>${esc(ui.travel?.[k] ?? k)}</small>`;
+    const inner = `<span class="atlas-mode atlas-mode-${esc(k)}" aria-hidden="true"></span><b>${d === undefined ? "…" : d == null ? "—" : daysText(d)}</b><small>${esc(ui.travel?.[k] ?? k)}</small>`;
     return pick ? `<li><button type="button" data-mode="${esc(k)}" aria-pressed="${k === trip.mode}">${inner}</button></li>` : `<li title="${esc(ui.travel?.[k] ?? k)}">${inner}</li>`;
   };
   return `<div class="atlas-distance">${kms == null ? "" : `<strong>${esc(distText(m.value))}</strong>`}${note ? `<small>${esc(note)}</small>` : ""}` +
@@ -334,6 +334,24 @@ const endName = end => (!end ? "—" : isPoint(end) ? ui.nearPoint.replace("{nam
 const endButton = end => `<button type="button" ${isPoint(end) ? `data-point="${esc(end)}"` : `data-place="${esc(end ?? "")}"`}>${esc(endName(end))}</button>`;
 let tripText = "";
 let tripRoutes = { key: null, routes: {} };
+// the days of a way of travelling on its route: undefined while not searched yet, null where it does not get there
+const routeDays = m => (!(m in tripRoutes.routes) ? undefined : tripRoutes.routes[m] ? tripRoutes.routes[m].effort / atlas.data.config.travel[m] : null);
+/* The other ways of travelling, one search per turn of the browser (it paints in between): each tile gets its
+   days when its route is there */
+function laterRoutes() {
+  const { key, routes } = tripRoutes, m = MODES.find(m => !(m in routes));
+  if (!m || !key) return;
+  setTimeout(() => {
+    if (tripRoutes.key !== key || m in routes) return laterRoutes();
+    const [from, to] = key.split("|");
+    routes[m] = atlas.route(from, to, { mode: m });
+    // nowhere with any way: the panel says so
+    if (MODES.every(k => k in routes && !routes[k])) return showTrip();
+    const b = panel.querySelector(`[data-mode="${m}"] b`);
+    if (b) b.textContent = routes[m] ? daysText(routeDays(m)) : "—";
+    laterRoutes();
+  }, 0);
+}
 
 function showTrip() {
   const { from, to } = trip;
@@ -346,11 +364,13 @@ function showTrip() {
   if (from && to) {
     // a route per way of travelling (a cart keeps to the roads where a walker cuts across), kept for these ends
     const key = `${from}|${to}`;
-    if (tripRoutes.key !== key) tripRoutes = { key, routes: Object.fromEntries(MODES.map(m => [m, atlas.route(from, to, { mode: m })])) };
+    // the chosen way at once, the others a moment later (laterRoutes): the panel never waits for three searches
+    if (tripRoutes.key !== key) tripRoutes = { key, routes: {} };
     const { routes } = tripRoutes;
-    const days = Object.fromEntries(MODES.map(m => [m, routes[m] ? routes[m].effort / atlas.data.config.travel[m] : null]));
+    if (!(trip.mode in routes)) routes[trip.mode] = atlas.route(from, to, { mode: trip.mode });
+    const days = Object.fromEntries(MODES.map(m => [m, routeDays(m)]));
     const r = routes[trip.mode];
-    if (!MODES.some(m => routes[m])) body += `<p class="atlas-muted">${esc(ui.noRoute)}</p>`;
+    if (MODES.every(m => m in routes && !routes[m])) body += `<p class="atlas-muted">${esc(ui.noRoute)}</p>`;
     else if (!r) body += travelHtml(null, null, "", { pick: true, days }) + `<p class="atlas-muted">${esc(ui.noRouteMode)}</p>`;
     else {
       line = r;
@@ -398,6 +418,7 @@ function showTrip() {
   ];
   atlas.showLine(line?.points ?? null, { offset: panelOffset(), legs: line?.legs, stops });
   writeUrl();
+  laterRoutes();
 }
 function clearTrip() {
   trip.from = trip.to = null;
@@ -501,7 +522,14 @@ function routeTipAt(i, place) {
   routeTip.setLngLat(ll).setHTML(`<div>${what}</div><div class="atlas-route-tip-when">${when}</div>`).addTo(map);
   map.getSource("atlas-trace-hover")?.setData({ type: "FeatureCollection", features: place ? [] : [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: ll } }] });
 }
+// at most once a frame: the mouse moves faster than the screen
+let routeHoverFrame = 0, routeHoverEvent = null;
 map.on("mousemove", e => {
+  if (!tripRoute) return;
+  routeHoverEvent = e;
+  routeHoverFrame ||= requestAnimationFrame(() => { routeHoverFrame = 0; routeHover(routeHoverEvent); });
+});
+function routeHover(e) {
   if (!tripRoute || measuring || !map.getLayer("atlas-trace-hit")) return;
   const stop = map.queryRenderedFeatures(e.point, { layers: ["atlas-trip-stops"] })[0];
   if (stop) {
@@ -515,7 +543,7 @@ map.on("mousemove", e => {
   tripRoute.points.forEach((p, i) => { const q = map.project(fromAtlas(p)), d = (q.x - e.point.x) ** 2 + (q.y - e.point.y) ** 2; if (d < bd) { bd = d; best = i; } });
   map.getCanvas().style.cursor = "";
   routeTipAt(best);
-});
+}
 map.on("mouseout", hideRouteTip);
 map.on("click", "atlas-trip-stops", e => { const id = e.features[0]?.properties.id; if (id) { hideRouteTip(); show(id); } });
 
@@ -680,8 +708,8 @@ function renderLegend() {
   legendMenu.innerHTML =
     `<h3>${esc(L.places)}</h3><ul>` + POI.map(t => row(icon(`lbl-${t}`), ui.types[t])).join("") +
     (style !== "legacy" ? row(icon("lbl-road lbl-bridge"), L.bridge) : "") +
-    (cities.length ? row(`<span class="atlas-legend-sym"><i class="lbl-citymap"></i></span>`, ui.city.title) : "") + `</ul>` +
-    (cities.length ? `<p class="atlas-legend-cities">${cities.map(p => `<button type="button" data-city="${esc(p.id)}">${esc(p.name)}</button>`).join("")}</p>` : "") +
+    `</ul>` +
+    (cities.length ? `<h3>${esc(ui.city.maps)}</h3><p class="atlas-legend-cities">${cities.map(p => `<button type="button" data-city="${esc(p.id)}">${esc(p.name)}</button>`).join("")}</p>` : "") +
     `<h3>${esc(L.routes)}</h3><ul>` + Object.entries(lines).map(([k, spec]) => row(legendLine(spec), L[k])).join("") + `</ul>` +
     (Object.keys(terrain).length
       ? `<h3>${esc(L.terrain)}</h3><ul>` + Object.entries(terrain).map(([k, t]) => row(legendTerrain(t), L[k.startsWith("hx-") ? HX_TERRAIN[k.slice(3)] : k])).join("") + `</ul>`

@@ -394,6 +394,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     }
     hx = { cell, factor, centre, around, inHex, hexOfNode, landHex, hexOf };
     waterBodies = null;
+    llCache.clear();
   }
 
   /* ---------- What is at a point (the app's right-click menu): terrain, region, nearest road ---------- */
@@ -464,24 +465,28 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   function* steps(k, W) {
     if (!hx) { yield* graph.get(k) ?? []; return; }
     if (k.startsWith("h:")) {
-      const [i, j] = k.slice(2).split(",").map(Number), f = hx.factor(i, j, W), c = hx.centre(i, j), t = hx.cell(i, j);
+      const [i, j] = k.slice(2).split(",").map(Number), f = hx.factor(i, j, W), t = hx.cell(i, j);
       for (const [a, b] of hx.around(i, j)) {
         const g = hx.factor(a, b, W);
         if (g == null) continue;
-        const km = kmBetween(c, hx.centre(a, b));
-        yield { to: hexKey(a, b), km, w: km * (f + g) / 2, t };
+        const to = hexKey(a, b), km = kmKeys(k, to);
+        yield { to, km, w: km * (f + g) / 2, t };
       }
-      for (const n of hx.inHex.get(k) ?? []) { const km = kmBetween(c, nodeLoc.get(n)); yield { to: n, km, w: km * f, t }; }
+      for (const n of hx.inHex.get(k) ?? []) { const km = kmKeys(k, n); yield { to: n, km, w: km * f, t }; }
       return;
     }
     yield* graph.get(k) ?? [];
     const h = hx.hexOfNode.get(k);
     const f = h && hx.factor(...h, W);
-    if (f != null) { const km = kmBetween(nodeLoc.get(k), hx.centre(...h)); yield { to: hexKey(...h), km, w: km * f, t: hx.cell(...h) }; }
+    if (f != null) { const to = hexKey(...h), km = kmKeys(k, to); yield { to, km, w: km * f, t: hx.cell(...h) }; }
   }
   /** How fast a terrain is crossed against a road (1) by a way of travelling: src/atlas.yml `terrain` (0: not at all) */
   const speedOf = (t, mode) => { const f = t ? weightsFor(mode)[t] : 1; return f ? 1 / f : 0; };
   const locOf = k => (k.startsWith("h:") ? hx.centre(...k.slice(2).split(",").map(Number)) : nodeLoc.get(k));
+  // the planet's [lng, lat] of a node, kept: the routes measure the same hexes over and over
+  const llCache = new Map();
+  const llOf = k => { let v = llCache.get(k); if (!v) { v = fromAtlas(locOf(k)); llCache.set(k, v); } return v; };
+  const kmKeys = (a, b) => km(llOf(a), llOf(b));
 
   const onRoad = id => placeNode.has(id);
   /* An end of a route: a place id, or a point on the map "@y:x" (painting [y, x]: where the party is), which
@@ -506,8 +511,10 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     const a = endNode(fromId), b = endNode(toId), W = weightsFor(mode);
     if (!a || !b) return null;
     const best = new Map([[a, 0]]), prev = new Map(), done = new Set();
-    // a binary heap of [cost, key]
-    const heap = [[0, a]];
+    /* A*: the heap is ordered by the cost so far plus the km left as the crow flies, which no way can beat (a km
+       costs at least 1, on a road): the search heads for the goal instead of spreading all around */
+    const goal = llOf(b), left = k => km(llOf(k), goal);
+    const heap = [[left(a), a, 0]];
     const push = item => {
       heap.push(item);
       for (let i = heap.length - 1; i > 0;) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; }
@@ -529,13 +536,13 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       return top;
     };
     while (heap.length) {
-      const [d, k] = pop();
+      const [, k, d] = pop();
       if (done.has(k)) continue;
       done.add(k);
       if (k === b) break;
       for (const e of steps(k, W)) {
         const nd = d + e.w;
-        if (nd < (best.get(e.to) ?? Infinity)) { best.set(e.to, nd); prev.set(e.to, { from: k, e }); push([nd, e.to]); }
+        if (nd < (best.get(e.to) ?? Infinity)) { best.set(e.to, nd); prev.set(e.to, { from: k, e }); push([nd + left(e.to), e.to, nd]); }
       }
     }
     if (!best.has(b)) return null;

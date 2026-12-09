@@ -706,6 +706,21 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
 
   /* ---------- Load once: sources and images; styles only swap layers ---------- */
   let added = [];
+  /* World data that only some styles draw (the trees and mountains of Classic, the ripples on the coast, the
+     contours): fetched the first time a style's layers use it, so the map opens on what it shows */
+  const LAZY = new Set(["symbols", "ripples", "contours"]), lazyAsked = new Set();
+  let lazyGet = null;
+  function lazyLoad() {
+    if (!lazyGet) return;
+    for (const id of new Set(added.map(l => map.getLayer(l)?.source).filter(src => LAZY.has(src) && !lazyAsked.has(src)))) {
+      lazyAsked.add(id);
+      lazyGet(id).then(fc => {
+        // symbols drawn north to south: the lower ones overlap the ones behind
+        if (id === "symbols") fc.features.sort((a, b) => b.geometry.coordinates[1] - a.geometry.coordinates[1]);
+        map.getSource(id)?.setData(fc);
+      }).catch(() => lazyAsked.delete(id));
+    }
+  }
   function applyStyle(name) {
     name = STYLE_ALIASES[name] ?? name;
     styleName = STYLES[name] ? name : DEFAULT_STYLE;
@@ -715,6 +730,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     // under the atlas overlays (regions, roads, routes: layers "atlas-*"), which stay across styles
     const before = map.getStyle().layers.find(l => l.id.startsWith("atlas-"))?.id;
     for (const l of STYLES[styleName].layers().map(cityZoom)) { map.addLayer(l, before); added.push(l.id); }
+    lazyLoad();
     container.dataset.style = styleName;
     cities?.paintings(styleName === "legacy");
     syncBorders();
@@ -881,9 +897,8 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
       }
       else {
         const m = summits.get(p.id); // a site on a summit (Picco di Kharnat): its elevation under the name
-        // a city with its own map (the capitals of the site): a map sign after the name opens it
-        const sign = p.map ? `<i class="lbl-citymap" title="${esc(data.ui?.cityMap ?? "")}"></i>` : "";
-        const name = m ? `<span>${esc(p.name)}${sign}<span class="lbl-ele"><br>${metres(m)}</span></span>` : `<span>${esc(p.name)}${sign}</span>`;
+        // a city with its own map shows it when zoomed in, and its card opens it: no sign on the name
+        const name = m ? `<span>${esc(p.name)}<span class="lbl-ele"><br>${metres(m)}</span></span>` : `<span>${esc(p.name)}</span>`;
         const { el, marker } = own(p, add(PRIORITY[p.type] ?? 9, label(name, fromAtlas(p.loc), `lbl-${p.type}`, '<i class="lbl-ico"></i>')));
         placeMarkers.push({ marker, place: p });
         if (p.id === "perdol") perdol.el = el;
@@ -910,12 +925,24 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     // names of the places in focus are never hidden (they go first)
     const first = decluttered.filter(l => l.el.classList.contains("lbl-pinned")), rest = decluttered.filter(l => !l.el.classList.contains("lbl-pinned"));
     const order = [...first, ...rest];
-    const boxes = order.map(l => l.el.checkVisibility({ visibilityProperty: true }) ? l.el.getBoundingClientRect() : null);
+    // only the names on screen (the others are culled or off it), read in one go, then checked on a grid of
+    // cells: a name meets only the ones near it, however many places there are
+    const vw = innerWidth, vh = innerHeight;
+    const boxes = order.map(l => (l.el.isConnected && l.el.checkVisibility({ visibilityProperty: true }) ? l.el.getBoundingClientRect() : null));
+    const CELL = 96, grid = new Map();
+    const cells = r => {
+      const out = [];
+      for (let x = Math.floor((r.left - pad) / CELL); x <= Math.floor((r.right + pad) / CELL); x++)
+        for (let y = Math.floor((r.top - pad) / CELL); y <= Math.floor((r.bottom + pad) / CELL); y++) out.push(`${x},${y}`);
+      return out;
+    };
     order.forEach((l, i) => {
       const r = boxes[i];
-      if (!r || !r.width) return;
-      if (shown.some(b => r.left < b.right + pad && r.right > b.left - pad && r.top < b.bottom + pad && r.bottom > b.top - pad)) l.el.classList.add("lbl-hidden");
-      else shown.push(r);
+      if (!r || !r.width || r.right < 0 || r.bottom < 0 || r.left > vw || r.top > vh) return;
+      const keys = cells(r);
+      if (keys.some(k => grid.get(k)?.some(b => r.left < b.right + pad && r.right > b.left - pad && r.top < b.bottom + pad && r.bottom > b.top - pad))) { l.el.classList.add("lbl-hidden"); return; }
+      shown.push(r);
+      for (const k of keys) { const list = grid.get(k); list ? list.push(r) : grid.set(k, [r]); }
     });
   }
   map.on("moveend", declutter);
@@ -982,12 +1009,12 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     // the map's own data (maps/source, edited by hand or with ?edit=map) and what tools/vector/build.py makes of it
     const SOURCE = new Set(["land", "lakes", "rivers", "zones", "swamps", "roads", "bridges", "borders"]);
     const get = name => fetch(`${SOURCE.has(name) ? source : root}/${name}.geojson`).then(r => r.json());
-    const names = ["land", "lakes", "rivers", "zones", "swamps", "roads", "bridges", "borders", "symbols", "eras", "contours", "ripples", "peaks"];
+    const names = ["land", "lakes", "rivers", "zones", "swamps", "roads", "bridges", "borders", "eras", "peaks"];
     await mapLoaded;
     const data = Object.fromEntries(names.map((n, i) => [n, null]));
     await Promise.all(names.map(async n => (data[n] = await get(n))));
-    // Symbols drawn north to south: the lower ones overlap the ones behind
-    data.symbols.features.sort((a, b) => b.geometry.coordinates[1] - a.geometry.coordinates[1]);
+    // the heavy ones (symbols, ripples, contours: half of the data) only when a style draws them (applyStyle)
+    lazyGet = get;
 
     const add = (id, { image, pixelRatio }) => map.addImage(id, image, { pixelRatio });
     add("tree-light", tree(LIGHT));
@@ -1007,6 +1034,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     for (let m = 250; m <= 6000; m += 250) add(`ele-${m}`, eleLabel(m));
 
     for (const [id, d] of Object.entries(data)) map.addSource(id, { type: "geojson", data: d });
+    for (const id of LAZY) map.addSource(id, { type: "geojson", data: EMPTY });
     for (const g of HEX) for (const k of ["hx", "hxm", "hxc"]) map.addSource(`${k}-${g.km}`, { type: "geojson", data: EMPTY });
     for (const t of Object.keys(HX_MARK)) for (const v of t === "m" ? [0, 1, 2] : [null]) add(v === null ? `hx-${t}` : `hx-${t}-${v}`, hxMark(t, v));
     hexData = await fetch(`${root}/hexes.json`).then(r => r.json());

@@ -252,8 +252,13 @@ const CITY_PARTS = { distretti: "districts", "luoghi importanti": "sites" };
 function painting(id, lang) {
   const names = lang === "it" ? [`map-${id}.jpg`] : [`map-${id}-en.jpg`, `map-${id}.jpg`];
   const name = names.find(n => fs.existsSync(path.join(SITE, ".vuepress/public/images", n)));
-  return name ? `/images/${name}` : null;
+  if (name) return `/images/${name}`;
+  // a city with no map on the site (Raven's Cove, Daxxos): its painting next to its vector data, for Legacy
+  return fs.existsSync(path.join(CITIES, id, "painting.webp")) ? `@cities/${id}/painting.webp` : null;
 }
+/** Where a city's painting comes from (the site's public folder, or maps/cities) and its name in data/cities */
+const imgFile = img => (img.startsWith("@cities/") ? path.join(CITIES, img.slice(8)) : path.join(SITE, ".vuepress/public", img));
+const imgName = img => (img.startsWith("@cities/") ? `map-${img.split("/")[1]}.webp` : path.basename(img));
 function cityMaps(pages, matched, out, warn) {
   const images = new Set();
   for (const [id, hit] of matched) {
@@ -295,10 +300,10 @@ function cityMaps(pages, matched, out, warn) {
       const bare = vec && !parts.districts.length && !parts.sites.length;
       const fromMap = key => Object.values(vec[key]).map(v => ({ name: v.name, ll: v.ll, ...(v.n ? { n: v.n } : {}) }));
       const place = list.find(p => p.id === id);
-      if (bare) { place.map = { ...vectorCity(id), districts: fromMap("districts"), sites: fromMap("sites").sort((a, b) => (a.n ?? 99) - (b.n ?? 99)) }; continue; }
+      if (bare) { place.map = { ...vectorCity(id), ...(img ? { img: `/data/cities/${imgName(img)}` } : {}), districts: fromMap("districts"), sites: fromMap("sites").sort((a, b) => (a.n ?? 99) - (b.n ?? 99)) }; continue; }
       place.map = {
         ...vectorCity(id),
-        ...(img ? { img: `/data/cities/${path.basename(img)}` } : {}),
+        ...(img ? { img: `/data/cities/${imgName(img)}` } : {}),
         districts: parts.districts.map(j => entry("districts", j)),
         // in the order of the legend on the image, the ones it doesn't show last
         sites: parts.sites.map(j => entry("sites", j)).sort((a, b) => (a.n ?? 99) - (b.n ?? 99)),
@@ -401,7 +406,7 @@ function main() {
   if (!CHECK) {
     fs.mkdirSync(path.join(ROOT, "data", "cities"), { recursive: true });
     // the city map images, from the site's public folder
-    for (const img of cities) fs.copyFileSync(path.join(SITE, ".vuepress/public", img), path.join(ROOT, "data", "cities", path.basename(img)));
+    for (const img of cities) fs.copyFileSync(imgFile(img), path.join(ROOT, "data", "cities", imgName(img)));
     if (fs.existsSync(CITIES)) for (const id of fs.readdirSync(CITIES)) if (fs.existsSync(path.join(CITIES, id, "city.json")))
       fs.writeFileSync(path.join(ROOT, "data", "cities", `${id}.json`), bundleCity(id));
     for (const [lang, d] of Object.entries(data)) {
@@ -412,9 +417,16 @@ function main() {
     const hash = createHash("sha1").update(JSON.stringify(data));
     for (const dir of ["assets/js", "assets/css"]) for (const f of fs.readdirSync(path.join(ROOT, dir)).sort()) hash.update(fs.readFileSync(path.join(ROOT, dir, f)));
     const version = hash.digest("hex").slice(0, 8);
+    /* The modules: an import map gives each its version (the imports between them carry none, so a new
+       release is never mixed with old files in a cache), and the ones atlas.js needs at once are fetched
+       together instead of one after the other */
+    const js = fs.readdirSync(path.join(ROOT, "assets/js")).filter(f => f.endsWith(".js")).sort();
+    const PRELOAD = ["atlas-core.js", "atlas-map.js", "atlas-city.js", "atlas-daynight.js", "city.js"];
+    const modules = `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(js.map(f => [`/assets/js/${f}`, `/assets/js/${f}?v=${version}`])) })}</script>\n    ` +
+      PRELOAD.filter(f => js.includes(f)).map(f => `<link rel="modulepreload" href="/assets/js/${f}?v=${version}" />`).join("\n    ");
     const alternates = Object.keys(LANGUAGES).map(l => `<link rel="alternate" hreflang="${l}" href="https://atlas.aumyr.world/${l}/" />`).join("\n    ");
     for (const lang of Object.keys(LANGUAGES)) {
-      const vars = { lang, title: ui[lang].title, description: ui[lang].description, alternates, version };
+      const vars = { lang, title: ui[lang].title, description: ui[lang].description, alternates, version, modules };
       fs.mkdirSync(path.join(ROOT, lang), { recursive: true });
       // /<lang>/ is the short address (shared links); /<lang>/aumyr.html keeps the old links working
       const page = template.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k]);
