@@ -4,7 +4,8 @@
   command = "npm run sync && rm -rf node_modules"
   publish = "."
   # Rebuild only when the atlas or the site texts change
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../docs"
+  # (always build when there is no earlier build of this repo to compare with)
+  ignore = "[ -n \"$CACHED_COMMIT_REF\" ] && [ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git cat-file -e $CACHED_COMMIT_REF 2>/dev/null && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../docs"
 
 [build.environment]
   NODE_VERSION = "24"
