@@ -20,13 +20,20 @@ travel:
   cart: 25
 
 # By water: on board the party travels at the boat's pace, whatever its way on land (km a day)
+# Places no route leads to: they have no fixed place (Olovar, the flying city, moves on all the time)
+unreachable: [olovar]
 water:
   # Ferries between the towns (capitals, cities, villages) within `port` km of these seas (the place ids of their
   # names): every town on their shores has one. `ports`: towns farther from the water with a harbour of their own
   # (Fivestar, on its rocky headland: the way down counts on land). `wait`: days in the harbour before leaving
   ferries: {seas: [mare-della-notte], ports: [fivestar], km: 80, wait: 0.5, port: 25}
-  # A boat of one's own, anywhere on the water (the route option "By boat")
+  # A boat of one's own (the route option "By boat"), boarded near the start or hired in a town on a coast
   boat: 60
+  # How far from the start the boat may be moored, in km (the coast of the map is drawn in hexes of 10 km)
+  board: 50
+  # How far from the nearest coast a boat sails, in km: bays and straits are crossed, the open ocean and the unknown
+  # lands beyond it are not
+  offshore: 200
 
 # Across country (routes off the roads, over the 10 km hexes of maps/vector/hexes.json): what a km of each
 # terrain counts as in a day's travel, against a km of road (1), for each way of travelling (as in `travel`). A

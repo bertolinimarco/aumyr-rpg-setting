@@ -419,17 +419,18 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       inHex.set(hk, [...(inHex.get(hk) ?? []), k]);
     }
     for (const p of places) {
-      if (!POI.includes(p.type) || placeNode.has(p.id)) continue;
-      const h = landHex(p.loc);
-      if (!h) continue;
+      if (!POI.includes(p.type) || placeNode.has(p.id) || config.unreachable?.includes(p.id)) continue;
+      // a place out on the water (Valimar under the sea): its own hex, reached by boat
+      const h = landHex(p.loc) ?? hexOf(p.loc);
+      if (!h || !inside(...h)) continue;
       const k = node(`place:${p.id}`, p.loc), hk = hexKey(...h);
       placeNode.set(p.id, k);
       hexOfNode.set(k, h);
       inHex.set(hk, [...(inHex.get(hk) ?? []), k]);
     }
-    /* the water in sight of the coast (within COAST hexes of land): ferries and boats keep to it, the open sea and
-       the unknown lands beyond are not sailed */
-    const COAST = 2;
+    /* the water near the coast (within COAST hexes of land, src/atlas.yml `water.offshore`): boats keep to it, the
+       open ocean and the unknown lands beyond are not sailed */
+    const COAST = Math.max(1, Math.min(250, Math.round((config.water?.offshore ?? 20) / 10)));
     let coastal = null; // per hex: its distance in hexes from land, up to COAST + 1 (found when first sailed)
     const coast = () => {
       if (coastal) return coastal;
@@ -452,6 +453,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     hx = { cell, factor, inside, sailable, centre, around, inHex, hexOfNode, landHex, hexOf };
     waterBodies = null;
     ferryNet = null;
+    harbourHexes = null;
     llCache.clear();
   }
 
@@ -503,7 +505,22 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
      the boat's km a day, whatever the way of travelling on land. ---------- */
   const WATER = config.water ?? {};
   const PORT_TYPES = ["capital", "city", "village"];
-  let ferryNet = null; // place node → [{ to, km (on the water), land (km to and from the shore), path, sea }]
+  let ferryNet = null;
+  /* the water by the towns on a coast (within HARBOUR km): a boat can be hired there, wherever the trip started */
+  const HARBOUR = 20;
+  let harbourHexes = null;
+  function harbours() {
+    if (harbourHexes || !hx) return harbourHexes ?? new Set();
+    harbourHexes = new Set();
+    const r = Math.ceil(HARBOUR / 10) + 1;
+    for (const p of places) {
+      if (!PORT_TYPES.includes(p.type)) continue;
+      const [i0, j0] = hx.hexOf(p.loc);
+      for (let i = i0 - r; i <= i0 + r; i++) for (let j = j0 - r; j <= j0 + r; j++)
+        if (hx.sailable(i, j) && kmBetween(p.loc, hx.centre(i, j)) <= HARBOUR) harbourHexes.add(hexKey(i, j));
+    }
+    return harbourHexes;
+  } // place node → [{ to, km (on the water), land (km to and from the shore), path, sea }]
   function ferries() {
     if (ferryNet || !hx) return ferryNet ?? new Map();
     ferryNet = new Map();
@@ -617,7 +634,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     // to and from the harbours as km of road
     for (const f of ferries().get(k) ?? []) yield { to: f.to, km: f.km + f.land, w: (f.km / WATER.ferries.km + (WATER.ferries.wait ?? 0)) * dayKm + f.land, ferry: f };
     const h = hx.hexOfNode.get(k);
-    const f = h && hx.factor(...h, W);
+    const f = h && fOf(...h);
     if (f != null) { const to = hexKey(...h), km = kmKeys(k, to); yield { to, km, w: km * f, t: hx.cell(...h) }; }
   }
   /** How fast a terrain is crossed against a road (1) by a way of travelling: src/atlas.yml `terrain` (0: not at all) */
@@ -677,16 +694,16 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     const goal = llOf(b), nearPortal = ll => Math.min(...portalKeys.map(p => km(llOf(p), ll)));
     const viaPortals = portalKeys.length > 1 ? jump + rate * nearPortal(goal) : Infinity;
     const left = k => { const ll = llOf(k), d = rate * km(ll, goal); return d <= viaPortals ? d : Math.min(d, rate * nearPortal(ll) + viaPortals); };
-    /* A boat of one's own is moored near the start: it is boarded within BOARD km of it, sails one stretch, and stays
-       behind once ashore (or past a Portal or a ferry). The search walks [node, stage] pairs, "<key>#<stage>": 0 not
+    /* A boat of one's own is moored near the start, or hired in a town on the coast: it is boarded within BOARD km of
+       the start or by such a town, sails one stretch, and stays behind once ashore (or past a Portal or a ferry). The search walks [node, stage] pairs, "<key>#<stage>": 0 not
        yet sailed, 1 on board, 2 ashore again */
-    const BOARD = 30, home = llOf(a);
+    const BOARD = WATER.board ?? 50, home = llOf(a);
     const wet = k => k.startsWith("h:") && ".~".includes(hx.cell(...k.slice(2).split(",").map(Number)));
     const stage = (s, e) => {
       if (!boatF) return 0;
       if (e.portal || e.ferry) return s === 1 ? -1 : 2;
       const w = wet(e.to);
-      if (s === 0) return !w ? 0 : km(llOf(e.to), home) <= BOARD ? 1 : -1;
+      if (s === 0) return !w ? 0 : km(llOf(e.to), home) <= BOARD || harbours().has(e.to) ? 1 : -1;
       if (s === 1) return w ? 1 : 2;
       return w ? -1 : 2;
     };
@@ -779,9 +796,29 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       if (last && !last.portal && last.off === off && !!last.water === water && !last.ferry) last.points.push(points[i + 1]);
       else legs.push({ off, water, points: [points[i], points[i + 1]] });
     });
-    for (const l of legs) if (l.off) l.points = smooth(l.points);
+    for (const l of legs) if (l.off) l.points = smooth(l.water ? straight(l.points) : l.points);
     for (const [i, e] of used.entries()) if (e.ferry) at[i + 1].ferry = true;
     return { points, at, length: cum.at(-1), effort: eff.at(-1), legs, terrain, terrainEffort, road, stops, stopAt, roads: names, portals, ferries: ferryLegs };
+  }
+  /* on the water a boat sails straight where it can: from each point, to the farthest one after it with sailable
+     water all the way (the hexes of the two ends may be land: the shore) */
+  function straight(pts) {
+    const clear = (p, q) => {
+      const ends = [hx.hexOf(p).join(), hx.hexOf(q).join()], n = Math.ceil(dist(p, q) / 3);
+      for (let s = 1; s < n; s++) {
+        const h = hx.hexOf([p[0] + ((q[0] - p[0]) * s) / n, p[1] + ((q[1] - p[1]) * s) / n]);
+        if (!hx.sailable(...h) && !ends.includes(h.join())) return false;
+      }
+      return true;
+    };
+    const out = [pts[0]];
+    for (let i = 0; i < pts.length - 1;) {
+      let j = pts.length - 1;
+      while (j > i + 1 && !clear(pts[i], pts[j])) j--;
+      out.push(pts[j]);
+      i = j;
+    }
+    return out;
   }
   // the zigzag from hex centre to hex centre, rounded (Chaikin, twice), the ends kept
   function smooth(pts) {
@@ -840,6 +877,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     ml, map, vector, data, ui, lang, places, roads, byId, scale, ready,
     on, emit, focus, select, clearFocus, search, nearby, regionName, roadStops, setVisible, isVisible,
     ports: () => [...ferries().keys()].map(k => k.slice(6)), // the towns with a ferry
+    sailableAt: loc => !!hx && hx.sailable(...hx.hexOf(loc)), // a boat may sail there (src/atlas.yml water.offshore)
     card, cardImage, cardMeta, roadCard, popup, measure, length, kmPerPx, route, onRoad, speedOf, showLine, fitPoints,
     placeUrl, cityUrl, asset, fromAtlas, toAtlas, placeCenter, Z, terrainAt, landTerrainAt, waterAt, regionAt, nearestRoad, kmBetween,
   };
