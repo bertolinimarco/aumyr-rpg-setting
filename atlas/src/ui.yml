@@ -36,8 +36,11 @@ it:
   search: Cerca un luogo…
   notFound: Nessun luogo trovato
   readMore: Continua su aumyr.world
+  readOn: continua ↗
+  panelHide: Comprimi il pannello laterale
+  panelShow: Espandi il pannello laterale
   site: Il sito di Aumyr
-  home: Atlante
+  home: Vista iniziale
   fullscreen: Schermo intero
   fullscreenExit: Esci da schermo intero
   zoomIn: Ingrandisci
@@ -63,6 +66,7 @@ it:
   unknownLands: Terre ignote
   settings: {title: Impostazioni, language: Lingua, units: Distanze, metric: "Sistema metrico (km)", imperial: "Sistema imperiale (miglia)", daynight: "Ciclo giorno-notte", daynightHint: "Solo nello stile Moderno: il globo mostra dove è notte e di sera le città si accendono."}
   clock: {title: "Ora del giorno", now: "Ora attuale"}
+  time: {title: Linea del tempo, now: Oggi, back: Torna a oggi, ago: "{n} anni fa", ce: EC, ae: EA, primordial: Era Primordiale, prev: Evento precedente, next: Evento successivo, year: Anno, history: Storia, figures: Figure del tempo, notYet: "Nel {y} non esiste ancora: fondata nel {from}", founded: "Fondata nel {y}", ruin: "In rovina dal {y}", city: "Prima: {y}", chronology: Cronologia, all: Tutta la storia, more: Continua, about: circa, scopeAll: Tutto il mondo, scopeView: "In questa zona: {n} eventi", scopePlace: "{name}: {n} eventi", noneHere: "Qui nessun evento fino al {y}", count: "{n} eventi", countOne: "1 evento"}
   info: {title: "Guida e informazioni", about: "L'atlante interattivo di Aumyr, il mondo fantasy di aumyr.world: luoghi, strade, distanze e tempi di viaggio, da esplorare e condividere.", site: Il sito di Aumyr, source: Codice sorgente, credits: Crediti, license: "Testi e mappe", images: "Le immagini dei luoghi sono degli artisti indicati su ogni scheda, usate con il loro permesso.", software: Mappa, font: Carattere}
   guide:
     title: "Come si usa"
@@ -70,6 +74,7 @@ it:
       - title: Mappa
         items:
           - [drag, Muoversi, "Trascina per spostarti; rotella, pizzico o + e − per lo zoom."]
+          - [home, Vista iniziale, "Clic sul logo in alto a sinistra per tornare al mondo intero, chiudendo la scheda aperta."]
           - [layers, Livelli, "Lo stile della mappa (Moderno, Classico, Esagoni, Legacy), il rilievo, la griglia e cosa mostrare."]
           - [legend, Legenda, "Cosa vogliono dire simboli e colori nello stile in uso."]
           - [3d, 3D, "Il pianeta diventa un globo; nelle città, edifici e rilievi in 3D. Ruota e inclina con il tasto destro, Ctrl + trascina o due dita."]
@@ -79,7 +84,14 @@ it:
         items:
           - [search, Cerca, "Scrivi il nome di un luogo, o premi / per iniziare."]
           - [place, Schede, "Clic su un nome: descrizione, immagine, dintorni e link al sito."]
+          - [panel, Pannello, "Su computer le schede si aprono nel pannello a sinistra: la linguetta sul suo bordo lo comprime e lo riapre."]
           - [city, Città, "Avvicinati a una città per vederne la mappa; dalla sua scheda, «Mappa della città» per entrarci e vedere i luoghi numerati."]
+      - title: Storia
+        items:
+          - [time, Linea del tempo, "Trascina il cursore o usa ‹ › per passare da un evento all'altro. La mappa mostra il mondo di quell'anno: luoghi non ancora fondati, rovine, città che crescono e vengono distrutte."]
+          - [timezoom, Zoom nel tempo, "Clic sul nome di un'epoca per ingrandirla; rotella o pizzico sulla barra per lo zoom, trascina per spostarti. «Tutta la storia» torna alla vista completa."]
+          - [history, Storia di un luogo, "Nella scheda, la sezione Storia raccoglie gli eventi del luogo e le figure del tempo: clic su un evento per andare a quell'anno."]
+          - [year, Anno, "Chiusa la barra, l'anno scelto resta in alto: clic per riaprirla, ↺ per tornare a oggi."]
       - title: Viaggi
         items:
           - [route, Indicazioni, "Dalla scheda «Parti da qui», poi «Vai qui» su un altro luogo. Scegli il mezzo: ognuno ha il suo percorso e i suoi giorni. Il tratteggio è fuori strada."]
@@ -172,8 +184,11 @@ en:
   search: Search a place…
   notFound: No place found
   readMore: Read more on aumyr.world
+  readOn: read on ↗
+  panelHide: Collapse side panel
+  panelShow: Expand side panel
   site: The Aumyr website
-  home: Atlas
+  home: Start view
   fullscreen: Fullscreen
   fullscreenExit: Exit fullscreen
   zoomIn: Zoom in
@@ -199,6 +214,7 @@ en:
   unknownLands: Unknown lands
   settings: {title: Settings, language: Language, units: Distances, metric: "Metric (km)", imperial: "Imperial (miles)", daynight: "Day-night cycle", daynightHint: "Modern style only: the globe shows where it is night, and cities light up in the evening."}
   clock: {title: "Time of day", now: "Current time"}
+  time: {title: Timeline, now: Today, back: Back to today, ago: "{n} years ago", ce: CE, ae: AE, primordial: Primordial Era, prev: Previous event, next: Next event, year: Year, history: History, figures: Figures of the time, notYet: "In {y} it does not exist yet: founded in {from}", founded: "Founded in {y}", ruin: "In ruins since {y}", city: "Before: {y}", chronology: Chronology, all: Whole history, more: More, about: about, scopeAll: The whole world, scopeView: "In this area: {n} events", scopePlace: "{name}: {n} events", noneHere: "No events here up to {y}", count: "{n} events", countOne: "1 event"}
   info: {title: "Guide and about", about: "The interactive atlas of Aumyr, the fantasy world of aumyr.world: places, roads, distances and travel times, to explore and share.", site: The Aumyr website, source: Source code, credits: Credits, license: "Texts and maps", images: "Place images are by the artists credited on each card, used with their permission.", software: Map, font: Typeface}
   guide:
     title: "How to use it"
@@ -206,6 +222,7 @@ en:
       - title: Map
         items:
           - [drag, Moving around, "Drag to move; scroll wheel, pinch or + and − to zoom."]
+          - [home, Start view, "Click the logo at the top left to go back to the whole world, closing the open card."]
           - [layers, Layers, "The map style (Modern, Classic, Hex, Legacy), relief, the grid and what is shown."]
           - [legend, Legend, "What the symbols and colours of the style in use mean."]
           - [3d, 3D, "The planet becomes a globe; in cities, buildings and relief in 3D. Turn and tilt with the right button, Ctrl + drag or two fingers."]
@@ -215,7 +232,14 @@ en:
         items:
           - [search, Search, "Type the name of a place, or press / to start."]
           - [place, Cards, "Click a name: description, image, nearby places and a link to the website."]
+          - [panel, Side panel, "On a computer, cards open in the panel on the left: the tab on its edge folds it away and back."]
           - [city, Cities, "Zoom in on a city to see its map; on its card, “City map” to enter and see its numbered places."]
+      - title: History
+        items:
+          - [time, Timeline, "Drag the handle or use ‹ › to go from one event to the next. The map shows the world of that year: places not yet founded, ruins, cities growing and being destroyed."]
+          - [timezoom, Zooming in time, "Click the name of an age to zoom in on it; scroll wheel or pinch on the bar to zoom, drag to move. “Whole history” goes back to the full view."]
+          - [history, A place's history, "On a card, the History section gathers the events of the place and the figures of its time: click an event to go to that year."]
+          - [year, Year, "With the bar closed, the chosen year stays at the top: click it to open the bar again, ↺ to come back to today."]
       - title: Travel
         items:
           - [route, Directions, "On a card, “Start here”, then “Go here” on another place. Pick how you travel: each way has its own route and days. Dashed means across country."]
@@ -308,8 +332,11 @@ fr:
   search: Chercher un lieu…
   notFound: Aucun lieu trouvé
   readMore: Lire la suite sur aumyr.world
+  readOn: lire la suite ↗
+  panelHide: Réduire le panneau latéral
+  panelShow: Afficher le panneau latéral
   site: Le site d'Aumyr
-  home: Atlas
+  home: Vue initiale
   fullscreen: Plein écran
   fullscreenExit: Quitter le plein écran
   zoomIn: Zoom avant
@@ -335,6 +362,7 @@ fr:
   unknownLands: Terres inconnues
   settings: {title: Paramètres, language: Langue, units: Distances, metric: "Système métrique (km)", imperial: "Système impérial (miles)", daynight: "Cycle jour-nuit", daynightHint: "Style Moderne uniquement : le globe montre où il fait nuit et le soir les villes s'allument."}
   clock: {title: "Heure du jour", now: "Heure actuelle"}
+  time: {title: Chronologie, now: Aujourd'hui, back: "Revenir à aujourd'hui", ago: "il y a {n} ans", ce: EC, ae: EA, primordial: Ère Primordiale, prev: Événement précédent, next: Événement suivant, year: Année, history: Histoire, figures: Figures de l'époque, notYet: "En {y} elle n'existe pas encore : fondée en {from}", founded: "Fondée en {y}", ruin: "En ruines depuis {y}", city: "Avant : {y}", chronology: Chronologie, all: "Toute l'histoire", more: Suite, about: vers, scopeAll: Le monde entier, scopeView: "Dans cette zone : {n} événements", scopePlace: "{name} : {n} événements", noneHere: "Aucun événement ici jusqu'en {y}", count: "{n} événements", countOne: "1 événement"}
   info: {title: "Guide et informations", about: "L'atlas interactif d'Aumyr, le monde fantastique d'aumyr.world : lieux, routes, distances et temps de voyage, à explorer et à partager.", site: Le site d'Aumyr, source: Code source, credits: Crédits, license: "Textes et cartes", images: "Les images des lieux sont des artistes crédités sur chaque fiche, utilisées avec leur permission.", software: Carte, font: Police}
   guide:
     title: "Mode d'emploi"
@@ -342,6 +370,7 @@ fr:
       - title: Carte
         items:
           - [drag, Se déplacer, "Faites glisser pour vous déplacer ; molette, pincement ou + et − pour le zoom."]
+          - [home, Vue initiale, "Clic sur le logo en haut à gauche pour revenir au monde entier, en fermant la fiche ouverte."]
           - [layers, Calques, "Le style de la carte (Moderne, Classique, Hexagones, Legacy), le relief, la grille et ce qui est affiché."]
           - [legend, Légende, "Ce que veulent dire symboles et couleurs dans le style en cours."]
           - [3d, 3D, "La planète devient un globe ; dans les villes, bâtiments et relief en 3D. Tournez et inclinez avec le bouton droit, Ctrl + glisser ou deux doigts."]
@@ -351,7 +380,14 @@ fr:
         items:
           - [search, Rechercher, "Tapez le nom d'un lieu, ou appuyez sur / pour commencer."]
           - [place, Fiches, "Clic sur un nom : description, image, alentours et lien vers le site."]
+          - [panel, Panneau, "Sur ordinateur, les fiches s'ouvrent dans le panneau de gauche : l'onglet sur son bord le replie et le rouvre."]
           - [city, Villes, "Approchez-vous d'une ville pour voir son plan ; sur sa fiche, « Plan de la ville » pour y entrer et voir ses lieux numérotés."]
+      - title: Histoire
+        items:
+          - [time, Chronologie, "Faites glisser le curseur ou utilisez ‹ › pour passer d'un événement à l'autre. La carte montre le monde de cette année : lieux pas encore fondés, ruines, villes qui grandissent et sont détruites."]
+          - [timezoom, Zoom dans le temps, "Clic sur le nom d'une époque pour l'agrandir ; molette ou pincement sur la barre pour le zoom, faites glisser pour vous déplacer. « Toute l'histoire » revient à la vue complète."]
+          - [history, Histoire d'un lieu, "Sur une fiche, la section Histoire réunit les événements du lieu et les figures de son temps : clic sur un événement pour aller à cette année."]
+          - [year, Année, "Barre fermée, l'année choisie reste en haut : clic pour rouvrir la barre, ↺ pour revenir à aujourd'hui."]
       - title: Voyages
         items:
           - [route, Itinéraire, "Sur une fiche, « Partir d'ici », puis « Aller ici » sur un autre lieu. Choisissez le moyen : chacun a son itinéraire et ses jours. Les pointillés sont hors route."]

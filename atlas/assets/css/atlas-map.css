@@ -574,3 +574,6 @@
 [data-style="moderno"].is-night .lbl-cm-district { color: #ddd3c1; }
 [data-style="moderno"].is-night .lbl-cm-n { box-shadow: 0 0 0 2px #0b1226; }
 [data-style="moderno"].is-night .lbl-citymap { filter: drop-shadow(0 0 1px #0b1226) drop-shadow(0 0 1px #0b1226); }
+
+/* the timeline (atlas-time.js): a place not founded yet in the year shown, a city site not built yet */
+.lbl.lbl-unborn { display: none; }

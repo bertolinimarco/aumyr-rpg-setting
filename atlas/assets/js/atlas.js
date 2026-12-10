@@ -5,7 +5,8 @@
      first vector atlas and the Leaflet hashes still work); s style (m moderno, c classic, h hex, l legacy; o and y, the old names, still work); r=1 terrain (moderno);
      x=1 hex grid; on/off the layers shown or hidden unlike the defaults; p a place card; m a city map (city.js);
      r=<from>,<to>[,<mode>] a route (ends: place ids or @y:x points on the map; mode: horse, cart);
-     t=HHMM the hour of the day-night cycle (it turns the cycle on for that view); e=1 embedded (iframe).
+     t=HHMM the hour of the day-night cycle (it turns the cycle on for that view); y=<year> the world in that year
+     (the timeline, atlas-time.js: EC years, EA ones negative); e=1 embedded (iframe).
    A URL with a view is complete (a shared link, a reload): what it leaves out is the default. Without one
    (the atlas opened from the home page) the style comes from the last visit.
    The long forms of the first atlas still work: ?place=<id>, ?style=<name>, &relief=1, &hex=1.
@@ -14,7 +15,8 @@ import { createAtlas, esc, POI } from "./atlas-core.js";
 import { openCity } from "./city.js";
 import { CITY_MAX } from "./atlas-city.js";
 import { dayNight } from "./atlas-daynight.js";
-import { STYLE_NAMES, STYLE_ALIASES, LEAFLET_ZOOM, DEFAULT_STYLE, Z, fromAtlas } from "./atlas-map.js";
+import { timeline } from "./atlas-time.js";
+import { STYLE_NAMES, STYLE_ALIASES, LEAFLET_ZOOM, DEFAULT_STYLE, Z, fromAtlas, ll, W, H } from "./atlas-map.js";
 
 const params = new URLSearchParams(location.search);
 const STORE = "aumyr-atlas-view";
@@ -76,6 +78,7 @@ function stateQuery({ place = openPlace(), embed = embedded } = {}) {
   if (place) q.set("p", place);
   if (city) q.set("m", city.place.id);
   if (night.on && night.manual) q.set("t", clockText(night.hour).replace(":", ""));
+  if (time && time.year !== time.now) q.set("y", time.year);
   // a route on the map: its ends (place ids, or @y:x points) and the way of travelling, if not the first
   if (trip.from && trip.to && !panel.hidden && panel.querySelector(".atlas-trip")) q.set("r", [trip.from, trip.to, ...(trip.mode !== MODES[0] ? [trip.mode] : [])].join(","));
   if (pin) q.set("pin", pin.end.slice(1));
@@ -93,7 +96,7 @@ function writeUrl() {
   history.replaceState(null, "", `${location.pathname}${query}${viewHash()}`);
   const plain = query.replace(/[?&]e=1/, "").replace(/^&/, "?");
   for (const a of document.querySelectorAll("[data-lang-link]")) a.href = `/${a.lang}/${plain}${location.hash}`;
-  if (embedded) openFull && (openFull.href = shareUrl({ embed: false }));
+  if (embedded) for (const a of [openFull, document.querySelector(".atlas-home")]) a && (a.href = shareUrl({ embed: false }));
   else localStorage.setItem(STORE, JSON.stringify({ style: vector.style, relief: vector.relief }));
 }
 let openFull = null;
@@ -128,7 +131,22 @@ const panel = document.getElementById("atlas-panel");
 map.getContainer().append(panel);
 const narrow = matchMedia("(max-width: 600px)");
 // Pixels the panel covers: [left, bottom]
-const panelOffset = () => (panel.hidden ? null : narrow.matches ? [0, panel.offsetHeight] : [panel.offsetWidth + 20, 0]);
+const folded = () => document.body.classList.contains("panel-folded");
+const panelOffset = () => (panel.hidden || (folded() && !narrow.matches) ? null : narrow.matches ? [0, panel.offsetHeight] : [panel.offsetWidth + 20, 0]);
+// On a desktop the panel is a side bar the whole height: a tab on its edge folds it away and back (as Google Maps)
+const panelTab = document.createElement("button");
+panelTab.type = "button";
+panelTab.className = "atlas-panel-toggle";
+map.getContainer().append(panelTab);
+function fold(on) {
+  document.body.classList.toggle("panel-folded", on);
+  const label = on ? ui.panelShow : ui.panelHide;
+  panelTab.title = label;
+  panelTab.setAttribute("aria-label", label);
+  panelTab.setAttribute("aria-expanded", String(!on));
+}
+fold(false);
+panelTab.addEventListener("click", () => fold(!folded()));
 // directions: the ends (a place id, or "@y:x", a point on the map) and the way of travelling (src/atlas.yml
 // `travel`: foot, horse, cart), kept in this browser
 const MODES = Object.keys(window.ATLAS.config?.travel ?? {});
@@ -177,10 +195,19 @@ function paceHtml(t) {
 const TERRAIN_COLOR = { road: "#1a73e8", c: "#b8d97c", w: "#9dcb63", f: "#72a94a", h: "#e4c96d", m: "#b48a4d", d: "#f0dd95", s: "#a3cbb1", i: "#d5e1ea" };
 const iconOf = type => atlas.asset(`/assets/markers/icon-${POI.includes(type) ? type : "location"}.png`);
 
-function openPanel(html) {
-  panel.innerHTML = `<button type="button" class="atlas-panel-close" title="${esc(ui.close)}" aria-label="${esc(ui.close)}">×</button>${html}`;
+/* The panel's tools, round icons at its top right that stay while it scrolls: the page on the site (link), share
+   (share: the link to what is open) and close */
+function openPanel(html, { link = null, share = false } = {}) {
+  const tools = [
+    link && `<a class="atlas-panel-tool is-site" href="${esc(link)}" target="_blank" rel="noopener" title="${esc(ui.readMore)}" aria-label="${esc(ui.readMore)}"></a>`,
+    share && `<button type="button" class="atlas-panel-tool is-share" data-share="1" title="${esc(ui.share)}" aria-label="${esc(ui.share)}"></button>`,
+    `<button type="button" class="atlas-panel-tool atlas-panel-close" title="${esc(ui.close)}" aria-label="${esc(ui.close)}">×</button>`,
+  ].filter(Boolean);
+  panel.innerHTML = `<div class="atlas-panel-tools">${tools.join("")}</div>${html}`;
+  panel.style.setProperty("--tools", tools.length);
   panel.hidden = false;
   panel.scrollTop = 0;
+  fold(false); // a place chosen: the panel back, if it was folded away
   delete panel.dataset.place;
   document.body.classList.add("has-panel");
 }
@@ -192,27 +219,26 @@ function closePanel() {
   atlas.clearFocus();
 }
 
+// the short text of a place; cut short ("…") on the site, it goes on there
+const intro = (text, link) => (text ? `<p>${esc(text)}${link && /…$/.test(text) ? ` <a class="atlas-read-on" href="${esc(link)}" target="_blank" rel="noopener">${esc(ui.readOn)}</a>` : ""}</p>` : "");
+// where the history of a place goes (atlas-time.js), filled again when the year changes
+const timeSlot = p => (time ? `<div class="atlas-time-slot">${time.placeSection(p)}</div>` : "");
+// directions: two buttons, only where a way over land arrives (known once the roads are read: atlas.ready)
+const directionsHtml = p => (atlas.scale && p.type !== "region" && atlas.onRoad(p.id)
+  ? `<div class="atlas-panel-buttons atlas-directions" role="group" aria-label="${esc(ui.directions)}">` +
+    `<button type="button" data-trip="from" data-place="${esc(p.id)}"><i class="atlas-dir-icon is-from" aria-hidden="true"></i>${esc(ui.routeFrom)}</button>` +
+    `<button type="button" data-trip="to" data-place="${esc(p.id)}"><i class="atlas-dir-icon is-to" aria-hidden="true"></i>${esc(ui.routeTo)}</button></div>`
+  : "");
 function placePanel(p) {
   const near = atlas.nearby(p, 5);
-  const directions = atlas.scale && p.type !== "region"
-    ? `<section class="atlas-panel-section"><h3>${esc(ui.directions)}</h3>` +
-      (atlas.onRoad(p.id)
-        ? `<div class="atlas-panel-buttons"><button type="button" data-trip="from" data-place="${esc(p.id)}">${esc(ui.routeFrom)}</button>` +
-          `<button type="button" data-trip="to" data-place="${esc(p.id)}">${esc(ui.routeTo)}</button></div>`
-        : `<p class="atlas-muted">${esc(ui.notOnRoad)}</p>`) +
-      `</section>`
-    : "";
+  const directions = `<div class="atlas-dir-slot">${directionsHtml(p)}</div>`;
   return atlas.cardImage(p) +
     `<div class="atlas-panel-body">` +
     `<h2>${esc(p.name)}</h2>${atlas.cardMeta(p)}` +
-    (p.pop ? `<p>${esc(p.pop)}</p>` : "") +
+    intro(p.pop, p.link) +
     (p.map ? `<button type="button" class="atlas-city-open" data-city="${esc(p.id)}"><i class="lbl-citymap"></i><span>${esc(ui.city.open)}</span>` +
       `<small>${esc([p.map.sites.length && `${p.map.sites.length} ${ui.city.places}`, p.map.districts.length && `${p.map.districts.length} ${ui.city.districts.toLowerCase()}`].filter(Boolean).join(" · "))}</small></button>` : "") +
-    `<div class="atlas-card-actions">` +
-    (p.link ? `<a class="atlas-card-link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(ui.readMore)} →</a>` : "<span></span>") +
-    `<button type="button" class="atlas-card-share" data-share="${esc(p.id)}" title="${esc(ui.share)}" aria-label="${esc(ui.share)}"></button>` +
-    `</div>` +
-    directions +
+    directions + timeSlot(p) +
     (p.type !== "region" && near.length
       ? `<section class="atlas-panel-section"><h3>${esc(ui.nearby)}</h3><ul class="atlas-list">` +
         near.map(({ place: n }) => `<li><button type="button" data-place="${esc(n.id)}"><img src="${esc(iconOf(n.type))}" alt=""><span>${esc(n.name)}</span><small>${esc(ui.types?.[n.type] ?? "")}</small></button></li>`).join("") +
@@ -225,7 +251,7 @@ function show(target, { animate = true, move = true } = {}) {
   const entry = typeof target === "string" ? byId.get(target) : target;
   if (!entry) return;
   if (city?.onPlanet) leaveCity(); // another place: out of the city's panel
-  openPanel(placePanel(entry.place));
+  openPanel(placePanel(entry.place), { link: entry.place.link, share: true });
   panel.dataset.place = entry.place.id;
   atlas.focus(entry, { animate, move, offset: panelOffset() });
 }
@@ -257,6 +283,7 @@ function enterCity(id, { key = null, move = true } = {}) {
 function leaveCity() {
   markCitySite(null);
   city = null;
+  time?.rescope();
 }
 const cityItems = p => [...p.map.sites.map((it, i) => ({ ...it, kind: "site", key: `s${i}` })), ...p.map.districts.map((it, i) => ({ ...it, kind: "district", key: `d${i}` }))];
 function cityHome() {
@@ -264,18 +291,19 @@ function cityHome() {
   const list = (title, kind) => {
     const xs = items.filter(i => i.kind === kind);
     return xs.length ? `<section class="atlas-panel-section"><h3>${esc(title)}</h3><ul class="atlas-list atlas-city-list">` +
-      xs.map(i => `<li><button type="button" data-city-key="${i.key}"${i.ll ? "" : ` class="is-unmarked"`}>` +
+      // a place built later than the year shown (its own year, else its city's): faint
+      xs.map(i => ({ ...i, built: i.from ?? p.from })).map(i => `<li><button type="button" data-city-key="${i.key}"${i.built != null ? ` data-built="${i.built}"` : ""} class="${i.ll ? "" : "is-unmarked"}${time && i.built > time.year ? " is-unborn" : ""}">` +
         `<span class="atlas-city-n${kind === "district" ? " is-district" : ""}">${i.n ?? ""}</span><span>${esc(i.name)}</span></button></li>`).join("") +
       `</ul></section>` : "";
   };
   city.key = null;
   markCitySite(null);
+  time?.rescope();
   openPanel(`<div class="atlas-panel-body"><h2>${esc(p.name)}</h2>` +
     `<div class="atlas-card-meta">${esc([C.title, region].filter(Boolean).join(" · "))}</div>` +
-    (p.pop ? `<p>${esc(p.pop)}</p>` : "") +
+    intro(p.pop, p.link) + timeSlot(p) +
     list(C.sites, "site") + list(C.districts, "district") +
-    (p.link ? `<p class="atlas-city-more"><a class="atlas-card-link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(ui.readMore)} →</a></p>` : "") +
-    `</div>`);
+    `</div>`, { link: p.link, share: true });
 }
 function citySelect(key, { move = true } = {}) {
   const p = city.place, it = cityItems(p).find(i => i.key === key);
@@ -287,8 +315,7 @@ function citySelect(key, { move = true } = {}) {
     `<h2 class="atlas-city-h">${it.n ? `<span class="atlas-city-n">${it.n}</span>` : ""}${esc(it.name)}</h2>` +
     `<div class="atlas-card-meta">${esc(it.kind === "site" ? C.site : C.district)}</div>` +
     (it.text ?? []).map(t => `<p>${esc(t)}</p>`).join("") +
-    (it.link ? `<p class="atlas-city-more"><a class="atlas-card-link" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(ui.readMore)} →</a></p>` : "") +
-    `</div>`);
+    `</div>`, { link: it.link, share: true });
   if (move && it.ll) {
     map.setMaxZoom(CITY_MAX);
     const off = panelOffset() ?? [0, 0];
@@ -552,6 +579,7 @@ panel.addEventListener("click", async e => {
   if (!t) return;
   if (t.classList.contains("atlas-panel-close")) { closePanel(); clearTrip(); return; }
   if (t.dataset.share) return openShare();
+  if (t.dataset.year && time) { time.set(+t.dataset.year); if (!time.open_) time.open(); return; }
   if (t.dataset.city) return enterCity(t.dataset.city);
   if (t.dataset.cityKey) return citySelect(t.dataset.cityKey);
   if ("cityHome" in t.dataset) return cityHome();
@@ -579,10 +607,18 @@ panel.addEventListener("click", async e => {
   if (t.dataset.place) show(t.dataset.place);
 });
 
-/* ---------- Brand: logo → home (the website, credits: the info dialog) ---------- */
-control("top-left", "atlas-brand",
-  `<a class="atlas-home" href="/" title="${esc(ui.home)}" aria-label="${esc(ui.title)}"><img src="/assets/img/logo-aumyr-atlas.svg" alt="">` +
+/* ---------- Brand: the logo goes back to the start view (the whole map, no place open); embedded, it opens
+   the full atlas (the language is in the settings, credits in the info dialog) ---------- */
+const brand = control("top-left", "atlas-brand",
+  `<a class="atlas-home" href="/${lang}/" title="${esc(embedded ? ui.openAtlas : ui.home)}" aria-label="${esc(embedded ? ui.openAtlas : ui.home)}"><img src="/assets/img/logo-aumyr-atlas.svg" alt="">` +
   `<span class="atlas-name">Aumyr</span><small>${esc(ui.brand)}</small></a>`);
+if (!embedded) brand.querySelector("a").addEventListener("click", e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; // a new tab: the link as it is
+  e.preventDefault();
+  if (city && !city.onPlanet) city.close();
+  if (!panel.hidden) closePanel();
+  map.fitBounds([ll(0, H), ll(W, 0)], { pitch: 0, bearing: 0, duration: 1200 });
+});
 
 /* ---------- Search over every named place ---------- */
 const searchBox = control("top-left", "atlas-search",
@@ -880,6 +916,26 @@ map.on("moveend", () => night.on && syncClock());
 vector.on("change", () => syncClock());
 vector.on("ready", () => setNight(night.on));
 
+/* ---------- Timeline (atlas-time.js): the world in another year. Its button opens the bar at the bottom; a year
+   in the URL (y=) opens it too ---------- */
+// the place in front of the reader: its card, or the city being visited
+const timeFocus = () => openPlace() ?? (city?.onPlanet ? city.place.id : null);
+const time = window.ATLAS.history ? timeline({ map, vector, ui, history: window.ATLAS.history, places: atlas.places, focus: timeFocus,
+  onChange: () => {
+    writeUrl();
+    timeBtn.classList.toggle("is-on", time.open_);
+    // the open card follows the year (its history, what exists)
+    const slot = panel.querySelector(".atlas-time-slot"), p = byId.get(timeFocus() ?? "")?.place;
+    for (const b of panel.querySelectorAll("[data-built]")) b.classList.toggle("is-unborn", +b.dataset.built > time.year);
+    if (slot && p) slot.innerHTML = time.placeSection(p);
+  },
+  onPlace: id => show(id) }) : null;
+const timeBtn = time ? button("top-right", "atlas-time-btn", ui.time.title, () => (time.open_ ? time.close() : time.open())) : document.createElement("div");
+// the timeline follows the open card: its events are the place's
+if (time) new MutationObserver(() => time.rescope()).observe(panel, { attributes: true, attributeFilter: ["hidden", "data-place"] });
+const urlYear = params.get("y");
+if (time && /^-?\d{1,4}$/.test(urlYear ?? "")) { time.set(+urlYear, { quiet: true }); if (!embedded) time.open(); }
+
 /* Guide and info: what the atlas is, how to use it (src/ui.yml `guide`: keep it up to date with the controls),
    links, license and credits. Its button is the last of the controls */
 const I = ui.info;
@@ -894,10 +950,15 @@ const KEY_SVG = {
   clock: '<circle cx="9" cy="12" r="4" fill="#f2b632" stroke="#e0a020"/><path d="M9 4.5v1.5M9 18v1.5M1.5 12H3M3.7 6.7l1 1M3.7 17.3l1-1M14.3 6.7l-1 1"/><path d="M15 6.5a6 6 0 1 0 6.5 8.5 5 5 0 0 1-6.5-8.5z" fill="#6b7bb0" stroke="#4c5a8f"/>',
   drag: '<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',
   rightclick: '<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v7M6 10h12"/><path d="M12.5 3.6a5.5 5.5 0 0 1 5 5.9V10h-5z" fill="#1a73e8" stroke="none"/>',
+  timezoom: '<path d="M2 18h12M4 15v6M8 15v6M12 15v6"/><circle cx="16.5" cy="7.5" r="4.5"/><path d="M19.8 10.8L22.5 13.5M14.5 7.5h4M16.5 5.5v4"/>',
+  year: '<rect x="1" y="6" width="22" height="12" rx="6" fill="#775200" stroke="none"/><path d="M8 9h4M8 15h4M8.7 9v1.4L10 12l-1.3 1.6V15M11.3 9v1.4L10 12l1.3 1.6V15M14.5 12h5" stroke="#fff" stroke-width="1.2"/>',
+  panel: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M9 4v16" /><path d="M3 4.9h6v14.2H3z" fill="#f1efe9" stroke="none"/><path d="M13.5 10l-2 2 2 2"/>',
+  history: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
   route: '<circle cx="5" cy="18" r="2.2" fill="#1a73e8" stroke="none"/><circle cx="19" cy="6" r="2.2" fill="#1a73e8" stroke="none"/><path d="M6.5 16.5C9 13 9 11 12 11" stroke="#1a73e8" stroke-width="2.4"/><path d="M12 11c3 0 3-2 5.5-3.5" stroke="#1a73e8" stroke-width="2.4" stroke-dasharray="2 2"/>',
 };
 const KEY_CONTROL = { layers: ".atlas-bar.atlas-layers", legend: ".atlas-bar.atlas-legend", "3d": ".atlas-bar.atlas-3d", compass: ".atlas-compass",
-  ruler: ".atlas-bar.atlas-ruler", share: ".atlas-bar.atlas-share", settings: ".atlas-bar.atlas-settings" };
+  ruler: ".atlas-bar.atlas-ruler", share: ".atlas-bar.atlas-share", settings: ".atlas-bar.atlas-settings",
+  home: ".atlas-bar.atlas-brand", time: ".atlas-bar.atlas-time-btn" };
 function guideKey(k) {
   if (KEY_SVG[k]) return `<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${KEY_SVG[k]}</svg>`;
   if (k === "keys") return `<kbd>/</kbd><kbd>Esc</kbd>`;
@@ -1144,7 +1205,7 @@ button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.s
    (ruler, 3D), then the atlas (share, full screen, settings, guide), in groups; the view (zoom, and in 3D
    tilt, turn and the compass) at the bottom right, where the panel on the left never covers it */
 {
-  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-ruler", "atlas-3d"], ["atlas-share", "atlas-fs", "atlas-settings", "atlas-info", "atlas-open"]];
+  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-ruler", "atlas-3d", "atlas-time-btn"], ["atlas-share", "atlas-fs", "atlas-settings", "atlas-info", "atlas-open"]];
   const top = corner["top-right"];
   for (const group of GROUPS) {
     const els = group.map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
@@ -1198,12 +1259,11 @@ if (wanted && byId.has(wanted)) {
   show(wanted, { animate: false, move: !linked });
 }
 // The routes come with the map data (roads and terrain): a card opened before (from the link, or a click while
-// the map loads) is drawn again once they are there, with its directions
+// the map loads) gets its directions once they are there
 atlas.ready.then(() => {
-  const id = panel.hidden ? null : panel.dataset.place;
-  if (!id || !byId.has(id)) return;
-  openPanel(placePanel(byId.get(id).place));
-  panel.dataset.place = id;
+  const id = panel.hidden ? null : panel.dataset.place, slot = panel.querySelector(".atlas-dir-slot");
+  if (!id || !byId.has(id) || !slot) return;
+  slot.innerHTML = directionsHtml(byId.get(id).place);
   writeUrl();
 });
 

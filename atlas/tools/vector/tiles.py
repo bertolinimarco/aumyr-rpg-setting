@@ -17,9 +17,10 @@ def zoom_range(zmin, zmax):
     return math.floor(zmin - frame.ZOOM_SHIFT), math.ceil(zmax - frame.ZOOM_SHIFT)
 
 
-def tiles(img, root, zmin=4, zmax=10, quality=80):
+def tiles(img, root, zmin=4, zmax=10, quality=80, box=None):
     """Web Mercator raster tiles of an image of the whole painting into root/{z}/{x}/{y}.webp.
-    zmin, zmax: painting zooms (see zoom_range)"""
+    zmin, zmax: painting zooms (see zoom_range). box: (x0, y0, x1, y1) painting px, only the tiles over it
+    (a local variant of a layer, shown over the whole one)"""
     root = Path(root)
     shutil.rmtree(root, ignore_errors=True)
     hs, ws = img.shape[:2]
@@ -51,6 +52,9 @@ def tiles(img, root, zmin=4, zmax=10, quality=80):
             row = cv2.remap(src, mapx, mapy, cv2.INTER_CUBIC if scale > 1 else cv2.INTER_LINEAR,
                             borderMode=cv2.BORDER_CONSTANT if alpha else cv2.BORDER_REPLICATE)
             for tx in range(tx0, tx1):
+                if box and not (box[0] < (tx * 256 + 256 - X0) * per and (tx * 256 - X0) * per < box[2]
+                                and box[1] < (ty * 256 + 256 - Y0) * per and (ty * 256 - Y0) * per < box[3]):
+                    continue
                 t = row[:, (tx - tx0) * 256:(tx - tx0 + 1) * 256]
                 d = root / str(zz) / str(tx)
                 d.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,170 @@
+# The timeline of the atlas: what the site's texts do not say in a way the map can use.
+# The events themselves come from the site (chronology/README.md and the "Storia" lists of the regions),
+# read by tools/history.mjs; a place founded in an event ("Fondazione di …", "… fonda …") appears from that
+# year on its own.
+#
+# Years: Era Comune as they are (2372), Era Antica negative (EA counts back to 0 EC: 453 EA is -453, before
+# 101 EA). Anything older is the Era Primordiale.
+
+now: 2372
+
+# The "seasons": named stretches of history, the shortcuts above the timeline (from, to: years)
+chapters:
+  - {from: -600, to: -1, name: {it: Era Antica, en: Ancient Era, fr: Ère Antique}}
+  - {from: 0, to: 109, name: {it: L'arrivo dei Cinque, en: The coming of the Five, fr: L'arrivée des Cinq}}
+  - {from: 110, to: 820, name: {it: Dopo il Disastro, en: After the Disaster, fr: Après le Désastre}}
+  - {from: 821, to: 1511, name: {it: L'Era delle Casate, en: The Age of the Houses, fr: L'Ère des Maisons}}
+  - {from: 1512, to: 2080, name: {it: Il Risveglio, en: The Awakening, fr: Le Réveil}}
+  - {from: 2081, to: 2372, name: {it: Oggi, en: Today, fr: Aujourd'hui}}
+
+# Places on the world map beyond what the events say: from (it exists), ruin (from this year a ruin, with the
+# terrain of the map's era "oggi"; before it the era "antica" of the vector map, tools/vector/build.py ERAS)
+places:
+  perdol: {ruin: 240} # PROVISIONAL: the texts give no year for the earthquake of the Frattura
+  pendor: {from: 180} # an outpost already (its thieves in 180, its slaves in 245): a city in 341
+  highpine: {from: 201} # a trading outpost by the Portal
+  kartar: {from: 540} # the prison
+  nordur: {from: 64} # the Brotherhood's outpost
+  silverstone: {from: 110} # the refugees
+  viriana: {from: 245} # the nomads' coast
+
+# Cities with a vector map (maps/cities/<id>): how they grew, from what their history says (the events of the
+# site, the texts of their places); a city whose history says nothing has no entry and stands as it is today.
+# The stages are explained in tools/history.mjs (cityYears): camp (a scattered settlement), area (a district
+# built at a time), grow (the city spreading outwards), destroy (gone in a year, and rebuilt). `sites`: the
+# numbered places from a year, or `natural`. `before`: what was here before the city, named in its panel.
+cities:
+  atanis:
+    stages:
+      - {type: grow, at: 1, from: 62, to: 1710} # 62 founded by landowners at the confluence; 1710 grown into a great exporter
+      - {type: destroy, y: 1956, at: Terre del Popolo, radius: 0.35, rebuild: [1956, 1990]} # 1956 the landowners' north pulled down and given to the people
+  brean:
+    stages:
+      - {type: grow, at: Distretto degli Intagliatori, from: 240, to: 1300} # 240 founded by adventurers; the old centre is in the carvers' district, the seekers' quarter grew around it
+  damodar:
+    stages:
+      - {type: grow, at: 3, from: 91, to: 1013} # 91 founded near the Prima Pietra; 1013 grown into the capital under Argonos
+    sites:
+      2: 91 # Porto Vecchio: where the first settlers landed
+      3: natural # Prima Pietra: there before the city
+      4: 2081 # Il Consorzio: born in 2081
+      5: 2172 # Auditorium: built by the Consorzio in 2172
+  dunmere:
+    stages:
+      - {type: camp, at: 2, from: 231, to: 830, radius: 0.45, share: 0.15} # 231 the domain of Orog-Mar's orcs; 830 Beonur destroys their outpost
+      - {type: camp, at: 2, from: 1541, radius: 0.15, share: 0.5} # 1541 Kor Modan's base camp, La Brace
+      - {type: grow, at: 1, from: 1762, to: 2200} # 1762 the clans settle the valley and found the city
+    sites:
+      1: 1762 # Sala degli Eroi: begun with the city
+      2: 1541 # La Brace
+      3: natural # Grotta dei Cristalli
+      5: natural # Roccia del Gigante
+    before:
+      - {from: 231, to: 829, name: {it: Dominio di Orog-Mar, en: Domain of Orog-Mar, fr: Domaine d'Orog-Mar}}
+  elerin:
+    stages:
+      - {type: camp, at: Porto delle Anime, from: 347, radius: 0.4, share: 0.3} # 347 a fishermen's outpost on Askari ruins
+      - {type: grow, at: Il Nucleo, from: 1120, to: 1557} # 1120 the city founded around the Nucleo
+    sites:
+      1: 1557 # Altaspira: 1557
+      2: 676 # La Grande Ruota: dug out in 676
+  feldris:
+    stages:
+      - {type: camp, at: centre, from: 1105, radius: 0.55, share: 0.12} # 1105 a first settlement of shepherds and farmers
+      - {type: area, at: Quartiere dei Laghi, radius: 0.2, from: 2300, to: 2360} # "in recent years" the Syndicate grows the lakes quarter
+      - {type: grow, at: 1, from: 1289, to: 1900} # 1289 merchants found the city
+    sites:
+      3: 540 # Masso del Furore: fallen in 540
+      4: natural # Ounemuïl: an ancient elven cemetery
+  fivestar:
+    stages:
+      - {type: grow, at: 3, within: 0.6, from: 0, to: 1800} # year 0 the Five lay the first stone at the portal
+      - {type: grow, at: 3, from: 2219, to: 2250} # 2219 great expansion, the city divided into quarters
+    sites:
+      1: 32 # Accademia Grigia: Normod, 32
+      3: 0 # Palazzo di Fivestar: the Five's refuge at the portal
+      4: 2219 # La Mano Bianca: 2219
+  highpine:
+    stages:
+      - {type: camp, at: centre, from: 201, radius: 0.25, share: 0.25} # 201 a great trading outpost near a Portal
+      - {type: destroy, y: 656, share: 0.6} # 656 the Great Epidemic kills most of the people
+      - {type: grow, at: 1, from: 821, to: 1800} # 821 the epidemic cured: nearly a thousand years of growth under the Houses
+    sites:
+      1: 821 # Castello delle Casate: the Houses, from 821
+      5: 656 # Pozzo della Speranza: the refuge from the epidemic
+  kaphnur:
+    stages:
+      - {type: camp, at: 2, from: 26, to: 240, radius: 0.3, share: 0.2} # 26 the Brotherhood's first outpost; 240 swept away by magma
+      - {type: grow, at: 2, within: 0.45, from: 1901, to: 2050} # 1901 the first true city on the cooled lava (the old north, Città Vecchia)
+      - {type: grow, at: 5, from: 2101, to: 2160} # 2101 the centre swallowed: rebuilt with magic glass around it; Città Vecchia stays a ruin
+    sites:
+      5: 2101 # Sorgenti del Vapore: after the rebuilding of 2101
+  kartar:
+    stages:
+      - {type: area, at: Le Miniere, radius: 0.2, from: 1350, to: 1350} # 1350 the mines found (before grow, which would take every house)
+      - {type: grow, at: 1, from: 540, to: 1100} # 540 the prison in the wastes, a town around it
+      - {type: destroy, y: 1113, share: 0.9, rebuild: [1113, 1350]} # 1113 Kartaros destroys nearly every house; two centuries to recover
+    sites:
+      1: 540 # La Fortezza: the prison of 540, the seat of government in 1789
+      5: 1350 # La Caverna Rossa: on the dragon's cave, after 1113
+  khoralis:
+    stages:
+      - {type: area, at: centre, radius: 2, from: -600, to: -600} # a native city "of millennia"
+      - {type: destroy, y: -344, share: 0.85, rebuild: [-244, -150]} # -344 the meteors devastate it; a hundred years later the land is fertile again
+    sites:
+      2: 75 # Il Cratere: a tavern of outsiders, who come in 75
+  meentum:
+    stages:
+      - {type: grow, at: 3, from: -453, to: 342} # -453 the First Matriarch lays the first stone; 342 the city opens to outsiders
+    sites:
+      1: -101 # Il Tribunale: -101
+  nayalis:
+    stages:
+      - {type: camp, at: 1, from: 8, radius: 0.4, share: 0.1} # 8 the first elves choose the forest
+      - {type: grow, at: 1, from: 191, to: 1000} # 191 the city founded
+      - {type: destroy, y: 1202, share: 0.9, rebuild: [1512, 1600]} # 1202 corrupted into a dungeon; 1512 purged, rebuilt by druids and rangers
+    sites:
+      3: natural # Dael-Madras: an ancient tree
+      4: 1202 # Rovine di Mel'Shir: from the dungeon years
+  nordur:
+    stages:
+      - {type: camp, at: 1, from: 64, radius: 0.15, share: 0.4} # 64 the Brotherhood's outpost in the swamp
+      - {type: area, at: Area Rituale, radius: 0.22, from: 1979, to: 2000} # 1979 the ground solidifies, the ritual area forms
+      - {type: grow, at: 1, from: 100, to: 790} # a city by 790 (the Grey Witches)
+  pendor:
+    stages:
+      - {type: camp, at: La Piazza Dimenticata, from: 180, radius: 0.25, share: 0.25} # 180 a merchants' outpost of nomads
+      - {type: grow, at: La Piazza Dimenticata, from: 341, to: 1500} # 341 a true city, around its old centre
+      - {type: destroy, y: 2099, share: 0.12} # 2099 the palaces abandoned, some burnt or pulled down by their owners
+  silverstone:
+    stages:
+      - {type: camp, at: centre, from: 110, radius: 0.3, share: 0.45} # 110 the refugees of the Isles of the Dead settle the future centre
+      - {type: grow, at: centre, within: 0.7, from: 341, to: 1234} # 341 a settlement to protect, a government
+      - {type: grow, at: centre, from: 1234, to: 1300} # 1234 the city grows as a refuge
+  veloras:
+    stages:
+      - {type: grow, at: 1, from: 206, to: 1200} # 206 explorers found the city
+    sites:
+      2: natural # Tempio della Fonte: there before the city (the Wizard's chronicles, 24)
+  viriana:
+    stages:
+      - {type: camp, at: centre, from: 245, radius: 0.75, share: 0.15} # 245 a coast of nomads' camps and small villages
+      - {type: grow, at: centre, within: 0.6, from: 245, to: 1412} # a town by 1412, when the treasures of the caves make it famous
+      - {type: grow, at: centre, from: 2099, to: 2150} # 2099 new people flock in, the government moves here
+    sites:
+      1: 2099 # Teatro dei Dieci: the Ten govern here from 2099
+      2: 1538 # La Fossa: the sea battle of 1538
+
+# Famous figures (almanac/characters.md, by their Italian heading): the years they are known to be active
+# (about: the dates are a guess around the one the texts give) and the places tied to them
+figures:
+  Tar-Alund: {from: -230, to: -150, about: true, places: [khoralis]}
+  Beonur: {from: 815, to: 880, about: true, places: [dunmere, torregrigia]}
+  Argonos: {from: 995, to: 1060, about: true, places: [damodar]}
+  Arvath Lindale: {from: 1530, to: 1566, about: true, places: [lornat]}
+  Arrus Highpine: {from: 1860, to: 1901, about: true, places: [highpine]}
+  Serenil Emuniel: {from: 2210, places: [nayalis]}
+  Altus: {from: 2231}
+  Aktaros: {from: 2358, places: [khoralis]}
+  Akum-Ra: {from: 2366, places: [pendor]}
+  Ajani: {from: 2372, places: [meentum]}

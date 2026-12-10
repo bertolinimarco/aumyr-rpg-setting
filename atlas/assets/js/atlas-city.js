@@ -299,13 +299,23 @@ function addDemProtocol(ml) {
 
 /** Lazy loading: fetches the cities in view at city zoom into the "cities" source, lets the view go deeper
     over a city. cities: places with map.bbox and map.data */
-export function cityLoader(map, cities, { base = "", worldMax, onChange, on3d, ml } = {}) {
+export function cityLoader(map, cities, { base = "", worldMax, onChange, on3d, ml, year = null } = {}) {
   const loaded = new Map(); // id → features
   const pending = new Map();
+  // the year shown (src/history.yml): what was built later (properties.from) is not on the map
+  // standing in the year: built (from), not destroyed (to), or built anew (again)
+  const built = f => {
+    if (year == null) return true;
+    const { from, to, again } = f.properties;
+    return (from == null || from <= year) && (to == null || year < to || (again != null && year >= again));
+  };
   const inBox = ([w, s, e, n], b, pad = 0) => !(e < b.getWest() - pad || w > b.getEast() + pad || n < b.getSouth() - pad || s > b.getNorth() + pad);
   const mPerPx16 = lat => (40075016.686 * Math.cos(lat * Math.PI / 180)) / (512 * 2 ** 16);
   function publish() {
-    map.getSource("cities")?.setData({ type: "FeatureCollection", features: [...loaded.values()].flat() });
+    // a city not founded yet in the year shown has no map (its own model of growth aside: Dunmere's buildings carry their years)
+    // (a city with stages of its own shows them: the camps before it)
+    const founded = id => year == null || loaded.get(id).some(f => f.properties.from != null) || !(cities.find(c => c.id === id)?.from > year);
+    map.getSource("cities")?.setData({ type: "FeatureCollection", features: [...loaded].filter(([id]) => founded(id)).flatMap(([, fs]) => fs).filter(built) });
     syncPaintings();
     onChange?.([...loaded.keys()]);
   }
@@ -315,7 +325,7 @@ export function cityLoader(map, cities, { base = "", worldMax, onChange, on3d, m
   const pid = id => `city-painting-${id}`;
   function syncPaintings() {
     for (const c of cities) {
-      const id = pid(c.id), want = painted && loaded.has(c.id) && c.map.img;
+      const id = pid(c.id), want = painted && loaded.has(c.id) && c.map.img && !(year != null && c.from > year); // the painting is of today
       if (!want && map.getLayer(id)) { map.removeLayer(id); map.removeSource(id); }
       if (!want || map.getLayer(id)) continue;
       const [w, s, e, n] = c.map.bbox;
@@ -426,5 +436,10 @@ export function cityLoader(map, cities, { base = "", worldMax, onChange, on3d, m
     loaded.set(id, [...extras(c, features), ...waterFade(c, features)]);
     publish();
   }
-  return { update, fetchCity, loaded: () => [...loaded.keys()], publish, paintings, replace, set3d, get three() { return three; } };
+  function setYear(y) {
+    year = y;
+    if (loaded.size) publish();
+    else syncPaintings();
+  }
+  return { update, fetchCity, loaded: () => [...loaded.keys()], publish, paintings, replace, set3d, setYear, get three() { return three; } };
 }

@@ -16,6 +16,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import yaml from "js-yaml";
+import { history, cityYears } from "./history.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // The site lives in the same repo: ../docs (AUMYR_SITE to point elsewhere)
@@ -209,8 +210,9 @@ function analyze(site = SITE) {
   }
 
   const cities = cityMaps(pages, matched, out, warn);
+  const timeline = history({ root: ROOT, site, siteUrl: SITE_URL, languages: LANGUAGES, places, matched, slugify, warn });
   const roads = loadRoads(places, warn);
-  return { places, pages, matched, out, roads, cities, stats, warnings, notes };
+  return { places, pages, matched, out, roads, cities, timeline, stats, warnings, notes };
 }
 
 /** The vector map of a city (maps/cities/<id>, tools/vector/psd/city.py): where it is, and its data file */
@@ -221,23 +223,34 @@ function vectorCity(id) {
   const { bbox, center, scale, ground } = JSON.parse(fs.readFileSync(file, "utf8"));
   return { bbox, center, scale, ...(ground ? { ground } : {}), data: `/data/cities/${id}.json` };
 }
-/** The names drawn on a city's vector map (labels.geojson): by kind and Italian name, their lng/lat and number */
+/** A city's layers (each feature with its layer) and labels, with the year each is there from (src/history.yml) */
+const cityCache = new Map();
+function cityData(id) {
+  if (cityCache.has(id)) return cityCache.get(id);
+  const dir = path.join(CITIES, id);
+  const read = f => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).features;
+  const features = fs.readdirSync(dir).filter(f => f.endsWith(".geojson") && f !== "labels.geojson").sort().flatMap(f => {
+    const layer = f.replace(/\.geojson$/, "");
+    return read(f).map(ft => ({ ...ft, properties: { ...ft.properties, layer } }));
+  });
+  const labels = fs.existsSync(path.join(dir, "labels.geojson")) ? read("labels.geojson") : null;
+  cityYears(ROOT, id, features, labels ?? []);
+  const d = { features, labels };
+  cityCache.set(id, d);
+  return d;
+}
+/** The names drawn on a city's vector map (labels.geojson): by kind and Italian name, their lng/lat, number and year */
 function vectorLabels(id) {
-  const file = path.join(CITIES, id, "labels.geojson");
-  if (!fs.existsSync(file)) return null;
+  const labels = fs.existsSync(path.join(CITIES, id, "labels.geojson")) && cityData(id).labels;
+  if (!labels) return null;
   const by = { sites: {}, districts: {} };
-  for (const f of JSON.parse(fs.readFileSync(file, "utf8")).features)
-    by[f.properties.kind === "site" ? "sites" : "districts"][norm(f.properties.name)] = { ll: f.geometry.coordinates, n: f.properties.n, name: f.properties.name };
+  for (const f of labels)
+    by[f.properties.kind === "site" ? "sites" : "districts"][norm(f.properties.name)] = { ll: f.geometry.coordinates, n: f.properties.n, name: f.properties.name, from: f.properties.from };
   return by;
 }
 /** All the layers of a city in one file (one request when the map comes near it): each feature gets its layer */
 function bundleCity(id) {
-  const dir = path.join(CITIES, id);
-  const features = fs.readdirSync(dir).filter(f => f.endsWith(".geojson") && f !== "labels.geojson").sort().flatMap(f => {
-    const layer = f.replace(/\.geojson$/, "");
-    return JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).features.map(ft => ({ ...ft, properties: { ...ft.properties, layer } }));
-  });
-  return JSON.stringify({ type: "FeatureCollection", features });
+  return JSON.stringify({ type: "FeatureCollection", features: cityData(id).features });
 }
 
 /**
@@ -293,12 +306,12 @@ function cityMaps(pages, matched, out, warn) {
         const h = hs[j], v = vec?.[key][norm(it[j].text)] ?? byN;
         return Object.fromEntries(Object.entries({
           name: h.text, text: h.body, link: pageUrl(hs === it ? "it" : lang, hit.page, h.anchor),
-          ll: v?.ll, n: v?.n,
+          ll: v?.ll, n: v?.n, from: v?.from,
         }).filter(([, v]) => v != null));
       };
       // a city with no parts on the site (Raven's Cove, Daxxos): the names of its map, without texts, until the site has them
       const bare = vec && !parts.districts.length && !parts.sites.length;
-      const fromMap = key => Object.values(vec[key]).map(v => ({ name: v.name, ll: v.ll, ...(v.n ? { n: v.n } : {}) }));
+      const fromMap = key => Object.values(vec[key]).map(v => ({ name: v.name, ll: v.ll, ...(v.n ? { n: v.n } : {}), ...(v.from != null ? { from: v.from } : {}) }));
       const place = list.find(p => p.id === id);
       if (bare) { place.map = { ...vectorCity(id), ...(img ? { img: `/data/cities/${imgName(img)}` } : {}), districts: fromMap("districts"), sites: fromMap("sites").sort((a, b) => (a.n ?? 99) - (b.n ?? 99)) }; continue; }
       place.map = {
@@ -365,6 +378,7 @@ export function atlasData(site = SITE) {
       languages: Object.fromEntries(Object.keys(LANGUAGES).map(l => [l, ui[l].language])),
       config,
       places: list,
+      ...(result.timeline ? { history: result.timeline[lang] } : {}),
       roads: result.roads.map(r => ({
         id: r.id,
         name: r.name?.[lang] ?? r.name?.it ?? (r.label ? names.get(r.label) : null) ?? null,
@@ -421,7 +435,7 @@ function main() {
        release is never mixed with old files in a cache), and the ones atlas.js needs at once are fetched
        together instead of one after the other */
     const js = fs.readdirSync(path.join(ROOT, "assets/js")).filter(f => f.endsWith(".js")).sort();
-    const PRELOAD = ["atlas-core.js", "atlas-map.js", "atlas-city.js", "atlas-daynight.js", "city.js"];
+    const PRELOAD = ["atlas-core.js", "atlas-map.js", "atlas-city.js", "atlas-daynight.js", "atlas-time.js", "city.js"];
     const modules = `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(js.map(f => [`/assets/js/${f}`, `/assets/js/${f}?v=${version}`])) })}</script>\n    ` +
       PRELOAD.filter(f => js.includes(f)).map(f => `<link rel="modulepreload" href="/assets/js/${f}?v=${version}" />`).join("\n    ");
     const alternates = Object.keys(LANGUAGES).map(l => `<link rel="alternate" hreflang="${l}" href="https://atlas.aumyr.world/${l}/" />`).join("\n    ");

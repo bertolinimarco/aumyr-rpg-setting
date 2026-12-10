@@ -317,8 +317,8 @@ S2 = 2
 from tiles import tiles as _tiles
 
 
-def tiles(img, name, zmin=4, zmax=10, quality=80):
-    _tiles(img, OUT / "tiles" / name, zmin, zmax, quality)
+def tiles(img, name, zmin=4, zmax=10, quality=80, box=None):
+    _tiles(img, OUT / "tiles" / name, zmin, zmax, quality, box)
 
 
 def up(a, interp=cv2.INTER_CUBIC):
@@ -327,7 +327,12 @@ def up(a, interp=cv2.INTER_CUBIC):
 
 # Altitude tint range: from the top of the hills to the highest summits
 TINT_LO, TINT_HI = np.percentile(height[land > 0], 75), np.percentile(height[land > 0], 99.7)
-RENDER = ["oggi"]  # eras are on hold: only today is rendered
+# Today over the whole map; the other eras only where they differ from it (ERA_BOX, painting px), drawn by
+# the atlas over today's tiles in the years before the change (src/history.yml)
+_pts = np.array(KAPHNUR_RIDGE + list(RIFT), np.float32)
+ERA_BOX = {"antica": (*(_pts.min(0) - 120), *(_pts.max(0) + 120))}
+RENDER = ["oggi", "antica"]
+if "--era" in sys.argv: RENDER = [sys.argv[sys.argv.index("--era") + 1]]
 land2 = up(cv2.GaussianBlur(land.astype(np.float32), (0, 0), 1.5))
 for era in RENDER:
     h = ERAS[era](height.copy())
@@ -347,7 +352,7 @@ for era in RENDER:
     del dark, light, shadow
     rgba[..., 3] = np.clip(a_s * 255 * land2, 0, 255).astype(np.uint8)
     del a_s
-    if "--no-tiles" not in sys.argv: tiles(rgba, f"relief-{era}")
+    if "--no-tiles" not in sys.argv: tiles(rgba, f"relief-{era}", box=ERA_BOX.get(era))
     del rgba
     del s2
     # Land cover, as on web maps: pale green grass, deeper green in woods and forests, grey rock above the
@@ -367,7 +372,7 @@ for era in RENDER:
     mix(rock * 0.85, (226, 226, 220))
     mix(snow, (250, 251, 252))
     landcover = np.dstack([lc, soft_edge(land > 0, 1.5) * 255]).clip(0, 255).astype(np.uint8)
-    if "--no-tiles" not in sys.argv: tiles(landcover, f"landcover-{era}", zmax=9)
+    if "--no-tiles" not in sys.argv: tiles(landcover, f"landcover-{era}", zmax=9, box=ERA_BOX.get(era))
     del lc, landcover, q, rock, snow
     print("relief", era)
 

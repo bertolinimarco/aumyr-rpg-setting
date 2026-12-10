@@ -68,6 +68,9 @@ export const STYLE_NAMES = ["moderno", "classic", "hex", "legacy"];
 export const STYLE_ALIASES = { oldschool: "classic", mystara: "hex" };
 export const DEFAULT_STYLE = "moderno";
 const ERA_FILE = ["antica", "oggi"];
+// the eras of the vector map differ from today only around Perdol (tools/vector/build.py ERA_BOX, painting px):
+// their tiles cover that box and are drawn over today's in the years before the Frattura
+const ERA_BOX = [3840, 2185, 4173, 2760];
 const RELIEF_ON = 0.9, RELIEF_OFF = 0.35;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -234,7 +237,10 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   const root = `${origin}/maps/vector`, source = `${origin}/maps/source`;
   // the tile URL template keeps its braces
   const tileUrls = name => [`${root}/tiles/${name}/{z}/{x}/{y}.webp`];
-  let era = 1; // eras on hold: today only
+  let era = 1; // 0 before the Frattura of Perdol, 1 after (setYear)
+  const history = data.history ?? null;
+  let year = history?.now ?? null;
+  if (history) for (const p of places) { const f = history.spans[p.id]?.from; if (f != null) p.from = f; }
   style = STYLE_ALIASES[style] ?? style;
   let styleName = STYLE_NAMES.includes(style) ? style : DEFAULT_STYLE;
   let hexOn = hex;
@@ -429,7 +435,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   }
   function setRelief(on) {
     reliefOn = on;
-    if (map.getLayer("relief")) map.setPaintProperty("relief", "raster-opacity", on ? RELIEF_ON : RELIEF_OFF);
+    for (const id of ["relief", "relief-antica"]) if (map.getLayer(id)) map.setPaintProperty(id, "raster-opacity", on ? RELIEF_ON : RELIEF_OFF);
     for (const id of ELE_LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
     container.classList.toggle("relief-on", on);
     declutter();
@@ -601,6 +607,8 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     });
   }
   const raster = (id, opacity) => ({ id, type: "raster", source: id, paint: { "raster-opacity": opacity, "raster-fade-duration": 0 } });
+  // the terrain of an earlier era where it differs (ERA_BOX), over today's: shown in its years only
+  const eraRaster = id => ({ ...raster(id, 1), layout: { visibility: era === 0 ? "visible" : "none" } });
 
   /* ---------- The two styles: same data, different look ---------- */
   const STYLES = {
@@ -670,9 +678,11 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
         line("coast-shallow-1", "land", null, { "line-color": "#c6e4ef", "line-width": z(8, 34), "line-blur": z(1, 4) }),
         fill("land", "land", null, { "fill-color": "#f1eee3" }),
         raster("landcover", 1),
+        eraRaster("landcover-antica"),
         fill("marsh", "swamps", null, { "fill-pattern": "mod-marsh", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0, 7, 1] }),
         // Terrain: faint when the switch is off (the ranges still read, as on web maps), full when on
         { ...raster("relief", 1), paint: { "raster-opacity": reliefOn ? RELIEF_ON : RELIEF_OFF, "raster-fade-duration": 0 } },
+        { ...eraRaster("relief-antica"), paint: { "raster-opacity": reliefOn ? RELIEF_ON : RELIEF_OFF, "raster-fade-duration": 0 } },
         ...contourLayers(),
         ...pit("#7d6b5a", 0.25, "#8a7a6a"),
         line("coast", "land", null, { "line-color": "#86b7cc", "line-width": z(0.6, 1.2) }),
@@ -953,6 +963,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   function cityName(p, it, key, pri, cls, extra = "") {
     const r = label(`<span>${esc(it.name)}</span>`, it.ll, cls, extra);
     Object.assign(r.el.dataset, { city: p.id, key });
+    if (it.from != null) { r.el.dataset.from = it.from; r.el.classList.toggle("lbl-unborn", year != null && it.from > year); }
     r.el.addEventListener("click", e => { e.stopPropagation(); emit("citysite", { id: p.id, key }); });
     decluttered.push({ pri, el: r.el });
     return r;
@@ -992,8 +1003,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   function setEra(e) {
     era = e;
     if (!map.getSource("relief")) return;
-    map.getSource("relief").setTiles(tileUrls(`relief-${ERA_FILE[e]}`));
-    map.getSource("landcover").setTiles(tileUrls(`landcover-${ERA_FILE[e]}`));
+    for (const id of ["relief-antica", "landcover-antica"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", e === 0 ? "visible" : "none");
     for (const id of RANK_ZOOM.map((_, r) => `symbols-${r}`)) {
       const l = map.getLayer(id);
       if (l) map.setFilter(id, ["all", l.metadata.kinds, ["==", ["get", "rank"], l.metadata.rank], inEra()]);
@@ -1004,6 +1014,20 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
       perdol.el.className = `lbl ${e === 0 ? "lbl-city" : "lbl-ruin"}`;
       perdol.pit.style.display = e === 0 ? "none" : "";
     }
+  }
+  /* ---------- Years (src/history.yml, data.history): the world as it was. Places not yet founded hide, Perdol
+     is a city with the Picchi di Kaphnur whole before the Frattura, a city's map shows what was built by then */
+  function setYear(y) {
+    if (!history || y === year) return;
+    year = y;
+    if (!loaded) return; // load() applies it
+    const ruin = history.spans.perdol?.ruin;
+    setEra(ruin != null && y < ruin ? 0 : 1);
+    for (const [id, s] of Object.entries(history.spans)) labelOf.get(id)?.el.classList.toggle("lbl-unborn", s.from != null && y < s.from);
+    for (const ls of cityNames.values()) for (const l of ls) if (l.el.dataset.from) l.el.classList.toggle("lbl-unborn", +l.el.dataset.from > y);
+    cities?.setYear(y);
+    declutter();
+    emit("year", y);
   }
   async function load() {
     // the map's own data (maps/source, edited by hand or with ?edit=map) and what tools/vector/build.py makes of it
@@ -1041,8 +1065,10 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     // Relief: raster tiles (tools/relief.py), 2x resolution, zoom 4-10
     // tile zooms as tools/vector/tiles.py cuts them (painting zooms 4-10, or 4-9)
     const tiled = (name, zmax = 10) => ({ type: "raster", tiles: tileUrls(name), tileSize: 256, minzoom: Math.floor(Z(4)), maxzoom: Math.ceil(Z(zmax)), bounds: [...ll(0, H), ...ll(W, 0)] });
-    map.addSource("relief", tiled(`relief-${ERA_FILE[era]}`));
-    map.addSource("landcover", tiled(`landcover-${ERA_FILE[era]}`, 9));
+    map.addSource("relief", tiled("relief-oggi"));
+    map.addSource("landcover", tiled("landcover-oggi", 9));
+    const eraBounds = [...ll(ERA_BOX[0], ERA_BOX[3]), ...ll(ERA_BOX[2], ERA_BOX[1])];
+    for (const [id, zmax] of [["relief-antica", 10], ["landcover-antica", 9]]) map.addSource(id, { ...tiled(id, zmax), bounds: eraBounds });
     map.addSource("painted", tiled("painted", 9));
     for (const g of HEX) map.addSource(`hex-${g.km}`, { type: "geojson", data: EMPTY });
     map.addSource("cities", { type: "geojson", data: EMPTY });
@@ -1055,8 +1081,9 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     document.fonts.ready.then(declutter); // name sizes change once Asul is in
     map.once("idle", declutter);
     setEra(era);
-    cities = cityLoader(map, places.filter(p => p.map?.bbox), { base: origin, worldMax: Z(10), onChange: ids => { syncCityNames(ids); emit("cities", ids); },
+    cities = cityLoader(map, places.filter(p => p.map?.bbox), { base: origin, worldMax: Z(10), year, onChange: ids => { syncCityNames(ids); emit("cities", ids); },
       ml, on3d: on => emit("city3d", on) });
+    if (history && year !== history.now) { const y = year; year = null; setYear(y); } // a year asked before the map was ready
     cities.paintings(styleName === "legacy");
     cities.update();
     emit("ready", data);
@@ -1104,7 +1131,8 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
 
   load();
   const api = {
-    map, on, labelOf, places,
+    map, on, labelOf, places, setYear,
+    get year() { return year; },
     get style() { return styleName; }, get relief() { return reliefOn; }, get hex() { return hexOn; },
     // the terrain of the hexes (maps/vector/hexes.json): routes across country (atlas-core.js)
     get hexes() { return hexData; },
