@@ -230,6 +230,26 @@ const hatchStroke = (g, x, y) => { g.lineWidth = 0.6; g.beginPath(); g.moveTo(x 
 const dotStroke = (g, x, y, k) => { g.beginPath(); g.arc(x, y, 0.35 + k * 0.35, 0, Math.PI * 2); g.fill(); };
 
 
+/* ---------- Places that move (config.wanderers): Olovar ----------
+   Its years are cycles of `stay` years above one of its places and `flight` years to the next; which next comes
+   from the seed, never the same twice in a row. Above a place it circles a little way off (not on its name); in
+   flight it bends with the wind. Returns its loc and what it is doing: { over } or { from, to } (place ids). */
+const hash = (c, seed) => { let h = Math.imul(c ^ 0x9e3779b9, 2654435761) ^ Math.imul(seed, 40503); h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; return h >>> 0; };
+export function wanderAt(w, year, locOf) {
+  const n = w.over.length, period = w.stay + w.flight, START = -3000; // before every year of the timeline
+  const c = Math.floor((year - START) / period), t = year - START - c * period;
+  let v = hash(0, w.seed) % n, prev = v;
+  for (let k = 1; k <= c + 1; k++) { prev = v; v = (v + 1 + (hash(k, w.seed) % (n - 1))) % n; }
+  // v: the stop after cycle c; prev: the stop of cycle c
+  const here = w.over[prev], next = w.over[v];
+  const hover = (id, y) => { const [py, px] = locOf(id), a = y * 2.4; return [py + 40 + Math.sin(a) * 12, px + Math.cos(a) * 30]; };
+  if (t < w.stay) return { loc: hover(here, year), over: here };
+  const f = (t - w.stay + 0.5) / w.flight, a = hover(here, year), b = hover(next, year);
+  const bow = 0.18 * Math.hypot(b[0] - a[0], b[1] - a[1]) * Math.sin(Math.PI * f); // the wind
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  return { loc: [a[0] + (b[0] - a[0]) * f + ((b[1] - a[1]) / d) * bow, a[1] + (b[1] - a[1]) * f - ((b[0] - a[0]) / d) * bow], from: here, to: next };
+}
+
 export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE, relief = false, hex = false, borders = false, globe = false, options = {} } = {}) {
   const { places, lang = "it", config = {} } = data;
   setFrame(config.frame);
@@ -240,6 +260,11 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   let era = 1; // 0 before the Frattura of Perdol, 1 after (setYear)
   const history = data.history ?? null;
   let year = history?.now ?? null;
+  // the places that move: where they are in the year shown (their marker follows in setYear)
+  const WANDER = Object.entries(config.wanderers ?? {}).map(([id, w]) => ({ p: places.find(q => q.id === id), w })).filter(x => x.p);
+  const locOf = id => places.find(q => q.id === id)?.loc ?? [0, 0];
+  const wanderTo = y => { for (const { p, w } of WANDER) { const s = wanderAt(w, y ?? 0, locOf); p.loc = s.loc; p.wander = s; } };
+  wanderTo(year);
   if (history) for (const p of places) { const f = history.spans[p.id]?.from; if (f != null) p.from = f; }
   style = STYLE_ALIASES[style] ?? style;
   let styleName = STYLE_NAMES.includes(style) ? style : DEFAULT_STYLE;
@@ -909,7 +934,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
         const m = summits.get(p.id); // a site on a summit (Picco di Kharnat): its elevation under the name
         // a city with its own map shows it when zoomed in, and its card opens it: no sign on the name
         const name = m ? `<span>${esc(p.name)}<span class="lbl-ele"><br>${metres(m)}</span></span>` : `<span>${esc(p.name)}</span>`;
-        const { el, marker } = own(p, add(PRIORITY[p.type] ?? 9, label(name, fromAtlas(p.loc), `lbl-${p.type}`, '<i class="lbl-ico"></i>')));
+        const { el, marker } = own(p, add(config.wanderers?.[p.id] ? PRIORITY.capital : PRIORITY[p.type] ?? 9, label(name, fromAtlas(p.loc), `lbl-${p.type}`, '<i class="lbl-ico"></i>')));
         placeMarkers.push({ marker, place: p });
         if (p.id === "perdol") perdol.el = el;
       }
@@ -1017,15 +1042,22 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   }
   /* ---------- Years (src/history.yml, data.history): the world as it was. Places not yet founded hide, Perdol
      is a city with the Picchi di Kaphnur whole before the Frattura, a city's map shows what was built by then */
+  // the places that move: their names go with them (snapPlaces sets every place marker where its place is)
+  function moveWanderers() {
+    snapped = null;
+    snapPlaces();
+  }
   function setYear(y) {
     if (!history || y === year) return;
     year = y;
+    wanderTo(y); // where the places that move are, already for a card opened before the map is ready
     if (!loaded) return; // load() applies it
     const ruin = history.spans.perdol?.ruin;
     setEra(ruin != null && y < ruin ? 0 : 1);
     for (const [id, s] of Object.entries(history.spans)) labelOf.get(id)?.el.classList.toggle("lbl-unborn", s.from != null && y < s.from);
     for (const ls of cityNames.values()) for (const l of ls) if (l.el.dataset.from) l.el.classList.toggle("lbl-unborn", +l.el.dataset.from > y);
     cities?.setYear(y);
+    moveWanderers();
     declutter();
     emit("year", y);
   }
@@ -1081,6 +1113,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     document.fonts.ready.then(declutter); // name sizes change once Asul is in
     map.once("idle", declutter);
     setEra(era);
+    for (const { p } of WANDER) labelOf.get(p.id)?.el.classList.add("lbl-wander");
     cities = cityLoader(map, places.filter(p => p.map?.bbox), { base: origin, worldMax: Z(10), year, onChange: ids => { syncCityNames(ids); emit("cities", ids); },
       ml, on3d: on => emit("city3d", on) });
     if (history && year !== history.now) { const y = year; year = null; setYear(y); } // a year asked before the map was ready

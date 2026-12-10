@@ -66,7 +66,7 @@ it:
   unknownLands: Terre ignote
   settings: {title: Impostazioni, language: Lingua, units: Distanze, metric: "Sistema metrico (km)", imperial: "Sistema imperiale (miglia)", daynight: "Ciclo giorno-notte", daynightHint: "Solo nello stile Moderno: il globo mostra dove è notte e di sera le città si accendono."}
   clock: {title: "Ora del giorno", now: "Ora attuale"}
-  time: {title: Linea del tempo, now: Oggi, back: Torna a oggi, ago: "{n} anni fa", ce: EC, ae: EA, primordial: Era Primordiale, prev: Evento precedente, next: Evento successivo, year: Anno, history: Storia, figures: Figure del tempo, notYet: "Nel {y} non esiste ancora: fondata nel {from}", founded: "Fondata nel {y}", ruin: "In rovina dal {y}", city: "Prima: {y}", chronology: Cronologia, all: Tutta la storia, more: Continua, about: circa, scopeAll: Tutto il mondo, scopeView: "In questa zona: {n} eventi", scopePlace: "{name}: {n} eventi", noneHere: "Qui nessun evento fino al {y}", count: "{n} eventi", countOne: "1 evento"}
+  time: {title: Linea del tempo, now: Oggi, back: Torna a oggi, ago: "{n} anni fa", agoOne: "1 anno fa", ce: EC, ae: EA, primordial: Era Primordiale, prev: Evento precedente, next: Evento successivo, year: Anno, history: Storia, figures: Figure del tempo, notYet: "Nel {y} non esiste ancora: fondata nel {from}", founded: "Fondata nel {y}", ruin: "In rovina dal {y}", city: "Prima: {y}", chronology: Cronologia, all: Tutta la storia, more: Continua, about: circa, scopeAll: Tutto il mondo, scopeView: "In questa zona: {n} eventi", scopePlace: "{name}: {n} eventi", noneHere: "Qui nessun evento fino al {y}", count: "{n} eventi", countOne: "1 evento"}
   multiverse: {title: Multiverso, inMultiverse: Nel Multiverso, onAumyr: Su Aumyr, links: Collegato a, down: "Scendi su Aumyr", offDiagram: "fuori dal diagramma"}
   info: {title: "Guida e informazioni", about: "L'atlante interattivo di Aumyr, il mondo fantasy di aumyr.world: luoghi, strade, distanze e tempi di viaggio, da esplorare e condividere.", site: Il sito di Aumyr, source: Codice sorgente, credits: Crediti, license: "Testi e mappe", images: "Le immagini dei luoghi sono degli artisti indicati su ogni scheda, usate con il loro permesso.", software: Mappa, font: Carattere}
   guide:
@@ -96,7 +96,7 @@ it:
           - [multiverse, Multiverso, "Allontanandoti oltre il globo, o con il suo pulsante, il pianeta diventa il Piano Materiale nel diagramma dei piani: clic su un piano per la sua scheda. Riavvicinati, o clic sul logo, per tornare su Aumyr."]
       - title: Viaggi
         items:
-          - [route, Indicazioni, "Dalla scheda «Parti da qui», poi «Vai qui» su un altro luogo. Scegli il mezzo: ognuno ha il suo percorso e i suoi giorni. Il tratteggio è fuori strada, i puntini viola un salto tra Portali. Sotto le tappe: più veloce, più breve o più sicuro (sulle strade), ed evita i Portali. Le città sul Mare della Notte hanno i traghetti; «In barca» compare dove una barca propria accorcia il viaggio, sempre sottocosta."]
+          - [route, Indicazioni, "Dalla scheda «Parti da qui», poi «Vai qui» su un altro luogo. Scegli il mezzo: ognuno ha il suo percorso e i suoi giorni. Il tratteggio è fuori strada, i puntini viola un salto tra Portali. Sotto le tappe: più veloce, più breve o più sicuro (sulle strade), ed evita i Portali. Le città sul Mare della Notte hanno i traghetti; «In barca» è il viaggio con una barca propria, per mare dove si può e a piedi a terra."]
           - [rightclick, Cosa c'è qui, "Clic destro (o tieni premuto): luogo vicino, terreno, strada più vicina. Da lì partire, arrivare, misurare o copiare la posizione."]
           - [ruler, Misura, "Clic sulla mappa per aggiungere punti; di nuovo il righello per finire."]
       - title: Altro
@@ -107,6 +107,7 @@ it:
   openAtlas: Apri nell'atlante
   close: Chiudi
   nearby: Nei dintorni
+  wander: {over: "Sopra {place}, secondo le voci", flight: "In volo da {from} verso {to}, secondo le voci"}
   directions: Indicazioni
   routeFrom: Parti da qui
   routeTo: Vai qui
@@ -152,6 +153,7 @@ it:
     foot: A piedi
     horse: A cavallo
     cart: Con un carro
+    boat: In barca
   day: giorno
   days: giorni
   explore: Clicca per esplorare la mappa
@@ -231,7 +233,7 @@ en:
   unknownLands: Unknown lands
   settings: {title: Settings, language: Language, units: Distances, metric: "Metric (km)", imperial: "Imperial (miles)", daynight: "Day-night cycle", daynightHint: "Modern style only: the globe shows where it is night, and cities light up in the evening."}
   clock: {title: "Time of day", now: "Current time"}
-  time: {title: Timeline, now: Today, back: Back to today, ago: "{n} years ago", ce: CE, ae: AE, primordial: Primordial Era, prev: Previous event, next: Next event, year: Year, history: History, figures: Figures of the time, notYet: "In {y} it does not exist yet: founded in {from}", founded: "Founded in {y}", ruin: "In ruins since {y}", city: "Before: {y}", chronology: Chronology, all: Whole history, more: More, about: about, scopeAll: The whole world, scopeView: "In this area: {n} events", scopePlace: "{name}: {n} events", noneHere: "No events here up to {y}", count: "{n} events", countOne: "1 event"}
+  time: {title: Timeline, now: Today, back: Back to today, ago: "{n} years ago", agoOne: "1 year ago", ce: CE, ae: AE, primordial: Primordial Era, prev: Previous event, next: Next event, year: Year, history: History, figures: Figures of the time, notYet: "In {y} it does not exist yet: founded in {from}", founded: "Founded in {y}", ruin: "In ruins since {y}", city: "Before: {y}", chronology: Chronology, all: Whole history, more: More, about: about, scopeAll: The whole world, scopeView: "In this area: {n} events", scopePlace: "{name}: {n} events", noneHere: "No events here up to {y}", count: "{n} events", countOne: "1 event"}
   multiverse: {title: Multiverse, inMultiverse: In the Multiverse, onAumyr: On Aumyr, links: Linked to, down: "Go down to Aumyr", offDiagram: "not in the diagram"}
   info: {title: "Guide and about", about: "The interactive atlas of Aumyr, the fantasy world of aumyr.world: places, roads, distances and travel times, to explore and share.", site: The Aumyr website, source: Source code, credits: Credits, license: "Texts and maps", images: "Place images are by the artists credited on each card, used with their permission.", software: Map, font: Typeface}
   guide:
@@ -261,7 +263,7 @@ en:
           - [multiverse, Multiverse, "Zooming out past the globe, or with its button, the planet becomes the Material Plane in the diagram of the planes: click a plane for its card. Zoom back in, or click the logo, to come back to Aumyr."]
       - title: Travel
         items:
-          - [route, Directions, "On a card, “Start here”, then “Go here” on another place. Pick how you travel: each way has its own route and days. Dashed means across country, purple dots a jump between Portals. Under the ends: fastest, shortest or safest (on roads), and avoid Portals. The towns on the Night Sea have ferries; “By boat” shows where a boat of your own makes the trip shorter, always in sight of the coast."]
+          - [route, Directions, "On a card, “Start here”, then “Go here” on another place. Pick how you travel: each way has its own route and days. Dashed means across country, purple dots a jump between Portals. Under the ends: fastest, shortest or safest (on roads), and avoid Portals. The towns on the Night Sea have ferries; “By boat” is the trip with a boat of your own, by water where it can and on foot ashore."]
           - [rightclick, What's here, "Right-click (or press and hold): nearby place, terrain, nearest road. From there start, end, measure or copy the location."]
           - [ruler, Measure, "Click on the map to add points; the ruler again to finish."]
       - title: More
@@ -272,6 +274,7 @@ en:
   openAtlas: Open in the atlas
   close: Close
   nearby: Nearby
+  wander: {over: "Over {place}, rumour has it", flight: "Flying from {from} towards {to}, rumour has it"}
   directions: Directions
   routeFrom: Start here
   routeTo: Go here
@@ -317,6 +320,7 @@ en:
     foot: On foot
     horse: On horseback
     cart: By cart
+    boat: By boat
   day: day
   days: days
   explore: Click to explore the map
@@ -396,7 +400,7 @@ fr:
   unknownLands: Terres inconnues
   settings: {title: Paramètres, language: Langue, units: Distances, metric: "Système métrique (km)", imperial: "Système impérial (miles)", daynight: "Cycle jour-nuit", daynightHint: "Style Moderne uniquement : le globe montre où il fait nuit et le soir les villes s'allument."}
   clock: {title: "Heure du jour", now: "Heure actuelle"}
-  time: {title: Chronologie, now: Aujourd'hui, back: "Revenir à aujourd'hui", ago: "il y a {n} ans", ce: EC, ae: EA, primordial: Ère Primordiale, prev: Événement précédent, next: Événement suivant, year: Année, history: Histoire, figures: Figures de l'époque, notYet: "En {y} elle n'existe pas encore : fondée en {from}", founded: "Fondée en {y}", ruin: "En ruines depuis {y}", city: "Avant : {y}", chronology: Chronologie, all: "Toute l'histoire", more: Suite, about: vers, scopeAll: Le monde entier, scopeView: "Dans cette zone : {n} événements", scopePlace: "{name} : {n} événements", noneHere: "Aucun événement ici jusqu'en {y}", count: "{n} événements", countOne: "1 événement"}
+  time: {title: Chronologie, now: Aujourd'hui, back: "Revenir à aujourd'hui", ago: "il y a {n} ans", agoOne: "il y a 1 an", ce: EC, ae: EA, primordial: Ère Primordiale, prev: Événement précédent, next: Événement suivant, year: Année, history: Histoire, figures: Figures de l'époque, notYet: "En {y} elle n'existe pas encore : fondée en {from}", founded: "Fondée en {y}", ruin: "En ruines depuis {y}", city: "Avant : {y}", chronology: Chronologie, all: "Toute l'histoire", more: Suite, about: vers, scopeAll: Le monde entier, scopeView: "Dans cette zone : {n} événements", scopePlace: "{name} : {n} événements", noneHere: "Aucun événement ici jusqu'en {y}", count: "{n} événements", countOne: "1 événement"}
   multiverse: {title: Multivers, inMultiverse: Dans le Multivers, onAumyr: Sur Aumyr, links: "Relié à", down: "Redescendre sur Aumyr", offDiagram: "hors du diagramme"}
   info: {title: "Guide et informations", about: "L'atlas interactif d'Aumyr, le monde fantastique d'aumyr.world : lieux, routes, distances et temps de voyage, à explorer et à partager.", site: Le site d'Aumyr, source: Code source, credits: Crédits, license: "Textes et cartes", images: "Les images des lieux sont des artistes crédités sur chaque fiche, utilisées avec leur permission.", software: Carte, font: Police}
   guide:
@@ -426,7 +430,7 @@ fr:
           - [multiverse, Multivers, "En dézoomant au-delà du globe, ou avec son bouton, la planète devient le Plan matériel dans le diagramme des plans : clic sur un plan pour sa fiche. Zoomez à nouveau, ou clic sur le logo, pour revenir sur Aumyr."]
       - title: Voyages
         items:
-          - [route, Itinéraire, "Sur une fiche, « Partir d'ici », puis « Aller ici » sur un autre lieu. Choisissez le moyen : chacun a son itinéraire et ses jours. Les tirets sont hors route, les points violets un saut entre Portails. Sous les étapes : le plus rapide, le plus court ou le plus sûr (sur les routes), et éviter les Portails. Les villes de la Mer de la Nuit ont des ferries ; « En bateau » apparaît là où un bateau à soi raccourcit le voyage, toujours en vue des côtes."]
+          - [route, Itinéraire, "Sur une fiche, « Partir d'ici », puis « Aller ici » sur un autre lieu. Choisissez le moyen : chacun a son itinéraire et ses jours. Les tirets sont hors route, les points violets un saut entre Portails. Sous les étapes : le plus rapide, le plus court ou le plus sûr (sur les routes), et éviter les Portails. Les villes de la Mer de la Nuit ont des ferries ; « En bateau » est le voyage avec son propre bateau, par l'eau là où c'est possible et à pied à terre."]
           - [rightclick, Qu'y a-t-il ici, "Clic droit (ou appui long) : lieu proche, terrain, route la plus proche. De là partir, arriver, mesurer ou copier la position."]
           - [ruler, Mesurer, "Clic sur la carte pour ajouter des points ; à nouveau la règle pour terminer."]
       - title: Plus
@@ -437,6 +441,7 @@ fr:
   openAtlas: Ouvrir dans l'atlas
   close: Fermer
   nearby: À proximité
+  wander: {over: "Au-dessus de {place}, à ce qu'on dit", flight: "En vol de {from} vers {to}, à ce qu'on dit"}
   directions: Itinéraire
   routeFrom: Partir d'ici
   routeTo: Aller ici
@@ -482,6 +487,7 @@ fr:
     foot: À pied
     horse: À cheval
     cart: En chariot
+    boat: En bateau
   day: jour
   days: jours
   explore: Cliquez pour explorer la carte

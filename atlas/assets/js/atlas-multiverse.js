@@ -52,6 +52,7 @@ function planeSvg(p, t, uid) {
       case "negative": return disc(r, c, "#6b7d9c", 2);
       case "crossroad": return disc(r, c, edge, 2) + ring(r * 0.55, 4, "#fff");
       case "beyond": return beyond(c, edge);
+      case "void": return ring(r * 0.9, 3, "#8fa3c4", 'stroke-dasharray="6 5"');
       default: return disc(r, c, edge, 2);
     }
   }
@@ -80,6 +81,7 @@ function planeSvg(p, t, uid) {
     case "negative": return disc(r, t.ink, t.ink, 3);
     case "crossroad": return disc(r, t.fill) + ring(r * 0.74, 2) + ring(r * 0.5, 1.5);
     case "beyond": return beyond(t.fill, t.ink);
+    case "void": return ring(r * 0.9, 2.4, t.ink, 'stroke-dasharray="5 5"'); // the Void: around everything, nothing in it
     default: return disc(r, t.fill);
   }
 }
@@ -234,6 +236,8 @@ export function multiverseView({ map, data, ui, style, onSelect, onLeave, onChan
     return Math.abs(push) > 300;
   };
   container.addEventListener("wheel", e => {
+    // only the wheel over the diagram, or over the map: the panel and the menus scroll as they do
+    if (!(open_ ? el : canvas())?.contains(e.target)) return;
     if (open_) {
       e.preventDefault();
       e.stopPropagation();

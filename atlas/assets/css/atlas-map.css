@@ -24,6 +24,10 @@
 .lbl-portal {
   font-size: 12px;
 }
+/* A place that moves (Olovar): it floats over its shadow */
+.lbl-wander .lbl-ico { animation: atlas-float 4s ease-in-out infinite; filter: drop-shadow(0 7px 3px rgba(0, 0, 0, 0.35)); }
+@keyframes atlas-float { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .lbl-wander .lbl-ico { animation: none; } }
 .lbl-ruin {
   font-size: 12px;
   font-style: italic;
@@ -77,6 +81,11 @@
 .mid .lbl-location,
 .mid .lbl-road {
   visibility: hidden;
+}
+/* a flying city is seen from afar: at every zoom, before the other names */
+.far .lbl-wander,
+.mid .lbl-wander {
+  visibility: visible;
 }
 /* hidden where it would touch a more important name (app.js, declutter) */
 .lbl.lbl-hidden {

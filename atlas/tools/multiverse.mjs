@@ -24,14 +24,16 @@ function introOf(file, plain) {
   return out.filter(Boolean);
 }
 
-/** The sentence of a text that names the plane (the reason of the tie), else its start */
-function quote(text, name, shorten) {
+/** The sentence of a text that names the plane (the reason of the tie), or the one asked for, else its start */
+function quote(text, name, shorten, n) {
+  const all = (text.match(/[^.!?]+[.!?]+/g) ?? [text]).map(s => s.trim());
+  if (n) return all[n - 1] ?? shorten(text);
   const words = norm(name).split(/[^a-z]+/).filter(w => w.length > 4);
-  const hit = (text.match(/[^.!?]+[.!?]+/g) ?? [text]).map(s => s.trim()).find(s => words.some(w => norm(s).includes(w)));
+  const hit = all.find(s => words.some(w => norm(s).includes(w)));
   return hit ?? shorten(text);
 }
 
-export function multiverse({ root, site, siteUrl, languages, out, parsePage, plain, shorten, warn }) {
+export function multiverse({ root, site, siteUrl, languages, out, pages: geo, matched, parsePage, plain, shorten, warn }) {
   const src = yaml.load(fs.readFileSync(path.join(root, "src/multiverse.yml"), "utf8"));
   const file = lang => path.join(site, languages[lang], "multiverse/README.md");
   const pages = Object.fromEntries(Object.keys(languages).filter(l => fs.existsSync(file(l))).map(l => [l, parsePage(file(l))]));
@@ -55,19 +57,34 @@ export function multiverse({ root, site, siteUrl, languages, out, parsePage, pla
     const image = fs.readFileSync(file(pages[lang] ? lang : "it"), "utf8").match(/!\[[^\]]*\]\((\/images\/[\w.-]+)\)/)?.[1] ?? null;
     if (image) images.add(image);
     const voidAt = pages.it.headings.findIndex(h => h.level === 2 && /vuoto/i.test(h.text));
+    /* the places the site ties to a plane: the text of the place (its section, a heading in it, or a numbered
+       place of its city map) gives the sentence of the card */
+    const ties = (list, what, name) => (list ?? []).map(t => {
+      const place = places.get(t.place), it = itPlaces.get(t.place);
+      if (!place) { warn(`multiverse: ${what} names the unknown place ${t.place}`); return null; }
+      if (t.site) {
+        const i = it.map?.sites.findIndex(s => norm(s.name) === norm(t.site)) ?? -1;
+        const s = place.map?.sites[i];
+        if (!s) { warn(`multiverse: ${what}: no numbered place "${t.site}" in ${t.place}`); return null; }
+        return { place: place.id, key: `s${i}`, site: s.name, name: place.name, text: quote(s.text?.join(" ") ?? "", name, shorten, t.sentence) };
+      }
+      const hit = matched.get(t.place), hs = hit && geo[hit.page];
+      const heads = hs && (hs[lang] && !hs[lang].misaligned ? hs[lang] : hs.it).headings;
+      let i = hit?.i ?? -1;
+      if (t.heading) {
+        const k = hs?.it.headings.findIndex((h, j) => j > i && norm(h.text) === norm(t.heading)) ?? -1;
+        if (k < 0) { warn(`multiverse: ${what}: no heading "${t.heading}" in the section of ${t.place}`); return null; }
+        i = k;
+      }
+      const h = i >= 0 ? heads?.[i] : null;
+      const text = h?.body.join(" ") || place.pop || "";
+      return { place: place.id, ...(t.heading ? { site: h.text } : {}), name: place.name, text: quote(text, name, shorten, t.sentence) };
+    }).filter(Boolean);
     const planes = src.planes.map((p, k) => {
       const h = page.headings[index[k]];
       if (!h) return null;
       const name = p.name?.[lang] ?? p.name?.it ?? h.text;
-      const aumyr = (p.aumyr ?? []).map(t => {
-        const place = places.get(t.place), it = itPlaces.get(t.place);
-        if (!place) { warn(`multiverse: ${p.id} names the unknown place ${t.place}`); return null; }
-        if (!t.site) return { place: place.id, name: place.name, text: place.pop ?? "" };
-        const i = it.map?.sites.findIndex(s => norm(s.name) === norm(t.site)) ?? -1;
-        const s = place.map?.sites[i];
-        if (!s) { warn(`multiverse: ${p.id}: no numbered place "${t.site}" in ${t.place}`); return null; }
-        return { place: place.id, key: `s${i}`, site: s.name, name: place.name, text: quote(s.text?.join(" ") ?? "", name, shorten) };
-      }).filter(Boolean);
+      const aumyr = ties(p.aumyr, p.id, name);
       return { id: p.id, kind: p.kind, name, group: group(index[k])?.text ?? null, pop: h.pop, text: h.body, link: url(h.anchor),
         ...(p.at ? { at: p.at, r: p.r ?? 45 } : {}), ...(aumyr.length ? { aumyr } : {}) };
     }).filter(Boolean);
@@ -75,7 +92,8 @@ export function multiverse({ root, site, siteUrl, languages, out, parsePage, pla
       title: page.title,
       intro: introOf(file(pages[lang] ? lang : "it"), plain),
       link: url(""),
-      void: voidAt >= 0 ? { name: page.headings[voidAt].text, text: page.headings[voidAt].body, link: url(page.headings[voidAt].anchor) } : null,
+      void: voidAt >= 0 ? { name: page.headings[voidAt].text, text: page.headings[voidAt].body, link: url(page.headings[voidAt].anchor),
+        aumyr: ties(src.void?.aumyr, "the Void", page.headings[voidAt].text) } : null,
       image: image ? `/data/${path.basename(image)}` : null,
       size: [980, 1450],
       planes,

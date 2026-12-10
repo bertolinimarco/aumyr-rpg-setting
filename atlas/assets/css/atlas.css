@@ -1286,7 +1286,7 @@ button.atlas-city-back:hover {
 /* Directions: the days per way of travelling (tiles with an icon), what the way crosses (a bar), the stops */
 .atlas-distance strong { margin-bottom: 0; }
 .atlas-distance > small { display: block; color: var(--muted); font-size: 13px; }
-ul.atlas-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 4px; }
+ul.atlas-modes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 10px 0 4px; }
 .atlas-modes li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 6px; border-radius: 8px; background: #f6f3ec; text-align: center; }
 .atlas-modes b { font: 600 13px var(--ui); color: var(--text); white-space: nowrap; }
 .atlas-modes small { font-size: 11.5px; color: var(--muted); }
@@ -1294,6 +1294,7 @@ ul.atlas-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
 .atlas-mode-foot { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23775200'%3E%3Cpath d='M10.2 2.2c1.6-.6 3.3.4 3.6 2l.4 2.1-2.9.6L8.6 5z'/%3E%3Cpath d='M8.4 7.2 13 6.5l1.4 6.4 2.4 1.1-.6 1.4-3.2-1.2-.4-1.6-1 3.6 2.2 7.4h-2.2l-1.9-5.8-1.6 5.8H5.9l2.1-8.3z'/%3E%3C/g%3E%3Cpath d='M17.5 3.5 19.5 22.5' stroke='%23775200' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='17.4' cy='3' r='1.3' fill='%23775200'/%3E%3C/svg%3E"); }
 .atlas-mode-horse { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23775200' d='M6 22h12.5v-1.6c0-.8-.6-1.4-1.4-1.4H17c-.6-2.6-.3-4.6.2-6.8.7-3.3-.4-6.6-3.3-8.2L13.3 2l-1.6 1.8C9 4.4 6.4 7 5.4 10.2l-.9 2.6c-.3.9.3 1.8 1.2 1.8.6 0 1.1-.3 1.4-.8l.9-1.4 1.6-.3c.4.8 0 1.6-.6 2.2L7.4 16.4c-.8.8-1 1.7-.9 2.6H7c-.6 0-1 .5-1 1z'/%3E%3Ccircle cx='11.4' cy='7.6' r='.9' fill='%23f6f3ec'/%3E%3C/svg%3E"); }
 .atlas-mode-cart { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23775200' d='M3 12.5V9.4C3 6.4 6.4 4 10.5 4S18 6.4 18 9.4v3.1z'/%3E%3Cpath d='M6.6 5.6 6 12.5M10.5 4v8.5M14.4 5.6l.6 6.9' stroke='%23f6f3ec' stroke-width='1'/%3E%3Cpath fill='%23775200' d='M2 13h17.5v2.2H2z'/%3E%3Cpath d='M19 14.2 23 12.6' stroke='%23775200' stroke-width='1.6' stroke-linecap='round'/%3E%3Cg fill='none' stroke='%23775200' stroke-width='1.6'%3E%3Ccircle cx='6' cy='18.6' r='3'/%3E%3Ccircle cx='15.2' cy='18.6' r='3'/%3E%3Cpath d='M6 15.6v6M3 18.6h6M15.2 15.6v6M12.2 18.6h6' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E"); }
+.atlas-mode-boat { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23775200' d='M11 2v12H4.5L11 2zM12.4 4.5c3 2.4 5.2 5.6 6.1 9.5h-6.1z'/%3E%3Cpath fill='%23775200' d='M2.5 15.5h19l-2.6 4.2c-.4.6-1 .8-1.7.8H6.8c-.7 0-1.3-.2-1.7-.8z'/%3E%3Cpath d='M1.5 22.3c1.5 0 1.5-.8 3-.8s1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8 1.5-.8 3-.8' fill='none' stroke='%23775200' stroke-width='.9'/%3E%3C/svg%3E"); }
 .atlas-measure-box ul.atlas-modes { margin: 8px 0 0; }
 /* directions: the tiles pick the way of travelling (the table and the tips follow it) */
 .atlas-modes.is-pick li { padding: 0; background: none; }
@@ -1356,36 +1357,47 @@ ul.atlas-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
 @container (max-width: 560px) { .atlas-time-ago, .atlas-time-scope { display: none; } }
 /* narrow: "today" as its sign only; the chapter is the name by the year (no scale) */
 @container (max-width: 460px) { .atlas-time-now-label { display: none; } .atlas-time-chapter { flex: 1; overflow: hidden; text-overflow: ellipsis; } }
-@container (max-width: 400px) { .atlas-time-chapters { display: none; } .atlas-time-track { margin-top: 4px; } }
+@container (max-width: 400px) { .atlas-time-crumbs { display: none; } }
 .atlas-time { container-type: inline-size; }
 .atlas-time button { font: inherit; cursor: pointer; }
 .atlas-time-step { width: 26px; height: 26px; border: 1px solid #d6cdb9; border-radius: 50%; background: #fff; font-size: 17px !important; line-height: 1; color: var(--brand); }
 .atlas-time-now { border: 1px solid var(--brand); border-radius: 14px; background: #fff; color: var(--brand); padding: 3px 10px; }
 .atlas-time-close { border: 0; background: none; font-size: 18px !important; color: #666; padding: 0 4px; }
 .atlas-time-chapter { color: var(--brand); font-weight: 600; white-space: nowrap; }
-.atlas-time-chapters { position: relative; height: 16px; margin-top: 6px; }
-.atlas-time-chapters button { position: absolute; top: 0; height: 16px; border: 0; background: none; padding: 0 3px; font-size: 11px !important; line-height: 16px; color: #8a7a5c; text-align: left; overflow: hidden; }
-.atlas-time-chapters button span { display: block; white-space: nowrap; overflow: hidden; text-overflow: clip; }
-.atlas-time-chapters button:hover, .atlas-time-chapters button.is-on { color: var(--brand); font-weight: 600; }
 .atlas-time-track { position: relative; height: 26px; }
 /* the chapters: the colour of their buttons, the one of the year in brand colour; a gap between two */
+/* the way back up and the eras: what the bar shows, by clicks */
+.atlas-time-crumbs { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.atlas-time-crumbs button { border: 0; background: none; padding: 0; color: var(--brand); text-decoration: underline dotted; }
+.atlas-time-crumbs b { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.atlas-time-tabs { display: flex; gap: 2px; margin-top: 4px; overflow-x: auto; scrollbar-width: none; }
+.atlas-time-tabs::-webkit-scrollbar { display: none; }
+.atlas-time-tabs button { position: relative; flex: 1 1 0; min-width: 4.5em; padding: 3px 4px 4px; border: 0; border-bottom: 2px solid #efe8da; background: none; font-size: 11.5px !important;
+  color: #8a7a5c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.atlas-time-tabs button:hover { color: var(--brand); border-bottom-color: #d8c7a0; }
+.atlas-time-tabs button.is-year { color: var(--brand); }
+.atlas-time-tabs button.is-on { color: var(--brand); font-weight: 600; background: #f6f1e6; border-radius: 4px 4px 0 0; }
+/* the part of the era in view, on the tab's underline */
+.atlas-time-tabs button.is-in::after { content: ""; position: absolute; bottom: 0; left: var(--l); right: var(--r); min-width: 4px; height: 3px; border-radius: 2px; background: var(--brand); }
+/* the events: ticks, and where they crowd columns as tall as how many (click: closer) */
+.atlas-time-marks { position: absolute; inset: 0; pointer-events: none; }
+.atlas-time-marks button { pointer-events: auto; }
+.atlas-time-col { position: absolute; bottom: 5px; height: var(--h); padding: 0; border: 0; border-left: 1px solid transparent; border-right: 1px solid transparent; background: rgb(138 106 47 / 45%) content-box; border-radius: 2px 2px 0 0; z-index: 2; cursor: zoom-in; }
+.atlas-time-col:hover, .atlas-time-col.is-on { background-color: #c0392b; }
 .atlas-time-band { position: absolute; top: 10px; height: 6px; background: #efe8da; box-shadow: inset -2px 0 0 #fff; }
-.atlas-time-band.is-on { background: var(--brand); }
+.atlas-time-band.is-year { background: #d9c59a; }
 .atlas-time-band:first-child { border-radius: 3px 0 0 3px; }
 .atlas-time-zero { position: absolute; top: 3px; height: 20px; border-left: 2px solid var(--brand); }
 .atlas-time-tick { position: absolute; top: 5px; width: 3px; height: 16px; margin-left: -1px; padding: 0; border: 0; border-radius: 1px; background: #8a6a2f; z-index: 2; }
 /* events of other places: not on the bar */
-.atlas-time-tick.is-out { display: none; }
 /* zoomed: what falls out of the view is not drawn; the bar can be dragged */
-.atlas-time-tick.is-off { display: none; }
 .atlas-time.is-zoomed .atlas-time-track { cursor: grab; touch-action: pan-y; }
 .atlas-time.is-zoomed .atlas-time-track:active { cursor: grabbing; }
 .atlas-time-track.is-thumb-off input::-webkit-slider-thumb { opacity: 0; }
 .atlas-time-track.is-thumb-off input::-moz-range-thumb { opacity: 0; }
-.atlas-time-all { border: 1px solid #d6cdb9; border-radius: 14px; background: #fff; color: var(--brand); padding: 3px 10px; white-space: nowrap; }
-.atlas-time-all[hidden] { display: none; }
-.atlas-time-edges { display: none; justify-content: space-between; margin-top: -2px; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.atlas-time.is-zoomed .atlas-time-edges { display: flex; }
+.atlas-time-edges { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; margin-top: -2px; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.atlas-time-edges span { white-space: nowrap; }
+.atlas-time-edges span:last-child { text-align: right; }
 /* a zoomed bar: square ends, it goes on beyond them */
 .atlas-time.is-zoomed .atlas-time-band:first-child { border-radius: 0; }
 .atlas-time-tick:hover, .atlas-time-tick.is-on { background: #c0392b; width: 4px; top: 5px; height: 16px; }
@@ -1770,3 +1782,7 @@ ol.atlas-time-list, ul.atlas-time-figures { list-style: none; margin: 0 0 8px; p
 .atlas-mv-ties button:hover { text-decoration: underline; }
 .atlas-mv-ties small { margin-left: 6px; font-weight: 400; color: var(--muted); }
 .atlas-mv-ties p { margin: 3px 0 0; font-size: 13px; color: var(--muted); font-style: italic; }
+
+/* a place that moves (Olovar): where it is in the year shown */
+.atlas-wander { margin: 0.4rem 0 0.8rem; padding: 0.45rem 0.7rem; border-left: 3px dashed #b8860b; background: rgba(232, 163, 23, 0.08); font-style: italic; }
+.atlas-wander .atlas-link { font: inherit; font-style: normal; font-weight: 600; color: #775200; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; }

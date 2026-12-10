@@ -22,6 +22,12 @@ travel:
 # By water: on board the party travels at the boat's pace, whatever its way on land (km a day)
 # Places no route leads to: they have no fixed place (Olovar, the flying city, moves on all the time)
 unreachable: [olovar]
+# Places that move: where they are follows the year of the timeline (atlas-map.js wanderAt), the same year the
+# same place for everyone. Olovar, the flying city, goes from volcano to volcano (the site: it often hovers over
+# one, its crystals feed on the heat): `over` the places it stays above, `stay` years above each, `flight` years
+# from one to the next, `seed` the order of its stops.
+wanderers:
+  olovar: {over: [kandros, fauci-di-orne, montagne-dorso-di-fiamma, sorgenti-del-magma], stay: 3, flight: 2, seed: 11}
 water:
   # Ferries between the towns (capitals, cities, villages) within `port` km of these seas (the place ids of their
   # names): every town on their shores has one. `ports`: towns farther from the water with a harbour of their own

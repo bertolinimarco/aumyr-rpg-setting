@@ -62,30 +62,32 @@ export function timeline({ map, vector, ui, history, places, focus = () => null,
     `<button type="button" class="atlas-time-step" data-step="-1" title="${esc(T.prev)}" aria-label="${esc(T.prev)}">‹</button>` +
     `<output class="atlas-time-year"></output>` +
     `<button type="button" class="atlas-time-step" data-step="1" title="${esc(T.next)}" aria-label="${esc(T.next)}">›</button>` +
-    `<span class="atlas-time-chapter"></span>` +
     `<span class="atlas-time-ago"></span>` +
     `<span class="atlas-time-scope"></span>` +
-    `<button type="button" class="atlas-time-all" title="${esc(T.all)}" hidden>${esc(T.all)}</button>` +
     `<button type="button" class="atlas-time-now" title="${esc(T.back)}"><span aria-hidden="true">↺</span> <span class="atlas-time-now-label">${esc(T.back)}</span></button>` +
     `<button type="button" class="atlas-time-close" title="${esc(ui.close)}" aria-label="${esc(ui.close)}">×</button>` +
     `</div>` +
-    // the chapters as a scale over the bar: each name over its stretch (cut where it does not fit, whole in its title)
-    `<div class="atlas-time-scale">` +
-    `<div class="atlas-time-chapters">` +
-    history.chapters.map(c => `<button type="button" data-from="${c.from}" data-to="${c.to}" style="${stretch(c)}" title="${esc(c.name)}"><span>${esc(c.name)}</span></button>`).join("") +
+    /* The zoom as a way through history, by clicks: the eras as tabs, always all of them (one shows the bar
+       of that era alone), and the way back up over them (the whole history › the era › the years in view) */
+    `<nav class="atlas-time-crumbs"></nav>` +
+    `<div class="atlas-time-tabs">` +
+    history.chapters.map(c => `<button type="button" data-from="${c.from}" data-to="${c.to}" title="${esc(c.name)}">${esc(c.name)}</button>`).join("") +
     `</div>` +
+    `<div class="atlas-time-scale">` +
     `<div class="atlas-time-track">` +
     history.chapters.map(c => `<span class="atlas-time-band" data-from="${c.from}" data-to="${c.to}" style="${stretch(c)}"></span>`).join("") +
     `<span class="atlas-time-zero"></span>` +
-    events.map((e, i) => `<button type="button" class="atlas-time-tick" data-i="${i}" title="${esc(`${fmt(e.y)} · ${e.title ?? e.text}`)}" tabindex="-1"></button>`).join("") +
+    // the events: a tick each where they are apart, a column where they crowd (layout: marks)
+    `<div class="atlas-time-marks"></div>` +
     `<input type="range" min="0" max="1000" step="1" aria-label="${esc(T.year)}">` +
     `</div>` +
+    // under the bar: the years at its edges when zoomed (‹ › where history goes on)
     `<div class="atlas-time-edges"><span></span><span></span></div>` +
     `</div>` +
     `<div class="atlas-time-event"></div>`;
   map.getContainer().append(bar);
   const $ = s => bar.querySelector(s);
-  const track = $(".atlas-time-track"), allBtn = $(".atlas-time-all");
+  const track = $(".atlas-time-track"), marksEl = $(".atlas-time-marks"), crumbs = $(".atlas-time-crumbs");
   const range = $("input"), out = $(".atlas-time-year"), ago = $(".atlas-time-ago"), info = $(".atlas-time-event"), back = $(".atlas-time-now"), scopeEl = $(".atlas-time-scope");
 
   // the places of the event of the year, marked on the map
@@ -99,25 +101,79 @@ export function timeline({ map, vector, ui, history, places, focus = () => null,
     });
   }
 
+  // a chapter's stretch of the whole bar
+  const chapterSpan = c => [pos(Math.max(MIN, c.from)), pos(Math.min(c.to + 1, now))];
+  // the chapter the view is inside (none: the whole history, or across eras)
+  const viewChapter = () => history.chapters.find(c => { const [a, b] = chapterSpan(c); return a <= v0 + 1e-6 && b >= v1 - 1e-6; });
+  // the era with the most of the view (dragging across two, the one it is mostly in)
+  const mainChapter = () => {
+    let best = null, most = 0;
+    for (const c of history.chapters) {
+      const [a, b] = chapterSpan(c), o = Math.min(b, v1) - Math.max(a, v0);
+      if (o > most) [best, most] = [c, o];
+    }
+    return best;
+  };
+  /* The events in view, in columns of a few pixels: a column with one event is its tick (at its year), with more
+     a bar as tall as how many, that opens their stretch when clicked. So the bar reads the same with 2 events or
+     with 500: where they crowd, it shows how much happened, and a click goes closer */
+  const COL = 10;
+  function marks() {
+    const w = track.clientWidth || 600, n = Math.max(1, Math.floor(w / COL)), cols = new Map(), cur = current();
+    events.forEach((e, i) => {
+      if (!inScope(e)) return;
+      const x = vx(pos(e.y));
+      if (x < 0 || x > 1) return;
+      const k = Math.min(n - 1, Math.floor(x * n));
+      (cols.get(k) ?? cols.set(k, []).get(k)).push(i);
+    });
+    let html = "";
+    const most = Math.max(2, ...[...cols.values()].map(is => is.length));
+    for (const [k, is] of cols) {
+      const on = is.some(i => events[i] === cur);
+      if (is.length === 1) {
+        const e = events[is[0]];
+        html += `<button type="button" class="atlas-time-tick${on ? " is-on" : ""}" data-i="${is[0]}" style="left:${vx(pos(e.y)) * 100}%" title="${esc(`${fmt(e.y)} · ${e.title ?? e.text}`)}" tabindex="-1"></button>`;
+      } else {
+        // as tall as how many, against the fullest column in view (a histogram: where history is dense)
+        const a = events[is[0]].y, b = events[is.at(-1)].y, h = Math.round(6 + 15 * Math.sqrt((is.length - 1) / Math.max(1, most - 1)));
+        html += `<button type="button" class="atlas-time-col${on ? " is-on" : ""}" data-a="${a}" data-b="${b}" style="left:${(k / n) * 100}%;width:${100 / n}%;--h:${h}px" ` +
+          `title="${esc(`${fill(T.count, { n: is.length })} · ${fmt(a)}${a !== b ? ` – ${fmt(b)}` : ""}`)}" tabindex="-1"></button>`;
+      }
+    }
+    marksEl.innerHTML = html;
+  }
+  // the way back up: the whole history › the era › the years in view
+  function crumbTrail() {
+    const ch = zoomed() ? viewChapter() ?? mainChapter() : null, items = [[T.all, 0, 1]];
+    if (ch) items.push([ch.name, ...chapterSpan(ch)]);
+    const [ca, cb] = ch ? chapterSpan(ch) : [0, 1];
+    if (zoomed() && ((v1 - v0) < (cb - ca) * 0.95 || !viewChapter())) items.push([`${fmt(yearAt(v0))} – ${fmt(yearAt(v1))}`]);
+    crumbs.innerHTML = items.map(([label, a, b], i) => i === items.length - 1 ? `<b>${esc(label)}</b>`
+      : `<button type="button" data-crumb="${a},${b}">${esc(label)}</button>`).join(`<span aria-hidden="true">›</span>`);
+    /* each tab underlines the part of its era in view: dragging, the mark slides along the tab and on to the
+       next one, so the tabs say where in history the bar is */
+    for (const t of bar.querySelectorAll(".atlas-time-tabs button")) {
+      const c = history.chapters.find(c => c.from === +t.dataset.from), [a, b] = chapterSpan(c);
+      const l = Math.max(0, (v0 - a) / (b - a)), r = Math.min(1, (v1 - a) / (b - a)), inView = zoomed() && r > l;
+      t.classList.toggle("is-on", ch === c);
+      t.classList.toggle("is-in", inView);
+      t.style.cssText = inView ? `--l:${(l * 100).toFixed(2)}%;--r:${((1 - r) * 100).toFixed(2)}%` : "";
+    }
+  }
   // everything on the bar, where the view puts it
   function layout() {
-    for (const b of bar.querySelectorAll(".atlas-time-chapters button, .atlas-time-band")) {
-      const c = { from: +b.dataset.from, to: +b.dataset.to };
-      b.setAttribute("style", stretch(c));
-    }
+    for (const b of bar.querySelectorAll(".atlas-time-band")) b.setAttribute("style", stretch({ from: +b.dataset.from, to: +b.dataset.to }));
     const z = vx(pos(0));
     $(".atlas-time-zero").setAttribute("style", z >= 0 && z <= 1 ? `left:${z * 100}%` : "display:none");
-    for (const t of bar.querySelectorAll(".atlas-time-tick")) {
-      const x = vx(pos(events[+t.dataset.i].y));
-      t.style.left = `${x * 100}%`;
-      t.classList.toggle("is-off", x < 0 || x > 1);
-    }
+    marks();
+    crumbTrail();
     const y = vx(pos(year));
     range.value = Math.round(Math.max(0, Math.min(1, y)) * 1000);
     track.classList.toggle("is-thumb-off", y < -0.001 || y > 1.001);
-    allBtn.hidden = !zoomed();
     const [l, r] = bar.querySelectorAll(".atlas-time-edges span");
-    l.textContent = fmt(yearAt(v0)); r.textContent = fmt(yearAt(v1));
+    l.textContent = zoomed() ? `${v0 > 0 ? "‹ " : ""}${fmt(yearAt(v0))}` : "";
+    r.textContent = zoomed() ? `${fmt(yearAt(v1))}${v1 < 1 ? " ›" : ""}` : "";
     bar.classList.toggle("is-zoomed", zoomed());
   }
   function view(a, b) {
@@ -135,17 +191,11 @@ export function timeline({ map, vector, ui, history, places, focus = () => null,
   function render() {
     layout();
     out.textContent = fmt(year);
-    ago.textContent = year === now ? T.now : fill(T.ago, { n: (now - year).toLocaleString() });
+    ago.textContent = year === now ? "" : now - year === 1 && T.agoOne ? T.agoOne : fill(T.ago, { n: (now - year).toLocaleString() }); // the era is on its tab
     back.hidden = year === now;
     // the chapter of the year: its button and its stretch of the bar
-    for (const b of bar.querySelectorAll(".atlas-time-chapters button, .atlas-time-band")) b.classList.toggle("is-on", year >= +b.dataset.from && year <= +b.dataset.to);
-    $(".atlas-time-chapter").textContent = year < MIN ? T.primordial : history.chapters.find(c => year >= c.from && year <= c.to)?.name ?? "";
+    for (const b of bar.querySelectorAll(".atlas-time-tabs button, .atlas-time-band")) b.classList.toggle("is-year", year >= +b.dataset.from && year <= +b.dataset.to);
     const e = current();
-    for (const t of bar.querySelectorAll(".atlas-time-tick")) {
-      const x = events[+t.dataset.i];
-      t.classList.toggle("is-on", e === x);
-      t.classList.toggle("is-out", !inScope(x));
-    }
     scopeEl.textContent = scope ? fill(scopeName ? T.scopePlace : T.scopeView, { name: scopeName ?? "", n: scope.size }) : T.scopeAll;
     info.innerHTML = e
       ? `<p><b>${esc(fmt(e.y))}</b>${e.title ? ` · <strong>${esc(e.title)}</strong>` : ""}</p>` +
@@ -186,7 +236,7 @@ export function timeline({ map, vector, ui, history, places, focus = () => null,
   }, { passive: false });
   let drag = null;
   track.addEventListener("pointerdown", e => {
-    if (!zoomed() || e.target === range || e.target.closest(".atlas-time-tick")) return;
+    if (!zoomed() || e.target === range || e.target.closest(".atlas-time-tick, .atlas-time-col")) return;
     drag = { x: e.clientX, v0, moved: false };
     track.setPointerCapture(e.pointerId);
   });
@@ -203,12 +253,18 @@ export function timeline({ map, vector, ui, history, places, focus = () => null,
     if (!t) return;
     if (t.dataset.step) step(+t.dataset.step);
     else if (t.classList.contains("atlas-time-tick")) set(events[+t.dataset.i].y);
-    else if (t.dataset.from) { // a chapter: zoomed to it (a little around), at its start (today's: today)
-      const a = pos(Math.max(MIN, +t.dataset.from)), b = pos(Math.min(+t.dataset.to + 1, now)), m = (b - a) * 0.06;
-      view(a - m, b + m);
+    else if (t.classList.contains("atlas-time-col")) {
+      // a crowd of events: closer to them (all in one year, or as close as it goes: the first of them)
+      const ya = +t.dataset.a, yb = +t.dataset.b, a = pos(ya), b = pos(yb), n = Math.max(MIN_SPAN, (b - a) * 1.5);
+      if (ya === yb || v1 - v0 <= MIN_SPAN + 1e-6) return set(ya);
+      view((a + b) / 2 - n / 2, (a + b) / 2 + n / 2);
+    }
+    else if (t.dataset.from) { // an era: the bar of that era, at its start (today's: today)
+      const [a, b] = chapterSpan({ from: +t.dataset.from, to: +t.dataset.to });
+      view(a, b);
       set(+t.dataset.to >= now ? now : Math.max(MIN, +t.dataset.from));
     }
-    else if (t === allBtn) view(0, 1);
+    else if (t.dataset.crumb) { const [a, b] = t.dataset.crumb.split(",").map(Number); view(a, b); }
     else if (t.dataset.place) onPlace?.(t.dataset.place);
     else if (t === back) set(now);
     else if (t.classList.contains("atlas-time-close")) close();

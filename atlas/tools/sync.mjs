@@ -213,7 +213,7 @@ function analyze(site = SITE) {
   const cities = cityMaps(pages, matched, out, warn);
   const timeline = history({ root: ROOT, site, siteUrl: SITE_URL, languages: LANGUAGES, places, matched, slugify, warn });
   const roads = loadRoads(places, warn);
-  const mv = multiverse({ root: ROOT, site, siteUrl: SITE_URL, languages: LANGUAGES, out, parsePage, plain, shorten, warn });
+  const mv = multiverse({ root: ROOT, site, siteUrl: SITE_URL, languages: LANGUAGES, out, pages, matched, parsePage, plain, shorten, warn });
   return { places, pages, matched, out, roads, cities, timeline, mv, stats, warnings, notes };
 }
 
