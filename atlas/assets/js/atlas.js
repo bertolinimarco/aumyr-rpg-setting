@@ -16,6 +16,7 @@ import { openCity } from "./city.js";
 import { CITY_MAX } from "./atlas-city.js";
 import { dayNight } from "./atlas-daynight.js";
 import { timeline } from "./atlas-time.js";
+import { multiverseView, planeIcon } from "./atlas-multiverse.js";
 import { STYLE_NAMES, STYLE_ALIASES, LEAFLET_ZOOM, DEFAULT_STYLE, Z, fromAtlas, ll, W, H } from "./atlas-map.js";
 
 const params = new URLSearchParams(location.search);
@@ -75,7 +76,8 @@ function stateQuery({ place = openPlace(), embed = embedded } = {}) {
   const off = layerKeys.filter(k => !atlas.isVisible(k) && !DEFAULT_HIDDEN.includes(k));
   if (on.length) q.set("on", on.join(","));
   if (off.length) q.set("off", off.join(","));
-  if (place) q.set("p", place);
+  if (mv?.isOpen) q.set("mv", mv.plane ?? "1"); // the Multiverse: the plane of the open card
+  else if (place) q.set("p", place);
   if (city) q.set("m", city.place.id);
   if (night.on && night.manual) q.set("t", clockText(night.hour).replace(":", ""));
   if (time && time.year !== time.now) q.set("y", time.year);
@@ -105,6 +107,7 @@ function writeUrl() {
   else localStorage.setItem(STORE, JSON.stringify({ style: vector.style, relief: vector.relief }));
 }
 let openFull = null;
+let mv = null; // the Multiverse, above the planet (atlas-multiverse.js)
 let city = null; // the city being visited: { place, key } on the planet (vector map), or the view of city.js
 map.on("moveend", writeUrl);
 vector.on("change", () => { writeUrl(); syncLayersMenu(); });
@@ -222,10 +225,12 @@ function openPanel(html, { link = null, share = false } = {}) {
   panel.scrollTop = 0;
   fold(false); // a place chosen: the panel back, if it was folded away
   delete panel.dataset.place;
+  delete panel.dataset.plane;
   document.body.classList.add("has-panel");
 }
 function closePanel() {
   panel.hidden = true;
+  mv?.select(null);
   if (city?.onPlanet) leaveCity();
   queueMicrotask(writeUrl);
   document.body.classList.remove("has-panel");
@@ -251,7 +256,7 @@ function placePanel(p) {
     intro(p.pop, p.link) +
     (p.map ? `<button type="button" class="atlas-city-open" data-city="${esc(p.id)}"><i class="lbl-citymap"></i><span>${esc(ui.city.open)}</span>` +
       `<small>${esc([p.map.sites.length && `${p.map.sites.length} ${ui.city.places}`, p.map.districts.length && `${p.map.districts.length} ${ui.city.districts.toLowerCase()}`].filter(Boolean).join(" · "))}</small></button>` : "") +
-    directions + timeSlot(p) +
+    directions + timeSlot(p) + planesHtml(mv?.of(p.id)) +
     (p.type !== "region" && near.length
       ? `<section class="atlas-panel-section"><h3>${esc(ui.nearby)}</h3><ul class="atlas-list">` +
         near.map(({ place: n }) => `<li><button type="button" data-place="${esc(n.id)}"><img src="${esc(iconOf(n.type))}" alt=""><span>${esc(n.name)}</span><small>${esc(ui.types?.[n.type] ?? "")}</small></button></li>`).join("") +
@@ -263,6 +268,7 @@ function placePanel(p) {
 function show(target, { animate = true, move = true } = {}) {
   const entry = typeof target === "string" ? byId.get(target) : target;
   if (!entry) return;
+  if (mv?.isOpen) mv.close(); // a place of Aumyr: down to the planet
   if (city?.onPlanet) leaveCity(); // another place: out of the city's panel
   openPanel(placePanel(entry.place), { link: entry.place.link, share: true });
   panel.dataset.place = entry.place.id;
@@ -277,6 +283,7 @@ const C = ui.city;
 function enterCity(id, { key = null, move = true } = {}) {
   const p = byId.get(id)?.place;
   if (!p?.map) return;
+  if (mv?.isOpen) mv.close();
   if (city && !city.onPlanet) city.close();
   stopMeasure();
   if (!p.map.bbox) {
@@ -327,7 +334,7 @@ function citySelect(key, { move = true } = {}) {
     `<button type="button" class="atlas-city-up" data-city-home>‹ ${esc(p.name)}</button>` +
     `<h2 class="atlas-city-h">${it.n ? `<span class="atlas-city-n">${it.n}</span>` : ""}${esc(it.name)}</h2>` +
     `<div class="atlas-card-meta">${esc(it.kind === "site" ? C.site : C.district)}</div>` +
-    (it.text ?? []).map(t => `<p>${esc(t)}</p>`).join("") +
+    (it.text ?? []).map(t => `<p>${esc(t)}</p>`).join("") + planesHtml(mv?.of(p.id, key)) +
     `</div>`, { link: it.link, share: true });
   if (move && it.ll) {
     map.setMaxZoom(CITY_MAX);
@@ -627,6 +634,9 @@ panel.addEventListener("click", async e => {
   if (t.classList.contains("atlas-panel-close")) { closePanel(); clearTrip(); return; }
   if (t.dataset.share) return openShare();
   if (t.dataset.year && time) { time.set(+t.dataset.year); if (!time.open_) time.open(); return; }
+  if (t.dataset.mvSite) { const [id, key] = t.dataset.mvSite.split(":"); return enterCity(id, { key }); }
+  if ("plane" in t.dataset) return showPlane(t.dataset.plane || null);
+  if ("mvLeave" in t.dataset) return leaveMultiverse();
   if (t.dataset.city) return enterCity(t.dataset.city);
   if (t.dataset.cityKey) return citySelect(t.dataset.cityKey);
   if ("cityHome" in t.dataset) return cityHome();
@@ -673,6 +683,7 @@ if (!embedded) brand.querySelector("a").addEventListener("click", e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; // a new tab: the link as it is
   e.preventDefault();
   if (city && !city.onPlanet) city.close();
+  if (mv?.isOpen) return leaveMultiverse();
   if (!panel.hidden) closePanel();
   map.fitBounds([ll(0, H), ll(W, 0)], { pitch: 0, bearing: 0, duration: 1200 });
 });
@@ -739,18 +750,25 @@ layersBox.innerHTML =
   `<div class="atlas-styles">${STYLE_NAMES.map(s => `<button type="button" data-map-style="${s}"><i class="atlas-style-${s}"></i><span>${esc(ui.styles?.[s] ?? s)}</span></button>`).join("")}</div>` +
   `<label class="atlas-switch" data-for="relief"><input type="checkbox" data-switch="relief"> ${esc(ui.relief)}</label>` +
   `<label class="atlas-switch" data-for="hex"><input type="checkbox" data-switch="hex"> <span>${esc(ui.hexes)}</span></label>` +
-  `<h3>${esc(ui.show)}</h3>` +
-  layerKeys.map(k => `<label><input type="checkbox" data-layer="${k}"${atlas.isVisible(k) ? " checked" : ""}> ${esc(ui.layers[k])}</label>`).join("") +
+  `<div class="atlas-layers-shown"><h3>${esc(ui.show)}</h3>` +
+  layerKeys.map(k => `<label><input type="checkbox" data-layer="${k}"${atlas.isVisible(k) ? " checked" : ""}> ${esc(ui.layers[k])}</label>`).join("") + `</div>` +
   `</div>`;
 const layersMenu = layersBox.querySelector(".atlas-layers-menu");
 const layersToggle = layersBox.querySelector(".atlas-layers-toggle");
 function syncLayersMenu() {
-  for (const b of layersBox.querySelectorAll("[data-map-style]")) b.classList.toggle("is-on", b.dataset.mapStyle === vector.style);
+  /* Up in the Multiverse only the look of the diagram: no hexes, no relief, nothing of the map to show (the hex
+     style draws it as the classic one) */
+  const up = !!mv?.isOpen, shown = up && vector.style === "hex" ? "classic" : vector.style;
+  for (const b of layersBox.querySelectorAll("[data-map-style]")) {
+    b.classList.toggle("is-on", b.dataset.mapStyle === shown);
+    b.hidden = up && b.dataset.mapStyle === "hex";
+  }
+  layersBox.querySelector(".atlas-layers-shown").hidden = up;
   layersBox.querySelector("[data-switch=relief]").checked = vector.relief;
   layersBox.querySelector("[data-switch=hex]").checked = vector.hex;
   // terrain only in moderno; the hex grid is the map itself in the hex style
-  layersBox.querySelector("[data-for=relief]").hidden = vector.style !== "moderno";
-  layersBox.querySelector("[data-for=hex]").hidden = vector.style === "hex";
+  layersBox.querySelector("[data-for=relief]").hidden = up || vector.style !== "moderno";
+  layersBox.querySelector("[data-for=hex]").hidden = up || vector.style === "hex";
   const km = vector.hexKm();
   layersBox.querySelector("[data-for=hex] span").textContent = vector.hex && km ? `${ui.hexes} · ${distText(km)}` : ui.hexes;
 }
@@ -990,6 +1008,70 @@ const time = window.ATLAS.history ? timeline({ map, vector, ui, history: window.
 const timeBtn = time ? button("top-right", "atlas-time-btn", ui.time.title, () => (time.open_ ? time.close() : time.open())) : document.createElement("div");
 // the timeline follows the open card: its events are the place's
 if (time) new MutationObserver(() => time.rescope()).observe(panel, { attributes: true, attributeFilter: ["hidden", "data-place"] });
+
+/* ---------- The Multiverse (atlas-multiverse.js): above the planet. Its button, zooming out past the globe or
+   ?mv=<plane> (1: none) open it; the logo, Esc, zooming back in or the planet's card go down again ---------- */
+const MV = window.ATLAS.multiverse, MU = ui.multiverse;
+mv = MV && MU ? multiverseView({ map, data: MV, ui, style: () => vector.style, onSelect: id => showPlane(id), onLeave: () => leaveMultiverse(),
+  onChange: () => { mvBtn.classList.toggle("is-on", mv.isOpen); syncLayersMenu(); writeUrl(); } }) : null;
+const mvBtn = mv ? button("top-right", "atlas-mv-btn", MU.title, () => (mv.isOpen ? leaveMultiverse() : showPlane(null))) : document.createElement("div");
+vector.on("change", () => mv?.redraw());
+function planeItem(p) { return `<li><button type="button" data-plane="${esc(p.id)}">${planeIcon(p, vector.style)}<span>${esc(p.name)}</span></button></li>`; }
+// the planes the site ties to a place: on its card, to go up to them
+function planesHtml(list) {
+  return list?.length ? `<section class="atlas-panel-section"><h3>${esc(MU.inMultiverse)}</h3><ul class="atlas-list atlas-mv-list">${list.map(planeItem).join("")}</ul></section>` : "";
+}
+function multiverseHome() {
+  const groups = [];
+  for (const p of MV.planes) { const g = groups.find(x => x.name === p.group); g ? g.planes.push(p) : groups.push({ name: p.group, planes: [p] }); }
+  // the Void holds the Vortex: its text, then its plane
+  const inVoid = groups.find(g => g.name === MV.void?.name);
+  return `<div class="atlas-panel-body"><h2>${esc(MV.title)}</h2>` + MV.intro.slice(0, 1).map(t => `<p>${esc(t)}</p>`).join("") +
+    (MV.void ? `<section class="atlas-panel-section"><h3>${esc(MV.void.name)}</h3>${MV.void.text.map(t => `<p>${esc(t)}</p>`).join("")}` +
+      (inVoid ? `<ul class="atlas-list atlas-mv-list">${inVoid.planes.map(planeItem).join("")}</ul>` : "") + `</section>` : "") +
+    groups.filter(g => g !== inVoid).map(g => `<section class="atlas-panel-section"><h3>${esc(g.name ?? "")}</h3><ul class="atlas-list atlas-mv-list">${g.planes.map(planeItem).join("")}</ul></section>`).join("") +
+    `</div>`;
+}
+function planePanel(p) {
+  const near = mv.neighbours(p.id);
+  return `<div class="atlas-panel-body">` +
+    `<button type="button" class="atlas-city-up" data-plane="">‹ ${esc(MV.title)}</button>` +
+    `<div class="atlas-mv-head">${planeIcon(p, vector.style)}<div><h2>${esc(p.name)}</h2><div class="atlas-card-meta">${esc(p.group ?? "")}${p.at ? "" : ` · ${esc(MU.offDiagram)}`}</div></div></div>` +
+    (p.text ?? []).map(t => `<p>${esc(t)}</p>`).join("") +
+    (p.kind === "material" ? `<button type="button" class="atlas-mv-down" data-mv-leave>${esc(MU.down)}</button>` : "") +
+    (p.aumyr?.length ? `<section class="atlas-panel-section"><h3>${esc(MU.onAumyr)}</h3><ul class="atlas-mv-ties">` +
+      p.aumyr.map(a => `<li><button type="button" ${a.key ? `data-mv-site="${esc(a.place)}:${esc(a.key)}"` : `data-place="${esc(a.place)}"`}>` +
+        `<strong>${esc(a.site ?? a.name)}</strong>${a.site ? `<small>${esc(a.name)}</small>` : ""}</button>${a.text ? `<p>${esc(a.text)}</p>` : ""}</li>`).join("") + `</ul></section>` : "") +
+    (near.length ? `<section class="atlas-panel-section"><h3>${esc(MU.links)}</h3><ul class="atlas-list atlas-mv-list">${near.map(planeItem).join("")}</ul></section>` : "") +
+    `</div>`;
+}
+/* Up to the Multiverse, on a plane's card (or its own, id null). From down in the world, the planet first goes
+   back to the whole globe */
+function showPlane(id, { animate = true } = {}) {
+  if (!mv) return;
+  const p = id ? mv.byId.get(id) : null;
+  if (!mv.isOpen) {
+    stopMeasure();
+    if (city && !city.onPlanet) city.close();
+    if (city?.onPlanet) leaveCity();
+    if (!panel.hidden && panel.querySelector(".atlas-trip")) clearTrip();
+    atlas.clearFocus();
+    const up = () => mv.open({ plane: p?.id ?? null, animate });
+    if (animate && map.getZoom() > map.getMinZoom() + 0.6) { map.easeTo({ zoom: map.getMinZoom(), pitch: 0, bearing: 0, duration: 700 }); map.once("moveend", up); }
+    else up();
+  } else mv.open({ plane: p?.id ?? null });
+  openPanel(p ? planePanel(p) : multiverseHome(), { link: p ? p.link : MV.link, share: true });
+  panel.dataset.plane = p?.id ?? "";
+  writeUrl();
+}
+function leaveMultiverse() {
+  if (!mv?.isOpen) return;
+  const card = !panel.hidden && "plane" in panel.dataset;
+  mv.close();
+  if (card) { panel.hidden = true; document.body.classList.remove("has-panel"); delete panel.dataset.plane; }
+  writeUrl();
+}
+
 const urlYear = params.get("y");
 if (time && /^-?\d{1,4}$/.test(urlYear ?? "")) { time.set(+urlYear, { quiet: true }); if (!embedded) time.open(); }
 
@@ -1015,7 +1097,7 @@ const KEY_SVG = {
 };
 const KEY_CONTROL = { layers: ".atlas-bar.atlas-layers", legend: ".atlas-bar.atlas-legend", "3d": ".atlas-bar.atlas-3d", compass: ".atlas-compass",
   ruler: ".atlas-bar.atlas-ruler", share: ".atlas-bar.atlas-share", settings: ".atlas-bar.atlas-settings",
-  home: ".atlas-bar.atlas-brand", time: ".atlas-bar.atlas-time-btn" };
+  home: ".atlas-bar.atlas-brand", time: ".atlas-bar.atlas-time-btn", multiverse: ".atlas-bar.atlas-mv-btn" };
 function guideKey(k) {
   if (KEY_SVG[k]) return `<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${KEY_SVG[k]}</svg>`;
   if (k === "keys") return `<kbd>/</kbd><kbd>Esc</kbd>`;
@@ -1262,7 +1344,7 @@ button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.s
    (ruler, 3D), then the atlas (share, full screen, settings, guide), in groups; the view (zoom, and in 3D
    tilt, turn and the compass) at the bottom right, where the panel on the left never covers it */
 {
-  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-ruler", "atlas-3d", "atlas-time-btn"], ["atlas-share", "atlas-fs", "atlas-settings", "atlas-info", "atlas-open"]];
+  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-ruler", "atlas-3d", "atlas-time-btn", "atlas-mv-btn"], ["atlas-share", "atlas-fs", "atlas-settings", "atlas-info", "atlas-open"]];
   const top = corner["top-right"];
   for (const group of GROUPS) {
     const els = group.map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
@@ -1306,6 +1388,7 @@ document.addEventListener("keydown", e => {
     else if (!layersMenu.hidden) layersMenu.hidden = true;
     else if (!legendMenu.hidden) toggleLegend(false);
     else if (!panel.hidden) { closePanel(); clearTrip(); }
+    else if (mv?.isOpen) leaveMultiverse();
   }
 });
 
@@ -1337,6 +1420,9 @@ if (/^-?\d+(\.\d+)?:-?\d+(\.\d+)?$/.test(params.get("pin") ?? "")) atlas.ready.t
     showTrip();
   });
 }
+
+// ?mv=<plane>: up in the Multiverse (1: its own card)
+if (mv && params.has("mv")) showPlane(params.get("mv") === "1" ? null : params.get("mv"), { animate: false });
 
 // ?m=<id>: inside a city map
 if (params.get("m")) enterCity(params.get("m"), { move: !linked }); // a link with a view keeps it

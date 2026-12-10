@@ -1,0 +1,62 @@
+# The Multiverse, above the planet (atlas-multiverse.js): the diagram of the site's page multiverse/ and its
+# painting (/images/multiverse.jpg, 980×1450 px: `at` are its pixels, the middle of each plane).
+# Names, groups and texts come from the site: each plane is matched to its heading on the Italian page, the
+# other languages by position (as the places). `name` shortens a heading where it is too long for a label.
+# A plane without `at` is not in the painting: it has its card (from the list), no node.
+# `aumyr`: where the texts of the site tie a place of Aumyr to the plane: a place, or a numbered place of its
+# city map (`site`, its Italian name).
+
+planes:
+  - {id: vortex, heading: Il Vortice Eterno, at: [490, 165], r: 82, kind: vortex,
+     aumyr: [{place: kaphnur, site: Città Vecchia}]}
+  - {id: material, heading: Primo (Piano Materiale), at: [487, 772], kind: material,
+     name: {it: Piano Materiale, en: Material Plane, fr: Plan matériel}}
+  - {id: order, heading: Piano dell'Ordine, at: [185, 368], kind: order}
+  - {id: chaos, heading: Piano del Caos, at: [790, 368], kind: chaos}
+  - {id: upper, heading: Regno Superiore, at: [185, 1173], kind: upper}
+  - {id: lower, heading: Regno Inferiore, at: [790, 1173], kind: lower}
+  - {id: shadow, heading: Piano delle Ombre, at: [487, 972], kind: shadow,
+     aumyr: [{place: kaphnur, site: Reggia Trascendente}]}
+  - {id: ethereal, heading: Piano Etereo, at: [487, 570], kind: ethereal}
+  - {id: reverse, heading: Piano Inverso, kind: reverse}
+  - {id: negative, heading: Piano Negativo, at: [790, 772], kind: negative}
+  - {id: positive, heading: Piano Positivo, at: [185, 772], kind: positive}
+  - {id: crossroad, heading: Il Crocevia, at: [487, 1173], kind: crossroad}
+  - {id: time, heading: Piano Temporale, at: [487, 368], kind: time}
+  - {id: dreams, heading: Strade dei Sogni, kind: dreams,
+     aumyr: [{place: nordur, site: Roccia del Sognatore}]}
+  - {id: beyond, heading: "Altrove, Mondi dell'Oltre", at: [487, 1335], kind: beyond,
+     name: {it: Altrove, en: Unknown Worlds, fr: Ailleurs}}
+
+# The dashed lines of the painting
+lines:
+  - [vortex, order]
+  - [vortex, time]
+  - [vortex, chaos]
+  - [order, time]
+  - [time, chaos]
+  - [order, positive]
+  - [chaos, negative]
+  - [positive, upper]
+  - [negative, lower]
+  - [order, ethereal]
+  - [chaos, ethereal]
+  - [order, material]
+  - [chaos, material]
+  - [order, crossroad]
+  - [chaos, crossroad]
+  - [time, ethereal]
+  - [ethereal, material]
+  - [material, shadow]
+  - [shadow, crossroad]
+  - [crossroad, beyond]
+  - [positive, material]
+  - [material, negative]
+  - [positive, shadow]
+  - [negative, shadow]
+  - [positive, crossroad]
+  - [negative, crossroad]
+  - [material, upper]
+  - [material, lower]
+  - [shadow, upper]
+  - [shadow, lower]

@@ -173,9 +173,11 @@ body {
   margin: 4px 0;
   cursor: pointer;
 }
-.atlas-layers-menu label[hidden] {
+.atlas-layers-menu label[hidden], .atlas-styles button[hidden], .atlas-layers-shown[hidden] {
   display: none;
 }
+/* in the Multiverse: three styles, no hexes */
+.in-mv .atlas-styles { grid-template-columns: repeat(3, 1fr); }
 .atlas-styles {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -212,7 +214,7 @@ body {
 .atlas-style-moderno { background-color: #dcebd2 !important; background-image: linear-gradient(135deg, #cfe6c6 40%, #9fcfe3 40%) !important; }
 .atlas-style-classic { background-color: #fdfcf7 !important; background-image: repeating-linear-gradient(135deg, #fdfcf7 0 6px, #ddd9cc 6px 7px) !important; }
 .atlas-style-hex { background-image: linear-gradient(135deg, #b8d97c 33%, #e4c96d 33% 66%, #5c9ed8 66%) !important; }
-.atlas-style-legacy { background-image: url("/maps/vector/tiles/painted/6/33/31.webp") !important; }
+.atlas-style-legacy { background-image: url("/maps/vector/tiles/painted/6/33/24.webp") !important; }
 
 /* Search */
 .atlas-search {
@@ -1709,3 +1711,62 @@ ol.atlas-time-list, ul.atlas-time-figures { list-style: none; margin: 0 0 8px; p
 }
 .atlas-trip > div:first-child small::before { width: 11px; height: 11px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%23775200'/%3E%3Ccircle cx='10' cy='10' r='3.5' fill='%23fff'/%3E%3C/svg%3E"); }
 .atlas-trip > div:last-child small::before { width: 11px; height: 14px; vertical-align: -3px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 29C12 29 2.5 18.4 2.5 11a9.5 9.5 0 0 1 19 0c0 7.4-9.5 18-9.5 18z' fill='%23775200'/%3E%3Cpath d='M9 16.5V5.8M9 6.2h6.6l-1.6 2.4 1.6 2.4H9' fill='%23fff' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+/* ---------- The Multiverse (atlas-multiverse.js): the diagram above the planet, its planes on the cards ---------- */
+.atlas-bar > a.atlas-mv-btn, .atlas-mv-btn > a {
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 4.5L5 11M12 4.5l7 6.5M5 11v6.5M19 11v6.5M5 11h14M12 4.5V20' stroke-dasharray='1.6 1.6'/%3E%3Ccircle cx='12' cy='4' r='2.2' fill='%23333' stroke='none'/%3E%3Ccircle cx='12' cy='12' r='2.6' fill='%23fff'/%3E%3Ccircle cx='5' cy='11' r='1.8' fill='%23fff'/%3E%3Ccircle cx='19' cy='11' r='1.8' fill='%23333'/%3E%3Ccircle cx='5' cy='18.5' r='1.6' fill='%23fff'/%3E%3Ccircle cx='19' cy='18.5' r='1.6' fill='%23fff'/%3E%3C/svg%3E") center / 18px no-repeat;
+}
+.atlas-mv-btn.is-on > a { background-color: #f1e6cf; }
+/* above the map, its names and its markers; below the controls (3) and the panel */
+.atlas-mv { position: absolute; inset: 0; z-index: 2; overflow: hidden; transition: opacity 700ms ease; }
+.atlas-mv[hidden] { display: none; }
+.atlas-mv.is-coming, .atlas-mv.is-going { opacity: 0; }
+.atlas-mv.is-coming .atlas-mv-stage { transform: scale(2.6); }
+.atlas-mv.is-going .atlas-mv-stage { transform: scale(2.6); }
+.atlas-mv.is-space { background: radial-gradient(circle at 50% 50%, #1b2a40 0%, #101a2b 80%); }
+.atlas-mv.is-paper { background: radial-gradient(ellipse at 50% 45%, #f6eedb 40%, #e6d6b2 100%); }
+.atlas-mv.is-legacy { background: #2a1d12 radial-gradient(circle at 50% 45%, #4a3320 0%, #1c130b 80%); }
+.atlas-mv-stage { position: absolute; inset: 64px 64px 24px 24px; transition: transform 700ms ease, left 300ms ease; }
+.atlas-mv-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.atlas-mv-geometry circle { stroke-width: 1.4; opacity: 0.14; }
+.is-paper .atlas-mv-geometry circle { opacity: 0.18; }
+.atlas-mv-lines line { stroke-width: 2.2; stroke-dasharray: 9 7; opacity: 0.55; transition: opacity 200ms, stroke-width 200ms; }
+.is-legacy .atlas-mv-lines line { opacity: 0; stroke-width: 4; stroke-dasharray: none; }
+.atlas-mv-stage.has-on .atlas-mv-lines line { opacity: 0.25; }
+.atlas-mv-lines line.is-on, .atlas-mv-lines line.is-hover, .atlas-mv-stage.has-on .atlas-mv-lines line.is-hover { opacity: 1; stroke-width: 3.4; }
+.is-legacy .atlas-mv-lines line.is-on, .is-legacy .atlas-mv-lines line.is-hover, .is-legacy .atlas-mv-stage.has-on .atlas-mv-lines line.is-hover { opacity: 0.85; stroke-width: 4; }
+.atlas-mv-plane { cursor: pointer; outline: none; }
+.atlas-mv-hit { fill: transparent; }
+.atlas-mv-ring { fill: none; stroke: #f3c66b; stroke-width: 5; opacity: 0; transition: opacity 200ms; }
+.atlas-mv-plane.is-hover .atlas-mv-ring, .atlas-mv-plane:focus-visible .atlas-mv-ring { opacity: 0.6; }
+.atlas-mv-plane.is-on .atlas-mv-ring { opacity: 1; }
+.is-paper .atlas-mv-ring { stroke: var(--brand); }
+.atlas-mv-name { font: 26px var(--title); letter-spacing: 0.04em; paint-order: stroke; stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
+.atlas-mv-name.is-flat { font: 600 22px var(--ui); letter-spacing: 0; }
+.atlas-mv-name.is-ink { font-variant: small-caps; letter-spacing: 0.06em; }
+.is-space .atlas-mv-glyph { font-family: var(--ui); font-weight: 700; }
+.atlas-mv-glyph { font-family: var(--title); font-weight: 600; pointer-events: none; }
+.atlas-mv-spin { transform-box: fill-box; transform-origin: center; animation: atlas-mv-pulse 6s ease-in-out infinite; }
+@keyframes atlas-mv-pulse { 50% { transform: scale(1.08); opacity: 0.8; } }
+@media (prefers-reduced-motion: reduce) { .atlas-mv, .atlas-mv-stage { transition: none; } .atlas-mv-spin { animation: none; } }
+/* beside the panel on a desktop, above the sheet on a phone */
+@media (min-width: 601px) { .has-panel:not(.panel-folded) .atlas-mv-stage { left: calc(var(--side) + 10px); } }
+@media (max-width: 600px) { .atlas-mv-stage { inset: 60px 50px 12px 8px; } .has-panel .atlas-mv-stage { bottom: 45vh; } }
+/* up here the map's own tools have nothing to work on */
+.in-mv .atlas-legend, .in-mv .atlas-ruler, .in-mv .atlas-3d, .in-mv .atlas-time-btn, .in-mv .atlas-zoom, .in-mv .atlas-compass,
+.in-mv .atlas-scale, .in-mv .atlas-clock, .in-mv .atlas-time, .in-mv .atlas-time-chip, .in-mv .atlas-ctl-bottom-left,
+.in-mv .maplibregl-marker, .in-mv .maplibregl-popup { visibility: hidden; }
+/* the planes on the cards */
+.atlas-mv-icon { width: 28px; height: 28px; flex: none; }
+.atlas-mv-list button { display: flex; align-items: center; gap: 8px; }
+.atlas-mv-head { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; }
+.atlas-mv-head .atlas-mv-icon { width: 56px; height: 56px; }
+.atlas-mv-head h2 { margin: 0; }
+.atlas-mv-down { display: block; width: 100%; margin: 12px 0; padding: 9px 12px; border: 1px solid var(--brand); border-radius: 20px; background: #fff; color: var(--brand); font: 600 14px var(--ui); cursor: pointer; }
+.atlas-mv-down:hover { background: #f8f1e2; }
+.atlas-mv-ties { list-style: none; margin: 0; padding: 0; }
+.atlas-mv-ties li { margin: 0 0 10px; }
+.atlas-mv-ties button { padding: 0; border: 0; background: none; font: 600 14px var(--ui); color: var(--brand); cursor: pointer; text-align: left; }
+.atlas-mv-ties button:hover { text-decoration: underline; }
+.atlas-mv-ties small { margin-left: 6px; font-weight: 400; color: var(--muted); }
+.atlas-mv-ties p { margin: 3px 0 0; font-size: 13px; color: var(--muted); font-style: italic; }

@@ -17,6 +17,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import yaml from "js-yaml";
 import { history, cityYears } from "./history.mjs";
+import { multiverse } from "./multiverse.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // The site lives in the same repo: ../docs (AUMYR_SITE to point elsewhere)
@@ -212,7 +213,8 @@ function analyze(site = SITE) {
   const cities = cityMaps(pages, matched, out, warn);
   const timeline = history({ root: ROOT, site, siteUrl: SITE_URL, languages: LANGUAGES, places, matched, slugify, warn });
   const roads = loadRoads(places, warn);
-  return { places, pages, matched, out, roads, cities, timeline, stats, warnings, notes };
+  const mv = multiverse({ root: ROOT, site, siteUrl: SITE_URL, languages: LANGUAGES, out, parsePage, plain, shorten, warn });
+  return { places, pages, matched, out, roads, cities, timeline, mv, stats, warnings, notes };
 }
 
 /** The vector map of a city (maps/cities/<id>, tools/vector/psd/city.py): where it is, and its data file */
@@ -379,6 +381,7 @@ export function atlasData(site = SITE) {
       config,
       places: list,
       ...(result.timeline ? { history: result.timeline[lang] } : {}),
+      ...(result.mv ? { multiverse: result.mv.data[lang] } : {}),
       roads: result.roads.map(r => ({
         id: r.id,
         name: r.name?.[lang] ?? r.name?.it ?? (r.label ? names.get(r.label) : null) ?? null,
@@ -415,12 +418,14 @@ export function placeLinks(site = SITE) {
 }
 
 function main() {
-  const { out, roads, cities, stats, warnings, notes, data } = atlasData();
+  const { out, roads, cities, mv, stats, warnings, notes, data } = atlasData();
   const ui = yaml.load(fs.readFileSync(path.join(ROOT, "src/ui.yml"), "utf8"));
   if (!CHECK) {
     fs.mkdirSync(path.join(ROOT, "data", "cities"), { recursive: true });
     // the city map images, from the site's public folder
     for (const img of cities) fs.copyFileSync(imgFile(img), path.join(ROOT, "data", "cities", imgName(img)));
+    // the painting of the Multiverse (its Legacy style)
+    for (const img of mv?.images ?? []) fs.copyFileSync(img, path.join(ROOT, "data", path.basename(img)));
     if (fs.existsSync(CITIES)) for (const id of fs.readdirSync(CITIES)) if (fs.existsSync(path.join(CITIES, id, "city.json")))
       fs.writeFileSync(path.join(ROOT, "data", "cities", `${id}.json`), bundleCity(id));
     for (const [lang, d] of Object.entries(data)) {
@@ -435,7 +440,7 @@ function main() {
        release is never mixed with old files in a cache), and the ones atlas.js needs at once are fetched
        together instead of one after the other */
     const js = fs.readdirSync(path.join(ROOT, "assets/js")).filter(f => f.endsWith(".js")).sort();
-    const PRELOAD = ["atlas-core.js", "atlas-map.js", "atlas-city.js", "atlas-daynight.js", "atlas-time.js", "city.js"];
+    const PRELOAD = ["atlas-core.js", "atlas-map.js", "atlas-city.js", "atlas-daynight.js", "atlas-time.js", "atlas-multiverse.js", "city.js"];
     const modules = `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(js.map(f => [`/assets/js/${f}`, `/assets/js/${f}?v=${version}`])) })}</script>\n    ` +
       PRELOAD.filter(f => js.includes(f)).map(f => `<link rel="modulepreload" href="/assets/js/${f}?v=${version}" />`).join("\n    ");
     const alternates = Object.keys(LANGUAGES).map(l => `<link rel="alternate" hreflang="${l}" href="https://atlas.aumyr.world/${l}/" />`).join("\n    ");
