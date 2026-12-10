@@ -88,7 +88,7 @@ La ville de Pindar, fondée à l'origine par des Halflings sauvages, sert de hal
 
 ### L'aube de bouclier
 
-Le village fortifié de Shieldbane est situé au pied d'une colline, sur la route commerciale menant à la ville de Molos. Il fut le premier avant-poste civilisé à être envahi par le désastre des îles des morts en 110 de notre ère. C'est à cette époque que des héros ont formé le premier groupe de la Confrérie rouge. Leur quartier général se trouve encore aujourd'hui dans un puissant château. Le reste de la population de Shieldbane vit autour du quartier général et approvisionne l'organisation, qui les protège de toute menace au-delà des hauts murs. Tout le monde est le bienvenu à Shieldbane, bien que la population condamne certaines pratiques arcaniques et divines, craignant qu'elles ne rompent à nouveau l'équilibre entre la vie et la mort.
+Le village fortifié de Shieldbane est situé au pied d'une colline, sur la route commerciale menant à la ville de Molos. Il fut le premier avant-poste civilisé à être envahi par le désastre des îles des morts en 110 EC. C'est à cette époque que des héros ont formé le premier groupe de la Confrérie rouge. Leur quartier général se trouve encore aujourd'hui dans un puissant château. Le reste de la population de Shieldbane vit autour du quartier général et approvisionne l'organisation, qui les protège de toute menace au-delà des hauts murs. Tout le monde est le bienvenu à Shieldbane, bien que la population condamne certaines pratiques arcaniques et divines, craignant qu'elles ne rompent à nouveau l'équilibre entre la vie et la mort.
 
 ## Donjon
 

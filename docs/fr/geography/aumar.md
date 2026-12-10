@@ -36,7 +36,7 @@ Atanis, la capitale d'Aumar, est située sur une petite colline au milieu d'un c
 
 - [1820 EC](../chronology/README.md#_1820-ec) Au cours de nombreux affrontements, la plupart des anciens propriétaires terriens meurent ou sont tués. Beaucoup soupçonnent la confrérie de faire partie du complot visant à évincer l'ancien gouvernement au profit d'une alternative démocratique ou du moins non oligarchique.
 
-- [1956 EC](../chronology/README.md#_1956-ce) La partie nord de la ville, qui abritait à l'origine les riches propriétaires terriens, est démolie puis cédée au peuple, devenant ainsi les Terres du peuple. Les dirigeants des villes environnantes s'unissent pour former un gouvernement fédéral, créé pour représenter équitablement l'ensemble de la population de la région.
+- [1956 EC](../chronology/README.md#_1956-ec) La partie nord de la ville, qui abritait à l'origine les riches propriétaires terriens, est démolie puis cédée au peuple, devenant ainsi les Terres du peuple. Les dirigeants des villes environnantes s'unissent pour former un gouvernement fédéral, créé pour représenter équitablement l'ensemble de la population de la région.
 
 ### Districts
 

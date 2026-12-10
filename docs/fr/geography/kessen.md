@@ -64,7 +64,7 @@ Il s'agit d'une ancienne distillerie réputée pour la qualité de son hydromel,
 
 #### Boulder of Wrath
 
-Un gros rocher igné est tombé ici en 540 avant J.-C., vestige d'attaques de géants des montagnes. On dit que le rocher est indestructible et que toute magie du feu lancée à proximité du rocher est renforcée. On raconte aux enfants que le rocher de la fureur recouvre l'ouverture d'un petit tunnel par lequel il est possible d'accéder à une grotte mystérieuse, qui abrite un puissant esprit du feu.
+Un gros rocher igné est tombé ici en 540 EC, vestige d'attaques de géants des montagnes. On dit que le rocher est indestructible et que toute magie du feu lancée à proximité du rocher est renforcée. On raconte aux enfants que le rocher de la fureur recouvre l'ouverture d'un petit tunnel par lequel il est possible d'accéder à une grotte mystérieuse, qui abrite un puissant esprit du feu.
 
 #### Ounemuïl
 

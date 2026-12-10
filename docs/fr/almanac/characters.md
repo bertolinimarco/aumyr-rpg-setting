@@ -94,7 +94,7 @@ En l'an 180 EC, une célèbre guilde de voleurs de Pendor a découvert un vaste 
 
 Serenil Emuniel est également connue sous le nom d'Oracle de Melian, de Prophétesse, de Voyante. Elle voyage en compagnie de Herras l'Immortel, un mystérieux paladin. Elle se consacre au service de Melian, en tant que voyante et grande prêtresse. Sa longue vie et son statut d'Oracle lui ont permis d'acquérir de nombreuses compétences et pouvoirs.
 
-Dès son plus jeune âge, elle a été éduquée selon les préceptes du culte de Melian, formée comme prêtresse et traînée de temple en temple tout au long de sa vie, sans possibilité de suivre sa propre voie. Ayant reçu une éducation royale, experte en sorts divins, en histoire, en cartographie et déterminée à aider quiconque, EC est élue Oracle de Nayalis en 2210 et prend ses fonctions de Grande Prêtresse. Son contact avec Melian est si fort qu'elle assume le rôle d'Élue en 2270 EC.
+Dès son plus jeune âge, elle a été éduquée selon les préceptes du culte de Melian, formée comme prêtresse et traînée de temple en temple tout au long de sa vie, sans possibilité de suivre sa propre voie. Ayant reçu une éducation royale, experte en sorts divins, en histoire, en cartographie et déterminée à aider quiconque, elle est élue Oracle de Nayalis en 2210 EC et prend ses fonctions de Grande Prêtresse. Son contact avec Melian est si fort qu'elle assume le rôle d'Élue en 2270 EC.
 
 Bien qu'elle nourrisse un profond désir d'émancipation et d'aventure, Serenil est toujours considérée comme une grande prêtresse et son pouvoir ne lui permet jamais de faire des choix de vie personnels. Elle est cependant heureuse d'employer son existence au service de sa divinité, que ce soit en voyage ou dans les temples.
 
@@ -180,7 +180,7 @@ De nombreux bardes prétendent avoir composé la ballade définitive sur l'histo
 
 ### Jondar Krall
 
-Chevalier et guerrier errant, Jondar est considéré comme une quasi-divinité parmi les Fils de Hardon. Protagoniste incontesté aux tables de guerre, il est aussi un excellent stratège et ingénieur militaire. Fort d'une impeccable dynastie de grands héros (la famille Krall a participé à la reconstruction du village de Shieldbane après le désastre des îles des Morts en 110 de notre ère), sa force n'a d'égale que sa ruse au combat, à tel point que certains anciens mages soupçonnent une sorte de bénédiction divine de couler dans le sang des Krall. Aujourd'hui, de nombreux membres de la famille ont disparu ou ont préféré mener une existence retirée de la société.
+Chevalier et guerrier errant, Jondar est considéré comme une quasi-divinité parmi les Fils de Hardon. Protagoniste incontesté aux tables de guerre, il est aussi un excellent stratège et ingénieur militaire. Fort d'une impeccable dynastie de grands héros (la famille Krall a participé à la reconstruction du village de Shieldbane après le désastre des îles des Morts en 110 EC), sa force n'a d'égale que sa ruse au combat, à tel point que certains anciens mages soupçonnent une sorte de bénédiction divine de couler dans le sang des Krall. Aujourd'hui, de nombreux membres de la famille ont disparu ou ont préféré mener une existence retirée de la société.
 
 ![Kaien Merrill](/images/characters/kaien-merrill.webp)
 

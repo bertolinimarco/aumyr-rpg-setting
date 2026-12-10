@@ -79,7 +79,7 @@ It is a red brick building immersed in an area of merchant warehouses. From here
 
 #### Auditorium
 
-It is the place where magic shows, events and meetings are held. The structure was erected by the Consortium in 172 CE to celebrate the year of freedom and independence.
+It is the place where magic shows, events and meetings are held. The structure was erected by the Consortium in 2172 CE to celebrate the year of freedom and independence.
 
 ## Cities
 

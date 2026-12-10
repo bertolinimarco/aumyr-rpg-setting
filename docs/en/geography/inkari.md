@@ -33,7 +33,7 @@ It is the city dedicated to the Great Father, situated on a spur of meteoric roc
 
 - [344 AE](../chronology/#_344-ae) An apocalyptic rain of meteorites devastates the area, destroying much of the territory and transforming it into a strange landscape from the low hills. After a hundred years the soil will have changed: the land will be fertile and luxuriant, hard but also particularly malleable.
 
-- [192 CE](../chronology/#_192-ae) The blind Regent Tar-Alund, called "the Prophet", gets a vision on a new moon night: it is the arrival of the Fives on Aumyr and the beginning of a new era for the natives.
+- [192 AE](../chronology/#_192-ae) The blind Regent Tar-Alund, called "the Prophet", gets a vision on a new moon night: it is the arrival of the Fives on Aumyr and the beginning of a new era for the natives.
 
 - [20 CE](../chronology/#_20-ce) Some native explorers report about strange visitors and understand the true meaning of Tar-Alund's prophecy. The Regents begin to train warrior troops with the aim of preserving and defending the island from any external invasions.
 

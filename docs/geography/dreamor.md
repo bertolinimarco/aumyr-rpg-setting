@@ -34,7 +34,7 @@ Fivestar è la più grande città del mondo conosciuto, con i suoi grandi templi
 
 - [32 EC](/chronology/#_32-ec) Normod fonda l’Accademia Grigia.
 
-- [265 EC](/chronology/#_265-ec) Nelle Cripte della città, un gruppo di potenti maghi dà vita ad una organizzazione denominata La Confraternita.
+- [265 EC](/chronology/#_265-ec) Nelle Cripte della città, i potenti maghi della Confraternita, fino ad allora una cerchia di studiosi ed esploratori, si riuniscono in un Consiglio e ne fanno un'organizzazione con un proprio governo.
 
 - [513 EC](/chronology/#_513-ec) Trattato dell’Unione: a Fivestar è possibile professare qualsiasi religione, ammesso che non operi in segreto.
 

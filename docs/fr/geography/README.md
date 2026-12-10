@@ -57,7 +57,7 @@ Au Sud, certains marins affirment avoir débarqué sur une série d'îles de nat
 
 ### Ouest
 
-Divers témoignages confirment qu'une nuit de 1989 CE, un étrange navire aux voiles repliées et sans équipage est apparu à l'horizon de la ville d'Eathos dans la région de Gwaldur. Il est resté peu de temps dans les eaux territoriales, puis a disparu sans laisser de traces. La présence d'un nouveau monde en séduit plus d'un, mais comme personne n'a réussi à accoster sur ces supposées nouvelles terres, même depuis l'Est, leurs rivages et leur emplacement restent un grand mystère.
+Divers témoignages confirment qu'une nuit de 1989 EC, un étrange navire aux voiles repliées et sans équipage est apparu à l'horizon de la ville d'Eathos dans la région de Gwaldur. Il est resté peu de temps dans les eaux territoriales, puis a disparu sans laisser de traces. La présence d'un nouveau monde en séduit plus d'un, mais comme personne n'a réussi à accoster sur ces supposées nouvelles terres, même depuis l'Est, leurs rivages et leur emplacement restent un grand mystère.
 
 ### Mers
 
@@ -157,7 +157,7 @@ C'est la première structure que l'on atteint à l'entrée de Gherzul. Il s'agis
 
 #### Catacombes de la Résurrection
 
-On dit que c'est de là qu'est venue la horde de morts-vivants qui a envahi le continent en 110 de notre ère. C'est un labyrinthe de cavernes creusées dans le tuf et la pierre dure : des alcôves, des tombes et des sépultures sans nom partout. La région est imprégnée de fortes énergies négatives. On pense qu'elles sont générées par des siècles de négligence et de décrépitude, d'autres croient qu'elles sont dues à la composition particulière du sol de cette zone souterraine. De nombreux sorciers et magiciens se sont fait enterrer ici pour être ressuscités sous forme de morts-vivants ou de liches. Ce niveau contient également des dizaines de petits temples et de chambres secrètes accessibles uniquement à ceux qui en possèdent la clé.
+On dit que c'est de là qu'est venue la horde de morts-vivants qui a envahi le continent en 110 EC. C'est un labyrinthe de cavernes creusées dans le tuf et la pierre dure : des alcôves, des tombes et des sépultures sans nom partout. La région est imprégnée de fortes énergies négatives. On pense qu'elles sont générées par des siècles de négligence et de décrépitude, d'autres croient qu'elles sont dues à la composition particulière du sol de cette zone souterraine. De nombreux sorciers et magiciens se sont fait enterrer ici pour être ressuscités sous forme de morts-vivants ou de liches. Ce niveau contient également des dizaines de petits temples et de chambres secrètes accessibles uniquement à ceux qui en possèdent la clé.
 
 #### Chambres de conservation
 

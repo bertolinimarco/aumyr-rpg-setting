@@ -60,7 +60,7 @@ C'est le siège de l'Empereur, un palais flottant avec de nombreux étages et pi
 
 #### Vieille ville
 
-L'ancienne partie nord de la ville n'est plus qu'une étendue aride et brûlante de maisons noirâtres et de pierres fondues. Pendant des années, de nombreux aventuriers se sont frayé un chemin à travers ses ruines pour trouver un objet de valeur, et maintenant la plaine est ravagée par des excavations, des palissades et des piles croulantes sur des lacs de lave. La destruction a été causée par un puissant sortilège qui a ouvert un portail vers le Vortex Éternel, lors de la première reconstruction de la ville en 2101 EC.
+L'ancienne partie nord de la ville n'est plus qu'une étendue aride et brûlante de maisons noirâtres et de pierres fondues. Pendant des années, de nombreux aventuriers se sont frayé un chemin à travers ses ruines pour trouver un objet de valeur, et maintenant la plaine est ravagée par des excavations, des palissades et des piles croulantes sur des lacs de lave. La destruction a été causée par un puissant sortilège qui a ouvert un portail vers le Vortex Éternel, lors de la deuxième reconstruction de la ville, en 2101 EC.
 
 #### Salles des miroirs
 
@@ -72,7 +72,7 @@ Ses grottes intérieures abritent la garde de la ville, les casernes et les quar
 
 #### Steam Springs
 
-Après la première reconstruction de la ville, on a pensé qu'il était plus facile de puiser l'énergie directement dans le sous-sol de la caldeira, par le biais de geysers et de vapeur. Toute la zone est un quartier industriel, ainsi qu'un immense dépôt de ferraille et de ruines ramenées de la vieille ville. Sur le marché, on peut troquer n'importe quel minerai contre des produits de première nécessité ou des objets magiques.
+Après la deuxième reconstruction de la ville, on a pensé qu'il était plus facile de puiser l'énergie directement dans le sous-sol de la caldeira, par le biais de geysers et de vapeur. Toute la zone est un quartier industriel, ainsi qu'un immense dépôt de ferraille et de ruines ramenées de la vieille ville. Sur le marché, on peut troquer n'importe quel minerai contre des produits de première nécessité ou des objets magiques.
 
 ## Ville
 

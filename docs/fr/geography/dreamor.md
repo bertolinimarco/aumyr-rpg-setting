@@ -34,7 +34,7 @@ Fivestar est la plus grande ville du monde connu, avec ses grands temples, ses t
 
 - 32 EC](../chronology/README.md#_32-ec) Normod fonde l'Académie Grise.
 
-- 265 EC](../chronology/README.md#_265-ec) Dans les Cryptes de la ville, un groupe de puissants sorciers forme une organisation appelée la Confrérie.
+- [265 EC](../chronology/README.md#_265-ec) Dans les Cryptes de la ville, les puissants sorciers de la Confrérie, jusqu'alors un cercle d'érudits et d'explorateurs, se réunissent en un Conseil et en font une organisation dotée de son propre gouvernement.
 
 - [513 EC](/chronology/#_513-ec) Traité d'Union: toute religion peut être professée à Fivestar, à condition qu'elle n'opère pas en secret.
 

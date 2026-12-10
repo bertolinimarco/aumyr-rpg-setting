@@ -78,7 +78,7 @@ Si tratta di una costruzione in mattoni rossi immersa in un’area di magazzini 
 
 #### Auditorium
 
-E’ il luogo dove vengono celebrati spettacoli di magia, manifestazioni e incontri cittadini. La struttura viene eretta dal Consorzio nel 172 EC per celebrare l’anno della libertà e dell’indipendenza.
+E’ il luogo dove vengono celebrati spettacoli di magia, manifestazioni e incontri cittadini. La struttura viene eretta dal Consorzio nel 2172 EC per celebrare l’anno della libertà e dell’indipendenza.
 
 ## Città
 

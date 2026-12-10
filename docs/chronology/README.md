@@ -21,11 +21,11 @@ Si tratta di un’era di rinnovamento, in questo periodo, creature di ogni sorta
 
 ### Era Antica
 
-#### 192 EA
+#### 453 EA
 
-##### La nuova Era
+##### Fondazione di Meentum
 
-Il Reggente cieco Tar-Alund, detto “il Profeta”, ottiene una visione in una notte di luna nuova: si tratta dell’arrivo dei Cinque su Aumyr e l’inizio di una nuova Era per i Nativi.
+La Tradizione narra di come una potente sciamana Nativa, conosciuta come “la Prima Matriarca” ponga in questa grande grotta la prima pietra di quella che sarebbe in seguito divenuta Meentum, la grande città sotterranea dedicata alla Grande Madre.
 
 #### 344 EA
 
@@ -33,11 +33,11 @@ Il Reggente cieco Tar-Alund, detto “il Profeta”, ottiene una visione in una 
 
 Un’apocalittica pioggia di meteoriti devasta la zona della città di Khoralis, distruggendo gran parte del territorio e trasformandolo in uno strano paesaggio dalle basse colline. Dopo un centinaio di anni il terreno sarà cambiato: la terra sarà fertile e rigogliosa, dura ma anche particolarmente malleabile.
 
-#### 453 EA
+#### 192 EA
 
-##### Fondazione di Meentum
+##### La nuova Era
 
-La Tradizione narra di come una potente sciamana Nativa, conosciuta come “la Prima Matriarca” ponga in questa grande grotta la prima pietra di quella che sarebbe in seguito divenuta Meentum, la grande città sotterranea dedicata alla Grande Madre.
+Il Reggente cieco Tar-Alund, detto “il Profeta”, ottiene una visione in una notte di luna nuova: si tratta dell’arrivo dei Cinque su Aumyr e l’inizio di una nuova Era per i Nativi.
 
 ### Era Comune
 
@@ -47,7 +47,7 @@ La Tradizione narra di come una potente sciamana Nativa, conosciuta come “la P
 
 La Storia dei Cinque, uno dei tomi conservati presso il Palazzo di Fivestar, raffigura un portale dimensionale e cinque avventurieri che ne fuoriescono, avvolti da vari aloni di luce. Essi vagarono per le terre in cerca di un posto dove riposare, per poi tornare al punto di apertura del portale, costruirvi un rifugio e aprire molti altri portali verso mondi esterni, iniziando così la colonizzazione del pianeta.
 
-#### Fondazione di Fivestar
+##### Fondazione di Fivestar
 
 Viene posta la prima pietra della futura città, da parte dei Cinque Viaggiatori.
 
@@ -173,15 +173,15 @@ In questi anni la costa di Viriana è solo un accampamento di nomadi, ex-schiavi
 
 ##### La Confraternita
 
-Nelle Cripte della città di Fivestar, un gruppo di potenti maghi dà vita ad una organizzazione denominata La Confraternita.
+Nelle Cripte della città di Fivestar, i potenti maghi della Confraternita, fino ad allora una cerchia di studiosi ed esploratori, si riuniscono in un Consiglio e ne fanno un'organizzazione con un proprio governo.
 
 #### 341 EC
 
 ##### Fondazione di Pendor
 
-La città di Pendor sorge in un luogo strategico, vicino ai deserti di Thanaros. Un tempo fu avamposto mercantile di nomadi diretti verso la Via della Sete, rifugio di carovane e sede di molte compagnie mercantili. Per secoli costituirà un centro di diversi poteri, politici e religiosi.
+Pendor, avamposto mercantile di nomadi diretti verso la Via della Sete, rifugio di carovane e sede di molte compagnie mercantili, diventa una vera città: sorge in un luogo strategico, vicino ai deserti di Thanaros. Per secoli costituirà un centro di diversi poteri, politici e religiosi.
 
-#### Punti di luce
+##### Punti di luce
 
 Per proteggere al meglio il nuovo insediamento di Silverstone, unico punto di luce nel raggio di vari chilometri di desolazioni infestate dai non-morti, viene costituito un governo temporaneo formato da paladini ed ex-avventurieri.
 
@@ -190,12 +190,6 @@ Per proteggere al meglio il nuovo insediamento di Silverstone, unico punto di lu
 ##### Il villaggio sulle rovine
 
 Nella zona dove sarebbe sorta la città di Elerin è possibile trovare un avamposto di pescatori costruito su un altro insediamento antico di probabile origine Askari, considerando i numerosi reperti ritrovati e catalogati dalla Società di Dorne.
-
-#### 397 EC
-
-##### L'avamposto Askari
-
-Nella zona di Elerin è possibile trovare un avamposto di pescatori costruito su un altro insediamento antico di probabile origine Askari, considerando i numerosi reperti ritrovati e catalogati dalla Società di Dorne.
 
 #### 513 EC
 
@@ -443,13 +437,13 @@ Data della probabile Tragedia degli Amanti, una leggenda di Merosh che narra di 
 
 Nasce a Damodar la prima Organizzazione per il Controllo Portuale e Mercantile sul Commercio nel Mare della Notte, che in seguito prenderà il nome di Consorzio.
 
-#### 2088 CE
+#### 2088 EC
 
 ##### La Spedizione
 
 L'ultima spedizione verso i confini sud del mondo conosciuto ha avuto luogo in questo anno. Una flotta di centinaia di navi parte da Silverstone, con la benedizione degli dèi, piena di provviste per molti anni di navigazione. Ad oggi nessuno risulta mai tornato.
 
-#### 2099 CE
+#### 2099 EC
 
 ##### La caduta di Pendor
 

@@ -95,7 +95,7 @@ In the year 180 CE, a famous guild of Pendor thieves discovered a vast network o
 
 Also known as Melian's Oracle, The Prophet, The Seer. Travel in the company of Herras The Immortal, a mysterious paladin. She is dedicated to serving Melian as premonitory and high priestess. Her long life and her status as Oracle have allowed her to learn many skills and powers.
 
-From an early age, she was educated by the dictates of the Cult of Melian, educated as a priestess and dragged from temple to temple for the whole of her life, without the possibility of following a personal path. Ducted royally, expert in divine spells, history, cartography and determined to help anyone, in 2210 CE he was elected Oracle of Nayalis and took service as High Priestess. Her contact with Melian is so strong that she took on the role of Chosen in 2270 CE.
+From an early age, she was educated by the dictates of the Cult of Melian, educated as a priestess and dragged from temple to temple for the whole of her life, without the possibility of following a personal path. Raised as royalty, expert in divine spells, history and cartography and determined to help anyone, in 2210 CE she was elected Oracle of Nayalis and took service as High Priestess. Her contact with Melian is so strong that she took on the role of Chosen in 2270 CE.
 
 Even if she has a deep desire for emancipation and adventure, Serenil is always seen as a High Priestess and her power never makes her free to make personal life choices. He is happy, however, to use his existence in the complete service of his divinity, both on his journey and in temples.
 
@@ -111,7 +111,7 @@ The Natives believe that every six hundred years an individual is born with the 
 
 ### Ajani
 
-The Natives believe that every six hundred years an individual is born with the ability to predict the future and with almost divine powers. Tar-Alund was the last prophet of the Ancient Age, but the first to predict the Arrival of the Five on Aumyr and the subsequent prophecy that will mark the beginning of a new Age in the world. Blind from birth, perhaps his powers were altered by a group of Meentum Matriarchs known for experimenting arcane magic on infants "blessed" by the gods. The Ancient Age was a time full of old rites and beliefs: the Native Tradition was in those days only a still shapeless amalgam of knowledge accessible only to a few who held the power. Beyond speculation, a large statue is dedicated to Tar-Alund in the square of the Tribunal of Meentum.
+Ajani Raktar, also known as Matriarch Ajani and Voice of the Great Mother, is a powerful priestess of the Natives. As a child she is exiled from Meentum because of the curse of the Mark and spends her youth in the woods of Inkari, learning to rely on herself and on the spirits of creation. A few years later her travels lead her to discover the entrance to the Halls of Memories, an ancient Askari structure long forgotten, home to a huge archive of lost Knowledge and a source of great power for the capital of Meentum. Given her powerful connection with the Great Mother, Ajani will be named Matriarch of Meentum in 2372 CE.
 
 ![Aktaros](/images/characters/aktaros.webp)
 

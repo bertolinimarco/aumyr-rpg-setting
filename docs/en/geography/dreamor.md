@@ -34,7 +34,7 @@ Legend has it that the town of Fivestar now rises at the exact point where the F
 
 - [32 CE](../chronology/#_32-ce) Normod founds the Grey Academy.
 
-- [265 CE](../chronology/#_265-ce) In the city's crypts, a group of powerful magicians gives life to an organization called The Council.
+- [265 CE](../chronology/#_265-ce) In the city's crypts, the powerful magicians of the Council, until then a circle of scholars and explorers, gather and make it an organization with its own government.
 
 - [513 CE](../chronology/#_513-ce) The Union Treaty: in Fivestar it is possible to profess any religion, provided that it does not operate in secret.
 

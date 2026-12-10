@@ -78,7 +78,7 @@ Il s'agit d'un bâtiment en briques rouges situé dans une zone d'entrepôts mar
 
 #### Auditorium
 
-C'est ici que se déroulent les spectacles de magie, les événements et les réunions de la ville. La structure a été érigée par le Consortium en 172 EC pour célébrer l'année de la liberté et de l'indépendance.
+C'est ici que se déroulent les spectacles de magie, les événements et les réunions de la ville. La structure a été érigée par le Consortium en 2172 EC pour célébrer l'année de la liberté et de l'indépendance.
 
 ## Ville
 

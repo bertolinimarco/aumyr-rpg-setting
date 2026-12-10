@@ -30,7 +30,7 @@ Pendor, l'ancienne capitale de Thanaros, est un triomphe de l'architecture du pa
 
 #### Histoire
 
-- **341 EC** La ville occupe une position stratégique près des déserts de Thanaros. C'était autrefois un avant-poste commercial pour les nomades en route vers la Route de la Soie, un refuge pour les caravanes et le siège de nombreuses sociétés commerciales. Pendant des siècles, elle a été le centre de divers pouvoirs, politiques et religieux.
+- **341 EC** L'avant-poste commercial pour les nomades en route vers la Route de la Soif, refuge pour les caravanes et siège de nombreuses sociétés commerciales, devient une véritable ville : il occupe une position stratégique près des déserts de Thanaros. Pendant des siècles, elle a été le centre de divers pouvoirs, politiques et religieux.
 
 - **1538 EC** Alors que Viriana est considérée comme une ville libre, Pendor est corrompue par le contrôle des anciennes familles d'esclaves de la ville. Ce n'est qu'une question de temps avant que le gouvernement ne tombe et ne soit placé sous le contrôle du peuple.
 
@@ -60,7 +60,7 @@ Il fut un temps où les héros, les gladiateurs, les bêtes et les esclaves se b
 
 #### Refuge de l'esprit
 
-Un étrange complexe souterrain sert de base à un culte de nature neutre consacré à des pratiques divinatoires et psychiques, appelé la Secte des Chuchoteurs. L'entrée consiste en un linteau anonyme abritant un portail qui peut être activé par les membres de la secte. Ils ont la capacité de sonder l'esprit et la mémoire d'une créature vivante. La plupart des anciens esclavagistes auraient fait partie de la secte, et les plus paranoïaques pensent que des rituels secrets sont pratiqués dans les profondeurs des cavernes du donjon.
+Un étrange complexe souterrain sert de base à un culte de nature neutre consacré à des pratiques divinatoires et psychiques, né des cendres de la Secte des Chuchoteurs détruite en 1897 EC. L'entrée consiste en un linteau anonyme abritant un portail qui peut être activé par les membres de la secte. Ils ont la capacité de sonder l'esprit et la mémoire d'une créature vivante. La plupart des anciens esclavagistes auraient fait partie de la secte, et les plus paranoïaques pensent que des rituels secrets sont pratiqués dans les profondeurs des cavernes du donjon.
 
 #### Le Palais de verre
 

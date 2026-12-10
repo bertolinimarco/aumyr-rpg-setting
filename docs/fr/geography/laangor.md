@@ -72,7 +72,7 @@ Cette grande maison de pierre brillante située à la périphérie de la ville s
 
 #### Puits d'espoir
 
-Dans une partie isolée de la ville, il est possible d'apercevoir la structure d'un ancien puits au centre d'une petite place. Il raconte comment, lors de la grande épidémie de 821 EC, une partie de la population est descendue dans le puits pour rejoindre un vaste complexe de grottes souterraines, utilisé comme refuge extrême pour échapper à la contagion. Ignorant et craignant le fléau en surface, ils y sont restés pendant des années, attendant la fin. Aujourd'hui, le puits est scellé et son histoire n'est plus considérée que comme un conte destiné à effrayer les enfants et à attirer les touristes.
+Dans une partie isolée de la ville, il est possible d'apercevoir la structure d'un ancien puits au centre d'une petite place. Il raconte comment, lors de la grande épidémie de 656 EC, une partie de la population est descendue dans le puits pour rejoindre un vaste complexe de grottes souterraines, utilisé comme refuge extrême pour échapper à la contagion. Ignorant et craignant le fléau en surface, ils y sont restés pendant des années, attendant la fin. Aujourd'hui, le puits est scellé et son histoire n'est plus considérée que comme un conte destiné à effrayer les enfants et à attirer les touristes.
 
 ## Ville
 

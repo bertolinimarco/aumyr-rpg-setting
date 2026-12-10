@@ -73,7 +73,7 @@ Currently, this large shiny stone house on the edge of the city is used as a bur
 
 #### Well of Hope
 
-In a remote area of the city it is possible to glimpse the structure of an ancient well in the middle of a small square. It is recounted how, during the Great Plague of 821 CE, part of the population escaped into the well to reach a vast complex of underground caves, used as an extreme refuge to escape the contagion. Ignoring and fearing of the scourge on the surface, they remained there for years waiting for everything to end. Today the well is sealed and its history is considered only a story to scare children and attract tourists.
+In a remote area of the city it is possible to glimpse the structure of an ancient well in the middle of a small square. It is recounted how, during the Great Plague of 656 CE, part of the population escaped into the well to reach a vast complex of underground caves, used as an extreme refuge to escape the contagion. Ignoring and fearing of the scourge on the surface, they remained there for years waiting for everything to end. Today the well is sealed and its history is considered only a story to scare children and attract tourists.
 
 ## Cities
 

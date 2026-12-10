@@ -30,7 +30,7 @@ The old capital of Thanaros represents a triumph of architecture from the past: 
 
 #### History
 
-- [341 CE](../chronology/#_341-ce) The city is located in a strategic location, close to the deserts of Thanaros. At one time it was once a merchant outpost of nomads heading towards the Silk Road, a refuge for caravans and the seat of many merchant companies. For centuries it will be a centre of different powers, political and religious.
+- [341 CE](../chronology/#_341-ce) The merchant outpost of nomads heading towards the Thirst Way, a refuge for caravans and the seat of many merchant companies, becomes a true city, in a strategic location close to the deserts of Thanaros. For centuries it will be a centre of different powers, political and religious.
 
 - [1538 CE](../chronology/#_1538-ce) While Viriana is considered Free City, Pendor is corrupted by the control of the old slavist families of the city. It will only be a matter of time before the government falls and is placed under the control of the people.
 
@@ -60,7 +60,7 @@ There was a time when heroes, gladiators, beasts and slaves fought both for thei
 
 #### Mind Refuge
 
-A strange underground complex serves as the basis for a neutral cult of nature dedicated to divinatory and psychic practices called Whispers Cult. The access consists of an anonymous architrave that houses a portal that can be activated by members of the cult. They possess the ability to probe the minds and memories of a living creature. It is thought that most of the old slaves have been part of the cult and the most paranoid believe that secret rituals are practiced in the deep underground caves.
+A strange underground complex serves as the basis for a neutral cult of nature dedicated to divinatory and psychic practices, born from the ashes of the Whispers Cult destroyed in 1897 CE. The access consists of an anonymous architrave that houses a portal that can be activated by members of the cult. They possess the ability to probe the minds and memories of a living creature. It is thought that most of the old slaves have been part of the cult and the most paranoid believe that secret rituals are practiced in the deep underground caves.
 
 #### The Glass Palace
 
@@ -82,7 +82,7 @@ Viriana, the new capital of Thanaros, is located on the shores of the crystal cl
 
 #### History
 
-- [245 CE](../chronology/#_341-ce) In these years the coast is only a camp of nomads, ex-slaves of Pendor, liberated and criminals. The population is divided into a myriad of small villages and a group of warrior monks known as "Thirsting Wanderers" settle in the desert.
+- [245 CE](../chronology/#_245-ce) In these years the coast is only a camp of nomads, ex-slaves of Pendor, liberated and criminals. The population is divided into a myriad of small villages and a group of warrior monks known as "Thirsting Wanderers" settle in the desert.
 
 - [1412 CE](../chronology/#_1412-ce) The discovery of numerous treasures of the nearby caves leads one to think that the area is being used by pirates to bury treasures. The discoveries are helping to attract more and more adventurers into the city, to the point of making it famous.
 

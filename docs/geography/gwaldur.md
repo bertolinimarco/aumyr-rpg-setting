@@ -60,7 +60,7 @@ E’ la sede dell’Imperatore, un palazzo fluttuante, dotato di numerosi piani 
 
 #### Città Vecchia
 
-L’antica parte nord della città è ora una distesa arida e rovente di case nerastre e pietre fuse. Per anni molti avventurieri si sono fatti strada tra le sue rovine per ritrovare qualche oggetto di valore, e ora la piana è devastata da scavi, palchi e rozze palafitte pericolanti su laghi di lava. La distruzione fu causata da un potente incantesimo che aprì un portale sul Vortice Eterno, durante la prima ricostruzione della città nel 2101 EC.
+L’antica parte nord della città è ora una distesa arida e rovente di case nerastre e pietre fuse. Per anni molti avventurieri si sono fatti strada tra le sue rovine per ritrovare qualche oggetto di valore, e ora la piana è devastata da scavi, palchi e rozze palafitte pericolanti su laghi di lava. La distruzione fu causata da un potente incantesimo che aprì un portale sul Vortice Eterno, durante la seconda ricostruzione della città, nel 2101 EC.
 
 #### Sale degli Specchi
 
@@ -72,7 +72,7 @@ Le sue grotte interne ospitano la guardia cittadina, le caserme e gli alloggi di
 
 #### Sorgenti del Vapore
 
-Dopo la prima ricostruzione della città si pensò che fosse più facile prelevare l’energia direttamente dal sottosuolo delle caldere, tramite geyser e vapori. L’intera zona è un quartiere industriale, nonchè un enorme deposito di rottami e rovine portate qui dalla Città Vecchia. Nel suo mercato è possibile barattare qualsiasi minerale per generi di prima necessità, o oggetti magici.
+Dopo la seconda ricostruzione della città si pensò che fosse più facile prelevare l’energia direttamente dal sottosuolo delle caldere, tramite geyser e vapori. L’intera zona è un quartiere industriale, nonchè un enorme deposito di rottami e rovine portate qui dalla Città Vecchia. Nel suo mercato è possibile barattare qualsiasi minerale per generi di prima necessità, o oggetti magici.
 
 ## Città
 

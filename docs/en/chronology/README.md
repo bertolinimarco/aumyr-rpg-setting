@@ -18,11 +18,11 @@ It is an era of renewal: in this period, creatures of all kinds began to populat
 
 ### Ancient Era
 
-#### 192 AE
+#### 453 AE
 
-##### The New Era
+##### Foundation of Meentum
 
-The blind Regent Tar-Alund, called "the Prophet", gets a vision on a new moonlit night: it is the arrival of the Five on Aumyr and the beginning of a new Age for the natives.
+Tradition has it that a powerful Native shaman, known as "the First Matriarch", laid the first stone of what would later become Meentum, the great underground city dedicated to the Great Mother, in this great cave.
 
 #### 344 AE
 
@@ -30,11 +30,11 @@ The blind Regent Tar-Alund, called "the Prophet", gets a vision on a new moonlit
 
 An apocalyptic meteor shower ravages the area of the city of Khoralis, destroying much of the territory and transforming it into a strange landscape of low hills. After a hundred years the land will be changed: the land will be fertile and lush, hard but also particularly malleable.
 
-#### 453 AE
+#### 192 AE
 
-##### Fondation of Meentum
+##### The New Era
 
-Tradition has it that a powerful Native shaman, known as "the First Matriarch", laid the first stone of what would later become Meentum, the great underground city dedicated to the Great Mother, in this great cave.
+The blind Regent Tar-Alund, called "the Prophet", gets a vision on a new moonlit night: it is the arrival of the Five on Aumyr and the beginning of a new Age for the natives.
 
 ### Common Era
 
@@ -170,13 +170,13 @@ In these years the coast of Viriana is only a camp of nomads, ex-slaves of Pendo
 
 ##### The Brotherhood
 
-In the crypts of the city of Fivestar, a group of powerful magicians set up an organization called The Brotherhood.
+In the crypts of the city of Fivestar, the powerful magicians of the Brotherhood, until then a circle of scholars and explorers, gather in a Council and make it an organization with its own government.
 
 #### 341 CE
 
 ##### Foundation of Pendor
 
-The city of Pendor is located in a strategic location, near the deserts of Thanaros. It was once a merchant outpost of nomads heading towards the Silk Road, a refuge for caravans and home to many merchant companies. For centuries it was a centre of various political and religious powers.
+Pendor, a merchant outpost of nomads heading towards the Thirst Way, a refuge for caravans and home to many merchant companies, becomes a true city, in a strategic location near the deserts of Thanaros. For centuries it was a centre of various political and religious powers.
 
 ##### Points of light
 
@@ -187,12 +187,6 @@ To better protect the new settlement of Silverstone, the only point of light wit
 ##### The village on the ruins
 
 In the area where the city of Elerin would have been built, it is possible to find a fishing outpost built on another ancient settlement probably of Askari origin, considering the numerous finds found and catalogued by the Dorne Society.
-
-#### 397 CE
-
-##### The Askari Outpost
-
-In the area of the city of Elerin, it is possible to find an outpost of fishermen built on another ancient settlement of probable Askari origin, considering the numerous finds found and catalogued by the Dorne Society.
 
 #### 513 CE
 
@@ -398,7 +392,7 @@ In the course of numerous clashes, most of the former landowners of Atanis die o
 
 ##### The Whispers Cult
 
-A group of adventurers find and destroy the hideout of the Whispers Cult under Pendor, a maze of rooms full of snakes and other creatures. Its influence was so great that it corrupted the government. The following year a new group of elderly people is elected.
+The city of Pendor is invaded by snake-shaped creatures from the subsoil. The Whispers Cult is founded, a mystical underground cult dedicated to their worship, whose members will infest the city for several decades.
 
 #### 1897 CE
 

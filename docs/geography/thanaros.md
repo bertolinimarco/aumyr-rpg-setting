@@ -30,7 +30,7 @@ Pendor, la Vecchia capitale di Thanaros, rappresenta un trionfo di architettura 
 
 #### Storia
 
-- **341 EC** La città sorge in un luogo strategico, vicino ai deserti di Thanaros. Un tempo fu avamposto mercantile di nomadi diretti verso la Via della Sete, rifugio di carovane e sede di molte compagnie mercantili. Per secoli costituirà un centro di diversi poteri, politici e religiosi.
+- **341 EC** L'avamposto mercantile di nomadi diretti verso la Via della Sete, rifugio di carovane e sede di molte compagnie mercantili, diventa una vera città: sorge in un luogo strategico, vicino ai deserti di Thanaros. Per secoli costituirà un centro di diversi poteri, politici e religiosi.
 
 - **1538 EC** Mentre Viriana viene considerata Città Libera, Pendor è corrotta dal controllo delle vecchie famiglie schiaviste della città. Sarà solo questione di tempo prima che il governo cada e venga posto sotto il controllo del popolo.
 
@@ -60,7 +60,7 @@ C’è stato un tempo in cui eroi, gladiatori, bestie e schiavi combattevano sia
 
 #### Rifugio della Mente
 
-Uno strano complesso sotterraneo funge da base per un culto di natura neutrale dedito a pratiche divinatorie e psichiche chiamato Setta delle Sussurri. L’accesso è costituito da un’anonima architrave che ospita un portale attivabile dagli appartenenti al culto. Costoro possiedono la capacità di sondare le menti e i ricordi di una creatura vivente. Si pensa che gran parte dei vecchi schiavisti abbia fatto parte del culto e i più paranoici credono che nel profondo delle caverne del sotterraneo vengano praticati rituali segreti.
+Uno strano complesso sotterraneo funge da base per un culto di natura neutrale dedito a pratiche divinatorie e psichiche, nato dalle ceneri della Setta dei Sussurri distrutta nel 1897 EC. L’accesso è costituito da un’anonima architrave che ospita un portale attivabile dagli appartenenti al culto. Costoro possiedono la capacità di sondare le menti e i ricordi di una creatura vivente. Si pensa che gran parte dei vecchi schiavisti abbia fatto parte del culto e i più paranoici credono che nel profondo delle caverne del sotterraneo vengano praticati rituali segreti.
 
 #### Il Palazzo di Vetro
 

@@ -72,7 +72,7 @@ Attualmente questa grande casa di pietra lucente ai margini della città viene u
 
 #### Pozzo della Speranza
 
-In una zona remota della città è possibile intravedere la struttura di un antico pozzo al centro di una piccola piazza. Si racconta di come, durante la Grande Epidemia dell’821 EC, parte della popolazione si calò nel pozzo per raggiungere un vasto complesso di grotte sotterranee, utilizzate come rifugio estremo per sfuggire al contagio. Ignari e timorosi del flagello in superficie, lì restarono per anni in attesa che tutto finisse. Oggi il pozzo è sigillato e la sua storia viene considerata solo un racconto per spaventare i bambini e attrarre i turisti.
+In una zona remota della città è possibile intravedere la struttura di un antico pozzo al centro di una piccola piazza. Si racconta di come, durante la Grande Epidemia del 656 EC, parte della popolazione si calò nel pozzo per raggiungere un vasto complesso di grotte sotterranee, utilizzate come rifugio estremo per sfuggire al contagio. Ignari e timorosi del flagello in superficie, lì restarono per anni in attesa che tutto finisse. Oggi il pozzo è sigillato e la sua storia viene considerata solo un racconto per spaventare i bambini e attrarre i turisti.
 
 ## Città
 

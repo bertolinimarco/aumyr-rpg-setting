@@ -12,7 +12,7 @@ Chaque ère est composée d'un cycle d'années plus ou moins long, basé sur un 
 
 Un exemple écrit de date étendue pourrait ainsi être défini comme suit :
 
-> 3/10/2370 CE
+> 3/10/2370 EC
 > (c'est-à-dire le troisième jour du dixième mois de l'année 2370, ère commune)
 
 ### Ère primordiale
@@ -21,11 +21,11 @@ Une ère de renouveau, à cette époque, des créatures de toutes sortes commenc
 
 ### L'ère ancienne
 
-#### 192 EA
+#### 453 EA
 
-##### La nouvelle ère
+##### Fondation de Meentum
 
-Le régent aveugle Tar-Alund, connu sous le nom de "Prophète", a une vision par une nuit de nouvelle lune : c'est l'arrivée des Cinq sur Aumyr et le début d'une nouvelle ère pour les autochtones.
+La tradition raconte qu'une puissante chamane amérindienne, connue sous le nom de "Première Matriarche", a posé dans cette grande grotte la première pierre de ce qui allait devenir Meentum, la grande cité souterraine dédiée à la Grande Mère.
 
 #### 344 EA
 
@@ -33,11 +33,11 @@ Le régent aveugle Tar-Alund, connu sous le nom de "Prophète", a une vision par
 
 Une pluie de météorites apocalyptique dévaste les environs de la ville de Khoralis, détruisant une grande partie des terres et les transformant en un étrange paysage de basses collines. Au bout de cent ans, le terrain aura changé : la terre sera fertile et luxuriante, dure mais aussi particulièrement malléable.
 
-#### 453 EA
+#### 192 EA
 
-##### Fondation de Meentum
+##### La nouvelle ère
 
-La tradition raconte qu'une puissante chamane amérindienne, connue sous le nom de "Première Matriarche", a posé dans cette grande grotte la première pierre de ce qui allait devenir Meentum, la grande cité souterraine dédiée à la Grande Mère.
+Le régent aveugle Tar-Alund, connu sous le nom de "Prophète", a une vision par une nuit de nouvelle lune : c'est l'arrivée des Cinq sur Aumyr et le début d'une nouvelle ère pour les autochtones.
 
 ### Ère commune
 
@@ -47,7 +47,7 @@ La tradition raconte qu'une puissante chamane amérindienne, connue sous le nom 
 
 L'Histoire des Cinq, l'un des tomes conservés au Palais de Fivestar, dépeint un portail dimensionnel et cinq aventuriers qui en sortent, enveloppés de divers halos de lumière. Ils parcourent les terres à la recherche d'un lieu de repos, puis reviennent à l'endroit où le portail s'est ouvert, y construisent un abri et ouvrent de nombreux autres portails vers des mondes extérieurs, commençant ainsi la colonisation de la planète.
 
-#### Fondation de Fivestar
+##### Fondation de Fivestar
 
 La première pierre de la future ville est posée par les Cinq Voyageurs.
 
@@ -65,7 +65,7 @@ Des explorateurs indigènes signalent la présence d'étranges visiteurs et la v
 
 #### 24 EC
 
-##### The Wizard Chronicles
+##### Les Chroniques du Mage
 
 Trouvé à Veloras dans les Chroniques du Sorcier, une série de notes d'un sorcier déterminé à construire sa maison dans les montagnes. Il rapporte qu'il s'est installé près d'un ancien temple de pierre gardant une mystérieuse source d'eau.
 
@@ -93,7 +93,7 @@ Toute la vallée des Trois Rivières, un territoire proche de Feldris, est en fa
 
 Atanis est fondée par une alliance de propriétaires terriens, descendants des premiers habitants de la région où convergent les trois rivières.
 
-#### 64 CE
+#### 64 EC
 
 ##### La tourbière de Nordur
 
@@ -111,7 +111,7 @@ Une expédition d'elfes, d'humains, de nains et de halflings débarque au villag
 
 Les premiers habitants ont fondé la ville près d'un endroit connu à l'époque sous le nom de "Première pierre".
 
-#### 110 CE
+#### 110 EC
 
 ##### Le désastre des îles des morts
 
@@ -173,15 +173,15 @@ A cette époque, la côte de Viriana n'est qu'un campement de nomades, d'anciens
 
 ##### La Confrérie
 
-Dans les cryptes de la ville de Fivestar, un groupe de puissants sorciers forme une organisation appelée la Confrérie.
+Dans les cryptes de la ville de Fivestar, les puissants sorciers de la Confrérie, jusqu'alors un cercle d'érudits et d'explorateurs, se réunissent en un Conseil et en font une organisation dotée de son propre gouvernement.
 
 #### 341 EC
 
 ##### Fondation de Pendor
 
-La ville de Pendor occupe une position stratégique près des déserts de Thanaros. C'était autrefois un avant-poste commercial pour les nomades en route vers la route de la soie, un refuge pour les caravanes et le siège de nombreuses sociétés commerciales. Pendant des siècles, elle a été le centre de différents pouvoirs, politiques et religieux.
+Pendor, avant-poste commercial pour les nomades en route vers la Route de la Soif, refuge pour les caravanes et siège de nombreuses sociétés commerciales, devient une véritable ville : elle occupe une position stratégique près des déserts de Thanaros. Pendant des siècles, elle a été le centre de différents pouvoirs, politiques et religieux.
 
-#### Points de lumière
+##### Points de lumière
 
 Afin de mieux protéger la nouvelle colonie de Silverstone, seul point de lumière à plusieurs kilomètres d'une désolation infestée de morts-vivants, un gouvernement temporaire composé de paladins et d'anciens aventuriers est formé.
 
@@ -191,19 +191,13 @@ Afin de mieux protéger la nouvelle colonie de Silverstone, seul point de lumiè
 
 Dans la zone où la ville d'Elerin aurait été construite, il est possible de trouver un avant-poste de pêche construit sur une autre ancienne colonie d'origine probablement Askari, si l'on en croit les nombreuses trouvailles découvertes et répertoriées par la Dorne Society.
 
-#### 397 EC
-
-##### L'avant-poste Askari
-
-Dans la région d'Elerin, il est possible de trouver un avant-poste de pêcheurs construit sur une autre ancienne colonie d'origine Askari probable, si l'on en croit les nombreux artefacts trouvés et répertoriés par la Dorne Society.
-
 #### 513 EC
 
 ##### Traité de l'Union
 
 À Fivestar, il est possible de professer n'importe quelle religion, à condition qu'elle n'opère pas en secret.
 
-#### 540 CE
+#### 540 EC
 
 ##### L'attaque des géants
 
@@ -397,7 +391,7 @@ L'essor du commerce, notamment grâce aux richesses extraites des mines, a permi
 
 Au cours de nombreux affrontements, la plupart des anciens propriétaires terriens d'Atanis meurent ou sont tués. Beaucoup soupçonnent la confrérie de faire partie du complot visant à évincer l'ancien gouvernement au profit d'une alternative démocratique ou du moins non oligarchique.
 
-#### 1845 CE
+#### 1845 EC
 
 ##### La secte des chuchoteurs
 
@@ -409,7 +403,7 @@ La ville de Pendor est envahie par des créatures souterraines ressemblant à de
 
 Un groupe d'aventuriers trouve et détruit le repaire de la Secte des Chuchoteurs à Pendor, un labyrinthe de chambres remplies de serpents et d'autres créatures sans nom. Il s'avère que son influence était si grande qu'elle allait jusqu'à corrompre les représentants du gouvernement eux-mêmes. L'année suivante, un nouveau groupe d'Anciens est élu, sur la base de la volonté du peuple
 
-#### 1901 CE
+#### 1901 EC
 
 ##### La ville en feu
 
@@ -419,19 +413,19 @@ La rivière de lave Kaphnur se solidifie, formant le sol sur lequel sera fondée
 
 Arrus Highpine, le dernier noble des Maisons de Laangor, est mystérieusement tué lors d'une partie de chasse dans les bois. Dans les années qui suivent, le gouvernement de l'Assemblée est mis en place et prend possession du château de Highpine.
 
-#### 1956 CE
+#### 1956 EC
 
 ##### Les terres du peuple
 
 La partie nord de la ville d'Atanis, qui abritait à l'origine d'opulents propriétaires terriens, est démolie puis cédée à la population, devenant ainsi les Terres du Peuple. Les dirigeants des villes environnantes s'unissent pour former un gouvernement fédéral, créé pour représenter équitablement l'ensemble de la population de la région.
 
-#### 1979 CE
+#### 1979 EC
 
 ##### Les rituels du rêve
 
 La zone du marais de Nordur s'élargit et le territoire central commence à se solidifier, aidé par le mélange de boue et de cendres des morts. La zone rituelle se forme, dotée de puissantes énergies divines.
 
-#### 1983 CE
+#### 1983 EC
 
 ##### La tragédie des amoureux
 
@@ -443,13 +437,13 @@ Date de la probable Tragédie des Amoureux, une légende Merosh de trahison et d
 
 La première Organisation de contrôle portuaire et mercantile sur le commerce en mer de nuit, qui prendra plus tard le nom de Consortium, est créée à Damodar.
 
-#### 2088 CE
+#### 2088 EC
 
 ##### L'expédition
 
 La dernière expédition vers les frontières méridionales du monde connu a eu lieu cette année. Une flotte de centaines de navires est partie de Silverstone, avec la bénédiction des dieux, chargée de provisions pour de nombreuses années de navigation. À ce jour, personne n'est jamais revenu.
 
-#### 2099 CE
+#### 2099 EC
 
 ##### La chute de Pendor
 

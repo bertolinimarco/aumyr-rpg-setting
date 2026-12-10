@@ -31,7 +31,7 @@ Elerin is known as the "Mirror City". The octagon structure contains the large "
 
 #### History
 
-- [397 CE](../chronology/#_397-ce) In the area it is possible to find an outpost of fishermen built on another ancient settlement of probable Askari origin, considering the numerous finds found and catalogued by the Dorne Society.
+- [347 CE](../chronology/#_347-ce) In the area it is possible to find an outpost of fishermen built on another ancient settlement of probable Askari origin, considering the numerous finds found and catalogued by the Dorne Society.
 
 - [676 CE](../chronology/#_676-ce) During an excavation, the Great Wheel is found and brought to light, as well as numerous fragments of unknown metal. The findings are of particular interest to the Council, which hastens to oversee the area.
 

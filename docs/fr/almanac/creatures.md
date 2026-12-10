@@ -4,7 +4,7 @@
 
 ### Mardok
 
-En l'an 188 de l'ère chrétienne, Aumyr fut envahi par un être sensible sans précédent, une abomination extraplanaire effrayante née du chaos et de la folie, une créature de la taille d'une montagne. En langue Askari, Mardok signifie littéralement Fléau du Monde. À Nimirdaz, la première ville envahie, les victimes se comptaient par milliers, alors que la folie s'infiltrait du Vide au Plan matériel. Une armée d'aventuriers et de héros venus de toutes les régions d'Aumyr, et même d'autres mondes, s'est unie pour faire face à la menace extraterrestre, et l'essence de Mardok a été piégée dans le Cube des Âges, un puissant artefact Askari. L'affrontement épique s'est déroulé dans une région connue aujourd'hui sous le nom de Jungles de Mardok, au sud-est de l'île d'Inkari.
+En l'an 188 EC, Aumyr fut envahi par un être sensible sans précédent, une abomination extraplanaire effrayante née du chaos et de la folie, une créature de la taille d'une montagne. En langue Askari, Mardok signifie littéralement Fléau du Monde. À Nimirdaz, la première ville envahie, les victimes se comptaient par milliers, alors que la folie s'infiltrait du Vide au Plan matériel. Une armée d'aventuriers et de héros venus de toutes les régions d'Aumyr, et même d'autres mondes, s'est unie pour faire face à la menace extraterrestre, et l'essence de Mardok a été piégée dans le Cube des Âges, un puissant artefact Askari. L'affrontement épique s'est déroulé dans une région connue aujourd'hui sous le nom de Jungles de Mardok, au sud-est de l'île d'Inkari.
 
 ## Monstres
 
