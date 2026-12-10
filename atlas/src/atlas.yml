@@ -19,6 +19,15 @@ travel:
   horse: 50
   cart: 25
 
+# By water: on board the party travels at the boat's pace, whatever its way on land (km a day)
+water:
+  # Ferries between the towns (capitals, cities, villages) within `port` km of these seas (the place ids of their
+  # names): every town on their shores has one. `ports`: towns farther from the water with a harbour of their own
+  # (Fivestar, on its rocky headland: the way down counts on land). `wait`: days in the harbour before leaving
+  ferries: {seas: [mare-della-notte], ports: [fivestar], km: 80, wait: 0.5, port: 25}
+  # A boat of one's own, anywhere on the water (the route option "By boat")
+  boat: 60
+
 # Across country (routes off the roads, over the 10 km hexes of maps/vector/hexes.json): what a km of each
 # terrain counts as in a day's travel, against a km of road (1), for each way of travelling (as in `travel`). A
 # terrain left out is not crossed that way: the cart keeps to the roads through forests, swamps, ice and

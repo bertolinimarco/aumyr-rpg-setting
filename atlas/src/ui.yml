@@ -94,7 +94,7 @@ it:
           - [year, Anno, "Chiusa la barra, l'anno scelto resta in alto: clic per riaprirla, ↺ per tornare a oggi."]
       - title: Viaggi
         items:
-          - [route, Indicazioni, "Dalla scheda «Parti da qui», poi «Vai qui» su un altro luogo. Scegli il mezzo: ognuno ha il suo percorso e i suoi giorni. Il tratteggio è fuori strada."]
+          - [route, Indicazioni, "Dalla scheda «Parti da qui», poi «Vai qui» su un altro luogo. Scegli il mezzo: ognuno ha il suo percorso e i suoi giorni. Il tratteggio è fuori strada, i puntini viola un salto tra Portali. Sotto le tappe: più veloce, più breve o più sicuro (sulle strade), ed evita i Portali. Le città sul Mare della Notte hanno i traghetti; «In barca» compare dove una barca propria accorcia il viaggio, sempre sottocosta."]
           - [rightclick, Cosa c'è qui, "Clic destro (o tieni premuto): luogo vicino, terreno, strada più vicina. Da lì partire, arrivare, misurare o copiare la posizione."]
           - [ruler, Misura, "Clic sulla mappa per aggiungere punti; di nuovo il righello per finire."]
       - title: Altro
@@ -111,11 +111,26 @@ it:
   from: Partenza
   to: Arrivo
   noRoute: Nessun percorso via terra tra questi luoghi
+  noRouteNoPortals: "Senza i Portali non ci si arriva via terra."
   notOnRoad: Nessun percorso via terra arriva qui
   onRoads: su strada
   via: Passando per
-  routeHover: "Passa il mouse sul percorso per distanze, tempi e tappe."
   offRoadShort: fuori strada
+  routeOpts:
+    title: Opzioni del percorso
+    fast: Più veloce
+    fastTip: "Il minor numero di giorni di viaggio"
+    short: Più breve
+    shortTip: "Il minor numero di km, anche se ci vuole di più"
+    safe: Più sicuro
+    safeTip: "Resta sulle strade e sui sentieri conosciuti, evita i terreni selvaggi"
+    noPortals: Evita i Portali
+    boat: In barca
+    boatTip: "Con una barca propria: attraversa mari, laghi e acque basse"
+    ferry: Traghetto
+    ferryOn: "Traghetto sul {sea}"
+    noPortalsTip: "Niente salti tra Portali: niente pedaggio e niente controlli della Confraternita"
+  portalJump: "Attraverso il Portale: istantaneo, con il pedaggio della Confraternita"
   dayShort: gg
   nearPoint: "Vicino a {name}"
   noRouteMode: "Con questo mezzo non ci si arriva: scegline un altro."
@@ -242,7 +257,7 @@ en:
           - [year, Year, "With the bar closed, the chosen year stays at the top: click it to open the bar again, ↺ to come back to today."]
       - title: Travel
         items:
-          - [route, Directions, "On a card, “Start here”, then “Go here” on another place. Pick how you travel: each way has its own route and days. Dashed means across country."]
+          - [route, Directions, "On a card, “Start here”, then “Go here” on another place. Pick how you travel: each way has its own route and days. Dashed means across country, purple dots a jump between Portals. Under the ends: fastest, shortest or safest (on roads), and avoid Portals. The towns on the Night Sea have ferries; “By boat” shows where a boat of your own makes the trip shorter, always in sight of the coast."]
           - [rightclick, What's here, "Right-click (or press and hold): nearby place, terrain, nearest road. From there start, end, measure or copy the location."]
           - [ruler, Measure, "Click on the map to add points; the ruler again to finish."]
       - title: More
@@ -259,11 +274,26 @@ en:
   from: From
   to: To
   noRoute: No way over land between these places
+  noRouteNoPortals: "Without the Portals there is no way over land."
   notOnRoad: No way over land reaches here
   onRoads: on roads
   via: Via
-  routeHover: "Hover the route for distances, times and stops."
   offRoadShort: off road
+  routeOpts:
+    title: Route options
+    fast: Fastest
+    fastTip: "The fewest days of travel"
+    short: Shortest
+    shortTip: "The fewest km, even if it takes longer"
+    safe: Safest
+    safeTip: "Keeps to roads and known trails, away from the wilds"
+    noPortals: Avoid Portals
+    boat: By boat
+    boatTip: "With a boat of your own: across seas, lakes and shallows"
+    ferry: Ferry
+    ferryOn: "Ferry on the {sea}"
+    noPortalsTip: "No jumps between Portals: no toll and no checks by the Confraternita"
+  portalJump: "Through the Portal: instant, with the Confraternita's toll"
   dayShort: d
   nearPoint: "Near {name}"
   noRouteMode: "This way of travelling does not get there: pick another."
@@ -390,7 +420,7 @@ fr:
           - [year, Année, "Barre fermée, l'année choisie reste en haut : clic pour rouvrir la barre, ↺ pour revenir à aujourd'hui."]
       - title: Voyages
         items:
-          - [route, Itinéraire, "Sur une fiche, « Partir d'ici », puis « Aller ici » sur un autre lieu. Choisissez le moyen : chacun a son itinéraire et ses jours. Les pointillés sont hors route."]
+          - [route, Itinéraire, "Sur une fiche, « Partir d'ici », puis « Aller ici » sur un autre lieu. Choisissez le moyen : chacun a son itinéraire et ses jours. Les tirets sont hors route, les points violets un saut entre Portails. Sous les étapes : le plus rapide, le plus court ou le plus sûr (sur les routes), et éviter les Portails. Les villes de la Mer de la Nuit ont des ferries ; « En bateau » apparaît là où un bateau à soi raccourcit le voyage, toujours en vue des côtes."]
           - [rightclick, Qu'y a-t-il ici, "Clic droit (ou appui long) : lieu proche, terrain, route la plus proche. De là partir, arriver, mesurer ou copier la position."]
           - [ruler, Mesurer, "Clic sur la carte pour ajouter des points ; à nouveau la règle pour terminer."]
       - title: Plus
@@ -407,11 +437,26 @@ fr:
   from: Départ
   to: Arrivée
   noRoute: Aucun chemin par voie de terre entre ces lieux
+  noRouteNoPortals: "Sans les Portails, aucun chemin par voie de terre."
   notOnRoad: Aucun chemin par voie de terre n'arrive ici
   onRoads: sur route
   via: En passant par
-  routeHover: "Survolez l'itinéraire pour les distances, les temps et les étapes."
   offRoadShort: hors route
+  routeOpts:
+    title: Options d'itinéraire
+    fast: Le plus rapide
+    fastTip: "Le moins de jours de voyage"
+    short: Le plus court
+    shortTip: "Le moins de km, même si c'est plus long"
+    safe: Le plus sûr
+    safeTip: "Reste sur les routes et les sentiers connus, loin des terres sauvages"
+    noPortals: Éviter les Portails
+    boat: En bateau
+    boatTip: "Avec son propre bateau : à travers mers, lacs et hauts-fonds"
+    ferry: Ferry
+    ferryOn: "Ferry sur la {sea}"
+    noPortalsTip: "Pas de saut entre Portails : ni péage ni contrôles de la Confraternita"
+  portalJump: "Par le Portail : instantané, avec le péage de la Confraternita"
   dayShort: j
   nearPoint: "Près de {name}"
   noRouteMode: "Ce moyen de voyage n'y arrive pas : choisissez-en un autre."

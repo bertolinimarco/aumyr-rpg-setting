@@ -30,6 +30,32 @@ export const fold = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase
 export { fromAtlas, toAtlas, Z };
 
 const fc = features => ({ type: "FeatureCollection", features });
+/** A binary min-heap of [priority, …] items */
+class Heap {
+  a = [];
+  get size() { return this.a.length; }
+  push(item) {
+    const a = this.a;
+    a.push(item);
+    for (let i = a.length - 1; i > 0;) { const p = (i - 1) >> 1; if (a[p][0] <= a[i][0]) break; [a[p], a[i]] = [a[i], a[p]]; i = p; }
+  }
+  pop() {
+    const a = this.a, top = a[0], last = a.pop();
+    if (a.length) {
+      a[0] = last;
+      for (let i = 0; ;) {
+        const l = 2 * i + 1, r = l + 1;
+        let m = i;
+        if (l < a.length && a[l][0] < a[m][0]) m = l;
+        if (r < a.length && a[r][0] < a[m][0]) m = r;
+        if (m === i) break;
+        [a[m], a[i]] = [a[i], a[m]];
+        i = m;
+      }
+    }
+    return top;
+  }
+}
 const lineFeature = (points, properties = {}) => ({ type: "Feature", properties, geometry: { type: "LineString", coordinates: points.map(fromAtlas) } });
 
 export function createAtlas(ml, element, { data, base = "", mode = "app", hidden = ["region"], view, style, relief, hex, globe, options = {} } = {}) {
@@ -89,7 +115,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       paint: { "line-color": "#c0392b", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.5, 9, 4], "line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.7] } }));
     // a wider invisible line: easier to hover and click
     map.addLayer({ id: "atlas-roads-hit", type: "line", source: "atlas-roads", layout: vis("roads"), paint: { "line-color": "#000", "line-opacity": 0, "line-width": 14 } });
-    map.addLayer({ id: "atlas-trace", type: "line", source: "atlas-trace", filter: ["!=", ["get", "kind"], "off"], layout: { "line-cap": "round", "line-join": "round" },
+    map.addLayer({ id: "atlas-trace", type: "line", source: "atlas-trace", filter: ["match", ["get", "kind"], ["off", "portal", "water"], false, true], layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": ["match", ["get", "kind"], "measure", "#1b1a17", "#1a73e8"], "line-width": ["match", ["get", "kind"], "measure", 3, 5], "line-opacity": 0.9 } });
     // a wider invisible line over the route: easier to hover (the app shows where along the way)
     map.addLayer({ id: "atlas-trace-hit", type: "line", source: "atlas-trace", filter: ["!=", ["get", "kind"], "measure"], paint: { "line-width": 18, "line-opacity": 0 } });
@@ -98,10 +124,17 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     // the legs of a route across country, off the roads: dashed
     map.addLayer({ id: "atlas-trace-off", type: "line", source: "atlas-trace", filter: ["==", ["get", "kind"], "off"], layout: { "line-join": "round" },
       paint: { "line-color": "#1a73e8", "line-width": 4, "line-dasharray": [1.2, 1], "line-opacity": 0.9 } });
+    // on the water, by ferry or by boat: a dashed line of the colour of the sea routes
+    map.addLayer({ id: "atlas-trace-water", type: "line", source: "atlas-trace", filter: ["==", ["get", "kind"], "water"], layout: { "line-join": "round" },
+      paint: { "line-color": "#0b7a8f", "line-width": 4, "line-dasharray": [2.2, 1.2], "line-opacity": 0.9 } });
+    // a jump through the Portals (from one to another, at once): a thin dotted line
+    map.addLayer({ id: "atlas-trace-portal", type: "line", source: "atlas-trace", filter: ["==", ["get", "kind"], "portal"], layout: { "line-cap": "round" },
+      paint: { "line-color": "#7b3fa0", "line-width": 3, "line-dasharray": [0.1, 2], "line-opacity": 0.9 } });
     // the stops: white dots on the line, the start and the end filled; the point under the mouse
-    map.addLayer({ id: "atlas-trip-stops", type: "circle", source: "atlas-trip-stops", paint: {
-      "circle-radius": ["case", ["get", "end"], 6, 4.5], "circle-color": ["case", ["get", "end"], "#1a73e8", "#fff"],
-      "circle-stroke-color": ["case", ["get", "end"], "#fff", "#1a73e8"], "circle-stroke-width": 2.5 } });
+    // the stops on the way (the start and the end are markers over the places: showLine)
+    map.addLayer({ id: "atlas-trip-stops", type: "circle", source: "atlas-trip-stops", filter: ["!", ["has", "role"]], paint: {
+      "circle-radius": ["case", ["get", "end"], 7, 4.5], "circle-color": "#fff",
+      "circle-stroke-color": ["case", ["get", "end"], "#1b1a17", "#1a73e8"], "circle-stroke-width": ["case", ["get", "end"], 3.5, 2.5] } });
     map.addSource("atlas-trace-hover", { type: "geojson", data: fc([]) });
     map.addLayer({ id: "atlas-trace-hover", type: "circle", source: "atlas-trace-hover", paint: {
       "circle-radius": 5, "circle-color": "#fff", "circle-stroke-color": "#1a73e8", "circle-stroke-width": 3 } });
@@ -314,10 +347,11 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     }
     ways = lines.map((points, i) => ({ points, kind: feats[i].properties.kind, name: named[i].name ?? null }));
     lines.forEach((l, i) => {
-      for (let j = 1; j < l.length; j++) link(node(key(l[j - 1]), l[j - 1]), node(key(l[j]), l[j]), kmBetween(l[j - 1], l[j]), named[i]);
+      const info = { ...named[i], kind: feats[i].properties.kind }; // a road or a trail (the safe routes keep to roads)
+      for (let j = 1; j < l.length; j++) link(node(key(l[j - 1]), l[j - 1]), node(key(l[j]), l[j]), kmBetween(l[j - 1], l[j]), info);
       for (const end of [l[0], l.at(-1)]) {
         const { v, d } = nearest(end, i);
-        if (v && d <= JOIN && key(v) !== key(end)) link(key(end), node(key(v), v), kmBetween(end, v), named[i]);
+        if (v && d <= JOIN && key(v) !== key(end)) link(key(end), node(key(v), v), kmBetween(end, v), info);
       }
     });
     for (const p of places) {
@@ -350,6 +384,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     const d = 10 / (config.scale?.perUnit ?? 0.8397), s = d / Math.sqrt(3);
     const cell = (i, j) => (i >= 0 && j >= 0 && i < level.cols && j < level.rows ? level.cells[j * level.cols + i] : ".");
     const factor = (i, j, W) => W[cell(i, j)] ?? null;
+    const inside = (i, j) => i >= 0 && j >= 0 && i < level.cols && j < level.rows; // past the edges: "." but not a sea to sail
     const land = (i, j) => !".~".includes(cell(i, j)); // sea, shallows and lakes are not crossed by any way
     // the centre of a hex as a place's [y, x]; the hex of a [y, x] (the nearest centre: flat-topped columns,
     // the odd ones half a hex lower, in image pixels)
@@ -392,8 +427,31 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       hexOfNode.set(k, h);
       inHex.set(hk, [...(inHex.get(hk) ?? []), k]);
     }
-    hx = { cell, factor, centre, around, inHex, hexOfNode, landHex, hexOf };
+    /* the water in sight of the coast (within COAST hexes of land): ferries and boats keep to it, the open sea and
+       the unknown lands beyond are not sailed */
+    const COAST = 2;
+    let coastal = null; // per hex: its distance in hexes from land, up to COAST + 1 (found when first sailed)
+    const coast = () => {
+      if (coastal) return coastal;
+      const W0 = level.cols, n = W0 * level.rows;
+      coastal = new Uint8Array(n).fill(COAST + 1);
+      let ring = [];
+      for (let id = 0; id < n; id++) if (land(id % W0, (id / W0) | 0)) { coastal[id] = 0; ring.push(id); }
+      for (let r = 1; r <= COAST; r++) {
+        const next = [];
+        for (const id of ring) for (const [x, y] of around(id % W0, (id / W0) | 0)) {
+          if (!inside(x, y) || coastal[y * W0 + x] <= r) continue;
+          coastal[y * W0 + x] = r;
+          next.push(y * W0 + x);
+        }
+        ring = next;
+      }
+      return coastal;
+    };
+    const sailable = (i, j) => inside(i, j) && !land(i, j) && coast()[j * level.cols + i] <= COAST;
+    hx = { cell, factor, inside, sailable, centre, around, inHex, hexOfNode, landHex, hexOf };
     waterBodies = null;
+    ferryNet = null;
     llCache.clear();
   }
 
@@ -407,8 +465,15 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   let waterBodies = null;
   function waterAt(loc) {
     if (!hx) return null;
-    const [i, j] = hx.hexOf(loc), wet = (a, b) => ".~".includes(hx.cell(a, b));
-    if (!wet(i, j)) return null;
+    const [i, j] = hx.hexOf(loc);
+    if (!".~".includes(hx.cell(i, j))) return null;
+    const { comp, C, sizes, ocean } = bodies();
+    const id = comp[j * C + i];
+    return id === ocean ? "ocean" : sizes[id] >= 1000 ? "sea" : "lake";
+  }
+  /** The bodies of water of the hexes, once: { comp (each hex's body, -1 on land), sizes, C, rows, ocean } */
+  function bodies() {
+    const wet = (a, b) => ".~".includes(hx.cell(a, b));
     if (!waterBodies) {
       // the bodies of water, once: each hex's body and each body's size
       const level = vector.hexes.levels.find(l => l.km === 10), C = level.cols, comp = new Int32Array(C * level.rows).fill(-1), sizes = [];
@@ -428,10 +493,78 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
         }
         sizes.push(n);
       }
-      waterBodies = { comp, sizes, C, ocean: sizes.indexOf(Math.max(...sizes)) };
+      waterBodies = { comp, sizes, C, rows: level.rows, ocean: sizes.indexOf(Math.max(...sizes)) };
     }
-    const id = waterBodies.comp[j * waterBodies.C + i];
-    return id === waterBodies.ocean ? "ocean" : waterBodies.sizes[id] >= 1000 ? "sea" : "lake";
+    return waterBodies;
+  }
+
+  /* ---------- By water (src/atlas.yml `water`): the ferries between the towns on the shores of some seas, and a
+     boat of one's own anywhere on the water (the route option). On the water the party rides: the days come from
+     the boat's km a day, whatever the way of travelling on land. ---------- */
+  const WATER = config.water ?? {};
+  const PORT_TYPES = ["capital", "city", "village"];
+  let ferryNet = null; // place node → [{ to, km (on the water), land (km to and from the shore), path, sea }]
+  function ferries() {
+    if (ferryNet || !hx) return ferryNet ?? new Map();
+    ferryNet = new Map();
+    const F = WATER.ferries;
+    if (!F) return ferryNet;
+    const { comp, C, rows } = bodies(), reach = F.port ?? 25;
+    for (const seaId of F.seas ?? []) {
+      const sea = byId.get(seaId)?.place;
+      if (!sea) continue;
+      const [si, sj] = hx.hexOf(sea.loc), body = comp[sj * C + si];
+      if (body < 0) continue;
+      // a ferry crosses its sea, a known inner sea, from harbour to harbour (only a boat of one's own keeps to the coast)
+      const inSea = (i, j) => i >= 0 && j >= 0 && i < C && j < rows && comp[j * C + i] === body;
+      /* the ports: the towns within `port` km of the sea, at its nearest hex (a town on a cliff, as Fivestar,
+         walks down to its harbour: those km count on land) */
+      const ports = [];
+      for (const p of places) {
+        const own = F.ports?.includes(p.id);
+        if (!(own || PORT_TYPES.includes(p.type)) || !placeNode.has(p.id)) continue;
+        const [i0, j0] = hx.hexOf(p.loc), r = Math.ceil((own ? 150 : reach) / 10) + 1;
+        let best = null, bd = Infinity;
+        for (let i = i0 - r; i <= i0 + r; i++) for (let j = j0 - r; j <= j0 + r; j++) {
+          if (!inSea(i, j)) continue;
+          const d = kmBetween(p.loc, hx.centre(i, j));
+          if (d < bd) { bd = d; best = [i, j]; }
+        }
+        if (best && (own || bd <= reach)) ports.push({ p, h: best, land: bd });
+      }
+      /* from each port, the shortest ways over the sea to the others: Dijkstra over its hexes, numbered j * C + i,
+         with the km of each step to a neighbour measured once */
+      const cells = [];
+      for (let j = 0; j < rows; j++) for (let i = 0; i < C; i++) if (comp[j * C + i] === body) cells.push(j * C + i);
+      const nbr = new Map();
+      for (const id of cells) {
+        const i = id % C, j = (id - i) / C, a = fromAtlas(hx.centre(i, j));
+        nbr.set(id, hx.around(i, j).filter(n => inSea(...n)).map(([x, y]) => [y * C + x, km(a, fromAtlas(hx.centre(x, y)))]));
+      }
+      for (const a of ports) {
+        const s0 = a.h[1] * C + a.h[0], d = new Map([[s0, 0]]), prev = new Map(), queue = new Heap();
+        queue.push([0, s0]);
+        while (queue.size) {
+          const [dh, id] = queue.pop();
+          if (dh > d.get(id)) continue;
+          for (const [n, k] of nbr.get(id)) {
+            const nd = dh + k;
+            if (nd < (d.get(n) ?? Infinity)) { d.set(n, nd); prev.set(n, id); queue.push([nd, n]); }
+          }
+        }
+        const from = placeNode.get(a.p.id), out = ferryNet.get(from) ?? [];
+        for (const b of ports) {
+          const bid = b.h[1] * C + b.h[0];
+          if (b === a || !d.has(bid)) continue;
+          const ids = [bid];
+          for (let k = bid; prev.has(k); k = prev.get(k)) ids.unshift(prev.get(k));
+          out.push({ to: placeNode.get(b.p.id), km: d.get(bid), land: a.land + b.land, sea: sea.name,
+            path: smooth([a.p.loc, ...ids.map(id => hx.centre(id % C, Math.floor(id / C))), b.p.loc]) });
+        }
+        ferryNet.set(from, out);
+      }
+    }
+    return ferryNet;
   }
   /** The region whose outline holds a [y, x] */
   function regionAt(loc) {
@@ -464,10 +597,12 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   /** The steps out of a node: its roads, and across country its hex's neighbours and what lies in it */
   function* steps(k, W) {
     if (!hx) { yield* graph.get(k) ?? []; return; }
+    // with a boat of one's own the water is crossed too, at the boat's pace
+    const fOf = (i, j) => hx.factor(i, j, W) ?? (boatF && hx.sailable(i, j) ? boatF : null);
     if (k.startsWith("h:")) {
-      const [i, j] = k.slice(2).split(",").map(Number), f = hx.factor(i, j, W), t = hx.cell(i, j);
+      const [i, j] = k.slice(2).split(",").map(Number), f = fOf(i, j), t = hx.cell(i, j);
       for (const [a, b] of hx.around(i, j)) {
-        const g = hx.factor(a, b, W);
+        const g = fOf(a, b);
         if (g == null) continue;
         const to = hexKey(a, b), km = kmKeys(k, to);
         yield { to, km, w: km * (f + g) / 2, t };
@@ -476,6 +611,11 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       return;
     }
     yield* graph.get(k) ?? [];
+    // a Portal leads to every other one at once (src: geography, Portali): the effort of the queue and the toll
+    if (portalKeys.includes(k)) for (const to of portalKeys) if (to !== k) yield { to, km: 0, w: PORTAL, portal: true };
+    // a ferry: the days on board (and the wait in the harbour) as a day's travel of this way counts them, the walk
+    // to and from the harbours as km of road
+    for (const f of ferries().get(k) ?? []) yield { to: f.to, km: f.km + f.land, w: (f.km / WATER.ferries.km + (WATER.ferries.wait ?? 0)) * dayKm + f.land, ferry: f };
     const h = hx.hexOfNode.get(k);
     const f = h && hx.factor(...h, W);
     if (f != null) { const to = hexKey(...h), km = kmKeys(k, to); yield { to, km, w: km * f, t: hx.cell(...h) }; }
@@ -489,6 +629,14 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   const kmKeys = (a, b) => km(llOf(a), llOf(b));
 
   const onRoad = id => placeNode.has(id);
+  /* The Askari Portals: all linked to each other, always open, used every day by travellers and caravans. A jump
+     costs PORTAL km of effort (the queue, the checks of the Confraternita, the toll), whatever the way of travelling */
+  const PORTAL = 5;
+  let boatF = 0, dayKm = 30; // the route being searched: the effort of a km by boat (0: no boat), a day's km
+  /* A safe route ("safe"): a km across country counts SAFE.off times, more in the wild terrains (danger), a km of
+     trail SAFE.trail times: the roads are patrolled and known, the wilds are not */
+  const SAFE = { off: 3, trail: 1.5, danger: { f: 1.5, s: 2, m: 2, i: 2, d: 1.5 } };
+  let portalKeys = [];
   /* An end of a route: a place id, or a point on the map "@y:x" (painting [y, x]: where the party is), which
      joins the hexes there (null on the sea) */
   function endNode(end) {
@@ -506,15 +654,47 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   /** Shortest route between two places (or points on the map: endNode), for a way of travelling (mode: its
      terrain weights) (the least effort: roads, and across country where it pays) →
      { points, length (km), effort (km as a day's travel counts them), legs [{ points, off }], terrain { t: km }
-     (across country), terrainEffort { t: effort km }, road (km on roads), stops [places], stopAt [their index in points], at [per point: { km, effort, t, road }], roads [names] } or null */
-  function route(fromId, toId, { mode } = {}) {
+     (across country), terrainEffort { t: effort km }, road (km on roads), stops [places], stopAt [their index in points], at [per point: { km, effort, t, road }], roads [names] } or null.
+     prefer: what the search keeps low (ROUTE_PREFS): "fast" the days, "short" the km, "safe" the days, but off the
+     roads and on trails they count as more (dangers, getting lost); portals: false keeps away from the Portals */
+  function route(fromId, toId, { mode, prefer = "fast", portals: usePortals = true, boat = false } = {}) {
     const a = endNode(fromId), b = endNode(toId), W = weightsFor(mode);
     if (!a || !b) return null;
+    dayKm = config.travel?.[mode] ?? 30;
+    boatF = boat && WATER.boat ? dayKm / WATER.boat : 0;
+    portalKeys = usePortals ? [...placeNode].filter(([id]) => byId.get(id)?.place.type === "portal").map(([, k]) => k) : [];
+    /* the cost of a step: never less than its km, so the km as the crow flies stay a lower bound (A*) */
+    const cost = prefer === "short" ? e => (e.portal ? 0.5 : e.km)
+      : prefer === "safe" ? e => (e.portal || e.ferry ? e.w : e.t ? e.w * SAFE.off * (SAFE.danger[e.t] ?? 1) : e.road?.kind === "trail" ? e.w * SAFE.trail : e.w)
+      : e => e.w;
+    const jump = cost({ portal: true, w: PORTAL, km: 0 });
+    /* the least a km can cost: 1 on a road, less on a ferry or a boat (faster than a day's walk) */
+    const rate = prefer === "short" ? 1 : Math.min(1, WATER.ferries ? dayKm / WATER.ferries.km : 1, boatF || 1);
     const best = new Map([[a, 0]]), prev = new Map(), done = new Set();
     /* A*: the heap is ordered by the cost so far plus the km left as the crow flies, which no way can beat (a km
        costs at least 1, on a road): the search heads for the goal instead of spreading all around */
-    const goal = llOf(b), left = k => km(llOf(k), goal);
-    const heap = [[left(a), a, 0]];
+    /* with the Portals, the best case is also: to the nearest Portal, a jump, from the Portal nearest the goal */
+    const goal = llOf(b), nearPortal = ll => Math.min(...portalKeys.map(p => km(llOf(p), ll)));
+    const viaPortals = portalKeys.length > 1 ? jump + rate * nearPortal(goal) : Infinity;
+    const left = k => { const ll = llOf(k), d = rate * km(ll, goal); return d <= viaPortals ? d : Math.min(d, rate * nearPortal(ll) + viaPortals); };
+    /* A boat of one's own is moored near the start: it is boarded within BOARD km of it, sails one stretch, and stays
+       behind once ashore (or past a Portal or a ferry). The search walks [node, stage] pairs, "<key>#<stage>": 0 not
+       yet sailed, 1 on board, 2 ashore again */
+    const BOARD = 30, home = llOf(a);
+    const wet = k => k.startsWith("h:") && ".~".includes(hx.cell(...k.slice(2).split(",").map(Number)));
+    const stage = (s, e) => {
+      if (!boatF) return 0;
+      if (e.portal || e.ferry) return s === 1 ? -1 : 2;
+      const w = wet(e.to);
+      if (s === 0) return !w ? 0 : km(llOf(e.to), home) <= BOARD ? 1 : -1;
+      if (s === 1) return w ? 1 : 2;
+      return w ? -1 : 2;
+    };
+    const split = ck => { const i = ck.lastIndexOf("#"); return [ck.slice(0, i), +ck.slice(i + 1)]; };
+    const start = `${a}#0`;
+    best.delete(a);
+    best.set(start, 0);
+    const heap = [[left(a), start, 0]];
     const push = item => {
       heap.push(item);
       for (let i = heap.length - 1; i > 0;) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; }
@@ -535,22 +715,27 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       }
       return top;
     };
+    let end = null;
     while (heap.length) {
-      const [, k, d] = pop();
-      if (done.has(k)) continue;
-      done.add(k);
-      if (k === b) break;
+      const [, ck, d] = pop();
+      if (done.has(ck)) continue;
+      done.add(ck);
+      const [k, s] = split(ck);
+      if (k === b) { end = ck; break; }
       for (const e of steps(k, W)) {
-        const nd = d + e.w;
-        if (nd < (best.get(e.to) ?? Infinity)) { best.set(e.to, nd); prev.set(e.to, { from: k, e }); push([nd + left(e.to), e.to, nd]); }
+        const ns = stage(s, e);
+        if (ns < 0) continue;
+        const to = `${e.to}#${ns}`, nd = d + cost(e);
+        if (nd < (best.get(to) ?? Infinity)) { best.set(to, nd); prev.set(to, { from: ck, e }); push([nd + left(e.to), to, nd]); }
       }
     }
-    if (!best.has(b)) return null;
-    const keys = [b], used = [];
-    for (let k = b; prev.has(k); k = prev.get(k).from) { keys.unshift(prev.get(k).from); used.unshift(prev.get(k).e); }
+    if (!end) return null;
+    const ckeys = [end], used = [];
+    for (let k = end; prev.has(k); k = prev.get(k).from) { ckeys.unshift(prev.get(k).from); used.unshift(prev.get(k).e); }
+    const keys = ckeys.map(ck => split(ck)[0]);
     // the places along the way, with the km from the start to each
-    const cum = [0];
-    used.forEach((e, i) => cum.push(cum[i] + e.km));
+    const cum = [0], eff = [0];
+    used.forEach((e, i) => { cum.push(cum[i] + e.km); eff.push(eff[i] + e.w); });
     const stops = [], stopAt = [], seen = new Set();
     keys.forEach((k, i) => {
       for (const id of k.startsWith("place:") ? [k.slice(6)] : placesAt.get(k) ?? []) {
@@ -560,22 +745,43 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       }
     });
     // at each point: km and effort from the start, and what the step to it crossed (a terrain, or a road)
-    const at = keys.map((k, i) => ({ km: cum[i], effort: best.get(k), t: used[i - 1]?.t ?? null, road: used[i - 1]?.road?.name ?? null }));
+    const at = keys.map((k, i) => ({ km: cum[i], effort: eff[i], t: used[i - 1]?.t ?? null, road: used[i - 1]?.road?.name ?? null, portal: !!used[i - 1]?.portal }));
+    // the jumps through the Portals: [from place, to place]
+    const portals = used.flatMap((e, i) => (e.portal ? [[keys[i], keys[i + 1]].map(k => byId.get(k.slice(6))?.place).filter(Boolean)] : []));
+    // the ferries: { from, to (places), sea, km (on board), days (on board and waiting) }
+    // (one after another: one trip, with its stops)
+    const ferryLegs = [];
+    used.forEach((e, i) => {
+      if (!e.ferry) return;
+      const from = byId.get(keys[i].slice(6))?.place, to = byId.get(keys[i + 1].slice(6))?.place, days = e.ferry.km / WATER.ferries.km + (WATER.ferries.wait ?? 0);
+      const last = ferryLegs.at(-1);
+      if (last && last.end === i) Object.assign(last, { to, end: i + 1, km: last.km + e.ferry.km, days: last.days + days, stops: [...last.stops, from] });
+      else ferryLegs.push({ from, to, end: i + 1, sea: e.ferry.sea, km: e.ferry.km, days, stops: [] });
+    });
     const names = [...new Set(used.map(e => e.road?.name).filter(Boolean))]; // in order, once (legs across country split a road)
     const points = keys.map(locOf);
     // the legs, on roads or across country (a step across country: one with a terrain)
     const legs = [], terrain = {}, terrainEffort = {};
     let road = 0;
     used.forEach((e, i) => {
-      const off = !!e.t;
-      if (off) { terrain[e.t] = (terrain[e.t] ?? 0) + e.km; terrainEffort[e.t] = (terrainEffort[e.t] ?? 0) + e.w; }
+      if (e.portal) return legs.push({ portal: true, points: [points[i], points[i + 1]] });
+      if (e.ferry) {
+        terrain.ferry = (terrain.ferry ?? 0) + e.ferry.km;
+        terrainEffort.ferry = (terrainEffort.ferry ?? 0) + e.w - e.ferry.land;
+        road += e.ferry.land; // the way down to the harbour and up from it
+        return legs.push({ water: true, points: e.ferry.path });
+      }
+      // what the step crossed: a terrain, "water" by boat, or a road
+      const t = e.t && (".~".includes(e.t) ? "water" : e.t), off = !!t;
+      if (off) { terrain[t] = (terrain[t] ?? 0) + e.km; terrainEffort[t] = (terrainEffort[t] ?? 0) + e.w; }
       else road += e.w;
-      const last = legs.at(-1);
-      if (last?.off === off) last.points.push(points[i + 1]);
-      else legs.push({ off, points: [points[i], points[i + 1]] });
+      const water = t === "water", last = legs.at(-1);
+      if (last && !last.portal && last.off === off && !!last.water === water && !last.ferry) last.points.push(points[i + 1]);
+      else legs.push({ off, water, points: [points[i], points[i + 1]] });
     });
     for (const l of legs) if (l.off) l.points = smooth(l.points);
-    return { points, at, length: cum.at(-1), effort: best.get(b), legs, terrain, terrainEffort, road, stops, stopAt, roads: names };
+    for (const [i, e] of used.entries()) if (e.ferry) at[i + 1].ferry = true;
+    return { points, at, length: cum.at(-1), effort: eff.at(-1), legs, terrain, terrainEffort, road, stops, stopAt, roads: names, portals, ferries: ferryLegs };
   }
   // the zigzag from hex centre to hex centre, rounded (Chaikin, twice), the ends kept
   function smooth(pts) {
@@ -591,16 +797,30 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     return pts;
   }
 
+  let endPins = [];
+  const endElement = role => {
+    const el = document.createElement("div");
+    el.className = `atlas-trip-end is-${role}`;
+    // drawn as the place pins (assets/pins/moderno-*.svg), in the colour of the app: the end a pin with a flag,
+    // the start a disc with a dot
+    el.innerHTML = role === "to"
+      ? `<svg viewBox="0 0 24 30" width="30" height="38" aria-hidden="true"><path d="M12 29C12 29 2.5 18.4 2.5 11a9.5 9.5 0 0 1 19 0c0 7.4-9.5 18-9.5 18z" fill="#775200" stroke="#fff" stroke-width="1.5"/><path d="M9 16.5V5.8M9 6.2h6.6l-1.6 2.4 1.6 2.4H9" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`
+      : `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="#775200" stroke="#fff" stroke-width="1.6"/><circle cx="10" cy="10" r="3.2" fill="#fff"/></svg>`;
+    return el;
+  };
   /** Route or measured line on the map (kind "route" or "measure"); null clears it. offset: see focus. */
   function showLine(points, { fit = true, kind = "route", offset, legs, stops = [] } = {}) {
     // legs: [{ points, off }] of a route, the ones across country dashed; stops: its stops, [{ loc, i, end }]
-    const lines = legs ? legs.map(l => lineFeature(l.points, { kind: l.off ? "off" : kind })) : points?.length > 1 ? [lineFeature(points, { kind })] : [];
+    const lines = legs ? legs.map(l => lineFeature(l.points, { kind: l.portal ? "portal" : l.water ? "water" : l.off ? "off" : kind })) : points?.length > 1 ? [lineFeature(points, { kind })] : [];
     const set = () => {
       map.getSource("atlas-trace").setData(fc(lines));
       map.getSource("atlas-trip-stops").setData(fc(stops.map(({ loc, ...p }) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: fromAtlas(loc) } }))));
       map.getSource("atlas-trace-hover").setData(fc([]));
     };
     map.getSource("atlas-trace") ? set() : map.once("load", set);
+    // the ends of a route, as on a road map: the start a ringed disc, the end a pin, over the place markers
+    for (const m of endPins) m.remove();
+    endPins = stops.filter(s => s.role).map(s => new ml.Marker({ element: endElement(s.role), anchor: s.role === "to" ? "bottom" : "center" }).setLngLat(fromAtlas(s.loc)).addTo(map));
     if (points?.length > 1 && fit) fitPoints(points, offset);
     return points;
   }
@@ -619,6 +839,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   const api = {
     ml, map, vector, data, ui, lang, places, roads, byId, scale, ready,
     on, emit, focus, select, clearFocus, search, nearby, regionName, roadStops, setVisible, isVisible,
+    ports: () => [...ferries().keys()].map(k => k.slice(6)), // the towns with a ferry
     card, cardImage, cardMeta, roadCard, popup, measure, length, kmPerPx, route, onRoad, speedOf, showLine, fitPoints,
     placeUrl, cityUrl, asset, fromAtlas, toAtlas, placeCenter, Z, terrainAt, landTerrainAt, waterAt, regionAt, nearestRoad, kmBetween,
   };
