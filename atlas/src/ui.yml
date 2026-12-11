@@ -34,6 +34,11 @@ it:
     desert: Deserto
     swamp: Palude
   search: Cerca un luogo…
+  # tags in the search (#rovina #neve): the words of the land around a place; the types and regions use their names
+  tags: {forest: foresta, hill: colline, mountain: montagna, desert: deserto, swamp: palude, ice: neve, plain: pianura, coast: costa, lake: lago}
+  tagCount: "{n} luoghi"
+  tagCountOne: 1 luogo
+  tagShowAll: Mostra tutti sulla mappa
   notFound: Nessun luogo trovato
   readMore: Continua su aumyr.world
   readOn: continua ↗
@@ -201,6 +206,10 @@ en:
     desert: Desert
     swamp: Swamp
   search: Search a place…
+  tags: {forest: forest, hill: hills, mountain: mountain, desert: desert, swamp: swamp, ice: snow, plain: plain, coast: coast, lake: lake}
+  tagCount: "{n} places"
+  tagCountOne: 1 place
+  tagShowAll: Show all on the map
   notFound: No place found
   readMore: Read more on aumyr.world
   readOn: read on ↗
@@ -368,6 +377,10 @@ fr:
     desert: Désert
     swamp: Marais
   search: Chercher un lieu…
+  tags: {forest: forêt, hill: collines, mountain: montagne, desert: désert, swamp: marais, ice: neige, plain: plaine, coast: côte, lake: lac}
+  tagCount: "{n} lieux"
+  tagCountOne: 1 lieu
+  tagShowAll: Tout montrer sur la carte
   notFound: Aucun lieu trouvé
   readMore: Lire la suite sur aumyr.world
   readOn: lire la suite ↗

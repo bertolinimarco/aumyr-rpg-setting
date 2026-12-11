@@ -1786,3 +1786,7 @@ ol.atlas-time-list, ul.atlas-time-figures { list-style: none; margin: 0 0 8px; p
 /* a place that moves (Olovar): where it is in the year shown */
 .atlas-wander { margin: 0.4rem 0 0.8rem; padding: 0.45rem 0.7rem; border-left: 3px dashed #b8860b; background: rgba(232, 163, 23, 0.08); font-style: italic; }
 .atlas-wander .atlas-link { font: inherit; font-style: normal; font-weight: 600; color: #775200; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; }
+
+/* Tags in the search: a tag to complete, and the first line that shows all the places of the tags */
+.atlas-search li.atlas-tag-option span { color: var(--brand); font-weight: 600; }
+.atlas-search li.atlas-tag-all span { color: var(--brand); }

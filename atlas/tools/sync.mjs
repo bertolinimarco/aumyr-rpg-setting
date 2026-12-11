@@ -186,7 +186,7 @@ function analyze(site = SITE) {
       const pop = h?.pop || p.pop?.[lang] || null;
       out[lang].push(Object.fromEntries(Object.entries({
         id: p.id, type: p.type, loc: p.loc, symbol: p.symbol, name, pop, link,
-        img: p.img, copy: p.copy, copyBy: p.copyBy,
+        img: p.img, copy: p.copy, copyBy: p.copyBy, tags: p.tags,
       }).filter(([, v]) => v != null && v !== "")));
     }
   }

@@ -3,6 +3,8 @@
 # A name identical in it and en is a proper noun and is used as is in fr.
 # symbol: bridge draws a "road" place as a bridge: its name goes on the nearest painted bridge (maps/vector/bridges.geojson).
 # site: <page>#<anchor> links a place to a site section when its Italian name differs from the heading.
+# tags: [ruin, …] what the map cannot know, for the search (#rovina): the type, region, terrain around and
+#   sea or lake come by themselves (atlas-core.js tagIndex); a new word needs its name in src/ui.yml tags.
 
 - id: nordavind
   type: region
@@ -617,6 +619,7 @@
 - id: jalamai
   type: keep
   loc: [449, 2106]
+  tags: [desert] # a mountain in the desert: its hexes are mountains
   name: {it: Jalamai, en: Jalamai}
   img: /images/keeps/jalamai.jpg
   copy: https://www.deviantart.com/ravenseyetravislacey/art/Palace-backed-in-silver-211992256
@@ -626,6 +629,7 @@
 - id: blackraven
   type: keep
   loc: [710, 1287]
+  tags: [desert] # a mountain in the desert: its hexes are mountains
   name: {it: Blackraven, en: Blackraven}
   img: /images/keeps/blackraven.jpg
   copy: https://www.deviantart.com/piotrdura/art/Ankh-amon-Citadel-574225291

@@ -873,9 +873,42 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     return `${atlasUrl}/${lang}/?p=${encodeURIComponent(id)}&m=${encodeURIComponent(id)}`;
   }
 
+  /* ---------- Tags: what a place is and what is around it, to find places by kind (#ruin #ice). Most come by
+     themselves: the type (a capital is a city too), the region, the terrain of its 10 km hex and of the six
+     around it (a terrain of the own hex, or of two neighbours), the sea or a lake next to it; the rest, what
+     the map cannot know (a castle in ruins, ruins under water), from src/places.yml `tags` ---------- */
+  const TERRAIN_TAG = { f: "forest", w: "forest", h: "hill", m: "mountain", d: "desert", s: "swamp", i: "ice", c: "plain" };
+  const TAGGED = new Set([...POI, ...LABELS.filter(t => t !== "road" && t !== "water")]);
+  let tagged = null;
+  /** place id → Set of tag keys (built once the hexes are there; before, the type, region and own tags) */
+  function tagIndex() {
+    if (tagged?.hx === hx) return tagged.index;
+    const index = new Map();
+    for (const p of places) {
+      if (!TAGGED.has(p.type)) continue;
+      const t = new Set([p.type, ...(p.type === "capital" ? ["city"] : []), ...(p.region ? [p.region] : []), ...(p.tags ?? [])]);
+      // the land around (not for a place that moves, nor a name drawn over an area)
+      if (hx && !config.wanderers?.[p.id] && typeof p.loc[0] === "number") {
+        const [i, j] = hx.hexOf(p.loc), hexes = [[i, j], ...hx.around(i, j)], own = hx.cell(i, j), n = {};
+        for (const [a, b] of hexes) {
+          const c = hx.cell(a, b);
+          n[c] = (n[c] ?? 0) + 1;
+          if (".~".includes(c)) {
+            const w = waterAt(hx.centre(a, b));
+            if (w) t.add(w === "lake" ? "lake" : "coast");
+          }
+        }
+        for (const [c, k] of Object.entries(n)) if (TERRAIN_TAG[c] && (c === own || k >= 2)) t.add(TERRAIN_TAG[c]);
+      }
+      index.set(p.id, t);
+    }
+    tagged = { hx, index };
+    return index;
+  }
+
   const api = {
     ml, map, vector, data, ui, lang, places, roads, byId, scale, ready,
-    on, emit, focus, select, clearFocus, search, nearby, regionName, roadStops, setVisible, isVisible,
+    on, emit, focus, select, clearFocus, search, nearby, tagIndex, regionName, roadStops, setVisible, isVisible,
     ports: () => [...ferries().keys()].map(k => k.slice(6)), // the towns with a ferry
     sailableAt: loc => !!hx && hx.sailable(...hx.hexOf(loc)), // a boat may sail there (src/atlas.yml water.offshore)
     card, cardImage, cardMeta, roadCard, popup, measure, length, kmPerPx, route, onRoad, speedOf, showLine, fitPoints,

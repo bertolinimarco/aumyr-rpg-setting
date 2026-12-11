@@ -11,7 +11,7 @@
    (the atlas opened from the home page) the style comes from the last visit.
    The long forms of the first atlas still work: ?place=<id>, ?style=<name>, &relief=1, &hex=1.
    ?edit=roads loads the road editor, ?edit=map the map editor (local tools, not linked anywhere). */
-import { createAtlas, esc, POI } from "./atlas-core.js";
+import { createAtlas, esc, POI, fold as foldText } from "./atlas-core.js";
 import { openCity } from "./city.js";
 import { CITY_MAX } from "./atlas-city.js";
 import { dayNight } from "./atlas-daynight.js";
@@ -20,6 +20,7 @@ import { multiverseView, planeIcon } from "./atlas-multiverse.js";
 import { STYLE_NAMES, STYLE_ALIASES, LEAFLET_ZOOM, DEFAULT_STYLE, Z, fromAtlas, ll, W, H } from "./atlas-map.js";
 
 const params = new URLSearchParams(location.search);
+let tagFilter = new Set(); // the tags of the search (#ruin #ice), whose places stand out on the map
 const STORE = "aumyr-atlas-view";
 const saved = JSON.parse(localStorage.getItem(STORE) ?? "{}");
 const STYLE_KEY = { moderno: "m", classic: "c", hex: "h", legacy: "l" };
@@ -89,6 +90,7 @@ function stateQuery({ place = openPlace(), embed = embedded } = {}) {
     if (ro.length) q.set("ro", ro.join(","));
   }
   if (pin) q.set("pin", pin.end.slice(1));
+  if (tagFilter?.size) q.set("tag", [...tagFilter].join(","));
   if (embed) q.set("e", "1");
   return q.size ? `?${q.toString().replaceAll("%2C", ",").replaceAll("%40", "@").replaceAll("%3A", ":")}` : "";
 }
@@ -690,6 +692,46 @@ if (!embedded) brand.querySelector("a").addEventListener("click", e => {
   map.fitBounds([ll(0, H), ll(W, 0)], { pitch: 0, bearing: 0, duration: 1200 });
 });
 
+/* ---------- Tags in the search: #ruin #ice finds the ruins in the snow (atlas-core.js tagIndex). A tag is
+   typed as a word of the language (#rovina, #neve, #valdarn), from ui.tags, the types or the region's name;
+   the places that have all of them stand out on the map, the others fade ---------- */
+const tagWord = k => (ui.tags?.[k] ?? ui.types?.[k] ?? atlas.byId.get(k)?.place.name ?? k).toLowerCase().replace(/\s+/g, "-");
+const tagCount = n => (n === 1 ? ui.tagCountOne : ui.tagCount.replace("{n}", n));
+const tagOf = w => {
+  w = foldText(w);
+  for (const t of atlas.tagIndex().values()) for (const k of t) if (foldText(tagWord(k)) === w || k === w) return k;
+  return null;
+};
+/** "#rovina #ne": the tags written out, the words of the name, and the tag being typed (no space after it) */
+function readTags(value) {
+  const words = value.split(/\s+/).filter(Boolean), tags = [], text = [];
+  let partial = null;
+  words.forEach((w, i) => {
+    if (!w.startsWith("#")) return text.push(w);
+    if (i === words.length - 1 && !/\s$/.test(value)) return (partial = w.slice(1));
+    const k = tagOf(w.slice(1));
+    if (k && !tags.includes(k)) tags.push(k);
+  });
+  return { tags, text: foldText(text.join(" ")), partial };
+}
+const tagHits = (tags, text = "") => [...atlas.tagIndex()].filter(([id, t]) => tags.every(k => t.has(k)))
+  .map(([id]) => atlas.byId.get(id)).filter(e => e && (!text || foldText(e.place.name).includes(text)))
+  .sort((a, b) => POI.indexOf(a.place.type) - POI.indexOf(b.place.type) || a.place.name.localeCompare(b.place.name));
+/** The tags that go on from what is chosen, with how many places they leave, the most first */
+function tagOptions({ tags, text, partial }) {
+  const n = new Map(), w = foldText(partial);
+  for (const { place } of tagHits(tags, text)) for (const k of atlas.tagIndex().get(place.id)) {
+    if (!tags.includes(k) && foldText(tagWord(k)).startsWith(w)) n.set(k, (n.get(k) ?? 0) + 1);
+  }
+  return [...n].sort((a, b) => b[1] - a[1] || tagWord(a[0]).localeCompare(tagWord(b[0]))).slice(0, 12).map(([tag, n]) => ({ tag, n }));
+}
+function setTagFilter(tags) {
+  const hits = new Set(tags.length ? tagHits(tags).map(e => e.place.id) : []);
+  tagFilter = new Set(tags);
+  map.getContainer().classList.toggle("is-tag-filter", tags.length > 0);
+  for (const el of map.getContainer().querySelectorAll(".lbl[data-place]")) el.classList.toggle("is-tag-hit", hits.has(el.dataset.place));
+}
+
 /* ---------- Search over every named place ---------- */
 const searchBox = control("top-left", "atlas-search",
   `<input type="search" placeholder="${esc(ui.search)} ( / )" aria-label="${esc(ui.search)}" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="atlas-results">` +
@@ -697,13 +739,17 @@ const searchBox = control("top-left", "atlas-search",
 const searchInput = searchBox.querySelector("input");
 {
   const input = searchInput, list = searchBox.querySelector("ul");
+  // results: places ({ place }), tags to complete ({ tag, n }) or all the places of the tags ({ all })
   let results = [];
   let active = -1;
   const render = () => {
     list.innerHTML = results.length
       ? results.map((r, i) => {
+          const at = `role="option" data-i="${i}" aria-selected="${i === active}"`;
+          if (r.tag) return `<li ${at} class="atlas-tag-option"><span>#${esc(tagWord(r.tag))}</span><small>${esc(tagCount(r.n))}</small></li>`;
+          if (r.all) return `<li ${at} class="atlas-tag-all"><span>${esc(ui.tagShowAll)}</span><small>${esc(tagCount(r.all.length))}</small></li>`;
           const meta = [ui.types?.[r.place.type], atlas.regionName(r.place)].filter(Boolean).map(esc).join(" · ");
-          return `<li role="option" data-i="${i}" aria-selected="${i === active}"><span>${esc(r.place.name)}</span><small>${meta}</small></li>`;
+          return `<li ${at}><span>${esc(r.place.name)}</span><small>${meta}</small></li>`;
         }).join("")
       : `<li class="atlas-empty">${esc(ui.notFound)}</li>`;
     list.hidden = !input.value.trim();
@@ -712,16 +758,42 @@ const searchInput = searchBox.querySelector("input");
   const pick = i => {
     const r = results[i];
     if (!r) return;
-    input.value = r.place.name;
+    if (r.tag) {
+      // the tag completes the word being typed, and the search goes on with it
+      input.value = input.value.replace(/#\S*$/, `#${tagWord(r.tag)} `);
+      input.focus();
+      return update();
+    }
     list.hidden = true;
     input.blur();
+    if (r.all) return atlas.fitPoints(r.all.map(p => p.loc));
+    if (!tagFilter.size) input.value = r.place.name;
     show(r);
   };
-  input.addEventListener("input", () => {
-    results = atlas.search(input.value);
+  function update() {
+    const q = readTags(input.value);
+    setTagFilter(q.tags);
+    if (q.partial != null) results = tagOptions(q);
+    else if (q.tags.length) {
+      const hits = tagHits(q.tags, q.text);
+      results = hits.length ? [{ all: hits.map(e => e.place) }, ...hits] : [];
+    } else results = atlas.search(input.value);
     active = results.length ? 0 : -1;
     render();
+    writeUrl();
+  }
+  input.addEventListener("input", update);
+  // a link with ?tag=: the search written out, the places on the map
+  // (once the roads and hexes are read: the terrain tags need them)
+  if (params.get("tag")) atlas.ready.then(() => {
+    input.value = params.get("tag").split(",").map(k => `#${tagWord(k)}`).join(" ") + " ";
+    update();
+    list.hidden = true;
+    const all = results[0]?.all;
+    if (all && !readHash()) atlas.fitPoints(all.map(p => p.loc));
   });
+  // the names are drawn anew with the map style: mark them again
+  vector.on("ready", () => tagFilter.size && setTagFilter([...tagFilter]));
   input.addEventListener("keydown", e => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
@@ -733,7 +805,7 @@ const searchInput = searchBox.querySelector("input");
       pick(active);
     } else if (e.key === "Escape") {
       e.stopPropagation();
-      if (input.value) { input.value = ""; results = []; render(); } else input.blur();
+      if (input.value) { input.value = ""; update(); } else input.blur();
     }
   });
   list.addEventListener("mousedown", e => {
@@ -1368,7 +1440,9 @@ function startMeasure(from) {
   box.className = "atlas-measure-box";
   corner["bottom-right"].append(box);
   const render = () => {
-    box.innerHTML = pts.length > 1 ? travelHtml(atlas.length(pts)) : `<p class="atlas-muted">${esc(ui.measureHint)}</p>`;
+    // as the crow flies: the distance only (the days are the route's, on the real ground)
+    box.innerHTML = pts.length > 1 ? `<div class="atlas-distance"><strong>${esc(distText(atlas.measure(atlas.length(pts)).value))}</strong></div>`
+      : `<p class="atlas-muted">${esc(ui.measureHint)}</p>`;
   };
   const push = loc => { pts.push(loc); atlas.showLine(pts, { kind: "measure", fit: false }); render(); };
   const add = e => push(atlas.toAtlas(e.lngLat));

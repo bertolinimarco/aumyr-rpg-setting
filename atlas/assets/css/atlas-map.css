@@ -590,3 +590,13 @@
 /* the end of a route: a pin over the place markers */
 .atlas-trip-end { z-index: 3; pointer-events: none; line-height: 0; }
 .atlas-trip-end { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 35%)); }
+
+/* Tags in the search (#ruin #ice, atlas.js): the places found stand out at every zoom, the others fade */
+.is-tag-filter .lbl[data-place]:not(.lbl-region):not(.is-tag-hit) {
+  opacity: 0.25 !important;
+}
+.is-tag-filter .lbl.is-tag-hit {
+  visibility: visible;
+  opacity: 1 !important;
+  z-index: 3;
+}
