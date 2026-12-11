@@ -227,7 +227,7 @@ export function multiverseView({ map, data, ui, style, onSelect, onLeave, onChan
 
   /* Zooming out past the planet goes up; zooming in on the diagram comes back down. A little push past the
      end of the zoom, so a wheel that only reaches the globe does not go on by itself */
-  let push = 0, pushAt = 0, lastZoom = null;
+  let push = 0, pushAt = 0, lastZoom = null, zoomAt = 0;
   const pushed = (dy, way) => {
     const now = performance.now();
     if (now - pushAt > 600 || Math.sign(push) !== way) push = 0;
@@ -244,10 +244,14 @@ export function multiverseView({ map, data, ui, style, onSelect, onLeave, onChan
       if (e.deltaY < 0 && pushed(e.deltaY, -1)) { push = 0; onLeave(); }
       return;
     }
-    // at the end of the zoom: its minimum, or where the flat map stops (the world as tall as the window)
-    const z = map.getZoom(), atEnd = z <= map.getMinZoom() + 0.05 || (lastZoom != null && Math.abs(z - lastZoom) < 0.005);
-    lastZoom = z;
-    if (e.deltaY > 0 && atEnd && pushed(e.deltaY, 1)) { push = 0; lastZoom = null; onSelect(null); }
+    // at the end of the zoom: its minimum, or where the flat map stops (the world as tall as the window).
+    // A fast wheel outruns the zoom animation: the zoom looks still between two events while it is still
+    // going, so "still" counts only when the zoom has not changed for a while
+    const z = map.getZoom(), now = performance.now();
+    if (lastZoom == null || Math.abs(z - lastZoom) >= 0.005) { lastZoom = z; zoomAt = now; }
+    const atEnd = now - zoomAt > 250;
+    if (!atEnd) { push = 0; return; }
+    if (e.deltaY > 0 && pushed(e.deltaY, 1)) { push = 0; lastZoom = null; onSelect(null); }
   }, { capture: true, passive: false });
   // the panel and the window: the diagram fits again, the planet follows its plane
   new ResizeObserver(() => open_ && shrink(true)).observe(el);
