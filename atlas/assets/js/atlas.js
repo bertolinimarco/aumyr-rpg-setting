@@ -73,6 +73,7 @@ function stateQuery({ place = openPlace(), embed = embedded } = {}) {
   if (vector.style !== DEFAULT_STYLE) q.set("s", STYLE_KEY[vector.style]);
   if (vector.relief && vector.style === "moderno") q.set("r", "1");
   if (vector.hex) q.set("x", "1");
+  if (vector.hex && hexSetting() !== "10km") q.set("hs", hexSetting());
   const on = layerKeys.filter(k => atlas.isVisible(k) && DEFAULT_HIDDEN.includes(k));
   const off = layerKeys.filter(k => !atlas.isVisible(k) && !DEFAULT_HIDDEN.includes(k));
   if (on.length) q.set("on", on.join(","));
@@ -84,7 +85,7 @@ function stateQuery({ place = openPlace(), embed = embedded } = {}) {
   if (time && time.year !== time.now) q.set("y", time.year);
   // a route on the map: its ends (place ids, or @y:x points) and the way of travelling, if not the first
   if (trip.from && trip.to && !panel.hidden && panel.querySelector(".atlas-trip")) {
-    q.set("r", [trip.from, trip.to, ...(trip.mode !== MODES[0] ? [trip.mode] : [])].join(","));
+    q.set("r", [...tripEnds(), ...(trip.mode !== MODES[0] ? [trip.mode] : [])].join(","));
     // ro: the options, if not the usual ones ("short" or "safe", "np": no Portals)
     const ro = [...(trip.prefer !== "fast" ? [trip.prefer] : []), ...(trip.portals ? [] : ["np"])];
     if (ro.length) q.set("ro", ro.join(","));
@@ -167,11 +168,36 @@ let pin = null; // a pin on the map: setPin
 // the route's options, as on a road map: what it keeps low (fast: the days, short: the km, safe: keeps to the
 // roads) and the Portals (used or not)
 const PREFS = ["fast", "short", "safe"];
-const trip = { from: null, to: null, mode: WAYS.includes(settings.mode) ? settings.mode : MODES[0] ?? "foot",
+const trip = { from: null, to: null, stops: [], mode: WAYS.includes(settings.mode) ? settings.mode : MODES[0] ?? "foot",
   prefer: PREFS.includes(settings.prefer) ? settings.prefer : "fast", portals: settings.portals !== false };
 const routeOpts = () => ({ prefer: trip.prefer, portals: trip.portals });
 // the route of a way of travelling: the boat's goes on the water where it can, on foot ashore
-const routeOf = (from, to, m) => atlas.route(from, to, m === BOAT ? { mode: MODES[0], ...routeOpts(), boat: true } : { mode: m, ...routeOpts() });
+// a place no road or path reaches (a desert, a forest): reached as a point, at its centre, across country
+const asEnd = e => (isPoint(e) || atlas.onRoad(e) ? e : byId.has(e) ? `@${Math.round(byId.get(e).place.loc[0])}:${Math.round(byId.get(e).place.loc[1])}` : e);
+const legOf = (from, to, m) => atlas.route(asEnd(from), asEnd(to), m === BOAT ? { mode: MODES[0], ...routeOpts(), boat: true } : { mode: m, ...routeOpts() });
+// the ends of the trip: start, the stops in between (Add a stop, on a place's card), arrival
+const tripEnds = () => [trip.from, ...trip.stops, trip.to];
+/* A route through stops: one route per leg, joined into one with the same fields (atlas-core.js route); joints:
+   the index in points where each stop is. null if a leg does not get there */
+function routeOf(ends, m) {
+  const rs = ends.slice(1).map((to, i) => legOf(ends[i], to, m));
+  if (rs.some(r => !r)) return null;
+  if (rs.length === 1) return { ...rs[0], joints: [] };
+  const out = { points: [], at: [], length: 0, effort: 0, legs: [], terrain: {}, terrainEffort: {}, road: 0, stops: [], stopAt: [], roads: [], portals: [], ferries: [], joints: [] };
+  for (const [i, r] of rs.entries()) {
+    const n = out.points.length - (i ? 1 : 0); // the stop is the last point of a leg and the first of the next
+    if (i) out.joints.push(n);
+    out.points.push(...r.points.slice(i ? 1 : 0));
+    out.at.push(...r.at.slice(i ? 1 : 0).map(a => ({ ...a, km: a.km + out.length, effort: a.effort + out.effort })));
+    r.stops.forEach((p, k) => { if (!(i && r.stopAt[k] === 0)) { out.stops.push(p); out.stopAt.push(r.stopAt[k] + n); } });
+    out.length += r.length; out.effort += r.effort; out.road += r.road;
+    for (const [t, k] of Object.entries(r.terrain)) out.terrain[t] = (out.terrain[t] ?? 0) + k;
+    for (const [t, k] of Object.entries(r.terrainEffort)) out.terrainEffort[t] = (out.terrainEffort[t] ?? 0) + k;
+    out.legs.push(...r.legs); out.portals.push(...r.portals); out.ferries.push(...r.ferries);
+    for (const name of r.roads) if (!out.roads.includes(name)) out.roads.push(name);
+  }
+  return out;
+}
 
 const fmt = n => n.toLocaleString(lang, { maximumFractionDigits: n < 10 ? 1 : 0 });
 // short: "12 gg" (ui.dayShort), where room is tight (the terrain table, the tips along a route)
@@ -185,6 +211,17 @@ const KM_PER_MI = 1.609344;
 /** km → [value, unit] in the units of the settings */
 const inUnits = v => (settings.units === "imperial" ? [v / KM_PER_MI, "mi"] : [v, "km"]);
 const distText = v => { const [n, u] = inUnits(v); return `${fmt(n)} ${u}`; };
+/* The hex size (Settings): the finest hexes, "10km", "6mi" or a custom "<n>km|mi"; the larger ones are 4 and 16
+   times as big. Until the reader picks one it follows the travel ruleset (24 miles a day: 6-mile hexes, as in
+   the OSR). A link may carry another (hs=), for that visit */
+const parseHex = v => { const m = /^(\d+(?:\.\d+)?)(km|mi)$/.exec(v ?? ""); return m && +m[1] > 0 ? { n: +m[1], u: m[2] } : null; };
+const hexKmOf = v => { const h = parseHex(v) ?? { n: 10, u: "km" }; return h.n * (h.u === "mi" ? KM_PER_MI : 1); };
+const hexMode = () => settings.hexMode ?? (settings.ruleset === "miles24" ? "6mi" : "10km");
+const hexSaved = () => (hexMode() === "custom" ? settings.hexCustom ?? "10km" : hexMode());
+let hexLink = parseHex(params.get("hs")) ? params.get("hs") : null;
+const hexSetting = () => hexLink ?? hexSaved();
+const hexLabel = v => { const h = parseHex(v) ?? { n: 10, u: "km" }; return `${fmt(h.n)} ${h.u === "mi" ? ui.settings.miles : "km"}`; };
+vector.setHexSize(hexKmOf(hexSetting()));
 /** The distance and the days of travel, one tile per way of travelling (src/atlas.yml `travel`); note: a line
    under the distance */
 function travelHtml(kms, effort, note = "", { pick = false, days } = {}) {
@@ -196,7 +233,8 @@ function travelHtml(kms, effort, note = "", { pick = false, days } = {}) {
   const tile = (k, d) => {
     if (k === BOAT && d === null) return ""; // no water on the way: the boat is the walk
     const inner = `<span class="atlas-mode atlas-mode-${esc(k)}" aria-hidden="true"></span><b>${d === undefined ? "…" : d == null ? "—" : daysText(d)}</b><small>${esc(ui.travel?.[k] ?? k)}</small>`;
-    return pick ? `<li><button type="button" data-mode="${esc(k)}" aria-pressed="${k === trip.mode}">${inner}</button></li>` : `<li title="${esc(ui.travel?.[k] ?? k)}">${inner}</li>`;
+    // a way that does not get there: its tile off
+    return pick ? `<li><button type="button" data-mode="${esc(k)}" aria-pressed="${k === trip.mode}"${d === null ? " disabled" : ""}>${inner}</button></li>` : `<li title="${esc(ui.travel?.[k] ?? k)}">${inner}</li>`;
   };
   return `<div class="atlas-distance">${kms == null ? "" : `<strong>${esc(distText(m.value))}</strong>`}${note ? `<small>${esc(note)}</small>` : ""}` +
     `<ul class="atlas-modes${pick ? " is-pick" : ""}">${Object.entries(m.days).map(([k, d]) => tile(k, d)).join("")}</ul></div>`;
@@ -219,6 +257,36 @@ function paceHtml(t) {
 const TERRAIN_COLOR = { road: "#1a73e8", ferry: "#0b7a8f", water: "#5fb3c4", c: "#b8d97c", w: "#9dcb63", f: "#72a94a", h: "#e4c96d", m: "#b48a4d", d: "#f0dd95", s: "#a3cbb1", i: "#d5e1ea" };
 const iconOf = type => atlas.asset(`/assets/markers/icon-${POI.includes(type) ? type : "location"}.png`);
 
+/* ---------- Adventure hooks (tools/hooks.mjs): the campaigns and adventures of the site, for the master. A layer,
+   off until the reader turns it on in Layers (a setting of theirs, never in a shared link): then a sign on the
+   places they name, a closed section in those places' cards, and their list from Layers ---------- */
+const HK = window.ATLAS.hooks, HU = ui.hooks;
+const hooksOf = new Map(); // place id → the hooks that name it
+if (HK && HU) for (const g of HK.groups) for (const h of g.items) for (const id of h.places ?? []) (hooksOf.get(id) ?? hooksOf.set(id, []).get(id)).push(h);
+const placeLink = id => `<button type="button" class="atlas-link" data-place="${esc(id)}">${esc(byId.get(id)?.place.name ?? id)}</button>`;
+function hookHtml(h, at = null) {
+  const where = (h.places ?? []).filter(id => id !== at && byId.has(id));
+  return `<details class="atlas-hook"><summary>${esc(h.title)}</summary>` + h.text.map(t => `<p>${esc(t)}</p>`).join("") +
+    (where.length ? `<p class="atlas-hook-where">${esc(HU.where)}: ${where.map(placeLink).join(", ")}</p>` : "") +
+    `<a class="atlas-read-on" href="${esc(h.link)}" target="_blank" rel="noopener">${esc(ui.readOn)}</a></details>`;
+}
+const hooksSection = p => (settings.hooks && hooksOf.has(p.id) ? `<section class="atlas-panel-section"><h3>${esc(HU.title)}</h3>${hooksOf.get(p.id).map(h => hookHtml(h, p.id)).join("")}</section>` : "");
+function hooksHome() {
+  return `<div class="atlas-panel-body"><h2>${esc(HK.title)}</h2><p>${esc(HU.intro)}</p>` +
+    HK.groups.map(g => `<section class="atlas-panel-section"><h3>${esc(g.name)}</h3>${g.items.map(h => hookHtml(h)).join("")}</section>`).join("") + `</div>`;
+}
+function setHooks(on) {
+  settings.hooks = on;
+  localStorage.setItem(SETTINGS, JSON.stringify(settings));
+  document.body.classList.toggle("show-hooks", on);
+  for (const box of document.querySelectorAll("[data-switch=hooks]")) box.checked = on;
+  layersBox.querySelector(".atlas-hooks-list").hidden = !on;
+  const open = openPlace(); // the open card gets (or loses) its hooks
+  if (open) { const top = panel.scrollTop; show(open, { move: false }); panel.scrollTop = top; }
+}
+document.body.classList.toggle("show-hooks", !!settings.hooks);
+vector.on("ready", () => { for (const id of hooksOf.keys()) vector.labelOf.get(id)?.el.classList.add("lbl-hook"); });
+
 /* The panel's tools, round icons at its top right that stay while it scrolls: the page on the site (link), share
    (share: the link to what is open) and close */
 function openPanel(html, { link = null, share = false } = {}) {
@@ -235,13 +303,17 @@ function openPanel(html, { link = null, share = false } = {}) {
   delete panel.dataset.place;
   delete panel.dataset.plane;
   document.body.classList.add("has-panel");
+  // the trip planner has its own fields: the logo and the search of the map step aside
+  document.body.classList.toggle("in-trip", /class="atlas-trip[" ]/.test(html));
+  if (!/class="atlas-trip[" ]/.test(html)) stopPick();
 }
 function closePanel() {
   panel.hidden = true;
   mv?.select(null);
   if (city?.onPlanet) leaveCity();
   queueMicrotask(writeUrl);
-  document.body.classList.remove("has-panel");
+  document.body.classList.remove("has-panel", "in-trip");
+  stopPick();
   atlas.clearFocus();
 }
 
@@ -249,12 +321,25 @@ function closePanel() {
 const intro = (text, link) => (text ? `<p>${esc(text)}${link && /…$/.test(text) ? ` <a class="atlas-read-on" href="${esc(link)}" target="_blank" rel="noopener">${esc(ui.readOn)}</a>` : ""}</p>` : "");
 // where the history of a place goes (atlas-time.js), filled again when the year changes
 const timeSlot = p => (time ? `<div class="atlas-time-slot">${time.placeSection(p)}</div>` : "");
-// directions: two buttons, only where a way over land arrives (known once the roads are read: atlas.ready)
-const directionsHtml = p => (atlas.scale && p.type !== "region" && atlas.onRoad(p.id)
-  ? `<div class="atlas-panel-buttons atlas-directions" role="group" aria-label="${esc(ui.directions)}">` +
-    `<button type="button" data-trip="from" data-place="${esc(p.id)}"><i class="atlas-dir-icon is-from" aria-hidden="true"></i>${esc(ui.routeFrom)}</button>` +
-    `<button type="button" data-trip="to" data-place="${esc(p.id)}"><i class="atlas-dir-icon is-to" aria-hidden="true"></i>${esc(ui.routeTo)}</button></div>`
-  : "");
+/* What a place or a point can do for the route, in its card and in the map's menu: only the next step. No route:
+   start or arrive here; one end chosen: the other one; a whole route: a stop on the way, or a new arrival. A stop:
+   take it away; the start or the arrival: nothing (Clear starts again) */
+function routeActs(end, stop = trip.stops.indexOf(end)) {
+  if (stop >= 0) return [["unstop", ui.removeStop]];
+  if (end === trip.from || end === trip.to) return [];
+  if (!trip.from && !trip.to) return [["from", ui.routeFrom], ["to", ui.routeTo]];
+  if (!trip.to) return [["to", ui.routeTo]];
+  if (!trip.from) return [["from", ui.routeFrom]];
+  return [["stop", ui.addStop], ["to", ui.newArrival]];
+}
+const ACT_ICON = { from: "is-from", to: "is-to", stop: "is-via" };
+// directions: only where a way over land arrives (known once the roads are read: atlas.ready)
+const directionsHtml = p => {
+  const acts = atlas.scale && p.type !== "region" && atlas.onRoad(p.id) ? routeActs(p.id) : [];
+  return acts.length ? `<div class="atlas-panel-buttons atlas-directions" role="group" aria-label="${esc(ui.directions)}">` +
+    acts.map(([k, label]) => k === "unstop" ? `<button type="button" data-unstop="${trip.stops.indexOf(p.id)}">${esc(label)}</button>`
+      : `<button type="button" data-trip="${k}" data-place="${esc(p.id)}"><i class="atlas-dir-icon ${ACT_ICON[k]}" aria-hidden="true"></i>${esc(label)}</button>`).join("") + `</div>` : "";
+};
 function placePanel(p) {
   const near = atlas.nearby(p, 5);
   const directions = `<div class="atlas-dir-slot">${directionsHtml(p)}</div>`;
@@ -264,7 +349,7 @@ function placePanel(p) {
     intro(p.pop, p.link) + wanderHtml(p) +
     (p.map ? `<button type="button" class="atlas-city-open" data-city="${esc(p.id)}"><i class="lbl-citymap"></i><span>${esc(ui.city.open)}</span>` +
       `<small>${esc([p.map.sites.length && `${p.map.sites.length} ${ui.city.places}`, p.map.districts.length && `${p.map.districts.length} ${ui.city.districts.toLowerCase()}`].filter(Boolean).join(" · "))}</small></button>` : "") +
-    directions + timeSlot(p) + planesHtml(mv && [...(MV.void?.aumyr?.some(a => a.place === p.id) ? [{ id: "", name: MV.void.name, kind: "void" }] : []), ...mv.of(p.id)]) +
+    directions + timeSlot(p) + hooksSection(p) + planesHtml(mv && [...(MV.void?.aumyr?.some(a => a.place === p.id) ? [{ id: "", name: MV.void.name, kind: "void" }] : []), ...mv.of(p.id)]) +
     (p.type !== "region" && near.length
       ? `<section class="atlas-panel-section"><h3>${esc(ui.nearby)}</h3><ul class="atlas-list">` +
         near.map(({ place: n }) => `<li><button type="button" data-place="${esc(n.id)}"><img src="${esc(iconOf(n.type))}" alt=""><span>${esc(n.name)}</span><small>${esc(ui.types?.[n.type] ?? "")}</small></button></li>`).join("") +
@@ -393,9 +478,8 @@ function nearestPlace(loc) {
   return best;
 }
 const endName = end => (!end ? "—" : isPoint(end) ? ui.nearPoint.replace("{name}", nearestPlace(pointLoc(end))?.name ?? "?") : byId.get(end)?.place.name ?? "—");
-const endButton = end => `<button type="button" ${isPoint(end) ? `data-point="${esc(end)}"` : `data-place="${esc(end ?? "")}"`}>${esc(endName(end))}</button>`;
 let tripText = "";
-let tripRoutes = { key: null, routes: {} };
+let tripRoutes = { key: null, ends: [], routes: {} };
 // the days of a way of travelling on its route: undefined while not searched yet, null where it does not get there
 const routeDays = m => {
   if (!(m in tripRoutes.routes)) return undefined;
@@ -410,35 +494,197 @@ function laterRoutes() {
   if (!m || !key) return;
   setTimeout(() => {
     if (tripRoutes.key !== key || m in routes) return laterRoutes();
-    const [from, to] = key.split("|");
-    routes[m] = routeOf(from, to, m);
+    routes[m] = routeOf(tripRoutes.ends, m);
     // nowhere with any way: the panel says so
     if (WAYS.every(k => k in routes && !routes[k])) return showTrip();
     const b = panel.querySelector(`[data-mode="${m}"] b`), d = routeDays(m);
     if (b && m === BOAT && d == null) b.closest("li").remove(); // the boat sails nowhere on this way
-    else if (b) b.textContent = d != null ? daysText(d) : "—";
+    else if (b) { b.textContent = d != null ? daysText(d) : "—"; b.closest("button").disabled = d == null; }
     laterRoutes();
   }, 0);
 }
 
+/* ---------- Ruleset (Settings): the km a day of each way of travelling. Generic: Aumyr's own (src/atlas.yml);
+   miles24: the pace most d20 and old-school games share, 24 miles a day whatever the way; custom: the master's
+   own (a ruleset that rides faster, for one). The terrain slows a day as always ---------- */
+const TRAVEL_BASE = { ...atlas.data.config.travel, [BOAT]: atlas.data.config.water?.boat };
+const RULESETS = { generic: TRAVEL_BASE, miles24: { ...TRAVEL_BASE, ...Object.fromEntries(MODES.map(m => [m, 24 * KM_PER_MI])) } };
+const travelOf = () => (settings.ruleset === "custom" ? { ...TRAVEL_BASE, ...settings.travel } : RULESETS[settings.ruleset] ?? TRAVEL_BASE);
+function applyRuleset() {
+  const v = travelOf();
+  for (const m of MODES) atlas.data.config.travel[m] = v[m];
+  if (atlas.data.config.water) atlas.data.config.water.boat = v[BOAT];
+  tripRoutes = { key: null, ends: [], routes: {} }; // the boat's pace changes the routes on the water
+}
+applyRuleset();
+
 const OPTS = "\u0000opts\u0000";
+/* An end still to choose: its field in the panel is a button; once pressed, the next place clicked or searched, or
+   a point on land clicked on the map, becomes that end (Esc or the button again: no) */
+/* ---------- Directions: a trip planner. Each end (start, stops, arrival) is a field: typed, it searches the places
+   (its own list under it); while a field is on, a place clicked on the map, or a point on land, fills it too.
+   Roles: "from", "to", "s<i>" (stop i), "stop" (a new stop, + Add a stop) ---------- */
+let picking = null;
+const roleEnd = role => (role === "from" ? trip.from : role === "to" ? trip.to : role === "stop" ? null : trip.stops[+role.slice(1)]);
+const tripField = role => {
+  const end = roleEnd(role);
+  return `<div class="atlas-trip-field"><input type="search" class="atlas-trip-input" data-pick="${role}" value="${esc(end ? endName(end) : "")}"` +
+    ` placeholder="${esc(role === "from" ? ui.pickFrom : role === "to" ? ui.pickTo : ui.pickStop)}" autocomplete="off" spellcheck="false" aria-label="${esc(role === "from" ? ui.from : role === "to" ? ui.to : ui.stop)}">` +
+    `<ul class="atlas-trip-results" role="listbox" hidden></ul></div>`;
+};
+// an end chosen from a card or the map's menu: the cursor in the field still empty (not on a phone: no keyboard)
+function focusEmptyEnd() {
+  const field = matchMedia("(pointer: fine)").matches && panel.querySelector(".atlas-trip-input:placeholder-shown");
+  if (!field) return;
+  startPick(field.dataset.pick); // the map waits for a click on it too
+  field.focus();
+}
+function takeEnd(role, end) {
+  if (role === "stop") trip.stops.push(end);
+  else if (role === "from" || role === "to") trip[role] = end;
+  else trip.stops[+role.slice(1)] = end;
+  stopPick();
+  showTrip();
+}
+function startPick(role) {
+  if (picking === role) return;
+  stopPick();
+  picking = role;
+  let taken = false;
+  const take = end => { taken = true; takeEnd(role, end); };
+  stopPick.take = take;
+  const takePoint = lngLat => { const end = pointOf(lngLat); if (atlas.landTerrainAt(pointLoc(end))) take(end); };
+  // a place a road reaches is that place; an area (a desert, a forest, a region: its name on the map) is only
+  // where the click fell
+  let pointer = null;
+  const onDown = e => { const r = map.getContainer().getBoundingClientRect(); pointer = [e.clientX - r.left, e.clientY - r.top]; };
+  atlas.intercept = entry => {
+    if (entry.place.type !== "region" && atlas.onRoad(entry.place.id)) take(entry.place.id);
+    else if (pointer) takePoint(map.unproject(pointer));
+    return true;
+  };
+  const onClick = e => setTimeout(() => !taken && picking === role && takePoint(e.lngLat));
+  map.getContainer().addEventListener("pointerdown", onDown, true);
+  map.on("click", onClick);
+  map.getContainer().classList.add("is-picking");
+  stopPick.off = () => { map.off("click", onClick); map.getContainer().removeEventListener("pointerdown", onDown, true); };
+}
+function stopPick() {
+  if (!picking) return;
+  picking = null;
+  atlas.intercept = null;
+  stopPick.off?.();
+  map.getContainer().classList.remove("is-picking");
+}
+// the places of a field's search, in its own list
+{
+  let hits = [], active = 0;
+  const listOf = input => input.parentElement.querySelector(".atlas-trip-results");
+  const render = input => {
+    const list = listOf(input), q = input.value.trim();
+    hits = q ? atlas.search(q).filter(r => r.place && r.place.type !== "region").slice(0, 8) : [];
+    active = 0;
+    list.innerHTML = hits.length ? hits.map((r, i) => `<li role="option" data-i="${i}" aria-selected="${i === active}"><span>${esc(r.place.name)}</span>` +
+      `<small>${[ui.types?.[r.place.type], atlas.regionName(r.place)].filter(Boolean).map(esc).join(" · ")}</small></li>`).join("")
+      : `<li class="atlas-empty">${esc(ui.notFound)}</li>`;
+    list.hidden = !q;
+  };
+  const isField = t => t?.classList?.contains("atlas-trip-input");
+  panel.addEventListener("focusin", e => { if (isField(e.target)) { startPick(e.target.dataset.pick); e.target.select(); } });
+  panel.addEventListener("input", e => isField(e.target) && render(e.target));
+  panel.addEventListener("focusout", e => isField(e.target) && setTimeout(() => { const l = e.target.isConnected && listOf(e.target); if (l) l.hidden = true; }, 150));
+  panel.addEventListener("mousedown", e => {
+    const li = e.target.closest(".atlas-trip-results li[data-i]");
+    if (!li) return;
+    e.preventDefault();
+    takeEnd(li.closest(".atlas-trip-field").querySelector("input").dataset.pick, hits[+li.dataset.i].place.id);
+  });
+  panel.addEventListener("keydown", e => {
+    if (!isField(e.target)) return;
+    const list = listOf(e.target);
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && hits.length) {
+      e.preventDefault();
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length;
+      list.querySelectorAll("li").forEach((li, i) => li.setAttribute("aria-selected", String(i === active)));
+    } else if (e.key === "Enter" && hits[active]) {
+      e.preventDefault();
+      takeEnd(e.target.dataset.pick, hits[active].place.id);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation(); // the field, not the route
+      stopPick();
+      showTrip();
+    }
+  });
+}
+/* The ends in another order: their marks are handles, dragged up or down (mouse or finger); the rows make room as
+   on a road map. All of them: a stop can become the start */
+panel.addEventListener("pointerdown", e => {
+  const mark = e.target.closest(".atlas-trip .atlas-plan-mark");
+  if (!mark || picking === "stop" || !trip.from || !trip.to) return;
+  const rows = [...panel.querySelectorAll(".atlas-trip > .atlas-plan-row")], row = mark.parentElement, at = rows.indexOf(row);
+  e.preventDefault();
+  const y0 = e.clientY, mids = rows.map(r => { const b = r.getBoundingClientRect(); return b.top + b.height / 2; });
+  const step = row.getBoundingClientRect().height + 6; // a row and the gap
+  let goal = at;
+  row.classList.add("is-dragging");
+  panel.querySelector(".atlas-trip").classList.add("is-sorting");
+  mark.setPointerCapture(e.pointerId);
+  const move = ev => {
+    const dy = ev.clientY - y0;
+    row.style.transform = `translateY(${dy}px)`;
+    goal = mids.filter((m, i) => i !== at && m < mids[at] + dy).length;
+    rows.forEach((r, i) => { if (r !== row) r.style.transform = i > at && i <= goal ? `translateY(${-step}px)` : i < at && i >= goal ? `translateY(${step}px)` : ""; });
+  };
+  const up = () => {
+    mark.removeEventListener("pointermove", move);
+    rows.forEach(r => (r.style.transform = ""));
+    row.classList.remove("is-dragging");
+    panel.querySelector(".atlas-trip")?.classList.remove("is-sorting");
+    if (goal === at) return;
+    const ends = tripEnds();
+    ends.splice(goal, 0, ...ends.splice(at, 1));
+    [trip.from, trip.to, trip.stops] = [ends[0], ends.at(-1), ends.slice(1, -1)];
+    showTrip();
+  };
+  mark.addEventListener("pointermove", move);
+  mark.addEventListener("pointerup", up, { once: true });
+  mark.addEventListener("pointercancel", up, { once: true });
+});
 function showTrip() {
   const { from, to } = trip;
   let body = `<div class="atlas-panel-body"><h2>${esc(ui.directions)}</h2>` +
-    `<div class="atlas-trip"><div><small>${esc(ui.from)}</small>${endButton(from)}</div>` +
-    `<button type="button" class="atlas-trip-swap" data-swap title="⇅" aria-label="⇅">⇅</button>` +
-    `<div><small>${esc(ui.to)}</small>${endButton(to)}</div></div>` + OPTS;
+    // the ends one under the other: their marks on a dotted line, the fields, an action on the right (⇅ with two
+    // ends, × on a stop)
+    `<div class="atlas-trip">` +
+    `<div class="atlas-plan-row is-from"><i class="atlas-plan-mark" aria-hidden="true"></i>${tripField("from")}` +
+    (trip.stops.length || picking === "stop" ? "<span></span>" : `<button type="button" class="atlas-plan-act atlas-trip-swap" data-swap title="${esc(ui.swap)}" aria-label="${esc(ui.swap)}"></button>`) + `</div>` +
+    trip.stops.map((s, i) => `<div class="atlas-plan-row is-stop"><i class="atlas-plan-mark" aria-hidden="true"></i>${tripField(`s${i}`)}` +
+      `<button type="button" class="atlas-plan-act atlas-trip-unstop" data-unstop="${i}" title="${esc(ui.removeStop)}" aria-label="${esc(ui.removeStop)}"></button></div>`).join("") +
+    (picking === "stop" ? `<div class="atlas-plan-row is-stop"><i class="atlas-plan-mark" aria-hidden="true"></i>${tripField("stop")}<span></span></div>` : "") +
+    `<div class="atlas-plan-row is-to"><i class="atlas-plan-mark" aria-hidden="true"></i>${tripField("to")}<span></span></div>` +
+    `</div>` +
+    // always the same form, as on a road map: the fields fill in as the ends are known
+    (picking !== "stop" ? `<button type="button" class="atlas-plan-row atlas-trip-addstop" data-addstop><i class="atlas-plan-mark" aria-hidden="true"></i><span>${esc(ui.addStop)}</span></button>` : "") +
+    OPTS;
   let line = null, extra = [];
   tripText = "";
   if (from && to) {
     // a route per way of travelling (a cart keeps to the roads where a walker cuts across), kept for these ends
-    const key = `${from}|${to}|${trip.prefer}|${trip.portals}`;
+    const ends = tripEnds(), key = `${ends.join("|")}|${trip.prefer}|${trip.portals}`;
     // the chosen way at once, the others a moment later (laterRoutes): the panel never waits for three searches
-    if (tripRoutes.key !== key) tripRoutes = { key, routes: {} };
+    if (tripRoutes.key !== key) tripRoutes = { key, ends, routes: {} };
     const { routes } = tripRoutes;
-    if (!(trip.mode in routes)) routes[trip.mode] = routeOf(from, to, trip.mode);
+    if (!(trip.mode in routes)) routes[trip.mode] = routeOf(ends, trip.mode);
     // by boat on a way with no water: on foot (the boat stays the choice of the next trips, in the settings)
-    if (byBoat() && !routes[BOAT]?.terrain.water) { trip.mode = MODES[0]; if (!(trip.mode in routes)) routes[trip.mode] = routeOf(from, to, trip.mode); }
+    if (byBoat() && !routes[BOAT]?.terrain.water) { trip.mode = MODES[0]; if (!(trip.mode in routes)) routes[trip.mode] = routeOf(ends, trip.mode); }
+    // the chosen way does not get there: the first that does, at once (only by boat, say: across a sea). Just
+    // for this trip: the settings keep the chosen way for the next ones
+    if (routeDays(trip.mode) == null) {
+      for (const m of WAYS) if (!(m in routes)) routes[m] = routeOf(ends, m);
+      const ok = WAYS.find(m => routeDays(m) != null);
+      if (ok) trip.mode = ok;
+    }
     const days = Object.fromEntries(WAYS.map(m => [m, routeDays(m)]));
     const r = routes[trip.mode];
     // the switch only where it changes something: the Portals if the route jumps (or they are off)
@@ -465,7 +711,7 @@ function showTrip() {
         `</tbody></table></section>` : "";
       // the stops in between and the roads, in a line each (the stops are on the map: hover them, or the way)
       // the Portals of a jump have their own line
-      const via = r.stops.filter(p => p.id !== from && p.id !== to && !r.portals.flat().includes(p) && !r.ferries.some(f => f.from === p || f.to === p));
+      const via = r.stops.filter(p => !tripEnds().includes(p.id) && !r.portals.flat().includes(p) && !r.ferries.some(f => f.from === p || f.to === p));
       body += travelHtml(r.length, r.effort, off && r.road >= 1 ? `${distText(r.road)} ${ui.onRoads}` : "", { pick: true, days }) +
         `<div class="atlas-trip-via">` +
         (via.length ? `<p><span>${esc(ui.via)}</span> ${via.map(p => `<button type="button" data-place="${esc(p.id)}">${esc(p.name)}</button>`).join(", ")}</p>` : "") +
@@ -476,7 +722,7 @@ function showTrip() {
         `</div>` + crossed;
       // the same as text, for notes or a chat: the ends, distance and days, via, what it crosses, the link
       const total = days[trip.mode];
-      tripText = [`${endName(from)} → ${endName(to)}`,
+      tripText = [tripEnds().map(endName).join(" → "),
         `${distText(r.length)}${total != null ? ` · ${daysText(total)} (${modeName().toLowerCase()})` : ""}`,
         via.length ? `${ui.via} ${via.map(p => p.name).join(", ")}` : "",
         ...r.portals.map(([a, b]) => `${ui.types.portal}: ${a.name} → ${b.name}`),
@@ -489,14 +735,15 @@ function showTrip() {
   body = body.replace(OPTS, !from || !to ? "" : `<div class="atlas-trip-opts" role="group" aria-label="${esc(ui.routeOpts.title)}">` +
     PREFS.map(k => `<button type="button" data-prefer="${k}" aria-pressed="${trip.prefer === k}" title="${esc(ui.routeOpts[`${k}Tip`])}">${esc(ui.routeOpts[k])}</button>`).join("") +
     (extra.length ? `<span class="atlas-trip-switches">${extra.join("")}</span>` : "") + `</div>`);
-  body += `<div class="atlas-panel-buttons">${tripText ? `<button type="button" data-copy-trip>${esc(ui.copy)}</button>` : ""}<button type="button" data-clear-trip>${esc(ui.clear)}</button></div></div>`;
+  body += `<div class="atlas-panel-buttons">${tripText ? `<button type="button" data-copy-trip>${esc(ui.copyTrip)}</button>` : ""}<button type="button" data-clear-trip>${esc(ui.clear)}</button></div></div>`;
   openPanel(body);
   atlas.clearFocus();
   tripRoute = line;
   // on the map: the ends (filled) and the places on the way
   const stops = !line ? [] : [
     { loc: line.points[0], i: 0, id: isPoint(from) ? "" : from, end: true, role: "from" },
-    ...line.stops.filter(p => p.id !== from && p.id !== to).map(p => { const k = line.stops.indexOf(p); return { loc: line.points[line.stopAt[k]], i: line.stopAt[k], id: p.id, end: false }; }),
+    ...line.stops.filter(p => !tripEnds().includes(p.id)).map(p => { const k = line.stops.indexOf(p); return { loc: line.points[line.stopAt[k]], i: line.stopAt[k], id: p.id, end: false }; }),
+    ...line.joints.map((j, k) => ({ loc: line.points[j], i: j, id: isPoint(trip.stops[k]) ? "" : trip.stops[k], end: true, role: "via" })),
     { loc: line.points.at(-1), i: line.points.length - 1, id: isPoint(to) ? "" : to, end: true, role: "to" },
   ];
   atlas.showLine(line?.points ?? null, { offset: panelOffset(), legs: line?.legs, stops });
@@ -504,7 +751,9 @@ function showTrip() {
   laterRoutes();
 }
 function clearTrip() {
+  stopPick();
   trip.from = trip.to = null;
+  trip.stops = [];
   tripRoute = null;
   hideRouteTip();
   atlas.showLine(null);
@@ -546,8 +795,13 @@ function openPointMenu(lngLat) {
       (pace ? `<small>${pace}</small>` : "") + `</div>` : "",
     road ? `<div class="atlas-point-row"><i class="is-road"></i><span>${esc(road.name ?? (road.kind === "trail" ? L.trail : L.road))}</span><small>${esc(road.km < 1 ? ui.here : distText(road.km))}</small></div>` : "",
   ];
+  // an end of the route within a few pixels counts as that end: a stop is taken away, the start and the arrival
+  // have nothing to do
+  const at = map.project(lngLat), ends = tripEnds();
+  const hit = ends.findIndex(s => { if (!s) return false; const p = map.project(fromAtlas(isPoint(s) ? pointLoc(s) : byId.get(s)?.place.loc ?? [NaN, NaN])); return Math.hypot(p.x - at.x, p.y - at.y) < 16; });
+  const stopHere = hit > 0 && hit < ends.length - 1 ? hit - 1 : -1;
   const actions = [
-    ...(land && atlas.scale ? [["from", ui.routeFrom], ["to", ui.routeTo]] : []),
+    ...(atlas.scale && (land || stopHere >= 0) ? routeActs(hit >= 0 ? ends[hit] : end, stopHere) : []),
     ["measure", ui.measureFrom], ["pin", ui.copyPoint],
     ...(pin && pin.end === end ? [["unpin", ui.unpin]] : []),
   ];
@@ -557,7 +811,9 @@ function openPointMenu(lngLat) {
   el.querySelector("[data-place]")?.addEventListener("click", e => { pointMenu.remove(); show(e.currentTarget.dataset.place); });
   el.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", async () => {
     const act = b.dataset.act;
-    if (act === "from" || act === "to") { trip[act] = end; pointMenu.remove(); return showTrip(); }
+    if (act === "from" || act === "to") { trip[act] = end; pointMenu.remove(); showTrip(); return focusEmptyEnd(); }
+    if (act === "stop") { trip.stops.push(end); pointMenu.remove(); return showTrip(); }
+    if (act === "unstop") { trip.stops.splice(stopHere, 1); pointMenu.remove(); return showTrip(); }
     if (act === "measure") { pointMenu.remove(); stopMeasure(); document.querySelector(".atlas-ruler")?.classList.add("is-on"); return startMeasure(loc); }
     if (act === "unpin") { setPin(null); return pointMenu.remove(); }
     // the pin, and a link that opens the map on it
@@ -620,7 +876,8 @@ function routeHover(e) {
   const stop = map.queryRenderedFeatures(e.point, { layers: ["atlas-trip-stops"] })[0];
   if (stop) {
     map.getCanvas().style.cursor = "pointer";
-    const i = stop.properties.i, end = i === 0 ? trip.from : i === tripRoute.points.length - 1 ? trip.to : null;
+    const i = stop.properties.i, j = tripRoute.joints.indexOf(i);
+    const end = i === 0 ? trip.from : i === tripRoute.points.length - 1 ? trip.to : j >= 0 ? trip.stops[j] : null;
     return routeTipAt(i, byId.get(stop.properties.id)?.place ?? (end ? { name: endName(end), type: "" } : null));
   }
   if (!map.queryRenderedFeatures(e.point, { layers: ["atlas-trace-hit"] }).length) return hideRouteTip();
@@ -646,10 +903,14 @@ panel.addEventListener("click", async e => {
   if (t.dataset.cityKey) return citySelect(t.dataset.cityKey);
   if ("cityHome" in t.dataset) return cityHome();
   if (t.dataset.trip) {
-    trip[t.dataset.trip] = t.dataset.place;
-    return showTrip();
+    if (t.dataset.trip === "stop") trip.stops.push(t.dataset.place);
+    else trip[t.dataset.trip] = t.dataset.place;
+    showTrip();
+    return focusEmptyEnd();
   }
-  if ("swap" in t.dataset) { [trip.from, trip.to] = [trip.to, trip.from]; return showTrip(); }
+  if ("addstop" in t.dataset) { startPick("stop"); showTrip(); return panel.querySelector('[data-pick="stop"]')?.focus(); }
+  if (t.dataset.unstop) { trip.stops.splice(+t.dataset.unstop, 1); return showTrip(); }
+  if ("swap" in t.dataset) { [trip.from, trip.to] = [trip.to, trip.from]; trip.stops.reverse(); return showTrip(); }
   if ("clearTrip" in t.dataset) { clearTrip(); return closePanel(); }
   if (t.dataset.prefer || "avoidPortals" in t.dataset) {
     if (t.dataset.prefer) trip.prefer = settings.prefer = t.dataset.prefer;
@@ -671,7 +932,7 @@ panel.addEventListener("click", async e => {
   if ("copyTrip" in t.dataset) {
     try { await navigator.clipboard.writeText(`${tripText}\n${shareUrl()}`); } catch { return; }
     t.textContent = ui.copiedText;
-    setTimeout(() => { t.textContent = ui.copy; }, 1500);
+    setTimeout(() => { t.textContent = ui.copyTrip; }, 1500);
     return;
   }
   if (t.dataset.point) { const [y, x] = pointLoc(t.dataset.point); map.flyTo({ center: fromAtlas([y, x]), zoom: Math.max(map.getZoom(), Z(6)) }); return; }
@@ -748,6 +1009,7 @@ const searchInput = searchBox.querySelector("input");
           const at = `role="option" data-i="${i}" aria-selected="${i === active}"`;
           if (r.tag) return `<li ${at} class="atlas-tag-option"><span>#${esc(tagWord(r.tag))}</span><small>${esc(tagCount(r.n))}</small></li>`;
           if (r.all) return `<li ${at} class="atlas-tag-all"><span>${esc(ui.tagShowAll)}</span><small>${esc(tagCount(r.all.length))}</small></li>`;
+          if (r.hex) return `<li ${at}><span>${esc(r.hex.code)}</span><small>${[distText(r.hex.km), HEX_TERRAIN[r.hex.t], ...r.hex.places.map(p => p.name)].filter(Boolean).map(esc).join(" · ")}</small></li>`;
           const meta = [ui.types?.[r.place.type], atlas.regionName(r.place)].filter(Boolean).map(esc).join(" · ");
           return `<li ${at}><span>${esc(r.place.name)}</span><small>${meta}</small></li>`;
         }).join("")
@@ -767,6 +1029,7 @@ const searchInput = searchBox.querySelector("input");
     list.hidden = true;
     input.blur();
     if (r.all) return atlas.fitPoints(r.all.map(p => p.loc));
+    if (r.hex) { map.once("moveend", () => openHex(r.hex)); map.flyTo({ center: r.hex.center, zoom: r.hex.zoom, duration: 800 }); return; }
     if (!tagFilter.size) input.value = r.place.name;
     show(r);
   };
@@ -777,7 +1040,11 @@ const searchInput = searchBox.querySelector("input");
     else if (q.tags.length) {
       const hits = tagHits(q.tags, q.text);
       results = hits.length ? [{ all: hits.map(e => e.place) }, ...hits] : [];
-    } else results = atlas.search(input.value);
+    } else {
+      // with the hex numbers on (hex style), a code finds its hex
+      const hexes = vector.style === "hex" && vector.hex ? vector.hexFind(input.value).map(hex => ({ hex })) : [];
+      results = [...hexes, ...atlas.search(input.value)];
+    }
     active = results.length ? 0 : -1;
     render();
     writeUrl();
@@ -824,8 +1091,11 @@ layersBox.innerHTML =
   `<div class="atlas-styles">${STYLE_NAMES.map(s => `<button type="button" data-map-style="${s}"><i class="atlas-style-${s}"></i><span>${esc(ui.styles?.[s] ?? s)}</span></button>`).join("")}</div>` +
   `<label class="atlas-switch" data-for="relief"><input type="checkbox" data-switch="relief"> ${esc(ui.relief)}</label>` +
   `<label class="atlas-switch" data-for="hex"><input type="checkbox" data-switch="hex"> <span>${esc(ui.hexes)}</span></label>` +
-  `<div class="atlas-layers-shown"><h3>${esc(ui.show)}</h3>` +
-  layerKeys.map(k => `<label><input type="checkbox" data-layer="${k}"${atlas.isVisible(k) ? " checked" : ""}> ${esc(ui.layers[k])}</label>`).join("") + `</div>` +
+  (hooksOf.size ? `<div class="atlas-hooks-layer"><label><input type="checkbox" data-switch="hooks"${settings.hooks ? " checked" : ""}> ${esc(HU.title)}</label>` +
+    `<button type="button" class="atlas-hooks-list"${settings.hooks ? "" : " hidden"}>${esc(HU.list)}</button></div>` : "") +
+  `<div class="atlas-layers-shown">` +
+  layerKeys.map(k => `<label><input type="checkbox" data-layer="${k}"${atlas.isVisible(k) ? " checked" : ""}> ${esc(ui.layers[k])}</label>`).join("") +
+  `</div>` +
   `</div>`;
 const layersMenu = layersBox.querySelector(".atlas-layers-menu");
 const layersToggle = layersBox.querySelector(".atlas-layers-toggle");
@@ -838,13 +1108,17 @@ function syncLayersMenu() {
     b.hidden = up && b.dataset.mapStyle === "hex";
   }
   layersBox.querySelector(".atlas-layers-shown").hidden = up;
+  const hooksRow = layersBox.querySelector(".atlas-hooks-layer");
+  if (hooksRow) hooksRow.hidden = up;
   layersBox.querySelector("[data-switch=relief]").checked = vector.relief;
   layersBox.querySelector("[data-switch=hex]").checked = vector.hex;
   // terrain only in moderno; the hex grid is the map itself in the hex style
   layersBox.querySelector("[data-for=relief]").hidden = up || vector.style !== "moderno";
-  layersBox.querySelector("[data-for=hex]").hidden = up || vector.style === "hex";
+  // in the hex style the hexes are the map: the same switch numbers them
+  layersBox.querySelector("[data-for=hex]").hidden = up;
   const km = vector.hexKm();
-  layersBox.querySelector("[data-for=hex] span").textContent = vector.hex && km ? `${ui.hexes} · ${distText(km)}` : ui.hexes;
+  layersBox.querySelector("[data-for=hex] span").textContent = vector.style === "hex" ? ui.hexNumbers
+    : vector.hex && km ? `${ui.hexes} · ${distText(km)}` : ui.hexes;
 }
 syncLayersMenu();
 vector.on("zoom", syncLayersMenu);
@@ -855,13 +1129,49 @@ layersToggle.addEventListener("click", () => {
 layersMenu.addEventListener("click", e => {
   const b = e.target.closest("[data-map-style]");
   if (b) vector.setStyle(b.dataset.mapStyle);
+  if (e.target.closest(".atlas-hooks-list")) { layersMenu.hidden = true; layersToggle.setAttribute("aria-expanded", "false"); showHooks(); }
 });
 layersMenu.addEventListener("change", e => {
   const t = e.target;
   if (t.dataset.switch === "relief") vector.setRelief(t.checked);
   else if (t.dataset.switch === "hex") vector.setHex(t.checked);
+  else if (t.dataset.switch === "hooks") setHooks(t.checked);
   else if (t.dataset.layer) { atlas.setVisible(t.dataset.layer, t.checked); writeUrl(); }
 });
+/* Numbered hexes (hex style): a click on a hex shows its code, terrain and places, and copies the key of the
+   hexes in view that hold a place, for the master to complete */
+const HEX_TERRAIN = { c: ui.legend.clear, w: ui.legend.woods, f: ui.legend.forest, h: ui.legend.hill, m: ui.legend.mountain, d: ui.legend.desert, s: ui.legend.swamp, i: ui.legend.ice, "~": ui.legend.shallows, ".": ui.water.sea };
+let hexPopup = null;
+map.on("click", e => {
+  if (vector.style !== "hex" || !vector.hex || atlas.intercept || picking || map.getContainer().classList.contains("is-measuring")) return;
+  const h = vector.hexInfo(e.lngLat);
+  if (h) openHex(h);
+});
+function openHex(h) {
+  const old = hexPopup;
+  hexPopup = null;
+  old?.remove();
+  // above the hex, which stays in sight with its red outline
+  hexPopup = new maplibregl.Popup({ className: "atlas-popup atlas-point-menu atlas-hex-menu", maxWidth: "240px", offset: 4, anchor: "bottom" }).setLngLat(h.top).setHTML(
+    `<div class="atlas-point-where"><strong>${esc(h.code)}</strong> <small>${esc(distText(h.km))}</small></div>` +
+    `<div class="atlas-point-row">${esc(HEX_TERRAIN[h.t] ?? "")}</div>` +
+    h.places.map(p => `<div class="atlas-point-row atlas-point-where"><button type="button" data-hex-place="${esc(p.id)}">${esc(p.name)}</button></div>`).join("") +
+    `<div class="atlas-point-actions"><button type="button" data-hex-key>${esc(ui.hexKey)}</button></div>`).addTo(map);
+  vector.markHex(h);
+  const popup = hexPopup;
+  popup.on("close", () => hexPopup === popup && vector.markHex(null));
+  hexPopup.getElement().addEventListener("click", async ev => {
+    const t = ev.target.closest("button");
+    if (!t) return;
+    if (t.dataset.hexPlace) { hexPopup.remove(); show(t.dataset.hexPlace); return; }
+    const key = vector.hexKey();
+    if (!key) return;
+    const text = `${ui.hexKeyTitle} · ${distText(key.km)}\n\n` + key.rows.map(r => `${r.code} · ${HEX_TERRAIN[r.t] ?? ""} — ${r.places.map(p => p.name).join(", ")}`).join("\n");
+    try { await navigator.clipboard.writeText(text); } catch { return; }
+    t.textContent = ui.copiedText;
+    setTimeout(() => { t.textContent = ui.hexKey; }, 1500);
+  });
+}
 document.addEventListener("click", e => {
   if (!layersMenu.hidden && !layersBox.contains(e.target)) { layersMenu.hidden = true; layersToggle.setAttribute("aria-expanded", "false"); }
 });
@@ -996,21 +1306,116 @@ function button(pos, cls, title, open) {
    A new setting: a fieldset here, its default in `settings`, and what it changes in apply(). */
 const onUnits = [];
 const S = ui.settings;
+// one row per setting: its name, then its choices, all in sight (the chosen one stands out: one click to change).
+// Every choice is a tile, as the languages: a name and, under it, what it means; the longer note on the name
+const setRow = (key, name, body, note = "") => `<section class="atlas-set" data-set="${key}"><h3>${esc(name)}` +
+  (note ? ` <span class="atlas-set-info" tabindex="0" role="note" title="${esc(note)}" aria-label="${esc(note)}">i</span>` : "") + `</h3>` +
+  `<div class="atlas-set-body">${body}</div></section>`;
+const tiles = (name, list) => `<div class="atlas-tiles">` + list.map(([value, label]) =>
+  `<label class="atlas-tile"><input type="radio" name="${name}" value="${value}"><span>${esc(label)}</span><small data-detail="${name}-${value}"></small></label>`).join("") + `</div>`;
+// the numbers of a custom choice: small fields, the name above, the unit inside the box
+const field = (name, attrs, unitClass) => `<label class="atlas-field"><span>${esc(name)}</span>` +
+  `<span class="atlas-field-box"><input ${attrs}><small class="${unitClass}"></small></span></label>`;
 const settingsDialog = dialog("atlas-settings-dialog", S.title,
-  `<fieldset><legend>${esc(S.language)}</legend><ul class="atlas-langs-list">` +
-  Object.entries(languages).map(([code, name]) =>
-    `<li><a data-lang-link lang="${code}" hreflang="${code}" href="/${code}/${location.search}${location.hash}"${code === lang ? ` aria-current="page"` : ""}>` +
-    `<span>${esc(name)}</span><small>${code.toUpperCase()}</small></a></li>`).join("") + `</ul></fieldset>` +
-  `<fieldset><legend>${esc(S.units)}</legend>` +
-  ["metric", "imperial"].map(u => `<label class="atlas-choice"><input type="radio" name="units" value="${u}"${settings.units === u ? " checked" : ""}> <span>${esc(S[u])}</span></label>`).join("") +
-  `</fieldset>` +
-  `<fieldset><legend>${esc(S.daynight)}</legend><label class="atlas-choice"><input type="checkbox" name="daynight"${night.on ? " checked" : ""}> <span>${esc(S.daynight)}</span></label>` +
-  `<p class="atlas-hint">${esc(S.daynightHint)}</p></fieldset>`);
+  `<div class="atlas-sets">` +
+  setRow("language", S.language, `<div class="atlas-tiles">` +
+    Object.entries(languages).map(([code, name]) =>
+      `<a class="atlas-tile" data-lang-link lang="${code}" hreflang="${code}" href="/${code}/${location.search}${location.hash}"${code === lang ? ` aria-current="page"` : ""}>` +
+      `<span>${esc(name)}</span><small>${code.toUpperCase()}</small></a>`).join("") + `</div>`) +
+  setRow("units", S.units, tiles("units", [["metric", S.metricShort], ["imperial", S.imperialShort]])) +
+  setRow("ruleset", S.ruleset, tiles("ruleset", [["generic", S.genericShort], ["miles24", S.miles24Short], ["custom", S.custom]]) +
+    `<div class="atlas-subopts atlas-travel-custom"${settings.ruleset === "custom" ? "" : " hidden"}>` +
+    WAYS.map(m => field(ui.travel?.[m] ?? m, `type="number" min="1" max="500" step="1" name="travel" data-mode="${m}"`, "atlas-travel-unit")).join("") + `</div>` +
+    "", S.rulesetHint) +
+  setRow("hexsize", S.hexSize, tiles("hexsize", [["10km", S.hex10], ["6mi", S.hex6], ["custom", S.custom]]) +
+    `<div class="atlas-subopts atlas-hex-custom"${hexMode() === "custom" ? "" : " hidden"}>` +
+    field(S.hexSide, `type="number" min="0.5" max="500" step="0.5" name="hexside"`, "atlas-hex-unit") + `</div>` +
+    "", S.hexHint) +
+  setRow("daynight", S.daynight, tiles("daynight", [["off", S.off], ["on", S.on]]), S.daynightHint) +
+  `</div>`);
+// what each row shows closed
+function syncSettings() {
+  const sum = {
+    language: languages[lang],
+    units: settings.units === "imperial" ? S.imperialShort : S.metricShort,
+    ruleset: S[`${settings.ruleset ?? "generic"}Short`] ?? S.custom,
+    hexsize: hexMode() === "custom" ? `${S.custom} · ${hexLabel(hexSaved())}` : hexLabel(hexSaved()),
+    daynight: night.on ? S.on : S.off,
+  };
+  for (const o of settingsDialog.querySelectorAll("[data-sum]")) o.textContent = sum[o.dataset.sum];
+  // under each tile, what it means, in the units in use
+  const per = `${inUnits(1)[1]}/${ui.dayShort}`, speeds = t => [MODES[0], MODES[1], MODES[2]].map(m => fmt(inUnits(t[m])[0])).join(" · ");
+  const levels = v => { const h = parseHex(v); return `${[1, 4, 16].map(k => fmt(h.n * k)).join(" · ")} ${h.u === "mi" ? S.miles : "km"}`; };
+  const detail = {
+    "units-metric": "km", "units-imperial": "mi",
+    "ruleset-generic": `${speeds(RULESETS.generic)} ${per}`, "ruleset-miles24": `${fmt(inUnits(24 * KM_PER_MI)[0])} ${per}`,
+    "ruleset-custom": settings.ruleset === "custom" ? `${speeds(travelOf())} ${per}` : S.yourOwn,
+    "hexsize-10km": levels("10km"), "hexsize-6mi": levels("6mi"),
+    "hexsize-custom": hexMode() === "custom" ? levels(hexSaved()) : S.yourOwn,
+    "daynight-off": "", "daynight-on": S.modernOnly,
+  };
+  for (const d of settingsDialog.querySelectorAll("[data-detail]")) d.textContent = detail[d.dataset.detail] ?? "";
+  const value = { units: settings.units, ruleset: settings.ruleset ?? "generic", hexsize: hexMode(), daynight: night.on ? "on" : "off" };
+  for (const r of settingsDialog.querySelectorAll(".atlas-tiles input")) r.checked = r.value === value[r.name];
+  settingsDialog.querySelector(".atlas-hex-custom").hidden = hexMode() !== "custom";
+  const side = settingsDialog.querySelector("[name=hexside]");
+  if (document.activeElement !== side) side.value = Math.round(inUnits(hexKmOf(hexSaved()))[0] * 2) / 2;
+  settingsDialog.querySelector(".atlas-hex-unit").textContent = inUnits(1)[1];
+}
+function applyHexSize() {
+  hexLink = null; // the reader's own choice from now on
+  vector.setHexSize(hexKmOf(hexSetting()));
+  hexPopup?.remove();
+  syncLayersMenu();
+  writeUrl();
+}
+// the numbers of the custom ruleset, in the units in use
+function fillTravel() {
+  const v = travelOf();
+  for (const input of settingsDialog.querySelectorAll("[name=travel]")) input.value = Math.round(inUnits(v[input.dataset.mode])[0]);
+  for (const u of settingsDialog.querySelectorAll(".atlas-travel-unit")) u.textContent = `${inUnits(1)[1]}/${ui.dayShort}`;
+}
+fillTravel();
+onUnits.push(fillTravel, syncSettings);
+syncSettings();
 settingsDialog.addEventListener("change", e => {
-  if (e.target.name === "daynight") {
-    settings.daynight = e.target.checked;
+  if (e.target.name === "ruleset" || e.target.name === "travel") {
+    if (e.target.name === "ruleset") {
+      settings.ruleset = e.target.value;
+      if (e.target.value === "custom" && !settings.travel) settings.travel = { ...TRAVEL_BASE };
+    } else {
+      const n = +e.target.value;
+      if (!(n > 0)) return fillTravel();
+      settings.travel = { ...travelOf(), [e.target.dataset.mode]: settings.units === "imperial" ? n * KM_PER_MI : n };
+    }
     localStorage.setItem(SETTINGS, JSON.stringify(settings));
-    setNight(e.target.checked);
+    settingsDialog.querySelector(".atlas-travel-custom").hidden = settings.ruleset !== "custom";
+    applyRuleset();
+    fillTravel();
+    if (!settings.hexMode) applyHexSize(); // the hexes follow the ruleset until picked
+    syncSettings();
+    if (trip.from && trip.to && !panel.hidden && panel.querySelector(".atlas-trip")) showTrip();
+    return;
+  }
+  if (e.target.name === "daynight") {
+    settings.daynight = e.target.value === "on";
+    localStorage.setItem(SETTINGS, JSON.stringify(settings));
+    setNight(settings.daynight);
+    syncSettings();
+    return;
+  }
+  if (e.target.name === "hexsize" || e.target.name === "hexside") {
+    if (e.target.name === "hexsize") settings.hexMode = e.target.value;
+    else {
+      const n = +e.target.value;
+      if (!(n > 0)) return syncSettings();
+      settings.hexMode = "custom";
+      settings.hexCustom = `${n}${settings.units === "imperial" ? "mi" : "km"}`;
+    }
+    if (settings.hexMode === "custom" && !settings.hexCustom) settings.hexCustom = hexSetting();
+    localStorage.setItem(SETTINGS, JSON.stringify(settings));
+    applyHexSize();
+    syncSettings();
     return;
   }
   if (e.target.name !== "units") return;
@@ -1152,6 +1557,15 @@ function leaveMultiverse() {
   writeUrl();
 }
 
+/* the list of hooks (Layers, with the layer on) */
+function showHooks() {
+  if (mv?.isOpen) leaveMultiverse();
+  if (city?.onPlanet) leaveCity();
+  atlas.clearFocus();
+  openPanel(hooksHome(), { link: HK.link });
+  writeUrl();
+}
+
 const urlYear = params.get("y");
 if (time && /^-?\d{1,4}$/.test(urlYear ?? "")) { time.set(+urlYear, { quiet: true }); if (!embedded) time.open(); }
 
@@ -1173,14 +1587,19 @@ const KEY_SVG = {
   year: '<rect x="1" y="6" width="22" height="12" rx="6" fill="#775200" stroke="none"/><path d="M8 9h4M8 15h4M8.7 9v1.4L10 12l-1.3 1.6V15M11.3 9v1.4L10 12l1.3 1.6V15M14.5 12h5" stroke="#fff" stroke-width="1.2"/>',
   panel: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M9 4v16" /><path d="M3 4.9h6v14.2H3z" fill="#f1efe9" stroke="none"/><path d="M13.5 10l-2 2 2 2"/>',
   history: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  hex: '<path d="M7.5 3.5h9L21 12l-4.5 8.5h-9L3 12z" fill="#e9dcb8" stroke="#775200"/><path d="M9.5 13.5h5" stroke="#775200" stroke-width="1.4"/><path d="M12 10.5l1-1.5 1 1.5" stroke="#775200" stroke-width="1.2"/>',
+  stops: '<path d="M12 6v12" stroke-dasharray="1.5 2.2"/><circle cx="12" cy="4" r="2" fill="#fff"/><circle cx="12" cy="12" r="2" fill="#fff"/><circle cx="12" cy="20" r="2" fill="#333" stroke="none"/><path d="M18 9l2-2 2 2M18 15l2 2 2-2M20 7v10" stroke-width="1.4"/>',
+  options: '<rect x="2" y="5" width="9" height="6" rx="3" fill="#f1e6cf" stroke="#775200"/><rect x="13" y="5" width="9" height="6" rx="3"/><rect x="2" y="13" width="12" height="6" rx="3" fill="#efe4f7" stroke="#7b4bb0"/>',
+  copy: '<rect x="8" y="7" width="12" height="14" rx="2"/><path d="M5 17V5a2 2 0 0 1 2-2h9"/><path d="M11 12h6M11 16h4"/>',
   route: '<circle cx="5" cy="18" r="2.2" fill="#1a73e8" stroke="none"/><circle cx="19" cy="6" r="2.2" fill="#1a73e8" stroke="none"/><path d="M6.5 16.5C9 13 9 11 12 11" stroke="#1a73e8" stroke-width="2.4"/><path d="M12 11c3 0 3-2 5.5-3.5" stroke="#1a73e8" stroke-width="2.4" stroke-dasharray="2 2"/>',
 };
 const KEY_CONTROL = { layers: ".atlas-bar.atlas-layers", legend: ".atlas-bar.atlas-legend", "3d": ".atlas-bar.atlas-3d", compass: ".atlas-compass",
-  ruler: ".atlas-bar.atlas-ruler", share: ".atlas-bar.atlas-share", settings: ".atlas-bar.atlas-settings",
+  ruler: ".atlas-bar.atlas-ruler", share: ".atlas-bar.atlas-share", settings: ".atlas-bar.atlas-settings", print: ".atlas-bar.atlas-print",
   home: ".atlas-bar.atlas-brand", time: ".atlas-bar.atlas-time-btn", multiverse: ".atlas-bar.atlas-mv-btn" };
 function guideKey(k) {
   if (KEY_SVG[k]) return `<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${KEY_SVG[k]}</svg>`;
   if (k === "keys") return `<kbd>/</kbd><kbd>Esc</kbd>`;
+  if (k === "modes") return `<span class="atlas-mode atlas-mode-horse"></span>`;
   return "";
 }
 const guideTab = (t, i) => `<section class="atlas-guide-panel" role="tabpanel" id="atlas-guide-${i}" ${i ? "hidden" : ""}><ul class="atlas-guide">` +
@@ -1430,6 +1849,55 @@ if (atlas.scale) {
   }
 }
 
+/* ---------- Print: the map as it is on screen, with its names, pins and route, on a page of its own; the open
+   card or route after it. The map is drawn with WebGL, which a printout leaves blank: before printing (the
+   button or the browser's own Print) a picture of it goes in its place, at twice the resolution from the
+   button ---------- */
+{
+  const sheet = document.createElement("div");
+  sheet.className = "atlas-print-sheet";
+  document.body.append(sheet);
+  let shot = null, sharp = false, title = null;
+  // CSS px of an A4 page inside its margins and under the title, across and upright: the map keeps its size on
+  // screen (the names are placed on it) and is zoomed to fit the page, either way round
+  const PAGE = { l: [1040, 670], p: [710, 980] };
+  const before = () => {
+    if (shot) return;
+    map.redraw(); // drawn now, so the picture is not blank
+    shot = new Image();
+    shot.className = "atlas-print-shot";
+    shot.src = map.getCanvas().toDataURL("image/png");
+    map.getCanvas().after(shot); // over the map, under its names and pins
+    const el = map.getContainer(), root = document.documentElement.style;
+    root.setProperty("--map-w", `${el.clientWidth}px`);
+    root.setProperty("--map-h", `${el.clientHeight}px`);
+    for (const [k, [w, h]] of Object.entries(PAGE)) root.setProperty(`--print-zoom-${k}`, Math.min(1, w / el.clientWidth, h / el.clientHeight).toFixed(3));
+    const body = !panel.hidden && panel.querySelector(".atlas-panel-body");
+    // what is printed, in the title: it names the PDF too
+    const subject = body && (body.querySelector(".atlas-trip") && trip.from && trip.to ? tripEnds().map(endName).join(" → ") : body.querySelector("h2")?.textContent.trim());
+    title = document.title;
+    if (subject) document.title = `${subject} – ${title}`;
+    sheet.innerHTML = `<header class="atlas-print-head"><strong>${esc(subject || title)}</strong> <span>${subject ? `${esc(title)} · ` : ""}atlas.aumyr.world · CC BY 4.0</span></header>` +
+      (body ? `<section class="atlas-print-card">${body.innerHTML}</section>` : "");
+    for (const d of sheet.querySelectorAll("details")) d.open = true;
+  };
+  const after = () => {
+    shot?.remove();
+    shot = null;
+    sheet.innerHTML = "";
+    if (title) { document.title = title; title = null; }
+    if (sharp) { sharp = false; map.setPixelRatio(devicePixelRatio); }
+  };
+  addEventListener("beforeprint", before);
+  addEventListener("afterprint", after);
+  button("top-right", "atlas-print", ui.print, () => {
+    // sharper for the paper: twice the pixels, once the tiles are there
+    sharp = true;
+    map.setPixelRatio(Math.max(2, devicePixelRatio));
+    map.once("idle", async () => { before(); await shot.decode().catch(() => {}); print(); });
+  });
+}
+
 /* ---------- Guide and info: the last button ---------- */
 button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.showModal(); });
 
@@ -1437,7 +1905,7 @@ button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.s
    (ruler, 3D), then the atlas (share, full screen, settings, guide), in groups; the view (zoom, and in 3D
    tilt, turn and the compass) at the bottom right, where the panel on the left never covers it */
 {
-  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-ruler", "atlas-3d"], ["atlas-share", "atlas-fs", "atlas-settings", "atlas-info", "atlas-open"]];
+  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-ruler", "atlas-3d"], ["atlas-share", "atlas-fs", "atlas-print", "atlas-settings", "atlas-info", "atlas-open"]];
   const top = corner["top-right"];
   for (const group of GROUPS) {
     const els = group.map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
@@ -1447,7 +1915,7 @@ button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.s
   if (zoom) corner["bottom-right"].prepend(zoom);
 
   /* What is used once in a while (full screen, settings, the guide) in a menu: "⋯", with their names */
-  const items = ["atlas-fs", "atlas-settings", "atlas-info"].map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
+  const items = ["atlas-fs", "atlas-print", "atlas-settings", "atlas-info"].map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
   if (items.length > 1) {
     const more = control("top-right", "atlas-more",
       `<a href="#" role="button" aria-haspopup="true" aria-expanded="false" title="${esc(ui.more)}" aria-label="${esc(ui.more)}"></a>`);
@@ -1534,11 +2002,14 @@ atlas.ready.then(() => {
 // ?pin=y:x: a pin on a point of the map
 if (/^-?\d+(\.\d+)?:-?\d+(\.\d+)?$/.test(params.get("pin") ?? "")) atlas.ready.then(() => setPin(`@${params.get("pin")}`));
 
-// ?r=<from>,<to>[,<mode>]: a route, once the roads and the terrain are there
+// ?r=<from>,[<stop>,…]<to>[,<mode>]: a route, once the roads and the terrain are there
 {
-  const [from, to, mode] = (params.get("r") ?? "").split(",");
+  const ends = (params.get("r") ?? "").split(",");
+  const mode = WAYS.includes(ends.at(-1)) ? ends.pop() : null;
   const valid = end => !!end && (isPoint(end) ? !pointLoc(end).some(Number.isNaN) : byId.has(end));
-  if (valid(from) && valid(to)) atlas.ready.then(() => {
+  const [from, ...stops] = ends, to = stops.pop();
+  if (ends.length >= 2 && ends.every(valid)) atlas.ready.then(() => {
+    trip.stops = stops;
     const ro = (params.get("ro") ?? "").split(",");
     // ro=boat: the old links of the boat switch, now the way of travelling
     Object.assign(trip, { from, to, prefer: PREFS.find(k => ro.includes(k)) ?? "fast", portals: !ro.includes("np") }, WAYS.includes(mode) ? { mode } : {}, ro.includes("boat") ? { mode: BOAT } : {});

@@ -47,6 +47,7 @@ it:
   site: Il sito di Aumyr
   home: Vista iniziale
   fullscreen: Schermo intero
+  print: Stampa
   fullscreenExit: Esci da schermo intero
   zoomIn: Ingrandisci
   zoomOut: Riduci
@@ -63,13 +64,14 @@ it:
   shareWithPlace: Con la scheda del luogo
   shareMore: Altre app…
   copy: Copia
+  copyTrip: Copia riepilogo
   copyHtml: Copia HTML
   embedSize: Dimensioni
   sizes: {small: Piccola, medium: Media, large: Grande, custom: Personalizzata}
   legend: {title: Legenda, places: Luoghi, routes: "Strade, acque e confini", terrain: Terreno, road: Strada, trail: Sentiero, sea: Rotta marittima, river: Fiume, border: Confine di regione, bridge: Ponte, mountain: Montagne, hill: Colline, forest: Foresta, desert: Deserto, swamp: Palude, lake: Lago, clear: Pianura, woods: Bosco rado, ice: Ghiacci, shallows: Acque basse}
   credits: Immagine di
   unknownLands: Terre ignote
-  settings: {title: Impostazioni, language: Lingua, units: Distanze, metric: "Sistema metrico (km)", imperial: "Sistema imperiale (miglia)", daynight: "Ciclo giorno-notte", daynightHint: "Solo nello stile Moderno: il globo mostra dove è notte e di sera le città si accendono."}
+  settings: {title: Impostazioni, language: Lingua, units: Distanze, metric: "Sistema metrico (km)", imperial: "Sistema imperiale (miglia)", daynight: "Ciclo giorno-notte", daynightHint: "Solo nello stile Moderno: il globo mostra dove è notte e di sera le città si accendono.", ruleset: Viaggi, generic: "Velocità di Aumyr (30 km a piedi, 50 a cavallo, 25 con un carro)", miles24: "24 miglia al giorno (circa 38 km) con ogni mezzo", custom: Personalizzata, rulesetHint: "La velocità al giorno usata dalle Indicazioni: quella del tuo regolamento. Il terreno la rallenta come sempre.", metricShort: Chilometri, imperialShort: Miglia, genericShort: "Velocità di Aumyr", miles24Short: "24 miglia al giorno", hexSize: Esagoni, hex10: "Griglia di Aumyr", hex6: "Convenzione OSR", hexSide: "Lato dell'esagono più piccolo", hexHint: "Gli esagoni più grandi sono 4 e 16 volte tanto. Vale per la griglia e per lo stile Esagoni; cambiando misura cambiano anche i numeri degli esagoni.", miles: miglia, "on": Attivo, "off": Spento, yourOwn: "A tua scelta", modernOnly: "Solo nello stile Moderno"}
   clock: {title: "Ora del giorno", now: "Ora attuale"}
   time: {title: Linea del tempo, now: Oggi, back: Torna a oggi, ago: "{n} anni fa", agoOne: "1 anno fa", ce: EC, ae: EA, primordial: Era Primordiale, prev: Evento precedente, next: Evento successivo, year: Anno, history: Storia, figures: Figure del tempo, notYet: "Nel {y} non esiste ancora: fondata nel {from}", founded: "Fondata nel {y}", ruin: "In rovina dal {y}", city: "Prima: {y}", chronology: Cronologia, all: Tutta la storia, more: Continua, about: circa, scopeAll: Tutto il mondo, scopeView: "In questa zona: {n} eventi", scopePlace: "{name}: {n} eventi", noneHere: "Qui nessun evento fino al {y}", count: "{n} eventi", countOne: "1 evento"}
   multiverse: {title: Multiverso, inMultiverse: Nel Multiverso, onAumyr: Su Aumyr, links: Collegato a, down: "Scendi su Aumyr", offDiagram: "fuori dal diagramma"}
@@ -82,40 +84,55 @@ it:
           - [drag, Muoversi, "Trascina per spostarti; rotella, pizzico o + e − per lo zoom."]
           - [home, Vista iniziale, "Clic sul logo in alto a sinistra per tornare al mondo intero, chiudendo la scheda aperta."]
           - [layers, Livelli, "Lo stile della mappa (Moderno, Classico, Esagoni, Legacy), il rilievo, la griglia e cosa mostrare."]
+          - [hex, Esagoni, "Nello stile Esagoni accendi i numeri in Livelli: clic su un esagono per terreno e luoghi, e per copiare la chiave della vista. La misura (10 km, 6 miglia o a scelta) è nelle Impostazioni."]
           - [legend, Legenda, "Cosa vogliono dire simboli e colori nello stile in uso."]
           - [3d, 3D, "Il pianeta diventa un globo; nelle città, edifici e rilievi in 3D. Ruota e inclina con il tasto destro, Ctrl + trascina o due dita."]
           - [compass, Bussola, "In 3D: trascinala per ruotare e inclinare, clic per riportare il nord in alto."]
           - [clock, Giorno e notte, "Da attivare nelle Impostazioni (stile Moderno): la notte avanza sul globo. Trascina l'orologio per cambiare ora."]
       - title: Luoghi
         items:
-          - [search, Cerca, "Scrivi il nome di un luogo, o premi / per iniziare. Con # cerchi per tag: tipo, regione, terreno attorno (#rovina #neve, #fortezza #montagna); i luoghi trovati restano in evidenza sulla mappa."]
+          - [search, Cerca, "Scrivi il nome di un luogo, o premi / per iniziare. Con # cerchi per tag (#rovina #neve, #fortezza #montagna): i luoghi trovati restano in evidenza. Con i numeri degli esagoni accesi, anche un codice come 056053."]
           - [place, Schede, "Clic su un nome: descrizione, immagine, dintorni e link al sito."]
           - [panel, Pannello, "Su computer le schede si aprono nel pannello a sinistra: la linguetta sul suo bordo lo comprime e lo riapre."]
           - [city, Città, "Avvicinati a una città per vederne la mappa; dalla sua scheda, «Mappa della città» per entrarci e vedere i luoghi numerati."]
+          - [layers, Spunti d'avventura, "Per il master: in Livelli, «Spunti d'avventura» segna i luoghi nominati dalle campagne e avventure del sito e le aggiunge alle loro schede; «Elenco» le mostra tutte, anche quelle senza un luogo."]
       - title: Storia
         items:
           - [time, Linea del tempo, "Trascina il cursore o usa ‹ › per passare da un evento all'altro. La mappa mostra il mondo di quell'anno: luoghi non ancora fondati, rovine, città che crescono e vengono distrutte."]
           - [timezoom, Zoom nel tempo, "Le schede delle epoche ingrandiscono la barra su quell'epoca; dove gli eventi sono fitti diventano colonne, clic per andare più vicino. Il percorso sopra le schede riporta indietro. Si può anche trascinare la barra, o usare rotella e pizzico."]
           - [history, Storia di un luogo, "Nella scheda, la sezione Storia raccoglie gli eventi del luogo e le figure del tempo: clic su un evento per andare a quell'anno."]
           - [year, Anno, "Chiusa la barra, l'anno scelto resta in alto: clic per riaprirla, ↺ per tornare a oggi."]
-          - [multiverse, Multiverso, "Allontanandoti oltre il globo, o con il suo pulsante, il pianeta diventa il Piano Materiale nel diagramma dei piani: clic su un piano per la sua scheda. Alcuni luoghi di Aumyr sono legati a un piano. Riavvicinati, o clic sul logo, per tornare su Aumyr."]
+          - [multiverse, Multiverso, "Al massimo dello zoom indietro continua a scorrere, o usa il suo pulsante: il pianeta diventa il Piano Materiale nel diagramma dei piani. Clic su un piano per la sua scheda; riavvicinati, o clic sul logo, per tornare su Aumyr."]
       - title: Viaggi
         items:
-          - [route, Indicazioni, "Dalla scheda «Parti da qui», poi «Vai qui» su un altro luogo. Scegli il mezzo (a piedi, a cavallo, su carro o in barca): ognuno ha il suo percorso e i suoi giorni. Il tratteggio è fuori strada, i puntini viola un salto tra Portali. Sotto le tappe: più veloce, più breve o più sicuro (sulle strade), ed evita i Portali. Le città sul Mare della Notte hanno i traghetti; «In barca» è il viaggio con una barca propria, per mare dove si può e a piedi a terra, e compare solo se il percorso passa dall'acqua."]
+          - [route, Indicazioni, "Dalla scheda di un luogo «Indicazioni da qui», poi «Indicazioni fin qui» su un altro; oppure dal clic destro sulla mappa."]
+          - [stops, Tappe, "Ogni campo si riempie scrivendo il nome di un luogo o cliccando sulla mappa. «Aggiungi tappa» ne mette una prima dell'arrivo; trascina i pallini per cambiare l'ordine."]
+          - [modes, Mezzi, "A piedi, a cavallo, con un carro o in barca: ognuno ha il suo percorso e i suoi giorni, al passo del regolamento scelto nelle Impostazioni. I mezzi che non arrivano sono spenti; la barca c'è solo se il percorso passa dall'acqua."]
+          - [options, Opzioni, "Più veloce, più breve o più sicuro (sulle strade), ed evita i Portali. Sulla mappa il tratteggio è fuori strada, i puntini viola un salto tra Portali; le città sul Mare della Notte hanno i traghetti."]
+          - [copy, Riepilogo, "«Copia riepilogo» copia tappe, giorni e link, pronti per gli appunti della sessione. «Cancella», × o Esc chiudono le Indicazioni."]
           - [rightclick, Cosa c'è qui, "Clic destro (o tieni premuto): luogo vicino, terreno, strada più vicina. Da lì partire, arrivare, misurare o copiare la posizione."]
           - [ruler, Misura, "La distanza in linea d'aria: clic sulla mappa per aggiungere punti, di nuovo il righello per finire. I giorni di viaggio sono nelle Indicazioni."]
       - title: Altro
         items:
           - [share, Condividi, "Un link a questa vista, o il codice per incorporare la mappa. Anche l'indirizzo della pagina segue la vista."]
-          - [settings, Impostazioni, "Nel menu ⋯, con schermo intero e questa guida: lingua, chilometri o miglia, ciclo giorno-notte."]
-          - [keys, Tastiera, "/ per cercare, Esc per chiudere."]
+          - [print, Stampa, "Nel menu ⋯: la vista su un foglio, con la scheda o le Indicazioni aperte."]
+          - [settings, Impostazioni, "Nel menu ⋯: lingua, distanze, velocità dei viaggi, misura degli esagoni e ciclo giorno-notte. Le scelte sono tutte in vista, quella attiva evidenziata: un clic per cambiare."]
+          - [keys, Tastiera, "/ per cercare, Esc per chiudere (anche le Indicazioni)."]
   openAtlas: Apri nell'atlante
   close: Chiudi
   nearby: Nei dintorni
   wander: {over: "Sopra {place}, secondo le voci", flight: "In volo da {from} verso {to}, secondo le voci"}
   directions: Indicazioni
-  routeFrom: Parti da qui
-  routeTo: Vai qui
+  routeFrom: Indicazioni da qui
+  routeTo: Indicazioni fin qui
+  addStop: Aggiungi tappa
+  newArrival: Cambia arrivo
+  pickFrom: Scegli la partenza
+  pickTo: Scegli l'arrivo
+  pickStop: Scegli la tappa
+  swap: Inverti partenza e arrivo
+  stop: Tappa
+  removeStop: Togli la tappa
   from: Partenza
   to: Arrivo
   noRoute: Nessun percorso via terra tra questi luoghi
@@ -153,6 +170,11 @@ it:
   unpin: Togli segnaposto
   measure: Misura una distanza
   more: Altro
+  hooks:
+    title: Spunti d'avventura
+    intro: "Campagne e avventure da usare con qualsiasi regolamento. Quelle che nominano un luogo sono segnate sulla mappa e si trovano anche nella sua scheda."
+    list: Elenco
+    where: Dove
   measureHint: Clicca sulla mappa per aggiungere punti
   clear: Cancella
   travel:
@@ -172,6 +194,9 @@ it:
     legacy: Legacy
   relief: Rilievo
   hexes: Griglia esagonale
+  hexNumbers: Numeri degli esagoni
+  hexKey: Copia la chiave della vista
+  hexKeyTitle: Chiave degli esagoni
 en:
   language: English
   title: Aumyr Atlas
@@ -219,6 +244,7 @@ en:
   site: The Aumyr website
   home: Start view
   fullscreen: Fullscreen
+  print: Print
   fullscreenExit: Exit fullscreen
   zoomIn: Zoom in
   zoomOut: Zoom out
@@ -235,13 +261,14 @@ en:
   shareWithPlace: With the place card
   shareMore: More apps…
   copy: Copy
+  copyTrip: Copy summary
   copyHtml: Copy HTML
   embedSize: Size
   sizes: {small: Small, medium: Medium, large: Large, custom: Custom}
   legend: {title: Legend, places: Places, routes: "Roads, waters and borders", terrain: Terrain, road: Road, trail: Trail, sea: Sea route, river: River, border: Region border, bridge: Bridge, mountain: Mountains, hill: Hills, forest: Forest, desert: Desert, swamp: Swamp, lake: Lake, clear: Plains, woods: Light woods, ice: Ice, shallows: Shallows}
   credits: Image by
   unknownLands: Unknown lands
-  settings: {title: Settings, language: Language, units: Distances, metric: "Metric (km)", imperial: "Imperial (miles)", daynight: "Day-night cycle", daynightHint: "Modern style only: the globe shows where it is night, and cities light up in the evening."}
+  settings: {title: Settings, language: Language, units: Distances, metric: "Metric (km)", imperial: "Imperial (miles)", daynight: "Day-night cycle", daynightHint: "Modern style only: the globe shows where it is night, and cities light up in the evening.", ruleset: Travel, generic: "Aumyr speeds (30 km on foot, 50 on horseback, 25 by cart)", miles24: "24 miles a day (about 38 km) whatever the way", custom: Custom, rulesetHint: "The distance a day used by Directions: your ruleset's. The terrain slows it as always.", metricShort: Kilometres, imperialShort: Miles, genericShort: "Aumyr speeds", miles24Short: "24 miles a day", hexSize: Hexes, hex10: "Aumyr grid", hex6: "OSR convention", hexSide: "Side of the smallest hex", hexHint: "The larger hexes are 4 and 16 times as big. It applies to the grid and to the Hex style; a new size also changes the hex numbers.", miles: miles, "on": "On", "off": "Off", yourOwn: "Your own", modernOnly: "Modern style only"}
   clock: {title: "Time of day", now: "Current time"}
   time: {title: Timeline, now: Today, back: Back to today, ago: "{n} years ago", agoOne: "1 year ago", ce: CE, ae: AE, primordial: Primordial Era, prev: Previous event, next: Next event, year: Year, history: History, figures: Figures of the time, notYet: "In {y} it does not exist yet: founded in {from}", founded: "Founded in {y}", ruin: "In ruins since {y}", city: "Before: {y}", chronology: Chronology, all: Whole history, more: More, about: about, scopeAll: The whole world, scopeView: "In this area: {n} events", scopePlace: "{name}: {n} events", noneHere: "No events here up to {y}", count: "{n} events", countOne: "1 event"}
   multiverse: {title: Multiverse, inMultiverse: In the Multiverse, onAumyr: On Aumyr, links: Linked to, down: "Go down to Aumyr", offDiagram: "not in the diagram"}
@@ -254,40 +281,55 @@ en:
           - [drag, Moving around, "Drag to move; scroll wheel, pinch or + and − to zoom."]
           - [home, Start view, "Click the logo at the top left to go back to the whole world, closing the open card."]
           - [layers, Layers, "The map style (Modern, Classic, Hex, Legacy), relief, the grid and what is shown."]
+          - [hex, Hexes, "In the Hex style turn the numbers on in Layers: click a hex for its terrain and places, and to copy the key of the view. The size (10 km, 6 miles or your own) is in Settings."]
           - [legend, Legend, "What the symbols and colours of the style in use mean."]
           - [3d, 3D, "The planet becomes a globe; in cities, buildings and relief in 3D. Turn and tilt with the right button, Ctrl + drag or two fingers."]
           - [compass, Compass, "In 3D: drag it to turn and tilt, click it to put north up again."]
           - [clock, Day and night, "Turn it on in the Settings (Modern style): night moves over the globe. Drag the clock to change the hour."]
       - title: Places
         items:
-          - [search, Search, "Type the name of a place, or press / to start. With # you search by tag: type, region, the land around (#ruin #snow, #keep #mountain); the places found stand out on the map."]
+          - [search, Search, "Type the name of a place, or press / to start. With # you search by tag (#ruin #snow, #keep #mountain): the places found stand out. With the hex numbers on, a code such as 056053 too."]
           - [place, Cards, "Click a name: description, image, nearby places and a link to the website."]
           - [panel, Side panel, "On a computer, cards open in the panel on the left: the tab on its edge folds it away and back."]
           - [city, Cities, "Zoom in on a city to see its map; on its card, “City map” to enter and see its numbered places."]
+          - [layers, Adventure hooks, "For the master: in Layers, “Adventure hooks” marks the places named by the site's campaigns and adventures and adds them to their cards; “List” shows them all, those with no place too."]
       - title: History
         items:
           - [time, Timeline, "Drag the handle or use ‹ › to go from one event to the next. The map shows the world of that year: places not yet founded, ruins, cities growing and being destroyed."]
           - [timezoom, Zooming in time, "The tabs of the ages zoom the bar on that age; where events crowd they become columns, click to go closer. The trail above the tabs goes back. You can also drag the bar, or use the wheel and pinch."]
           - [history, A place's history, "On a card, the History section gathers the events of the place and the figures of its time: click an event to go to that year."]
           - [year, Year, "With the bar closed, the chosen year stays at the top: click it to open the bar again, ↺ to come back to today."]
-          - [multiverse, Multiverse, "Zooming out past the globe, or with its button, the planet becomes the Material Plane in the diagram of the planes: click a plane for its card. Some places of Aumyr are tied to a plane. Zoom back in, or click the logo, to come back to Aumyr."]
+          - [multiverse, Multiverse, "Fully zoomed out, keep scrolling, or use its button: the planet becomes the Material Plane in the diagram of the planes. Click a plane for its card; zoom back in, or click the logo, to come back to Aumyr."]
       - title: Travel
         items:
-          - [route, Directions, "On a card, “Start here”, then “Go here” on another place. Pick how you travel (on foot, on horseback, by cart or by boat): each way has its own route and days. Dashed means across country, purple dots a jump between Portals. Under the ends: fastest, shortest or safest (on roads), and avoid Portals. The towns on the Night Sea have ferries; “By boat” is the trip with a boat of your own, by water where it can and on foot ashore, shown only when the route crosses water."]
+          - [route, Directions, "On a place's card, “Directions from here”, then “Directions to here” on another; or from a right-click on the map."]
+          - [stops, Stops, "Each field is filled by typing a place's name or by clicking on the map. “Add a stop” puts one before the arrival; drag the dots to change the order."]
+          - [modes, Ways of travelling, "On foot, on horseback, by cart or by boat: each has its own route and days, at the pace of the ruleset chosen in Settings. The ways that do not get there are greyed out; the boat shows only when the route crosses water."]
+          - [options, Options, "Fastest, shortest or safest (on roads), and avoid Portals. On the map, dashed means across country, purple dots a jump between Portals; the towns on the Night Sea have ferries."]
+          - [copy, Summary, "“Copy summary” copies stops, days and link, ready for the session notes. “Clear”, × or Esc close Directions."]
           - [rightclick, What's here, "Right-click (or press and hold): nearby place, terrain, nearest road. From there start, end, measure or copy the location."]
           - [ruler, Measure, "The distance as the crow flies: click on the map to add points, the ruler again to finish. Travel days are in Directions."]
       - title: More
         items:
           - [share, Share, "A link to this view, or the code to embed the map. The page address follows the view too."]
-          - [settings, Settings, "In the ⋯ menu, with full screen and this guide: language, kilometres or miles, day-night cycle."]
-          - [keys, Keyboard, "/ to search, Esc to close."]
+          - [print, Print, "In the ⋯ menu: the view on a sheet, with the open card or Directions."]
+          - [settings, Settings, "In the ⋯ menu: language, distances, travel speeds, hex size and day-night cycle. All the choices are in sight, the active one highlighted: one click to change."]
+          - [keys, Keyboard, "/ to search, Esc to close (Directions too)."]
   openAtlas: Open in the atlas
   close: Close
   nearby: Nearby
   wander: {over: "Over {place}, rumour has it", flight: "Flying from {from} towards {to}, rumour has it"}
   directions: Directions
-  routeFrom: Start here
-  routeTo: Go here
+  routeFrom: Directions from here
+  routeTo: Directions to here
+  addStop: Add a stop
+  newArrival: Change the arrival
+  pickFrom: Choose the start
+  pickTo: Choose the arrival
+  pickStop: Choose the stop
+  swap: Swap start and arrival
+  stop: Stop
+  removeStop: Remove the stop
   from: From
   to: To
   noRoute: No way over land between these places
@@ -325,6 +367,11 @@ en:
   unpin: Remove pin
   measure: Measure a distance
   more: More
+  hooks:
+    title: Adventure hooks
+    intro: "Campaigns and adventures to use with any ruleset. Those that name a place are marked on the map and are also in its card."
+    list: List
+    where: Where
   measureHint: Click on the map to add points
   clear: Clear
   travel:
@@ -344,6 +391,9 @@ en:
     legacy: Legacy
   relief: Terrain
   hexes: Hex grid
+  hexNumbers: Hex numbers
+  hexKey: Copy the key of the view
+  hexKeyTitle: Hex key
 fr:
   language: Français
   title: Atlas d'Aumyr
@@ -391,6 +441,7 @@ fr:
   site: Le site d'Aumyr
   home: Vue initiale
   fullscreen: Plein écran
+  print: Imprimer
   fullscreenExit: Quitter le plein écran
   zoomIn: Zoom avant
   zoomOut: Zoom arrière
@@ -407,13 +458,14 @@ fr:
   shareWithPlace: Avec la fiche du lieu
   shareMore: Autres applis…
   copy: Copier
+  copyTrip: Copier le résumé
   copyHtml: Copier le HTML
   embedSize: Taille
   sizes: {small: Petite, medium: Moyenne, large: Grande, custom: Personnalisée}
   legend: {title: Légende, places: Lieux, routes: "Routes, eaux et frontières", terrain: Terrain, road: Route, trail: Sentier, sea: Route maritime, river: Rivière, border: Frontière de région, bridge: Pont, mountain: Montagnes, hill: Collines, forest: Forêt, desert: Désert, swamp: Marais, lake: Lac, clear: Plaine, woods: Bois clairsemé, ice: Glaces, shallows: Hauts-fonds}
   credits: Image de
   unknownLands: Terres inconnues
-  settings: {title: Paramètres, language: Langue, units: Distances, metric: "Système métrique (km)", imperial: "Système impérial (miles)", daynight: "Cycle jour-nuit", daynightHint: "Style Moderne uniquement : le globe montre où il fait nuit et le soir les villes s'allument."}
+  settings: {title: Paramètres, language: Langue, units: Distances, metric: "Système métrique (km)", imperial: "Système impérial (miles)", daynight: "Cycle jour-nuit", daynightHint: "Style Moderne uniquement : le globe montre où il fait nuit et le soir les villes s'allument.", ruleset: Voyages, generic: "Vitesses d'Aumyr (30 km à pied, 50 à cheval, 25 en charrette)", miles24: "24 miles par jour (environ 38 km) quel que soit le moyen", custom: Personnalisée, rulesetHint: "La distance par jour utilisée par l'Itinéraire : celle de vos règles. Le terrain la ralentit comme toujours.", metricShort: Kilomètres, imperialShort: Miles, genericShort: "Vitesses d'Aumyr", miles24Short: "24 miles par jour", hexSize: Hexagones, hex10: "Grille d'Aumyr", hex6: "Convention OSR", hexSide: "Côté du plus petit hexagone", hexHint: "Les hexagones plus grands font 4 et 16 fois sa taille. Cela vaut pour la grille et pour le style Hexagones ; changer de taille change aussi les numéros des hexagones.", miles: miles, "on": Activé, "off": Désactivé, yourOwn: "À votre choix", modernOnly: "Style Moderne uniquement"}
   clock: {title: "Heure du jour", now: "Heure actuelle"}
   time: {title: Chronologie, now: Aujourd'hui, back: "Revenir à aujourd'hui", ago: "il y a {n} ans", agoOne: "il y a 1 an", ce: EC, ae: EA, primordial: Ère Primordiale, prev: Événement précédent, next: Événement suivant, year: Année, history: Histoire, figures: Figures de l'époque, notYet: "En {y} elle n'existe pas encore : fondée en {from}", founded: "Fondée en {y}", ruin: "En ruines depuis {y}", city: "Avant : {y}", chronology: Chronologie, all: "Toute l'histoire", more: Suite, about: vers, scopeAll: Le monde entier, scopeView: "Dans cette zone : {n} événements", scopePlace: "{name} : {n} événements", noneHere: "Aucun événement ici jusqu'en {y}", count: "{n} événements", countOne: "1 événement"}
   multiverse: {title: Multivers, inMultiverse: Dans le Multivers, onAumyr: Sur Aumyr, links: "Relié à", down: "Redescendre sur Aumyr", offDiagram: "hors du diagramme"}
@@ -426,40 +478,55 @@ fr:
           - [drag, Se déplacer, "Faites glisser pour vous déplacer ; molette, pincement ou + et − pour le zoom."]
           - [home, Vue initiale, "Clic sur le logo en haut à gauche pour revenir au monde entier, en fermant la fiche ouverte."]
           - [layers, Calques, "Le style de la carte (Moderne, Classique, Hexagones, Legacy), le relief, la grille et ce qui est affiché."]
+          - [hex, Hexagones, "Dans le style Hexagones, activez les numéros dans Calques : clic sur un hexagone pour son terrain et ses lieux, et pour copier la clé de la vue. La taille (10 km, 6 miles ou au choix) est dans les Paramètres."]
           - [legend, Légende, "Ce que veulent dire symboles et couleurs dans le style en cours."]
           - [3d, 3D, "La planète devient un globe ; dans les villes, bâtiments et relief en 3D. Tournez et inclinez avec le bouton droit, Ctrl + glisser ou deux doigts."]
           - [compass, Boussole, "En 3D : faites-la glisser pour tourner et incliner, clic pour remettre le nord en haut."]
           - [clock, Jour et nuit, "À activer dans les Paramètres (style Moderne) : la nuit avance sur le globe. Faites glisser l'horloge pour changer l'heure."]
       - title: Lieux
         items:
-          - [search, Rechercher, "Tapez le nom d'un lieu, ou appuyez sur / pour commencer. Avec # vous cherchez par tag : type, région, terrain autour (#ruine #neige, #forteresse #montagne) ; les lieux trouvés ressortent sur la carte."]
+          - [search, Rechercher, "Tapez le nom d'un lieu, ou appuyez sur / pour commencer. Avec # vous cherchez par tag (#ruine #neige, #forteresse #montagne) : les lieux trouvés ressortent. Avec les numéros des hexagones, aussi un code comme 056053."]
           - [place, Fiches, "Clic sur un nom : description, image, alentours et lien vers le site."]
           - [panel, Panneau, "Sur ordinateur, les fiches s'ouvrent dans le panneau de gauche : l'onglet sur son bord le replie et le rouvre."]
           - [city, Villes, "Approchez-vous d'une ville pour voir son plan ; sur sa fiche, « Plan de la ville » pour y entrer et voir ses lieux numérotés."]
+          - [layers, Accroches d'aventure, "Pour le maître : dans Calques, « Accroches d'aventure » signale les lieux nommés par les campagnes et aventures du site et les ajoute à leurs fiches ; « Liste » les montre toutes, même celles sans lieu."]
       - title: Histoire
         items:
           - [time, Chronologie, "Faites glisser le curseur ou utilisez ‹ › pour passer d'un événement à l'autre. La carte montre le monde de cette année : lieux pas encore fondés, ruines, villes qui grandissent et sont détruites."]
           - [timezoom, Zoom dans le temps, "Les onglets des époques agrandissent la barre sur cette époque ; là où les événements se serrent ils deviennent des colonnes, clic pour aller plus près. Le chemin au-dessus des onglets revient en arrière. On peut aussi faire glisser la barre, ou utiliser molette et pincement."]
           - [history, Histoire d'un lieu, "Sur une fiche, la section Histoire réunit les événements du lieu et les figures de son temps : clic sur un événement pour aller à cette année."]
           - [year, Année, "Barre fermée, l'année choisie reste en haut : clic pour rouvrir la barre, ↺ pour revenir à aujourd'hui."]
-          - [multiverse, Multivers, "En dézoomant au-delà du globe, ou avec son bouton, la planète devient le Plan matériel dans le diagramme des plans : clic sur un plan pour sa fiche. Certains lieux d'Aumyr sont liés à un plan. Zoomez à nouveau, ou clic sur le logo, pour revenir sur Aumyr."]
+          - [multiverse, Multivers, "Au dézoom maximal, continuez à faire défiler, ou utilisez son bouton : la planète devient le Plan matériel dans le diagramme des plans. Clic sur un plan pour sa fiche ; zoomez à nouveau, ou clic sur le logo, pour revenir sur Aumyr."]
       - title: Voyages
         items:
-          - [route, Itinéraire, "Sur une fiche, « Partir d'ici », puis « Aller ici » sur un autre lieu. Choisissez le moyen (à pied, à cheval, en chariot ou en bateau) : chacun a son itinéraire et ses jours. Les tirets sont hors route, les points violets un saut entre Portails. Sous les étapes : le plus rapide, le plus court ou le plus sûr (sur les routes), et éviter les Portails. Les villes de la Mer de la Nuit ont des ferries ; « En bateau » est le voyage avec son propre bateau, par l'eau là où c'est possible et à pied à terre, proposé seulement si l'itinéraire passe par l'eau."]
+          - [route, Itinéraire, "Sur la fiche d'un lieu, « Itinéraire depuis ici », puis « Itinéraire jusqu'ici » sur un autre ; ou depuis un clic droit sur la carte."]
+          - [stops, Étapes, "Chaque champ se remplit en tapant le nom d'un lieu ou en cliquant sur la carte. « Ajouter une étape » en place une avant l'arrivée ; faites glisser les points pour changer l'ordre."]
+          - [modes, Moyens de voyage, "À pied, à cheval, en chariot ou en bateau : chacun a son itinéraire et ses jours, au rythme des règles choisies dans les Paramètres. Les moyens qui n'arrivent pas sont grisés ; le bateau n'apparaît que si l'itinéraire passe par l'eau."]
+          - [options, Options, "Le plus rapide, le plus court ou le plus sûr (sur les routes), et éviter les Portails. Sur la carte, les tirets sont hors route, les points violets un saut entre Portails ; les villes de la Mer de la Nuit ont des ferries."]
+          - [copy, Résumé, "« Copier le résumé » copie étapes, jours et lien, prêts pour les notes de séance. « Effacer », × ou Échap ferment l'Itinéraire."]
           - [rightclick, Qu'y a-t-il ici, "Clic droit (ou appui long) : lieu proche, terrain, route la plus proche. De là partir, arriver, mesurer ou copier la position."]
           - [ruler, Mesurer, "La distance à vol d'oiseau : clic sur la carte pour ajouter des points, à nouveau la règle pour terminer. Les jours de voyage sont dans l'Itinéraire."]
       - title: Plus
         items:
           - [share, Partager, "Un lien vers cette vue, ou le code pour intégrer la carte. L'adresse de la page suit aussi la vue."]
-          - [settings, Paramètres, "Dans le menu ⋯, avec le plein écran et ce guide : langue, kilomètres ou miles, cycle jour-nuit."]
-          - [keys, Clavier, "/ pour rechercher, Échap pour fermer."]
+          - [print, Imprimer, "Dans le menu ⋯ : la vue sur une feuille, avec la fiche ou l'Itinéraire ouverts."]
+          - [settings, Paramètres, "Dans le menu ⋯ : langue, distances, vitesses de voyage, taille des hexagones et cycle jour-nuit. Tous les choix sont en vue, l'actif mis en évidence : un clic pour changer."]
+          - [keys, Clavier, "/ pour rechercher, Échap pour fermer (l'Itinéraire aussi)."]
   openAtlas: Ouvrir dans l'atlas
   close: Fermer
   nearby: À proximité
   wander: {over: "Au-dessus de {place}, à ce qu'on dit", flight: "En vol de {from} vers {to}, à ce qu'on dit"}
   directions: Itinéraire
-  routeFrom: Partir d'ici
-  routeTo: Aller ici
+  routeFrom: Itinéraire depuis ici
+  routeTo: Itinéraire jusqu'ici
+  addStop: Ajouter une étape
+  newArrival: Changer l'arrivée
+  pickFrom: Choisir le départ
+  pickTo: Choisir l'arrivée
+  pickStop: Choisir l'étape
+  swap: Inverser départ et arrivée
+  stop: Étape
+  removeStop: Retirer l'étape
   from: Départ
   to: Arrivée
   noRoute: Aucun chemin par voie de terre entre ces lieux
@@ -497,6 +564,11 @@ fr:
   unpin: Retirer l'épingle
   measure: Mesurer une distance
   more: Plus
+  hooks:
+    title: Accroches d'aventure
+    intro: "Campagnes et aventures à utiliser avec n'importe quelles règles. Celles qui nomment un lieu sont signalées sur la carte et se trouvent aussi dans sa fiche."
+    list: Liste
+    where: Où
   measureHint: Cliquez sur la carte pour ajouter des points
   clear: Effacer
   travel:
@@ -516,3 +588,6 @@ fr:
     legacy: Legacy
   relief: Relief
   hexes: Grille hexagonale
+  hexNumbers: Numéros des hexagones
+  hexKey: Copier la clé de la vue
+  hexKeyTitle: Clé des hexagones

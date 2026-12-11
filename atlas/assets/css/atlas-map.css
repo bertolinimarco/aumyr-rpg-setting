@@ -600,3 +600,19 @@
   opacity: 1 !important;
   z-index: 3;
 }
+
+/* places named by an adventure hook (atlas.js): a sign after the name, when the reader turns it on */
+.show-hooks .lbl-hook::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #c8102e;
+  box-shadow: 0 0 2px rgb(0 0 0 / 50%);
+  vertical-align: middle;
+}
+/* a stop on the way: a smaller disc */
+.atlas-trip-end.is-via svg { width: 14px; height: 14px; }

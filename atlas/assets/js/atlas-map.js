@@ -366,7 +366,9 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
 
   /* ---------- Hex grid (classic wilderness maps), geographic: hexes are real distances ---------- */
   // Flat-topped hexes in columns; the grid changes step with the zoom so hexes stay readable on screen
-  const HEX = [{ km: 160, min: 0, max: 7.6 }, { km: 40, min: 7.6, max: 9.6 }, { km: 10, min: 9.6, max: 24 }];
+  // Three levels, each 4 times the next; the finest is the hex size of the settings (10 km, 6 miles…): the zooms
+  // where a level shows move with it, so hexes keep their size on screen. `id` names the level's layers
+  const HEX = [{ id: "160", km: 160, min: 0, max: 7.6 }, { id: "40", km: 40, min: 7.6, max: 9.6 }, { id: "10", km: 10, min: 9.6, max: 24 }];
   /* The hex grids cover the whole planet, not only the painting: the same flat grid (painting px, so the
      hexes shrink in true km towards the poles, as the flat map does) from -180° to 180° and up to ±85°.
      Only the hexes around the view are built (the view and half of it on every side), again when the view
@@ -405,7 +407,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   }
   const EMPTY = { type: "FeatureCollection", features: [] };
   // Hex style: a place's own symbol takes its hex (no terrain mark there); which places count depends on the hex size
-  const HEX_PLACES = { 160: ["capital"], 40: ["capital", "city", "keep", "ruin", "observatory", "portal"] };
+  const HEX_PLACES = { 160: ["capital"], 40: ["capital", "city", "keep", "ruin", "observatory", "portal"] }; // by level id
   const PLACE_TYPES = ["capital", "city", "keep", "ruin", "observatory", "portal", "village", "location"];
   const placePx = p => [p.loc[1], H - p.loc[0]];
   // nearest hex centre of the grid of size d (flat-topped columns): [i, j, x, y] in image px
@@ -422,10 +424,10 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     return best;
   }
   // hexes held by a place at this grid size ("i,j")
-  const placeHexes = km => new Set(places.filter(p => (HEX_PLACES[km] ?? PLACE_TYPES).includes(p.type))
+  const placeHexes = km => new Set(places.filter(p => (HEX_PLACES[HX_LEVELS.find(g => g.km === km)?.id] ?? PLACE_TYPES).includes(p.type))
     .map(p => hexAt(...placePx(p), km / KM_PER_PX).slice(0, 2).join(",")));
   const hexLayers = (color, width) => HEX.map(g => ({
-    ...line(`hex-${g.km}`, `hex-${g.km}`, null, { "line-color": color, "line-width": width }, { visibility: hexOn ? "visible" : "none" }),
+    ...line(`hex-${g.id}`, `hex-${g.id}`, null, { "line-color": color, "line-width": width }, { visibility: hexOn ? "visible" : "none" }),
     minzoom: g.min, maxzoom: g.max,
   }));
   function setHex(on) {
@@ -443,10 +445,11 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     for (const g of HEX) {
       if (grid && zoom >= g.min && zoom < g.max && !holds(g.range, v)) {
         g.range = hexRange(g.km / KM_PER_PX, v);
-        map.getSource(`hex-${g.km}`).setData(hexGrid(g.km, g.range));
+        map.getSource(`hex-${g.id}`).setData(hexGrid(g.km, g.range));
       }
-      vis(`hex-${g.km}`, grid);
+      vis(`hex-${g.id}`, grid);
     }
+    for (const g of HX_LEVELS) vis(`hx-num-${g.id}`, hexOn && styleName === "hex");
   }
   map.on("moveend", syncHex);
   // Region borders: drawn only with the "Regions" layer on
@@ -475,7 +478,21 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     w: { w: 26, h: 22, fill: 0.66 }, d: { w: 24, h: 14, fill: 0.62 }, s: { w: 26, h: 16, fill: 0.66 }, i: { w: 24, h: 14, fill: 0.6 } };
   // Finer than the other styles (the colour maps keep small hexes even for whole continents); marks only once
   // a hex is big enough to hold one
-  const HX_LEVELS = [{ km: 160, min: 0, max: 5.8, marks: 0 }, { km: 40, min: 5.8, max: 8.4, marks: 6.8 }, { km: 10, min: 8.4, max: 24, marks: 8.9 }];
+  const HX_LEVELS = [{ id: "160", km: 160, min: 0, max: 5.8, marks: 0 }, { id: "40", km: 40, min: 5.8, max: 8.4, marks: 6.8 }, { id: "10", km: 10, min: 8.4, max: 24, marks: 8.9 }];
+  for (const g of [...HEX, ...HX_LEVELS]) g.base = { km: g.km, min: g.min, max: g.max, marks: g.marks };
+  // the finest hex in km: the levels are 16, 4 and 1 times it
+  let hexSize = 10;
+  function setHexSize(km) {
+    if (!(km > 0) || km === hexSize) return;
+    hexSize = km;
+    const shift = Math.log2(10 / km);
+    for (const g of [...HEX, ...HX_LEVELS]) {
+      const b = g.base;
+      Object.assign(g, { km: b.km * km / 10, min: b.min && b.min + shift, max: b.max === 24 ? 24 : b.max + shift, range: null },
+        b.marks !== undefined ? { marks: b.marks && b.marks + shift } : {});
+    }
+    if (loaded) applyStyle(styleName);
+  }
   let hexData = null;
   const hexRing = (x, y, s) => [0, 1, 2, 3, 4, 5, 0].map(k => ll(x + s * Math.cos(k * Math.PI / 3), y + s * Math.sin(k * Math.PI / 3)));
   // neighbour across the edge from corner k to corner k+1 (corners clockwise from the right; odd columns sit half a hex lower)
@@ -511,29 +528,143 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
       return outside.get(k);
     };
     const wet = c => c === "." || c === "~";
-    const fills = [], marks = [], coast = [];
+    const fills = [], marks = [], coast = [], nums = [];
     for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
       const t = at(i, j);
       const x = i * 1.5 * s, y = j * d + (i % 2 ? d / 2 : 0), ring = hexRing(x, y, s);
       fills.push({ type: "Feature", properties: { t }, geometry: { type: "Polygon", coordinates: [ring] } });
+      // the number at the top of the hex, as on the hexcrawl maps; only the painting's grid has numbers
+      if (inData(i, j)) nums.push({ type: "Feature", properties: { n: hexCode(km, i, j) }, geometry: { type: "Point", coordinates: ll(x, y - d * 0.44) } });
       if (HX_MARK[t] && !taken.has(`${i},${j}`)) marks.push({ type: "Feature", properties: { t, v: (i * 7 + j * 13) % 3 }, geometry: { type: "Point", coordinates: ll(x, y) } });
       if (wet(t)) continue;
       NEIGHBOUR.forEach((n, k) => { if (wet(at(...n(i, j, i % 2)))) coast.push([ring[k], ring[k + 1]]); });
     }
     const fc = features => ({ type: "FeatureCollection", features });
-    return { fills: fc(fills), marks: fc(marks), coast: fc([{ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: coast } }]) };
+    return { fills: fc(fills), marks: fc(marks), nums: fc(nums), coast: fc([{ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: coast } }]) };
   }
+  /* Hex numbers (the hex style, on demand: the same switch as the grid of the other styles): column and row of
+     the level's grid, stable as the grid is, padded to its size (0412 at 160 km, 045012 at 40 and 10 km) */
+  // a level's terrain: the one built (tools/vector/build.py) for 160, 40 and 10 km, else made here from the 10 km
+  // hexes (each sample of the hex takes the terrain of the 10 km hex under it, then the rules of the build)
+  const derived = new Map();
+  const hexLevel = km => {
+    if (!hexData || !km) return null;
+    const built = hexData.levels.find(l => Math.abs(l.km - km) < 1e-6);
+    if (built) return built;
+    if (!derived.has(km)) derived.set(km, deriveLevel(km));
+    return derived.get(km);
+  };
+  const NEED = [["i", 0.4], ["s", 0.35], ["m", 0.4], ["d", 0.4], ["f", 0.4], ["h", 0.4], ["w", 0.4]];
+  function deriveLevel(km) {
+    const fine = hexData.levels.find(l => l.km === 10), d10 = 10 / KM_PER_PX;
+    const d = km / KM_PER_PX, sq = d / Math.sqrt(3);
+    const cols = Math.floor((W + sq) / (1.5 * sq)) + 2, rows = Math.floor((H + d) / d) + 2;
+    const n = Math.max(3, Math.min(12, Math.round(1.5 * d / d10))), step = d / n, offs = [];
+    for (let oy = -d / 2; oy <= d / 2 + 1e-6; oy += step)
+      for (let ox = -sq; ox <= sq + 1e-6; ox += step) if (Math.abs(ox) <= sq - Math.abs(oy) / Math.sqrt(3)) offs.push([ox, oy]);
+    const under = (x, y) => {
+      if (x < 0 || y < 0 || x >= W || y >= H) return ".";
+      const [i, j] = hexAt(x, y, d10);
+      return i >= 0 && j >= 0 && i < fine.cols && j < fine.rows ? fine.cells[j * fine.cols + i] : ".";
+    };
+    const cells = new Array(cols * rows);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const cx = i * 1.5 * sq, cy = j * d + (i % 2 ? d / 2 : 0), count = {};
+      let land = 0, wet = 0;
+      for (const [ox, oy] of offs) {
+        const t = under(cx + ox, cy + oy);
+        if (t === "." || t === "~") { if (t === "~") wet++; continue; }
+        land++;
+        count[t] = (count[t] ?? 0) + 1;
+      }
+      let t = ".";
+      if (land / offs.length >= 0.5) {
+        t = "c";
+        for (const [code, need] of NEED) {
+          const share = ((count[code] ?? 0) + (code === "w" ? count.f ?? 0 : 0)) / land;
+          if (share >= need) { t = code; break; }
+        }
+      } else if (land || wet) t = "~";
+      cells[j * cols + i] = t;
+    }
+    return { km, cols, rows, cells: cells.join("") };
+  }
+  const hexDigits = km => { const l = hexLevel(km); return l ? String(Math.max(l.cols, l.rows) - 1).length : 2; };
+  const hexCode = (km, i, j) => String(i).padStart(hexDigits(km), "0") + String(j).padStart(hexDigits(km), "0");
+  // the level of the hex style at this zoom
+  const hexMapKm = () => HX_LEVELS.find(g => pz(map) >= g.min && pz(map) < g.max)?.km ?? null;
+  // the hex under a point of the map, at this zoom's level: its code, terrain and the places in it
+  function hexInfo(lngLat, km = hexMapKm()) {
+    const level = hexLevel(km);
+    if (!level) return null;
+    const d = km / KM_PER_PX, [i, j, x, y] = hexAt(...toPx([lngLat.lng, lngLat.lat]), d);
+    if (i < 0 || j < 0 || i >= level.cols || j >= level.rows) return null;
+    return { km, i, j, code: hexCode(km, i, j), t: level.cells[j * level.cols + i], center: ll(x, y), top: ll(x, y - d / 2), places: hexPlaces(km, i, j) };
+  }
+  // the places a hex holds: settlements and sites (a point), not areas or roads
+  const inHex = p => PLACE_TYPES.includes(p.type) && p.loc;
+  const hexPlaces = (km, i, j) => places.filter(inHex)
+    .filter(p => { const [a, b] = hexAt(...placePx(p), km / KM_PER_PX); return a === i && b === j; });
+  // the hex shown (its card open): outlined in red; null clears it
+  function markHex(h) {
+    const s = h && (h.km / KM_PER_PX) / Math.sqrt(3), [x, y] = h ? toPx(h.center) : [];
+    map.getSource("hx-sel")?.setData(h ? { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: hexRing(x, y, s) } } : EMPTY);
+  }
+  /* The hexes a search names by code ("0412", "056053", also "056.053"): one per level whose codes have that
+     many digits, this zoom's level first. Each with the zoom that shows it numbered */
+  function hexFind(q) {
+    if (!/^\d[\d .-]*$/.test(q.trim())) return [];
+    const digits = q.replace(/\D/g, ""), now = hexMapKm();
+    return HX_LEVELS.filter(g => digits.length === 2 * hexDigits(g.km))
+      .sort((a, b) => (b.km === now) - (a.km === now))
+      .map(g => {
+        const level = hexLevel(g.km), n = hexDigits(g.km), i = +digits.slice(0, n), j = +digits.slice(n);
+        if (!level || i >= level.cols || j >= level.rows) return null;
+        const d = g.km / KM_PER_PX, s = d / Math.sqrt(3), x = i * 1.5 * s, y = j * d + (i % 2 ? d / 2 : 0);
+        const shown = Math.max(g.min, numsFrom(g)) + 0.4;
+        return { km: g.km, i, j, code: hexCode(g.km, i, j), t: level.cells[j * level.cols + i], center: ll(x, y), top: ll(x, y - d / 2),
+          zoom: Z(Math.min(shown, g.max - 0.1)), places: hexPlaces(g.km, i, j) };
+      }).filter(Boolean);
+  }
+  // the key of the hexes in view that hold a place, by code (the master completes it)
+  function hexKey() {
+    const km = hexMapKm(), level = hexLevel(km);
+    if (!level) return null;
+    const b = map.getBounds(), d = km / KM_PER_PX, rows = new Map();
+    for (const p of places) {
+      if (!inHex(p) || !b.contains(ll(...placePx(p)))) continue;
+      const [i, j] = hexAt(...placePx(p), d);
+      if (i < 0 || j < 0 || i >= level.cols || j >= level.rows) continue;
+      const code = hexCode(km, i, j);
+      if (!rows.has(code)) rows.set(code, { code, t: level.cells[j * level.cols + i], places: [] });
+      rows.get(code).places.push(p);
+    }
+    return { km, rows: [...rows.values()].sort((a, b) => a.code.localeCompare(b.code)) };
+  }
+  // the numbers are small images made when first shown (the map has no fonts: names are HTML)
+  map.on("styleimagemissing", ({ id }) => {
+    if (!id.startsWith("hxn-") || map.hasImage(id)) return;
+    const text = id.slice(4), w = text.length * 6.2 + 6;
+    const img = icon(w, 12, g => {
+      g.font = "600 9.5px system-ui, -apple-system, sans-serif";
+      g.textAlign = "center"; g.textBaseline = "middle";
+      g.lineWidth = 2.6; g.strokeStyle = "rgba(255,255,255,.85)"; g.strokeText(text, w / 2, 6.5);
+      g.fillStyle = "#1b1a17"; g.fillText(text, w / 2, 6.5);
+    }, 3);
+    map.addImage(id, img.image, { pixelRatio: img.pixelRatio });
+  });
   function loadHexMap() {
     if (!hexData) return;
     const v = viewPx(), zoom = pz(map);
     for (const g of HX_LEVELS) {
       if (zoom < g.min || zoom >= g.max || holds(g.range, v)) continue;
-      const level = hexData.levels.find(l => l.km === g.km);
+      const level = hexLevel(g.km);
       g.range = hexRange(g.km / KM_PER_PX, v);
-      const { fills, marks, coast } = hexMapLevel(level, g.range);
-      map.getSource(`hx-${g.km}`).setData(fills);
-      map.getSource(`hxm-${g.km}`).setData(marks);
-      map.getSource(`hxc-${g.km}`).setData(coast);
+      const { fills, marks, coast, nums } = hexMapLevel(level, g.range);
+      map.getSource(`hxn-${g.id}`).setData(nums);
+      map.getSource(`hx-${g.id}`).setData(fills);
+      map.getSource(`hxm-${g.id}`).setData(marks);
+      map.getSource(`hxc-${g.id}`).setData(coast);
     }
   }
   // Terrain marks, small and centred as on the colour hex maps
@@ -580,18 +711,26 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     return ["interpolate", ["exponential", 2], ["zoom"], lo, at(lo), hi, at(hi)];
   };
   const hexMapLayers = () => HX_LEVELS.flatMap(g => [
-    { ...fill(`hx-fill-${g.km}`, `hx-${g.km}`, null, { "fill-color": ["match", ["get", "t"], ...Object.entries(HX).flat(), HX_SEA],
+    { ...fill(`hx-fill-${g.id}`, `hx-${g.id}`, null, { "fill-color": ["match", ["get", "t"], ...Object.entries(HX).flat(), HX_SEA],
       "fill-outline-color": ["match", ["get", "t"], [".", "~"], "rgba(255,255,255,.28)", "rgba(40,40,20,.22)"] }), minzoom: g.min, maxzoom: g.max },
   ]);
   const hexMapOver = () => HX_LEVELS.flatMap(g => [
-    { ...line(`hx-coast-${g.km}`, `hxc-${g.km}`, null, { "line-color": HX_EDGE, "line-width": z(1.1, 2.2) }), minzoom: g.min, maxzoom: g.max },
+    { ...line(`hx-coast-${g.id}`, `hxc-${g.id}`, null, { "line-color": HX_EDGE, "line-width": z(1.1, 2.2) }), minzoom: g.min, maxzoom: g.max },
   ]);
   const hexMapMarks = () => HX_LEVELS.map(g => ({
-    id: `hx-marks-${g.km}`, type: "symbol", source: `hxm-${g.km}`, minzoom: Math.max(g.min, g.marks), maxzoom: g.max,
+    id: `hx-marks-${g.id}`, type: "symbol", source: `hxm-${g.id}`, minzoom: Math.max(g.min, g.marks), maxzoom: g.max,
     layout: {
       "icon-image": ["concat", "hx-", ["get", "t"], ["case", ["==", ["get", "t"], "m"], ["concat", "-", ["to-string", ["get", "v"]]], ""]],
       "icon-size": hxMarkSize(g), "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-anchor": "center",
     },
+  }));
+  // a level's numbers show once its hexes are about 64 px on screen
+  const numsFrom = g => Math.log2(64 / ((g.km / KM_PER_PX) * K * 512 / 360));
+  const hexNums = () => HX_LEVELS.map(g => ({
+    id: `hx-num-${g.id}`, type: "symbol", source: `hxn-${g.id}`, maxzoom: g.max,
+    minzoom: Math.max(g.min, numsFrom(g)),
+    layout: { "icon-image": ["concat", "hxn-", ["get", "n"]], "icon-anchor": "top", "icon-allow-overlap": true, "icon-ignore-placement": true,
+      visibility: hexOn ? "visible" : "none" },
   }));
   const riverWidth = (a, b) => {
     const f = ["interpolate", ["linear"], ["get", "len"], 60, 0.55, 400, 1, 1200, 1.6];
@@ -693,6 +832,8 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
         line("borders", "borders", null, { "line-color": "#d0331c", "line-width": z(1.4, 3), "line-opacity": 0.85 }),
         { ...line("roads", "roads", kind("road"), { "line-color": "#33241a", "line-width": z(1, 2.4) }), minzoom: 5 },
         { ...line("trails", "roads", kind("trail"), { "line-color": "#33241a", "line-width": z(0.7, 1.5), "line-dasharray": [2, 1.6] }), minzoom: 5.5 },
+        ...hexNums(),
+        line("hx-sel", "hx-sel", null, { "line-color": "#d0331c", "line-width": z(2, 3.5) }),
       ],
     },
     moderno: {
@@ -1157,7 +1298,8 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
 
     for (const [id, d] of Object.entries(data)) map.addSource(id, { type: "geojson", data: d });
     for (const id of LAZY) map.addSource(id, { type: "geojson", data: EMPTY });
-    for (const g of HEX) for (const k of ["hx", "hxm", "hxc"]) map.addSource(`${k}-${g.km}`, { type: "geojson", data: EMPTY });
+    for (const g of HEX) for (const k of ["hx", "hxm", "hxc", "hxn"]) map.addSource(`${k}-${g.id}`, { type: "geojson", data: EMPTY });
+    map.addSource("hx-sel", { type: "geojson", data: EMPTY });
     for (const t of Object.keys(HX_MARK)) for (const v of t === "m" ? [0, 1, 2] : [null]) add(v === null ? `hx-${t}` : `hx-${t}-${v}`, hxMark(t, v));
     hexData = await fetch(`${root}/hexes.json`).then(r => r.json());
     // Relief: raster tiles (tools/relief.py), 2x resolution, zoom 4-10
@@ -1168,7 +1310,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     const eraBounds = [...ll(ERA_BOX[0], ERA_BOX[3]), ...ll(ERA_BOX[2], ERA_BOX[1])];
     for (const [id, zmax] of [["relief-antica", 10], ["landcover-antica", 9]]) map.addSource(id, { ...tiled(id, zmax), bounds: eraBounds });
     map.addSource("painted", tiled("painted", 9));
-    for (const g of HEX) map.addSource(`hex-${g.km}`, { type: "geojson", data: EMPTY });
+    for (const g of HEX) map.addSource(`hex-${g.id}`, { type: "geojson", data: EMPTY });
     map.addSource("cities", { type: "geojson", data: EMPTY });
 
     loaded = true;
@@ -1235,7 +1377,10 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     get style() { return styleName; }, get relief() { return reliefOn; }, get hex() { return hexOn; },
     // the terrain of the hexes (maps/vector/hexes.json): routes across country (atlas-core.js)
     get hexes() { return hexData; },
-    setStyle: applyStyle, setRelief, setHex, setBorders, setGlobe, declutter, legend,
+    setStyle: applyStyle, setRelief, setHex, setBorders, setGlobe, declutter, legend, setHexSize,
+    get hexSize() { return hexSize; },
+    // hex numbers and their key (the hex style)
+    hexInfo, hexKey, hexFind, markHex,
     // the cities whose maps are loaded (the map editor edits their layers); after an edit, their data again
     cities: () => cities?.loaded() ?? [],
     refreshCity: (id, features) => cities?.replace(id, features),
