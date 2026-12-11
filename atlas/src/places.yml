@@ -574,6 +574,7 @@
 - id: felmalein
   type: keep
   loc: [1351, 2306]
+  tags: [sunken] # half under water
   name: {it: Felmalein, en: Felmalein}
   img: /images/keeps/felmalein.jpg
   copy: https://www.deviantart.com/blindlynx82/art/Sunken-Village-459477981
