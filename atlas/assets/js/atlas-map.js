@@ -756,6 +756,71 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
       }).catch(() => lazyAsked.delete(id));
     }
   }
+  /* ---------- The unknown north: the painting ends at its top edge, and nobody knows what lies past it (land?
+     sea? ice?). A mist with a ragged edge swallows the ice of the Mare dei Ghiacci Perenni and the sea alike,
+     so the world does not end on a straight line. Drawn over the vector styles; Legacy keeps its painting ---------- */
+  const FOG = { x0: -4000, x1: W + 4000, y0: -4400, y1: 620 }; // painting px: past the top edge, and a little in
+  const FOG_COLOR = { moderno: [236, 240, 243], hex: [228, 236, 242], classic: [253, 252, 247] };
+  function fogImage([r, g, b]) {
+    const w = 2400, h = 800, c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    // value noise on a lattice, summed in octaves (fbm): banks and wisps, not a blob
+    const rnd = (i, j) => { const n = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return n - Math.floor(n); };
+    const smooth = t => t * t * (3 - 2 * t);
+    const noise = (x, y) => {
+      const i = Math.floor(x), j = Math.floor(y), fx = smooth(x - i), fy = smooth(y - j);
+      const a = rnd(i, j), bb = rnd(i + 1, j), cc = rnd(i, j + 1), d = rnd(i + 1, j + 1);
+      return a + (bb - a) * fx + (cc - a) * fy + (a - bb - cc + d) * fx * fy;
+    };
+    const fbm = (x, y) => { let v = 0, amp = 0.5, sum = 0; for (let o = 0; o < 5; o++) { v += amp * noise(x, y); sum += amp; x *= 2.03; y *= 2.03; amp *= 0.5; } return v / sum; };
+    const step = (e0, e1, v) => { const t = Math.min(1, Math.max(0, (v - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+    const ctx = c.getContext("2d"), img = ctx.createImageData(w, h);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const x = FOG.x0 + (i / (w - 1)) * (FOG.x1 - FOG.x0), y = FOG.y0 + (j / (h - 1)) * (FOG.y1 - FOG.y0);
+      /* how far into the known (negative: past the edge). The top edge, and in the north-east corner the line
+         of the east edge too, where the ice is cut as well (its first 300 px): the mist thins out from it on both
+         sides, west over the ice and east over the sea, and lets it go further south */
+      const east = Math.abs(W - x) + Math.max(0, y - 300) * 1.5;
+      const d = Math.min(y, east);
+      /* past the edge the mist is opaque: nothing shows through, neither the sea nor the cut ice, because
+         nobody knows what is there. Inside the painting it thins out from the edge (a smooth start, so no line
+         where it begins) over a reach the noise frays, 80–500 px: banks stretched by the wind, wisps, tongues.
+         The northernmost places (Angor, Faux Edge, 50 px in) are half in it: little known lands */
+      const bank = fbm(x / 900 + 3, y / 300), wisp = fbm(x / 260 + 11, y / 90), fine = fbm(x / 70 + 5, y / 36);
+      /* the better known coast, from the Costa dei Diamanti and Zimara (x 1720–1990) and Faux Edge (x 2412)
+         across the Golfo di Nordur to Novilun and Fel-Doras (x 3060–3190): a shorter mist there, eased in and
+         out along the coast so it is no hole in the mist */
+      const bell = (c, w) => Math.exp(-(((x - c) / w) ** 2));
+      const gulf = Math.max(bell(1820, 480), bell(2400, 420), bell(2850, 560), bell(3130, 420));
+      // (shorter there, but still frayed: tongues of 20–320 px, not an even band)
+      const n = 0.5 * bank + 0.3 * wisp + 0.2 * fine, t = Math.min(1, Math.max(0, (n - 0.3) * 2.5));
+      const reach = (80 + 420 * n) * (1 - gulf) + (20 + 300 * t * t) * gulf;
+      // the opaque core reaching in here and there too, so even the start of the fade is not along the edge
+      const core = (300 * Math.max(0, bank - 0.4) + 160 * Math.max(0, fine - 0.5)) * (1 - gulf);
+      let a = 1 - step(core, core + reach, d);
+      // thinning out far to the north, and far past the sides of the painting: no rectangle on the globe
+      const side = (bank - 0.5) * 1600;
+      a *= step(FOG.y0, FOG.y0 + 1800 + side * 0.8, y) * step(FOG.x0, FOG.x0 + 2400 + side, x) * step(FOG.x1, FOG.x1 - 2400 - side, x);
+      const k = (j * w + i) * 4;
+      img.data[k] = r; img.data[k + 1] = g; img.data[k + 2] = b; img.data[k + 3] = Math.round(a * 255);
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL();
+  }
+  const fogCorners = () => [ll(FOG.x0, FOG.y0), ll(FOG.x1, FOG.y0), ll(FOG.x1, FOG.y1), ll(FOG.x0, FOG.y1)];
+  const fogCache = {};
+  function syncFog(before) {
+    const color = FOG_COLOR[styleName];
+    if (!color) return;
+    const url = (fogCache[styleName] ??= fogImage(color));
+    const src = map.getSource("unknown-north");
+    if (src) src.updateImage({ url, coordinates: fogCorners() });
+    else map.addSource("unknown-north", { type: "image", url, coordinates: fogCorners() });
+    map.addLayer({ id: "unknown-north", type: "raster", source: "unknown-north", paint: { "raster-fade-duration": 0, "raster-resampling": "linear" } }, before);
+    added.push("unknown-north");
+  }
+
   function applyStyle(name) {
     name = STYLE_ALIASES[name] ?? name;
     styleName = STYLES[name] ? name : DEFAULT_STYLE;
@@ -765,6 +830,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     // under the atlas overlays (regions, roads, routes: layers "atlas-*"), which stay across styles
     const before = map.getStyle().layers.find(l => l.id.startsWith("atlas-"))?.id;
     for (const l of STYLES[styleName].layers().map(cityZoom)) { map.addLayer(l, before); added.push(l.id); }
+    syncFog(before);
     lazyLoad();
     container.dataset.style = styleName;
     cities?.paintings(styleName === "legacy");
