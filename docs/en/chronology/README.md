@@ -12,6 +12,27 @@ To standardize the computation of years, months and days of the week do not have
 > 3/10/2370 CE
 > (or Third Day of the Tenth Month of the Year 2370, Common Era)
 
+A week lasts ten days and is called a tenday: each month has three. Between the seventh and the eighth month fall the **Days of the Five**, five days that belong to no month and no tenday: the year thus has 365 days (see The Foundation, under Holidays). The seasons follow the months, three each, starting from the heart of winter.
+
+Common folk, however, have little love for numbers. Alongside the official numbering, merchants, farmers and travellers call the months by popular names, tied to the seasons and the feasts. Those below are the most widespread in the central regions; elsewhere, as in Nordavind or the islands of Inkari, each people has its own.
+
+| Month | Popular name | Season |
+| --- | --- | --- |
+| 1st | Month of Frost | Winter |
+| 2nd | Month of Wolves | Winter |
+| 3rd | Month of the Thaw | Spring |
+| 4th | Month of Sowing | Spring |
+| 5th | Month of Flowers | Spring |
+| 6th | Month of the High Sun | Summer |
+| 7th | Month of the Harvest | Summer |
+| 8th | Month of the Five | Summer |
+| 9th | Month of the Vintage | Autumn |
+| 10th | Month of Red Leaves | Autumn |
+| 11th | Month of Mists | Autumn |
+| 12th | Month of Long Nights | Winter |
+
+The eighth month owes its name to the Days of the Five that precede it, when the Foundation is celebrated (see Holidays).
+
 ### Primordial Era
 
 It is an era of renewal: in this period, creatures of all kinds began to populate the planet. The Natives fought in a wild and boundless world, and their curiosity led them to explore its secrets. It was in this period of time that the Native people came into contact with the lost Knowledge of the Askari, and some think that they learned a huge part of the mysteries.
@@ -466,23 +487,27 @@ Ajani Raktar is named Matriarch of Meentum.
 
 ## Holidays
 
-::: warning
-This entry is not yet completed.
-:::
-
 ### The Sunset Day
 
-::: warning
-This entry is not yet completed.
-:::
+On the last evening of the year, 30/12, every fire is put out and kept dark until the first day of the new year. It is the feast common folk hold dearest: open-air banquets, bonfires on the hills and, on the eastern coasts, lanterns entrusted to the Sunset Sea. In Jhert, every two years, the rulers are summoned to the capital for the occasion.
 
 ### Union Day (15/04)
 
 The day is remembered when the Council, by signing the Union Treaty, allowed any religion to work in Aumyr, provided that it does not operate in secret. For the occasion, the District of the Gods of Fivestar is invaded every year by thousands of believers of all creeds, ready to exchange culture and wisdom. Every year, the event is supervised by a mixed garrison of wizards and clerics, who specialize in locating potential hidden dangers among the crowd.
 
-### The Foundation (07/08)
+### The Foundation (Days of the Five, between 30/07 and 1/08)
 
 It represents the greatest anniversary of the continent, the day when the Fives arrived on Aumyr. In all the Capital cities it is possible to magically hear in the air the speech of the Council, pronounced from above one of the towers of the Fivestar Palace just before midnight.
+
+The feast lasts the five Days of the Five, one for each of the Five. The Council's speech is held on the night of the first, the day of the arrival. Shops and courts stay closed for the whole feast, and in many regions no one sets out on a journey until it is over.
+
+- **Day of Hardon**: tournaments, oaths of arms and garrison parades; the Sons of Hardon welcome their new members.
+- **Day of Melian**: the sick are visited and homes are blessed; the Lights of Melian heal anyone who comes to the temples.
+- **Day of Normod**: libraries and academies open their halls to the public; in Fivestar the Grey Academy admits its new students.
+- **Day of Vel-Shar**: the day of reversal. People wear masks and swap roles; where chaotic cults are frowned upon, as in Faeland, doors stay barred until sunset.
+- **Day of Savas**: waters, wells and boats are blessed, and the first fruits of the autumn harvest are offered.
+
+The Council does not number these days: in dates they are written by name, for example “Day of Melian, 2370 CE”.
 
 ### The Skyreel Tournament (Every 5 years)
 

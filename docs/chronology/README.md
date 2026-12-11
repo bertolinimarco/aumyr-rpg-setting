@@ -15,6 +15,27 @@ Un esempio scritto di data estesa potrebbe quindi essere così definito:
 > 3/10/2370 EC
 > (ovvero Terzo Giorno del Decimo Mese dell’Anno 2370, Era Comune)
 
+La settimana dura dieci giorni ed è chiamata decade: ogni mese ne conta tre. Tra il settimo e l’ottavo mese cadono i **Giorni dei Cinque**, cinque giorni che non appartengono a nessun mese né a nessuna decade: l’anno conta così 365 giorni (vedi La Fondazione, tra le Festività). Le stagioni seguono i mesi, tre per ciascuna, a partire dal cuore dell’inverno.
+
+Il popolo però non ama i numeri. Accanto alla numerazione ufficiale, mercanti, contadini e viaggiatori chiamano i mesi con nomi popolari, legati alle stagioni e alle feste. Quelli che seguono sono i più diffusi nelle regioni centrali; altrove, come a Nordavind o nelle isole di Inkari, ogni popolo ha i propri.
+
+| Mese | Nome popolare | Stagione |
+| --- | --- | --- |
+| 1° | Mese del Gelo | Inverno |
+| 2° | Mese dei Lupi | Inverno |
+| 3° | Mese del Disgelo | Primavera |
+| 4° | Mese della Semina | Primavera |
+| 5° | Mese dei Fiori | Primavera |
+| 6° | Mese del Sole Alto | Estate |
+| 7° | Mese delle Messi | Estate |
+| 8° | Mese dei Cinque | Estate |
+| 9° | Mese della Vendemmia | Autunno |
+| 10° | Mese delle Foglie Rosse | Autunno |
+| 11° | Mese delle Nebbie | Autunno |
+| 12° | Mese delle Lunghe Notti | Inverno |
+
+L’ottavo mese deve il suo nome ai Giorni dei Cinque che lo precedono, in cui si celebra la Fondazione (vedi Festività).
+
 ### Era Primordiale
 
 Si tratta di un’era di rinnovamento, in questo periodo, creature di ogni sorta iniziarono a popolare il pianeta. I Nativi si contendevano un mondo selvaggio e sconfinato, e la loro curiosità li spinse ad esplorarne i segreti. Fu in questo lasso di tempo che i Nativi entrarono in contatto con la Conoscenza perduta degli Askari, e alcuni pensano che ne appresero parte dei misteri.
@@ -469,23 +490,27 @@ Ajani Raktar viene nominata Matriarca di Meentum.
 
 ## Festività
 
-::: warning
-Questa voce non è ancora completa
-:::
-
 ### Festa del Tramonto
 
-::: warning
-Questa voce non è ancora completa
-:::
+L’ultima sera dell’anno, il 30/12, si spengono tutti i fuochi e si attende il primo giorno del nuovo anno per riaccenderli. È la festa più sentita dalla gente comune: banchetti all’aperto, falò sulle alture e, sulle coste orientali, lanterne affidate al Mare del Tramonto. A Jhert, ogni due anni, i regnanti sono convocati nella capitale in questa occasione.
 
 ### Giorno dell'Unione (15/04)
 
 Viene ricordato il giorno in cui la Confraternita, stipulando il Trattato dell’Unione, permise la professione di qualsiasi religione su Aumyr, purchè non operi in segreto. Per l’occasione, il Distretto degli Dei di Fivestar viene invaso ogni anno da migliaia di fedeli di ogni credo, pronti a scambiarsi cultura e saggezza. Ogni anno l’evento è sorvegliato da una guarnigione mista di maghi e chierici, specializzati nel localizzare potenziali pericoli nascosti tra la folla.
 
-### La Fondazione (07/08)
+### La Fondazione (Giorni dei Cinque, tra il 30/07 e l’1/08)
 
 Rappresenta la massima ricorrenza del continente, il giorno in cui i Cinque arrivarono su Aumyr. In tutte le Capitali è possibile udire magicamente nell’aria il discorso del Consiglio della Confraternita, pronunciato dall’alto di una delle torri del Palazzo di Fivestar, poco prima di mezzanotte.
+
+La festa dura i cinque Giorni dei Cinque, uno per ciascuno dei Cinque. Il discorso del Consiglio si tiene la notte del primo, il giorno dell’arrivo. Botteghe e tribunali restano chiusi per tutta la festa e in molte regioni nessuno parte per un viaggio finché non è finita.
+
+- **Giorno di Hardon**: tornei, giuramenti d’armi e parate delle guarnigioni; i Figli di Hardon accolgono i nuovi membri.
+- **Giorno di Melian**: si visitano i malati e si benedicono le case; le Luci di Melian curano chiunque si presenti ai templi.
+- **Giorno di Normod**: biblioteche e accademie aprono le sale al pubblico, a Fivestar l’Accademia Grigia ammette i nuovi allievi.
+- **Giorno di Vel-Shar**: il giorno del rovescio. Si indossano maschere e si scambiano i ruoli; dove i culti caotici sono malvisti, come a Faeland, le porte restano sbarrate fino al tramonto.
+- **Giorno di Savas**: si benedicono le acque, i pozzi e le barche, e si offrono le primizie dei raccolti d’autunno.
+
+La Confraternita non numera questi giorni: nelle date si scrivono per nome, ad esempio “Giorno di Melian, 2370 EC”.
 
 ### Il Torneo di Skyreel (Quinquennale)
 

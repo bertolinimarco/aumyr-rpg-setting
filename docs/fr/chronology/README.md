@@ -15,6 +15,27 @@ Un exemple écrit de date étendue pourrait ainsi être défini comme suit :
 > 3/10/2370 EC
 > (c'est-à-dire le troisième jour du dixième mois de l'année 2370, ère commune)
 
+La semaine dure dix jours et s'appelle une décade : chaque mois en compte trois. Entre le septième et le huitième mois tombent les **Jours des Cinq**, cinq jours qui n'appartiennent à aucun mois ni à aucune décade : l'année compte ainsi 365 jours (voir La Fondation, dans Vacances). Les saisons suivent les mois, trois chacune, à partir du cœur de l'hiver.
+
+Le peuple, pourtant, n'aime guère les chiffres. À côté de la numérotation officielle, marchands, paysans et voyageurs appellent les mois par des noms populaires, liés aux saisons et aux fêtes. Ceux qui suivent sont les plus répandus dans les régions centrales ; ailleurs, comme à Nordavind ou dans les îles d'Inkari, chaque peuple a les siens.
+
+| Mois | Nom populaire | Saison |
+| --- | --- | --- |
+| 1er | Mois du Gel | Hiver |
+| 2e | Mois des Loups | Hiver |
+| 3e | Mois du Dégel | Printemps |
+| 4e | Mois des Semailles | Printemps |
+| 5e | Mois des Fleurs | Printemps |
+| 6e | Mois du Haut Soleil | Été |
+| 7e | Mois des Moissons | Été |
+| 8e | Mois des Cinq | Été |
+| 9e | Mois des Vendanges | Automne |
+| 10e | Mois des Feuilles Rousses | Automne |
+| 11e | Mois des Brumes | Automne |
+| 12e | Mois des Longues Nuits | Hiver |
+
+Le huitième mois doit son nom aux Jours des Cinq qui le précèdent, où l'on célèbre la Fondation (voir Vacances).
+
 ### Ère primordiale
 
 Une ère de renouveau, à cette époque, des créatures de toutes sortes commencent à peupler la planète. Les indigènes sont confrontés à un monde sauvage et illimité, et leur curiosité les pousse à en explorer les secrets. C'est à cette époque que les autochtones sont entrés en contact avec le Savoir Perdu des Askari, et certains pensent qu'ils ont appris certains de ses mystères.
@@ -469,23 +490,27 @@ Ajani Raktar est nommée matriarche de Meentum.
 
 ## Vacances
 
-::: warning
-Cette entrée n'est pas encore complète
-:::
+### Fête du Couchant
 
-### Sunset Festival
-
-::: warning
-Cette entrée n'est pas encore complète
-:::
+Le dernier soir de l'année, le 30/12, on éteint tous les feux et on attend le premier jour de la nouvelle année pour les rallumer. C'est la fête la plus chère au peuple : banquets en plein air, feux de joie sur les hauteurs et, sur les côtes orientales, lanternes confiées à la Mer du Couchant. À Jhert, tous les deux ans, les souverains sont convoqués dans la capitale à cette occasion.
 
 ### Fête de l'Union (15/04)
 
 On commémore le jour où la Confrérie, en stipulant le Traité d'Union, a autorisé la profession de n'importe quelle religion sur Aumyr, à condition qu'elle n'opère pas en secret. Pour marquer l'occasion, le District des Dieux de Fivestar est envahi chaque année par des milliers de fidèles de toutes croyances, prêts à échanger culture et sagesse. Chaque année, l'événement est gardé par une garnison mixte de sorciers et de clercs, spécialisés dans le repérage des dangers potentiels cachés dans la foule.
 
-### La Fondation (07/08)
+### La Fondation (Jours des Cinq, entre le 30/07 et le 1/08)
 
 Il s'agit du plus grand anniversaire du continent, le jour de l'arrivée des Cinq sur Aumyr. Dans toutes les Capitales, le discours du Conseil de la Confrérie peut être magiquement entendu dans les airs, prononcé du haut d'une des tours du Palais de Fivestar, juste avant minuit.
+
+La fête dure les cinq Jours des Cinq, un pour chacun des Cinq. Le discours du Conseil a lieu la nuit du premier, le jour de l'arrivée. Boutiques et tribunaux restent fermés pendant toute la fête et, dans bien des régions, personne ne part en voyage avant qu'elle soit finie.
+
+- **Jour d'Hardon** : tournois, serments d'armes et défilés des garnisons ; les Fils d'Hardon accueillent leurs nouveaux membres.
+- **Jour de Melian** : on rend visite aux malades et on bénit les maisons ; les Lumières de Melian soignent quiconque se présente aux temples.
+- **Jour de Normod** : bibliothèques et académies ouvrent leurs salles au public ; à Fivestar, l'Académie Grise admet ses nouveaux élèves.
+- **Jour de Vel-Shar** : le jour du renversement. On porte des masques et on échange les rôles ; là où les cultes chaotiques sont mal vus, comme à Faeland, les portes restent barrées jusqu'au coucher du soleil.
+- **Jour de Savas** : on bénit les eaux, les puits et les barques, et on offre les prémices des récoltes d'automne.
+
+La Confrérie ne numérote pas ces jours : dans les dates, on les écrit par leur nom, par exemple « Jour de Melian, 2370 EC ».
 
 ### Le Tournoi de Skyreel (Quinquennal)
 
