@@ -1211,8 +1211,8 @@ function fillGuideKeys() {
     const copy = src.cloneNode(true);
     copy.removeAttribute("id");
     copy.hidden = false;
-    copy.querySelectorAll("[hidden], .atlas-layers-menu, .atlas-legend-menu").forEach(n => n.remove());
-    copy.classList.remove("is-open");
+    copy.querySelectorAll("[hidden], .atlas-layers-menu, .atlas-legend-menu, .atlas-label").forEach(n => n.remove());
+    copy.classList.remove("is-open", "is-on");
     copy.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
     copy.tabIndex = -1;
     copy.inert = true;
@@ -1417,6 +1417,19 @@ if (atlas.scale) {
   map.once("load", updateBar);
 }
 
+/* ---------- Explore: the timeline and the Multiverse, the atlas's own ways through Aumyr, as buttons with their
+   names under the search (beside the panel when it is open), apart from the tools of the map ---------- */
+{
+  const explore = document.createElement("div");
+  explore.className = "atlas-ways";
+  map.getContainer().append(explore);
+  for (const [el, name] of [[timeBtn, ui.time?.title], [mvBtn, MU?.title]]) {
+    if (!el.isConnected || !name) continue;
+    el.querySelector("a").insertAdjacentHTML("beforeend", `<span class="atlas-label">${esc(name)}</span>`);
+    explore.append(el);
+  }
+}
+
 /* ---------- Guide and info: the last button ---------- */
 button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.showModal(); });
 
@@ -1424,7 +1437,7 @@ button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.s
    (ruler, 3D), then the atlas (share, full screen, settings, guide), in groups; the view (zoom, and in 3D
    tilt, turn and the compass) at the bottom right, where the panel on the left never covers it */
 {
-  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-ruler", "atlas-3d", "atlas-time-btn", "atlas-mv-btn"], ["atlas-share", "atlas-fs", "atlas-settings", "atlas-info", "atlas-open"]];
+  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-ruler", "atlas-3d"], ["atlas-share", "atlas-fs", "atlas-settings", "atlas-info", "atlas-open"]];
   const top = corner["top-right"];
   for (const group of GROUPS) {
     const els = group.map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
@@ -1432,6 +1445,35 @@ button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.s
   }
   const zoom = top.querySelector(":scope > .atlas-zoom");
   if (zoom) corner["bottom-right"].prepend(zoom);
+
+  /* What is used once in a while (full screen, settings, the guide) in a menu: "⋯", with their names */
+  const items = ["atlas-fs", "atlas-settings", "atlas-info"].map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
+  if (items.length > 1) {
+    const more = control("top-right", "atlas-more",
+      `<a href="#" role="button" aria-haspopup="true" aria-expanded="false" title="${esc(ui.more)}" aria-label="${esc(ui.more)}"></a>`);
+    const menu = document.createElement("div");
+    menu.className = "atlas-more-menu";
+    menu.hidden = true;
+    top.append(menu);
+    items.forEach(el => { el.classList.remove("atlas-group-start"); el.querySelector("a").insertAdjacentHTML("beforeend", `<span class="atlas-label"></span>`); menu.append(el); });
+    const btn = more.querySelector("a");
+    const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); more.classList.remove("is-on"); };
+    btn.addEventListener("click", e => {
+      e.preventDefault();
+      if (!menu.hidden) return close();
+      // the names: the full screen one changes (to leave it)
+      for (const el of items) el.querySelector(".atlas-label").textContent = el.querySelector("a").title;
+      menu.style.top = `${more.offsetTop}px`;
+      menu.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      more.classList.add("is-on");
+    });
+    menu.addEventListener("click", () => close());
+    document.addEventListener("pointerdown", e => !menu.hidden && !menu.contains(e.target) && !more.contains(e.target) && close());
+    document.addEventListener("keydown", e => e.key === "Escape" && !menu.hidden && close());
+    // the share link and the atlas's own link stay last, under the menu
+    for (const c of ["atlas-share", "atlas-open"]) { const el = top.querySelector(`:scope > .${c}`); el && top.insertBefore(el, more); }
+  }
 }
 
 function startMeasure(from) {

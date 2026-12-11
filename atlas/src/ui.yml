@@ -88,26 +88,26 @@ it:
           - [clock, Giorno e notte, "Da attivare nelle Impostazioni (stile Moderno): la notte avanza sul globo. Trascina l'orologio per cambiare ora."]
       - title: Luoghi
         items:
-          - [search, Cerca, "Scrivi il nome di un luogo, o premi / per iniziare."]
+          - [search, Cerca, "Scrivi il nome di un luogo, o premi / per iniziare. Con # cerchi per tag: tipo, regione, terreno attorno (#rovina #neve, #fortezza #montagna); i luoghi trovati restano in evidenza sulla mappa."]
           - [place, Schede, "Clic su un nome: descrizione, immagine, dintorni e link al sito."]
           - [panel, Pannello, "Su computer le schede si aprono nel pannello a sinistra: la linguetta sul suo bordo lo comprime e lo riapre."]
           - [city, Città, "Avvicinati a una città per vederne la mappa; dalla sua scheda, «Mappa della città» per entrarci e vedere i luoghi numerati."]
       - title: Storia
         items:
           - [time, Linea del tempo, "Trascina il cursore o usa ‹ › per passare da un evento all'altro. La mappa mostra il mondo di quell'anno: luoghi non ancora fondati, rovine, città che crescono e vengono distrutte."]
-          - [timezoom, Zoom nel tempo, "Clic sul nome di un'epoca per ingrandirla; rotella o pizzico sulla barra per lo zoom, trascina per spostarti. «Tutta la storia» torna alla vista completa."]
+          - [timezoom, Zoom nel tempo, "Le schede delle epoche ingrandiscono la barra su quell'epoca; dove gli eventi sono fitti diventano colonne, clic per andare più vicino. Il percorso sopra le schede riporta indietro. Si può anche trascinare la barra, o usare rotella e pizzico."]
           - [history, Storia di un luogo, "Nella scheda, la sezione Storia raccoglie gli eventi del luogo e le figure del tempo: clic su un evento per andare a quell'anno."]
           - [year, Anno, "Chiusa la barra, l'anno scelto resta in alto: clic per riaprirla, ↺ per tornare a oggi."]
-          - [multiverse, Multiverso, "Allontanandoti oltre il globo, o con il suo pulsante, il pianeta diventa il Piano Materiale nel diagramma dei piani: clic su un piano per la sua scheda. Riavvicinati, o clic sul logo, per tornare su Aumyr."]
+          - [multiverse, Multiverso, "Allontanandoti oltre il globo, o con il suo pulsante, il pianeta diventa il Piano Materiale nel diagramma dei piani: clic su un piano per la sua scheda. Alcuni luoghi di Aumyr sono legati a un piano. Riavvicinati, o clic sul logo, per tornare su Aumyr."]
       - title: Viaggi
         items:
-          - [route, Indicazioni, "Dalla scheda «Parti da qui», poi «Vai qui» su un altro luogo. Scegli il mezzo: ognuno ha il suo percorso e i suoi giorni. Il tratteggio è fuori strada, i puntini viola un salto tra Portali. Sotto le tappe: più veloce, più breve o più sicuro (sulle strade), ed evita i Portali. Le città sul Mare della Notte hanno i traghetti; «In barca» è il viaggio con una barca propria, per mare dove si può e a piedi a terra."]
+          - [route, Indicazioni, "Dalla scheda «Parti da qui», poi «Vai qui» su un altro luogo. Scegli il mezzo (a piedi, a cavallo, su carro o in barca): ognuno ha il suo percorso e i suoi giorni. Il tratteggio è fuori strada, i puntini viola un salto tra Portali. Sotto le tappe: più veloce, più breve o più sicuro (sulle strade), ed evita i Portali. Le città sul Mare della Notte hanno i traghetti; «In barca» è il viaggio con una barca propria, per mare dove si può e a piedi a terra, e compare solo se il percorso passa dall'acqua."]
           - [rightclick, Cosa c'è qui, "Clic destro (o tieni premuto): luogo vicino, terreno, strada più vicina. Da lì partire, arrivare, misurare o copiare la posizione."]
-          - [ruler, Misura, "Clic sulla mappa per aggiungere punti; di nuovo il righello per finire."]
+          - [ruler, Misura, "La distanza in linea d'aria: clic sulla mappa per aggiungere punti, di nuovo il righello per finire. I giorni di viaggio sono nelle Indicazioni."]
       - title: Altro
         items:
           - [share, Condividi, "Un link a questa vista, o il codice per incorporare la mappa. Anche l'indirizzo della pagina segue la vista."]
-          - [settings, Impostazioni, "Lingua, chilometri o miglia, ciclo giorno-notte."]
+          - [settings, Impostazioni, "Nel menu ⋯, con schermo intero e questa guida: lingua, chilometri o miglia, ciclo giorno-notte."]
           - [keys, Tastiera, "/ per cercare, Esc per chiudere."]
   openAtlas: Apri nell'atlante
   close: Chiudi
@@ -152,6 +152,7 @@ it:
   copyPoint: Copia posizione
   unpin: Togli segnaposto
   measure: Misura una distanza
+  more: Altro
   measureHint: Clicca sulla mappa per aggiungere punti
   clear: Cancella
   travel:
@@ -259,26 +260,26 @@ en:
           - [clock, Day and night, "Turn it on in the Settings (Modern style): night moves over the globe. Drag the clock to change the hour."]
       - title: Places
         items:
-          - [search, Search, "Type the name of a place, or press / to start."]
+          - [search, Search, "Type the name of a place, or press / to start. With # you search by tag: type, region, the land around (#ruin #snow, #keep #mountain); the places found stand out on the map."]
           - [place, Cards, "Click a name: description, image, nearby places and a link to the website."]
           - [panel, Side panel, "On a computer, cards open in the panel on the left: the tab on its edge folds it away and back."]
           - [city, Cities, "Zoom in on a city to see its map; on its card, “City map” to enter and see its numbered places."]
       - title: History
         items:
           - [time, Timeline, "Drag the handle or use ‹ › to go from one event to the next. The map shows the world of that year: places not yet founded, ruins, cities growing and being destroyed."]
-          - [timezoom, Zooming in time, "Click the name of an age to zoom in on it; scroll wheel or pinch on the bar to zoom, drag to move. “Whole history” goes back to the full view."]
+          - [timezoom, Zooming in time, "The tabs of the ages zoom the bar on that age; where events crowd they become columns, click to go closer. The trail above the tabs goes back. You can also drag the bar, or use the wheel and pinch."]
           - [history, A place's history, "On a card, the History section gathers the events of the place and the figures of its time: click an event to go to that year."]
           - [year, Year, "With the bar closed, the chosen year stays at the top: click it to open the bar again, ↺ to come back to today."]
-          - [multiverse, Multiverse, "Zooming out past the globe, or with its button, the planet becomes the Material Plane in the diagram of the planes: click a plane for its card. Zoom back in, or click the logo, to come back to Aumyr."]
+          - [multiverse, Multiverse, "Zooming out past the globe, or with its button, the planet becomes the Material Plane in the diagram of the planes: click a plane for its card. Some places of Aumyr are tied to a plane. Zoom back in, or click the logo, to come back to Aumyr."]
       - title: Travel
         items:
-          - [route, Directions, "On a card, “Start here”, then “Go here” on another place. Pick how you travel: each way has its own route and days. Dashed means across country, purple dots a jump between Portals. Under the ends: fastest, shortest or safest (on roads), and avoid Portals. The towns on the Night Sea have ferries; “By boat” is the trip with a boat of your own, by water where it can and on foot ashore."]
+          - [route, Directions, "On a card, “Start here”, then “Go here” on another place. Pick how you travel (on foot, on horseback, by cart or by boat): each way has its own route and days. Dashed means across country, purple dots a jump between Portals. Under the ends: fastest, shortest or safest (on roads), and avoid Portals. The towns on the Night Sea have ferries; “By boat” is the trip with a boat of your own, by water where it can and on foot ashore, shown only when the route crosses water."]
           - [rightclick, What's here, "Right-click (or press and hold): nearby place, terrain, nearest road. From there start, end, measure or copy the location."]
-          - [ruler, Measure, "Click on the map to add points; the ruler again to finish."]
+          - [ruler, Measure, "The distance as the crow flies: click on the map to add points, the ruler again to finish. Travel days are in Directions."]
       - title: More
         items:
           - [share, Share, "A link to this view, or the code to embed the map. The page address follows the view too."]
-          - [settings, Settings, "Language, kilometres or miles, day-night cycle."]
+          - [settings, Settings, "In the ⋯ menu, with full screen and this guide: language, kilometres or miles, day-night cycle."]
           - [keys, Keyboard, "/ to search, Esc to close."]
   openAtlas: Open in the atlas
   close: Close
@@ -323,6 +324,7 @@ en:
   copyPoint: Copy location
   unpin: Remove pin
   measure: Measure a distance
+  more: More
   measureHint: Click on the map to add points
   clear: Clear
   travel:
@@ -430,26 +432,26 @@ fr:
           - [clock, Jour et nuit, "À activer dans les Paramètres (style Moderne) : la nuit avance sur le globe. Faites glisser l'horloge pour changer l'heure."]
       - title: Lieux
         items:
-          - [search, Rechercher, "Tapez le nom d'un lieu, ou appuyez sur / pour commencer."]
+          - [search, Rechercher, "Tapez le nom d'un lieu, ou appuyez sur / pour commencer. Avec # vous cherchez par tag : type, région, terrain autour (#ruine #neige, #forteresse #montagne) ; les lieux trouvés ressortent sur la carte."]
           - [place, Fiches, "Clic sur un nom : description, image, alentours et lien vers le site."]
           - [panel, Panneau, "Sur ordinateur, les fiches s'ouvrent dans le panneau de gauche : l'onglet sur son bord le replie et le rouvre."]
           - [city, Villes, "Approchez-vous d'une ville pour voir son plan ; sur sa fiche, « Plan de la ville » pour y entrer et voir ses lieux numérotés."]
       - title: Histoire
         items:
           - [time, Chronologie, "Faites glisser le curseur ou utilisez ‹ › pour passer d'un événement à l'autre. La carte montre le monde de cette année : lieux pas encore fondés, ruines, villes qui grandissent et sont détruites."]
-          - [timezoom, Zoom dans le temps, "Clic sur le nom d'une époque pour l'agrandir ; molette ou pincement sur la barre pour le zoom, faites glisser pour vous déplacer. « Toute l'histoire » revient à la vue complète."]
+          - [timezoom, Zoom dans le temps, "Les onglets des époques agrandissent la barre sur cette époque ; là où les événements se serrent ils deviennent des colonnes, clic pour aller plus près. Le chemin au-dessus des onglets revient en arrière. On peut aussi faire glisser la barre, ou utiliser molette et pincement."]
           - [history, Histoire d'un lieu, "Sur une fiche, la section Histoire réunit les événements du lieu et les figures de son temps : clic sur un événement pour aller à cette année."]
           - [year, Année, "Barre fermée, l'année choisie reste en haut : clic pour rouvrir la barre, ↺ pour revenir à aujourd'hui."]
-          - [multiverse, Multivers, "En dézoomant au-delà du globe, ou avec son bouton, la planète devient le Plan matériel dans le diagramme des plans : clic sur un plan pour sa fiche. Zoomez à nouveau, ou clic sur le logo, pour revenir sur Aumyr."]
+          - [multiverse, Multivers, "En dézoomant au-delà du globe, ou avec son bouton, la planète devient le Plan matériel dans le diagramme des plans : clic sur un plan pour sa fiche. Certains lieux d'Aumyr sont liés à un plan. Zoomez à nouveau, ou clic sur le logo, pour revenir sur Aumyr."]
       - title: Voyages
         items:
-          - [route, Itinéraire, "Sur une fiche, « Partir d'ici », puis « Aller ici » sur un autre lieu. Choisissez le moyen : chacun a son itinéraire et ses jours. Les tirets sont hors route, les points violets un saut entre Portails. Sous les étapes : le plus rapide, le plus court ou le plus sûr (sur les routes), et éviter les Portails. Les villes de la Mer de la Nuit ont des ferries ; « En bateau » est le voyage avec son propre bateau, par l'eau là où c'est possible et à pied à terre."]
+          - [route, Itinéraire, "Sur une fiche, « Partir d'ici », puis « Aller ici » sur un autre lieu. Choisissez le moyen (à pied, à cheval, en chariot ou en bateau) : chacun a son itinéraire et ses jours. Les tirets sont hors route, les points violets un saut entre Portails. Sous les étapes : le plus rapide, le plus court ou le plus sûr (sur les routes), et éviter les Portails. Les villes de la Mer de la Nuit ont des ferries ; « En bateau » est le voyage avec son propre bateau, par l'eau là où c'est possible et à pied à terre, proposé seulement si l'itinéraire passe par l'eau."]
           - [rightclick, Qu'y a-t-il ici, "Clic droit (ou appui long) : lieu proche, terrain, route la plus proche. De là partir, arriver, mesurer ou copier la position."]
-          - [ruler, Mesurer, "Clic sur la carte pour ajouter des points ; à nouveau la règle pour terminer."]
+          - [ruler, Mesurer, "La distance à vol d'oiseau : clic sur la carte pour ajouter des points, à nouveau la règle pour terminer. Les jours de voyage sont dans l'Itinéraire."]
       - title: Plus
         items:
           - [share, Partager, "Un lien vers cette vue, ou le code pour intégrer la carte. L'adresse de la page suit aussi la vue."]
-          - [settings, Paramètres, "Langue, kilomètres ou miles, cycle jour-nuit."]
+          - [settings, Paramètres, "Dans le menu ⋯, avec le plein écran et ce guide : langue, kilomètres ou miles, cycle jour-nuit."]
           - [keys, Clavier, "/ pour rechercher, Échap pour fermer."]
   openAtlas: Ouvrir dans l'atlas
   close: Fermer
@@ -494,6 +496,7 @@ fr:
   copyPoint: Copier la position
   unpin: Retirer l'épingle
   measure: Mesurer une distance
+  more: Plus
   measureHint: Cliquez sur la carte pour ajouter des points
   clear: Effacer
   travel:
