@@ -115,7 +115,7 @@ Brevi situazioni da cui far nascere una scena o un'intera avventura.
 16. Il gruppo trova il cadavere di un uomo anziano. Tra gli scarsi possedimenti, un grosso libro con una meticolosa registrazione di tutte le azioni che il gruppo ha svolto fino al giorno prima, con dettagli che nemmeno i personaggi possono sapere.
 17. Un volantino compare nello zaino di un membro del gruppo. Un demone ha aperto un negozio in un villaggio vicino e invita a fargli visita chiunque abbia qualcosa di prezioso da vendere o acquistare.
 
-## Personaggi al volo
+## Gente del posto
 
 Un nome, un aspetto, un carattere e qualcosa che porta con sé: tira su ogni tabella per creare un personaggio in pochi secondi.
 

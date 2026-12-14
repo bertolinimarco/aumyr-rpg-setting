@@ -115,7 +115,7 @@ De courtes situations d'où faire naître une scène ou une aventure entière.
 16. Le groupe trouve le cadavre d'un vieil homme. Parmi ses maigres possessions, un gros livre consignant méticuleusement toutes les actions du groupe jusqu'à la veille, avec des détails que même les personnages ne peuvent pas connaître.
 17. Un prospectus apparaît dans le sac à dos d'un membre du groupe. Un démon a ouvert une boutique dans un village voisin et invite à lui rendre visite quiconque a quelque chose de précieux à vendre ou à acheter.
 
-## Personnages à la volée
+## Gens du coin
 
 Un nom, une apparence, un caractère et quelque chose qu'il porte : lancez sur chaque table pour créer un personnage en quelques secondes.
 

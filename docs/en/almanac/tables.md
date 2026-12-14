@@ -115,7 +115,7 @@ Short situations to grow a scene or a whole adventure from.
 16. The party stumbles across a dead old man. Amongst his meagre belongings is a thick tome with extensive records about everything they’ve done right up till today, with even more detail than they themselves knew.
 17. A flyer appears in the sacks of each party member. A mid level demon has opened a store and invites all those with ambitions to visit to make deals.
 
-## Characters on the fly
+## Locals
 
 A name, a look, a character and something they carry: roll on each table to make a character in seconds.
 
