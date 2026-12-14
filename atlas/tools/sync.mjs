@@ -19,6 +19,7 @@ import yaml from "js-yaml";
 import { history, cityYears } from "./history.mjs";
 import { multiverse } from "./multiverse.mjs";
 import { hooks } from "./hooks.mjs";
+import { tables } from "./tables.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // The site lives in the same repo: ../docs (AUMYR_SITE to point elsewhere)
@@ -217,7 +218,8 @@ function analyze(site = SITE) {
   const roads = loadRoads(places, warn);
   const mv = multiverse({ root: ROOT, site, siteUrl: SITE_URL, languages: LANGUAGES, out, pages, matched, parsePage, plain, shorten, warn });
   const adventures = hooks({ site, siteUrl: SITE_URL, languages: LANGUAGES, places, slugify, plain, warn });
-  return { places, pages, matched, out, roads, cities, timeline, mv, adventures, stats, warnings, notes };
+  const randomTables = tables({ site, siteUrl: SITE_URL, languages: LANGUAGES, slugify, plain, warn });
+  return { places, pages, matched, out, roads, cities, timeline, mv, adventures, randomTables, stats, warnings, notes };
 }
 
 /** The vector map of a city (maps/cities/<id>, tools/vector/psd/city.py): where it is, and its data file */
@@ -414,6 +416,7 @@ export function atlasData(site = SITE) {
       ...(result.timeline ? { history: result.timeline[lang] } : {}),
       ...(result.mv ? { multiverse: result.mv.data[lang] } : {}),
       ...(result.adventures ? { hooks: result.adventures[lang] } : {}),
+      ...(result.randomTables ? { tables: result.randomTables[lang] } : {}),
       roads: result.roads.map(r => ({
         id: r.id,
         name: r.name?.[lang] ?? r.name?.it ?? (r.label ? names.get(r.label) : null) ?? null,

@@ -275,10 +275,65 @@ function hookHtml(h, at = null) {
 }
 // the hooks are shown in Master mode, with their layer on
 const hooksOn = () => !!(settings.master && settings.hooks);
-const hooksSection = p => (hooksOn() && hooksOf.has(p.id) ? `<section class="atlas-panel-section"><h3>${esc(HU.title)}</h3>${hooksOf.get(p.id).map(h => hookHtml(h, p.id)).join("")}</section>` : "");
+// the master's tables, each on unless turned off in Layers, in Master mode: the encounters of a journey
+// (Directions), the rumours of a town and a character met there (cards)
+const MASTER_SUBS = ["encounters", "rumours", "npcs"];
+const subOn = k => !!settings.master && settings[k] !== false;
+const encountersOn = () => subOn("encounters");
+// what only the master sees, in a box of its own (as the sidebars of a game book), labelled
+const MASTER_BOX = `class="atlas-master-box" data-label="${esc(ui.settings.masterBadge)}"`;
+/* In a town (a capital, city, village or keep), in Master mode: a rumour heard there and a character met there,
+   from the site's tables (almanac/tables.md). The same for a place each time (drawn from its id), until the die
+   draws another for this session */
+// a seeded random number generator (mulberry32): the same draws for the same seed
+const seeded = seed => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const TB = window.ATLAS.tables ?? {}, TOWNS = new Set(["capital", "city", "village", "keep"]);
+const rolled = new Map(); // "<place>|rumour" → index, "<place>|npc" → [first, second, look, trait, item]
+const hashOf = str => { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h | 0; };
+const pick = (r, list) => Math.floor(r() * list.length);
+function rumourOf(id) {
+  if (!rolled.has(`${id}|rumour`)) rolled.set(`${id}|rumour`, pick(seeded(hashOf(`${id}|rumour`)), TB.town.items));
+  return TB.town.items[rolled.get(`${id}|rumour`)];
+}
+function npcOf(id) {
+  const k = `${id}|npc`, [a, b] = TB.names.parts;
+  if (!rolled.has(k)) { const r = seeded(hashOf(k)); rolled.set(k, [pick(r, a), pick(r, b), pick(r, TB.looks.items), pick(r, TB.traits.items), pick(r, TB.items.items)]); }
+  const [i, j, l, t, c] = rolled.get(k), look = TB.looks.items[l];
+  const bare = x => x.replace(/[\s.!?…]+$/, "");
+  return { name: a[i] + b[j], text: `${bare(TB.traits.items[t])} ${ui.npc.and} ${bare(TB.items.items[c])}.`, look: /[.!?]$/.test(look) ? look : `${look}.` };
+}
+function reroll(id, kind) {
+  const r = Math.random, k = `${id}|${kind}`;
+  if (kind === "rumour") { let n; do n = pick(r, TB.town.items); while (n === rolled.get(k) && TB.town.items.length > 1); rolled.set(k, n); }
+  else { const [a, b] = TB.names.parts; rolled.set(k, [pick(r, a), pick(r, b), pick(r, TB.looks.items), pick(r, TB.traits.items), pick(r, TB.items.items)]); }
+}
+const dieBtn = (data, title) => `<button type="button" class="atlas-enc-roll" ${data} title="${esc(title)}" aria-label="${esc(title)}"></button>`;
+// the table on the site, a small icon at the end of the title
+const tableLink = t => `<a class="atlas-table-link" href="${esc(t.link)}" target="_blank" rel="noopener" title="${esc(`${ui.tableFrom} «${t.title}»`)}" aria-label="${esc(`${ui.tableFrom} «${t.title}»`)}"></a>`;
+function townHtml(p) {
+  if (!TOWNS.has(p.type)) return "";
+  let out = "";
+  if (subOn("rumours") && TB.town?.items.length)
+    out += `<div class="atlas-master-part atlas-roll-box"><h3><span>${esc(ui.rumours.title)}</span>${dieBtn(`data-reroll="rumour"`, ui.rumours.reroll)}${tableLink(TB.town)}</h3>` +
+      `<p>${esc(rumourOf(p.id))}</p></div>`;
+  if (subOn("npcs") && TB.names?.parts?.length === 2 && TB.looks && TB.traits && TB.items) {
+    const n = npcOf(p.id);
+    out += `<div class="atlas-master-part atlas-roll-box"><h3><span>${esc(ui.npc.title)}</span>${dieBtn(`data-reroll="npc"`, ui.npc.reroll)}${tableLink(TB.names.group ?? TB.names)}</h3>` +
+      `<p><b>${esc(n.name)}</b> ${esc(n.text)} ${esc(n.look)}</p></div>`;
+  }
+  return out;
+}
+const hooksPart = p => (hooksOn() && hooksOf.has(p.id) ? `<div class="atlas-master-part"><h3>${esc(HU.title)}</h3>${hooksOf.get(p.id).map(h => hookHtml(h, p.id)).join("")}</div>` : "");
+// all the master's parts of a card in one box: the hooks, the rumour, the character
+const masterSection = p => { const parts = hooksPart(p) + townHtml(p); return parts ? `<section ${MASTER_BOX}>${parts}</section>` : ""; };
 function hooksHome() {
   return `<div class="atlas-panel-body atlas-hooks-home"><h2>${esc(HK.title)}</h2><p>${esc(HU.intro)}</p>` +
-    HK.groups.map(g => `<section class="atlas-panel-section"><h3>${esc(g.name)}</h3>${g.items.map(h => hookHtml(h)).join("")}</section>`).join("") + `</div>`;
+    HK.groups.map(g => `<section ${MASTER_BOX}><h3>${esc(g.name)}</h3>${g.items.map(h => hookHtml(h)).join("")}</section>`).join("") + `</div>`;
 }
 function setHooks(on) {
   settings.hooks = on;
@@ -290,25 +345,36 @@ function setHooks(on) {
   if (open) { const top = panel.scrollTop; show(open, { move: false }); panel.scrollTop = top; }
 }
 document.body.classList.toggle("show-hooks", hooksOn());
+function setSub(k, on) {
+  settings[k] = on;
+  localStorage.setItem(SETTINGS, JSON.stringify(settings));
+  const top = panel.scrollTop;
+  if (!panel.hidden && panel.querySelector(".atlas-trip")) showTrip();
+  else if (openPlace()) show(openPlace(), { move: false });
+  else return;
+  panel.scrollTop = top;
+}
 /* Master mode on or off (Layers, the badge beside the search): the hooks with their layer on to start with,
    the row in Layers, the badge, the Master tab of the guide; out of it, the list of hooks closes */
 function setMaster(on) {
   settings.master = on;
-  if (on) settings.hooks = true;
+  if (on) { settings.hooks = true; for (const k of MASTER_SUBS) settings[k] = true; }
   localStorage.setItem(SETTINGS, JSON.stringify(settings));
   document.body.classList.toggle("is-master", on);
   document.body.classList.toggle("show-hooks", hooksOn());
   for (const box of document.querySelectorAll("[data-switch=hooks]")) box.checked = !!settings.hooks;
+  for (const k of MASTER_SUBS) for (const box of document.querySelectorAll(`[data-switch=${k}]`)) box.checked = subOn(k);
   const list = layersBox.querySelector(".atlas-hooks-list");
   if (list) list.hidden = !settings.hooks;
-  document.querySelector(".atlas-master-badge")?.toggleAttribute("hidden", !on);
   syncLayersMenu();
   syncGuideTabs();
   if (!on && panel.querySelector(".atlas-hooks-home")) return closePanel();
+  if (!panel.hidden && panel.querySelector(".atlas-trip")) { const top = panel.scrollTop; showTrip(); panel.scrollTop = top; return; } // its encounters
   const open = openPlace(); // the open card gets (or loses) its hooks
   if (open) { const top = panel.scrollTop; show(open, { move: false }); panel.scrollTop = top; }
 }
 document.body.classList.toggle("is-master", !!settings.master);
+document.getElementById("map").dataset.master = ui.settings.masterBadge; // the label on its frame (atlas.css)
 vector.on("ready", () => { for (const id of hooksOf.keys()) vector.labelOf.get(id)?.el.classList.add("lbl-hook"); });
 
 /* The panel's tools, round icons at its top right that stay while it scrolls: the page on the site (link), share
@@ -389,7 +455,7 @@ function placePanel(p) {
     intro(p.pop, p.link) + wanderHtml(p) +
     (p.map ? `<button type="button" class="atlas-city-open" data-city="${esc(p.id)}"><i class="lbl-citymap"></i><span>${esc(ui.city.open)}</span>` +
       `<small>${esc([p.map.sites.length && `${p.map.sites.length} ${ui.city.places}`, p.map.districts.length && `${p.map.districts.length} ${ui.city.districts.toLowerCase()}`].filter(Boolean).join(" · "))}</small></button>` : "") +
-    directions + withinSection(p) + timeSlot(p) + hooksSection(p) + planesHtml(mv && [...(MV.void?.aumyr?.some(a => a.place === p.id) ? [{ id: "", name: MV.void.name, kind: "void" }] : []), ...mv.of(p.id)]) +
+    directions + withinSection(p) + timeSlot(p) + masterSection(p) + planesHtml(mv && [...(MV.void?.aumyr?.some(a => a.place === p.id) ? [{ id: "", name: MV.void.name, kind: "void" }] : []), ...mv.of(p.id)]) +
     (p.type !== "region" && near.length
       ? `<section class="atlas-panel-section"><h3>${esc(ui.nearby)}</h3><ul class="atlas-list">` +
         near.map(({ place: n }) => `<li><button type="button" data-place="${esc(n.id)}"><img src="${esc(iconOf(n.type))}" alt=""><span>${esc(n.name)}</span><small>${esc(ui.types?.[n.type] ?? "")}</small></button></li>`).join("") +
@@ -692,6 +758,36 @@ panel.addEventListener("pointerdown", e => {
   mark.addEventListener("pointerup", up, { once: true });
   mark.addEventListener("pointercancel", up, { once: true });
 });
+// Master mode: the encounters of a journey, from the site's table "On the road" (almanac/tables.md): a day in
+// three on average, drawn without repeats, the same until the trip changes; one or all drawn again with a click.
+// Not in links or settings: they are the master's, for this session
+const ENC = window.ATLAS.tables?.road, EU = ui.encounters, ENC_SHOWN = 6;
+let enc = { key: "", seed: 0, picks: new Map(), more: false, list: [] };
+const newSeed = () => (Math.random() * 2 ** 32) | 0;
+function encounters(key, total) {
+  if (enc.key !== key) enc = { key, seed: newSeed(), picks: new Map(), more: false, list: [] };
+  const r = seeded(enc.seed), order = ENC.items.map((_, i) => i), n = Math.max(1, Math.ceil(total - 1e-6));
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const days = [];
+  for (let d = 1; d <= n; d++) if (r() < 1 / 3) days.push(d);
+  if (!days.length) days.push(1 + Math.floor(r() * n));
+  return (enc.list = days.map((d, k) => [d, enc.picks.get(d) ?? order[k % order.length]]));
+}
+function encounterHtml(key, total) {
+  if (!encountersOn() || !ENC?.items.length || total == null) return "";
+  const list = encounters(key, total), shown = enc.more ? list : list.slice(0, ENC_SHOWN);
+  return `<section ${MASTER_BOX.replace('"atlas-master-box"', '"atlas-master-box atlas-encounters"')}><h3><span>${esc(EU.title)}</span>` +
+    `<button type="button" class="atlas-enc-roll" data-enc-all title="${esc(EU.rerollAll)}" aria-label="${esc(EU.rerollAll)}"></button>${tableLink(ENC)}</h3><ol>` +
+    shown.map(([d, i]) => `<li><b>${esc(EU.day.replace("{n}", d.toLocaleString(lang)))}</b><span>${esc(ENC.items[i])}</span>` +
+      `<button type="button" class="atlas-enc-roll" data-enc="${d}" title="${esc(EU.reroll)}" aria-label="${esc(EU.reroll)}"></button></li>`).join("") + `</ol>` +
+    (list.length > shown.length ? `<button type="button" class="atlas-enc-more" data-enc-more>${esc(EU.more.replace("{n}", list.length - shown.length))}</button>` : "") + `</section>`;
+}
+function rerollEncounter(day) {
+  if (day == null) { enc.seed = newSeed(); enc.picks.clear(); return; }
+  const used = new Set(enc.list.map(([, i]) => i)), free = ENC.items.map((_, i) => i).filter(i => !used.has(i));
+  const pool = free.length ? free : ENC.items.map((_, i) => i);
+  enc.picks.set(day, pool[Math.floor(Math.random() * pool.length)]);
+}
 function showTrip() {
   const { from, to } = trip;
   let body = `<div class="atlas-panel-body"><h2>${esc(ui.directions)}</h2>` +
@@ -760,7 +856,7 @@ function showTrip() {
           `<small>${esc(ui.routeOpts.ferryOn.replace("{sea}", f.sea))} · ${esc(daysShort(f.days))}</small></p>`).join("") +
         r.portals.map(([a, b]) => `<p class="atlas-trip-portal">${[a, b].map(p => `<button type="button" data-place="${esc(p.id)}">${esc(p.name)}</button>`).join(" → ")}<small>${esc(ui.portalJump)}</small></p>`).join("") +
         (r.roads.length ? `<p><span>${esc(ui.layers.roads)}</span> ${r.roads.map(esc).join(", ")}</p>` : "") +
-        `</div>` + crossed;
+        `</div>` + crossed + encounterHtml(`${key}|${trip.mode}`, days[trip.mode]);
       // the same as text, for notes or a chat: the ends, distance and days, via, what it crosses, the link
       const total = days[trip.mode];
       tripText = [tripEnds().map(endName).join(" → "),
@@ -769,6 +865,7 @@ function showTrip() {
         ...r.portals.map(([a, b]) => `${ui.types.portal}: ${a.name} → ${b.name}`),
         ...r.ferries.map(f => `${ui.routeOpts.ferry}: ${[f.from, ...f.stops, f.to].map(p => p.name).join(" → ")}`),
         off ? parts.map(([t, k]) => `${TERRAIN[t] ?? t} ${distText(k)}`).join(" · ") : "",
+        ...(encountersOn() && enc.key === `${key}|${trip.mode}` && enc.list.length ? [`\n${EU.title}:`, ...enc.list.map(([d, i]) => `${EU.day.replace("{n}", d)}: ${ENC.items[i]}`)] : []),
       ].filter(Boolean).join("\n");
     }
   }
@@ -954,6 +1051,21 @@ panel.addEventListener("click", async e => {
   if (t.dataset.unstop) { trip.stops.splice(+t.dataset.unstop, 1); return showTrip(); }
   if ("swap" in t.dataset) { [trip.from, trip.to] = [trip.to, trip.from]; trip.stops.reverse(); return showTrip(); }
   if ("clearTrip" in t.dataset) { clearTrip(); return closePanel(); }
+  if (t.dataset.reroll && openPlace()) {
+    reroll(openPlace(), t.dataset.reroll);
+    const top = panel.scrollTop;
+    show(openPlace(), { move: false });
+    panel.scrollTop = top;
+    return;
+  }
+  if (t.dataset.enc || "encAll" in t.dataset || "encMore" in t.dataset) {
+    if ("encMore" in t.dataset) enc.more = true;
+    else rerollEncounter(t.dataset.enc ? +t.dataset.enc : null);
+    const top = panel.scrollTop;
+    showTrip();
+    panel.scrollTop = top;
+    return;
+  }
   if (t.dataset.prefer || "avoidPortals" in t.dataset) {
     if (t.dataset.prefer) trip.prefer = settings.prefer = t.dataset.prefer;
     else trip.portals = settings.portals = !trip.portals;
@@ -1169,10 +1281,13 @@ layersBox.innerHTML =
   `<div class="atlas-layers-shown">` +
   layerKeys.map(k => `<label><input type="checkbox" data-layer="${k}"${atlas.isVisible(k) ? " checked" : ""}> ${esc(ui.layers[k])}</label>`).join("") +
   `</div>` +
-  // Master mode, apart at the bottom: on, its contents under it (the adventure hooks, later the encounters)
+  // Master mode, apart at the bottom: on, its contents under it (the adventure hooks, the encounters)
   (hooksOf.size ? `<div class="atlas-master-layer"><label title="${esc(ui.settings.masterHint)}"><input type="checkbox" data-switch="master"${settings.master ? " checked" : ""}> ${esc(ui.settings.master)}</label>` +
     `<div class="atlas-master-subs"${settings.master ? "" : " hidden"}><div class="atlas-hooks-layer"><label><input type="checkbox" data-switch="hooks"${settings.hooks ? " checked" : ""}> ${esc(HU.title)}</label>` +
-    `<button type="button" class="atlas-hooks-list"${settings.hooks ? "" : " hidden"}>${esc(HU.list)}</button></div></div></div>` : "") +
+    `<button type="button" class="atlas-hooks-list"${settings.hooks ? "" : " hidden"}>${esc(HU.list)}</button></div>` +
+    [["encounters", "road", ui.encounters.title], ["rumours", "town", ui.rumours.title], ["npcs", "looks", ui.npc.layer]].map(([k, table, name]) =>
+      (window.ATLAS.tables?.[table] ? `<label><input type="checkbox" data-switch="${k}"${settings[k] !== false ? " checked" : ""}> ${esc(name)}</label>` : "")).join("") +
+    `</div></div>` : "") +
   `</div>`;
 const layersMenu = layersBox.querySelector(".atlas-layers-menu");
 const layersToggle = layersBox.querySelector(".atlas-layers-toggle");
@@ -1218,6 +1333,7 @@ layersMenu.addEventListener("change", e => {
   else if (t.dataset.switch === "hex") vector.setHex(t.checked);
   else if (t.dataset.switch === "hooks") setHooks(t.checked);
   else if (t.dataset.switch === "master") setMaster(t.checked);
+  else if (MASTER_SUBS.includes(t.dataset.switch)) setSub(t.dataset.switch, t.checked);
   else if (t.dataset.layer) { atlas.setVisible(t.dataset.layer, t.checked); writeUrl(); }
 });
 /* Numbered hexes (hex style): a click on a hex shows its code, terrain and places, and copies the key of the
@@ -1938,15 +2054,6 @@ if (atlas.scale) {
     if (!el.isConnected || !name) continue;
     el.querySelector("a").insertAdjacentHTML("beforeend", `<span class="atlas-label">${esc(name)}</span>`);
     explore.append(el);
-  }
-  // Master mode on: said beside them, so it is not shown to the players by mistake; a click turns it off
-  if (!embedded) {
-    const badge = document.createElement("div");
-    badge.className = "atlas-bar atlas-master-badge";
-    badge.hidden = !settings.master;
-    badge.innerHTML = `<a href="#" role="button" title="${esc(S.masterOffTip)}" aria-label="${esc(S.masterOffTip)}">${esc(S.masterBadge)}</a>`;
-    badge.addEventListener("click", e => { e.preventDefault(); setMaster(false); });
-    explore.append(badge);
   }
 }
 

@@ -65,13 +65,22 @@ it:
   shareMore: Altre app…
   copy: Copia
   copyTrip: Copia riepilogo
+  rumours: {title: Voci di paese, reroll: Un'altra voce}
+  npc: {title: Chi incontri qui, layer: Personaggi al volo, reroll: Un altro personaggio, and: e}
+  tableFrom: Dalla tabella
+  encounters:
+    title: Incontri lungo la via
+    day: "Giorno {n}"
+    reroll: Tira un altro incontro
+    rerollAll: Tira di nuovo tutti gli incontri
+    more: "Altri {n}"
   copyHtml: Copia HTML
   embedSize: Dimensioni
   sizes: {small: Piccola, medium: Media, large: Grande, custom: Personalizzata}
   legend: {title: Legenda, places: Luoghi, routes: "Strade, acque e confini", terrain: Terreno, road: Strada, trail: Sentiero, sea: Rotta marittima, river: Fiume, border: Confine di regione, bridge: Ponte, mountain: Montagne, hill: Colline, forest: Foresta, desert: Deserto, swamp: Palude, lake: Lago, clear: Pianura, woods: Bosco rado, ice: Ghiacci, shallows: Acque basse}
   credits: Immagine di
   unknownLands: Terre ignote
-  settings: {title: Impostazioni, language: Lingua, units: Distanze, metric: "Sistema metrico (km)", imperial: "Sistema imperiale (miglia)", daynight: "Ciclo giorno-notte", daynightHint: "Solo nello stile Moderno: il globo mostra dove è notte e di sera le città si accendono.", ruleset: Viaggi, generic: "Velocità di Aumyr (30 km a piedi, 50 a cavallo, 25 con un carro)", miles24: "24 miglia al giorno (circa 38 km) con ogni mezzo", custom: Personalizzata, rulesetHint: "La velocità al giorno usata dalle Indicazioni: quella del tuo regolamento. Il terreno la rallenta come sempre.", metricShort: Chilometri, imperialShort: Miglia, genericShort: "Velocità di Aumyr", miles24Short: "24 miglia al giorno", hexSize: Esagoni, hex10: "Griglia di Aumyr", hex6: "Convenzione OSR", hexSide: "Lato dell'esagono più piccolo", hexHint: "Gli esagoni più grandi sono 4 e 16 volte tanto. Vale per la griglia e per lo stile Esagoni; cambiando misura cambiano anche i numeri degli esagoni.", miles: miglia, "on": Attivo, "off": Spento, yourOwn: "A tua scelta", modernOnly: "Solo nello stile Moderno", master: "Modalità Master", masterHint: "Per chi conduce il gioco: mostra contenuti con possibili spoiler per i giocatori, come gli spunti d'avventura. I link condivisi non la attivano: ognuno vede la modalità scelta nel proprio browser.", masterBadge: Master, masterOffTip: "Modalità Master attiva: clic per disattivarla"}
+  settings: {title: Impostazioni, language: Lingua, units: Distanze, metric: "Sistema metrico (km)", imperial: "Sistema imperiale (miglia)", daynight: "Ciclo giorno-notte", daynightHint: "Solo nello stile Moderno: il globo mostra dove è notte e di sera le città si accendono.", ruleset: Viaggi, generic: "Velocità di Aumyr (30 km a piedi, 50 a cavallo, 25 con un carro)", miles24: "24 miglia al giorno (circa 38 km) con ogni mezzo", custom: Personalizzata, rulesetHint: "La velocità al giorno usata dalle Indicazioni: quella del tuo regolamento. Il terreno la rallenta come sempre.", metricShort: Chilometri, imperialShort: Miglia, genericShort: "Velocità di Aumyr", miles24Short: "24 miglia al giorno", hexSize: Esagoni, hex10: "Griglia di Aumyr", hex6: "Convenzione OSR", hexSide: "Lato dell'esagono più piccolo", hexHint: "Gli esagoni più grandi sono 4 e 16 volte tanto. Vale per la griglia e per lo stile Esagoni; cambiando misura cambiano anche i numeri degli esagoni.", miles: miglia, "on": Attivo, "off": Spento, yourOwn: "A tua scelta", modernOnly: "Solo nello stile Moderno", master: "Modalità Master", masterHint: "Per chi conduce il gioco: mostra contenuti con possibili spoiler per i giocatori, come gli spunti d'avventura. I link condivisi non la attivano: ognuno vede la modalità scelta nel proprio browser.", masterBadge: Master}
   clock: {title: "Ora del giorno", now: "Ora attuale"}
   time: {title: Cronologia, now: Oggi, back: Torna a oggi, ago: "{n} anni fa", agoOne: "1 anno fa", ce: EC, ae: EA, primordial: Era Primordiale, prev: Evento precedente, next: Evento successivo, year: Anno, history: Storia, figures: Figure del tempo, notYet: "Nel {y} non esiste ancora: fondata nel {from}", founded: "Fondata nel {y}", ruin: "In rovina dal {y}", city: "Prima: {y}", chronology: Cronologia, all: Tutta la storia, more: Continua, about: circa, scopeAll: Tutto il mondo, scopeView: "In questa zona: {n} eventi", scopePlace: "{name}: {n} eventi", noneHere: "Qui nessun evento fino al {y}", count: "{n} eventi", countOne: "1 evento"}
   multiverse: {title: Multiverso, inMultiverse: Nel Multiverso, onAumyr: Su Aumyr, links: Collegato a, down: "Scendi su Aumyr", offDiagram: "fuori dal diagramma"}
@@ -117,11 +126,13 @@ it:
           - [print, Stampa, "Nel menu ⋯: la vista su un foglio, con la scheda o le Indicazioni aperte."]
           - [settings, Impostazioni, "Nel menu ⋯: lingua, distanze, velocità dei viaggi, misura degli esagoni e ciclo giorno-notte. Le scelte sono tutte in vista, quella attiva evidenziata: un clic per cambiare."]
           - [keys, Tastiera, "/ per cercare, Esc per chiudere (anche le Indicazioni)."]
-          - [master, Modalità Master, "In fondo a Livelli, per chi conduce il gioco: aggiunge gli spunti d'avventura e la scheda Master di questa guida. L'etichetta «Master» accanto alla Cronologia la ricorda; un clic la disattiva."]
+          - [master, Modalità Master, "In fondo a Livelli, per chi conduce il gioco: aggiunge gli spunti d'avventura, gli incontri nei viaggi, voci e personaggi dei luoghi e la scheda Master di questa guida. Quando è attiva la mappa ha una cornice dorata e accanto al nome si legge «Master»; si spegne da Livelli."]
       - title: Master
         master: true
         items:
           - [layers, Spunti d'avventura, "In Livelli, sotto Modalità Master, «Spunti d'avventura» segna i luoghi nominati dalle campagne e avventure del sito e le aggiunge alle loro schede; «Elenco» le mostra tutte, anche quelle senza un luogo."]
+          - [master, Incontri, "In Livelli, sotto Modalità Master, «Incontri lungo la via» li mostra nelle Indicazioni, sotto il percorso: un incontro in media ogni tre giorni di viaggio, dalla tabella «Lungo la via» del sito. Il dado accanto a un incontro ne tira un altro, quello del titolo li ritira tutti; finiscono anche nel riepilogo copiato."]
+          - [master, Voci e personaggi, "In Livelli, sotto Modalità Master, «Voci di paese» e «Personaggi al volo» aggiungono alle schede di città, villaggi e fortezze una diceria del posto e un personaggio che si incontra lì, con nome, aspetto, carattere e cosa porta con sé. Il dado ne tira un altro; l'icona del libro apre la tabella sul sito."]
   openAtlas: Apri nell'atlante
   close: Chiudi
   nearby: Nei dintorni
@@ -267,13 +278,22 @@ en:
   shareMore: More apps…
   copy: Copy
   copyTrip: Copy summary
+  rumours: {title: Local rumours, reroll: Another rumour}
+  npc: {title: Someone you meet here, layer: Characters on the fly, reroll: Another character, and: and}
+  tableFrom: From the table
+  encounters:
+    title: Encounters on the road
+    day: "Day {n}"
+    reroll: Roll another encounter
+    rerollAll: Roll all the encounters again
+    more: "{n} more"
   copyHtml: Copy HTML
   embedSize: Size
   sizes: {small: Small, medium: Medium, large: Large, custom: Custom}
   legend: {title: Legend, places: Places, routes: "Roads, waters and borders", terrain: Terrain, road: Road, trail: Trail, sea: Sea route, river: River, border: Region border, bridge: Bridge, mountain: Mountains, hill: Hills, forest: Forest, desert: Desert, swamp: Swamp, lake: Lake, clear: Plains, woods: Light woods, ice: Ice, shallows: Shallows}
   credits: Image by
   unknownLands: Unknown lands
-  settings: {title: Settings, language: Language, units: Distances, metric: "Metric (km)", imperial: "Imperial (miles)", daynight: "Day-night cycle", daynightHint: "Modern style only: the globe shows where it is night, and cities light up in the evening.", ruleset: Travel, generic: "Aumyr speeds (30 km on foot, 50 on horseback, 25 by cart)", miles24: "24 miles a day (about 38 km) whatever the way", custom: Custom, rulesetHint: "The distance a day used by Directions: your ruleset's. The terrain slows it as always.", metricShort: Kilometres, imperialShort: Miles, genericShort: "Aumyr speeds", miles24Short: "24 miles a day", hexSize: Hexes, hex10: "Aumyr grid", hex6: "OSR convention", hexSide: "Side of the smallest hex", hexHint: "The larger hexes are 4 and 16 times as big. It applies to the grid and to the Hex style; a new size also changes the hex numbers.", miles: miles, "on": "On", "off": "Off", yourOwn: "Your own", modernOnly: "Modern style only", master: "Master mode", masterHint: "For whoever runs the game: it shows contents that may spoil things for the players, such as the adventure hooks. Shared links do not turn it on: each reader sees the mode chosen in their own browser.", masterBadge: Master, masterOffTip: "Master mode on: click to turn it off"}
+  settings: {title: Settings, language: Language, units: Distances, metric: "Metric (km)", imperial: "Imperial (miles)", daynight: "Day-night cycle", daynightHint: "Modern style only: the globe shows where it is night, and cities light up in the evening.", ruleset: Travel, generic: "Aumyr speeds (30 km on foot, 50 on horseback, 25 by cart)", miles24: "24 miles a day (about 38 km) whatever the way", custom: Custom, rulesetHint: "The distance a day used by Directions: your ruleset's. The terrain slows it as always.", metricShort: Kilometres, imperialShort: Miles, genericShort: "Aumyr speeds", miles24Short: "24 miles a day", hexSize: Hexes, hex10: "Aumyr grid", hex6: "OSR convention", hexSide: "Side of the smallest hex", hexHint: "The larger hexes are 4 and 16 times as big. It applies to the grid and to the Hex style; a new size also changes the hex numbers.", miles: miles, "on": "On", "off": "Off", yourOwn: "Your own", modernOnly: "Modern style only", master: "Master mode", masterHint: "For whoever runs the game: it shows contents that may spoil things for the players, such as the adventure hooks. Shared links do not turn it on: each reader sees the mode chosen in their own browser.", masterBadge: Master}
   clock: {title: "Time of day", now: "Current time"}
   time: {title: Timeline, now: Today, back: Back to today, ago: "{n} years ago", agoOne: "1 year ago", ce: CE, ae: AE, primordial: Primordial Era, prev: Previous event, next: Next event, year: Year, history: History, figures: Figures of the time, notYet: "In {y} it does not exist yet: founded in {from}", founded: "Founded in {y}", ruin: "In ruins since {y}", city: "Before: {y}", chronology: Chronology, all: Whole history, more: More, about: about, scopeAll: The whole world, scopeView: "In this area: {n} events", scopePlace: "{name}: {n} events", noneHere: "No events here up to {y}", count: "{n} events", countOne: "1 event"}
   multiverse: {title: Multiverse, inMultiverse: In the Multiverse, onAumyr: On Aumyr, links: Linked to, down: "Go down to Aumyr", offDiagram: "not in the diagram"}
@@ -319,11 +339,13 @@ en:
           - [print, Print, "In the ⋯ menu: the view on a sheet, with the open card or Directions."]
           - [settings, Settings, "In the ⋯ menu: language, distances, travel speeds, hex size and day-night cycle. All the choices are in sight, the active one highlighted: one click to change."]
           - [keys, Keyboard, "/ to search, Esc to close (Directions too)."]
-          - [master, Master mode, "At the bottom of Layers, for whoever runs the game: it adds the adventure hooks and the Master tab of this guide. The “Master” badge beside the Timeline reminds you; a click turns it off."]
+          - [master, Master mode, "At the bottom of Layers, for whoever runs the game: it adds the adventure hooks, the encounters on journeys, the rumours and characters of places and the Master tab of this guide. While it is on the map has a gilt frame and “Master” stands by the name; turn it off in Layers."]
       - title: Master
         master: true
         items:
           - [layers, Adventure hooks, "In Layers, under Master mode, “Adventure hooks” marks the places named by the site's campaigns and adventures and adds them to their cards; “List” shows them all, those with no place too."]
+          - [master, Encounters, "In Layers, under Master mode, “Encounters on the road” shows them in Directions, below the route: an encounter every three days of travel on average, from the site's “On the road” table. The die beside an encounter rolls another, the one by the title rolls them all again; they go in the copied summary too."]
+          - [master, Rumours and characters, "In Layers, under Master mode, “Local rumours” and “Characters on the fly” add to the cards of towns, villages and keeps a rumour of the place and a character met there, with a name, looks, character and what they carry. The die rolls another; the book icon opens the table on the site."]
   openAtlas: Open in the atlas
   close: Close
   nearby: Nearby
@@ -469,13 +491,22 @@ fr:
   shareMore: Autres applis…
   copy: Copier
   copyTrip: Copier le résumé
+  rumours: {title: Rumeurs du coin, reroll: Une autre rumeur}
+  npc: {title: Qui l'on croise ici, layer: Personnages à la volée, reroll: Un autre personnage, and: et}
+  tableFrom: D'après la table
+  encounters:
+    title: Rencontres en chemin
+    day: "Jour {n}"
+    reroll: Tirer une autre rencontre
+    rerollAll: Tirer à nouveau toutes les rencontres
+    more: "{n} de plus"
   copyHtml: Copier le HTML
   embedSize: Taille
   sizes: {small: Petite, medium: Moyenne, large: Grande, custom: Personnalisée}
   legend: {title: Légende, places: Lieux, routes: "Routes, eaux et frontières", terrain: Terrain, road: Route, trail: Sentier, sea: Route maritime, river: Rivière, border: Frontière de région, bridge: Pont, mountain: Montagnes, hill: Collines, forest: Forêt, desert: Désert, swamp: Marais, lake: Lac, clear: Plaine, woods: Bois clairsemé, ice: Glaces, shallows: Hauts-fonds}
   credits: Image de
   unknownLands: Terres inconnues
-  settings: {title: Paramètres, language: Langue, units: Distances, metric: "Système métrique (km)", imperial: "Système impérial (miles)", daynight: "Cycle jour-nuit", daynightHint: "Style Moderne uniquement : le globe montre où il fait nuit et le soir les villes s'allument.", ruleset: Voyages, generic: "Vitesses d'Aumyr (30 km à pied, 50 à cheval, 25 en charrette)", miles24: "24 miles par jour (environ 38 km) quel que soit le moyen", custom: Personnalisée, rulesetHint: "La distance par jour utilisée par l'Itinéraire : celle de vos règles. Le terrain la ralentit comme toujours.", metricShort: Kilomètres, imperialShort: Miles, genericShort: "Vitesses d'Aumyr", miles24Short: "24 miles par jour", hexSize: Hexagones, hex10: "Grille d'Aumyr", hex6: "Convention OSR", hexSide: "Côté du plus petit hexagone", hexHint: "Les hexagones plus grands font 4 et 16 fois sa taille. Cela vaut pour la grille et pour le style Hexagones ; changer de taille change aussi les numéros des hexagones.", miles: miles, "on": Activé, "off": Désactivé, yourOwn: "À votre choix", modernOnly: "Style Moderne uniquement", master: "Mode Maître", masterHint: "Pour qui mène le jeu : il montre des contenus qui peuvent divulgâcher l'aventure aux joueurs, comme les accroches d'aventure. Les liens partagés ne l'activent pas : chacun voit le mode choisi dans son propre navigateur.", masterBadge: Maître, masterOffTip: "Mode Maître actif : clic pour le désactiver"}
+  settings: {title: Paramètres, language: Langue, units: Distances, metric: "Système métrique (km)", imperial: "Système impérial (miles)", daynight: "Cycle jour-nuit", daynightHint: "Style Moderne uniquement : le globe montre où il fait nuit et le soir les villes s'allument.", ruleset: Voyages, generic: "Vitesses d'Aumyr (30 km à pied, 50 à cheval, 25 en charrette)", miles24: "24 miles par jour (environ 38 km) quel que soit le moyen", custom: Personnalisée, rulesetHint: "La distance par jour utilisée par l'Itinéraire : celle de vos règles. Le terrain la ralentit comme toujours.", metricShort: Kilomètres, imperialShort: Miles, genericShort: "Vitesses d'Aumyr", miles24Short: "24 miles par jour", hexSize: Hexagones, hex10: "Grille d'Aumyr", hex6: "Convention OSR", hexSide: "Côté du plus petit hexagone", hexHint: "Les hexagones plus grands font 4 et 16 fois sa taille. Cela vaut pour la grille et pour le style Hexagones ; changer de taille change aussi les numéros des hexagones.", miles: miles, "on": Activé, "off": Désactivé, yourOwn: "À votre choix", modernOnly: "Style Moderne uniquement", master: "Mode Maître", masterHint: "Pour qui mène le jeu : il montre des contenus qui peuvent divulgâcher l'aventure aux joueurs, comme les accroches d'aventure. Les liens partagés ne l'activent pas : chacun voit le mode choisi dans son propre navigateur.", masterBadge: Maître}
   clock: {title: "Heure du jour", now: "Heure actuelle"}
   time: {title: Chronologie, now: Aujourd'hui, back: "Revenir à aujourd'hui", ago: "il y a {n} ans", agoOne: "il y a 1 an", ce: EC, ae: EA, primordial: Ère Primordiale, prev: Événement précédent, next: Événement suivant, year: Année, history: Histoire, figures: Figures de l'époque, notYet: "En {y} elle n'existe pas encore : fondée en {from}", founded: "Fondée en {y}", ruin: "En ruines depuis {y}", city: "Avant : {y}", chronology: Chronologie, all: "Toute l'histoire", more: Suite, about: vers, scopeAll: Le monde entier, scopeView: "Dans cette zone : {n} événements", scopePlace: "{name} : {n} événements", noneHere: "Aucun événement ici jusqu'en {y}", count: "{n} événements", countOne: "1 événement"}
   multiverse: {title: Multivers, inMultiverse: Dans le Multivers, onAumyr: Sur Aumyr, links: "Relié à", down: "Redescendre sur Aumyr", offDiagram: "hors du diagramme"}
@@ -521,11 +552,13 @@ fr:
           - [print, Imprimer, "Dans le menu ⋯ : la vue sur une feuille, avec la fiche ou l'Itinéraire ouverts."]
           - [settings, Paramètres, "Dans le menu ⋯ : langue, distances, vitesses de voyage, taille des hexagones et cycle jour-nuit. Tous les choix sont en vue, l'actif mis en évidence : un clic pour changer."]
           - [keys, Clavier, "/ pour rechercher, Échap pour fermer (l'Itinéraire aussi)."]
-          - [master, Mode Maître, "En bas des Calques, pour qui mène le jeu : il ajoute les accroches d'aventure et l'onglet Maître de ce guide. Le badge « Maître » à côté de la Chronologie le rappelle ; un clic le désactive."]
+          - [master, Mode Maître, "En bas des Calques, pour qui mène le jeu : il ajoute les accroches d'aventure, les rencontres en voyage, les rumeurs et personnages des lieux et l'onglet Maître de ce guide. Quand il est actif, la carte a un cadre doré et « Maître » s'affiche à côté du nom ; il se désactive dans Calques."]
       - title: Maître
         master: true
         items:
           - [layers, Accroches d'aventure, "Dans Calques, sous Mode Maître, « Accroches d'aventure » signale les lieux nommés par les campagnes et aventures du site et les ajoute à leurs fiches ; « Liste » les montre toutes, même celles sans lieu."]
+          - [master, Rencontres, "Dans Calques, sous Mode Maître, « Rencontres en chemin » les affiche dans Itinéraire, sous le parcours : une rencontre tous les trois jours de voyage en moyenne, d'après la table « En chemin » du site. Le dé à côté d'une rencontre en tire une autre, celui du titre les retire toutes ; elles figurent aussi dans le résumé copié."]
+          - [master, Rumeurs et personnages, "Dans Calques, sous Mode Maître, « Rumeurs du coin » et « Personnages à la volée » ajoutent aux fiches des villes, villages et forteresses une rumeur du lieu et un personnage qu'on y croise, avec nom, apparence, caractère et ce qu'il porte. Le dé en tire un autre ; l'icône du livre ouvre la table sur le site."]
   openAtlas: Ouvrir dans l'atlas
   close: Fermer
   nearby: À proximité
