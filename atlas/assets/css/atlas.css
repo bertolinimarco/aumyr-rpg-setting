@@ -41,6 +41,8 @@ body {
 /* the name of the atlas and the search on one line, short of the controls on the right */
 .atlas-ctl-top-left { top: 0; left: 0; right: 54px; flex-direction: row; align-items: stretch; z-index: 900; } /* the results over the place panel */
 .atlas-ctl-top-right { top: 0; right: 0; align-items: flex-end; gap: 6px; }
+/* an open menu (layers, more) above the search and the chips: on a phone it is wider than the room beside them */
+.atlas-ctl-top-right:has(.atlas-layers-menu:not([hidden]), .atlas-more-menu:not([hidden])) { z-index: 950; }
 /* the groups of the controls on the right (atlas.js): a little more room between them */
 .atlas-ctl-top-right > .atlas-group-start { margin-top: 10px; }
 /* on a phone the fingers zoom, and full screen is not there on every one */
@@ -272,6 +274,14 @@ body {
 .atlas-search li[data-i]:hover {
   background: rgb(119 82 0 / 12%);
 }
+/* the places inside places: under the place they are in, its icon and name as a heading, apart from the places
+   of the map by a line */
+.atlas-search li.atlas-results-group { justify-content: flex-start; align-items: center; gap: 6px; padding: 7px 10px 2px; cursor: default; font-weight: 600; }
+.atlas-search li.atlas-results-group.is-first:not(:first-child) { margin-top: 4px; padding-top: 9px; border-top: 1px solid #eee; }
+.atlas-search li.atlas-results-group img { width: 16px; height: 16px; }
+.atlas-search li.atlas-results-group small { margin-left: auto; font-weight: 400; }
+.atlas-search li.is-inner > span { position: relative; padding-left: 22px; }
+.atlas-search li.is-inner > span::before { content: ""; position: absolute; left: 7px; top: 1px; width: 8px; height: 8px; border: solid #c8c2b4; border-width: 0 0 1.5px 1.5px; }
 .atlas-search li.atlas-empty {
   color: var(--muted);
   cursor: default;
@@ -1753,6 +1763,10 @@ ol.atlas-time-list, ul.atlas-time-figures { list-style: none; margin: 0 0 8px; p
 .atlas-ways { position: absolute; z-index: 3; top: 60px; left: 10px; display: flex; gap: 8px; pointer-events: none; }
 .atlas-ways > * { pointer-events: auto; }
 .atlas-ways .atlas-bar { border-radius: 17px; }
+/* Master mode on: a badge in the brand colour, beside the ways */
+.atlas-ways .atlas-bar.atlas-master-badge > a { padding: 0 13px; background: var(--brand) none; color: #fff; font-weight: 600; letter-spacing: 0.02em; }
+.atlas-ways .atlas-bar.atlas-master-badge > a:hover { background-color: #5e4100; }
+.atlas-ways .atlas-master-badge[hidden] { display: none; }
 .atlas-ways .atlas-bar > a { width: auto; padding: 0 13px 0 34px; background-position: 11px center; font: 500 13px/34px var(--ui); white-space: nowrap; }
 @media (min-width: 601px) {
   .has-panel:not(.panel-folded) .atlas-ways { top: 10px; left: calc(var(--side) + 10px); }
@@ -1777,8 +1791,12 @@ ol.atlas-time-list, ul.atlas-time-figures { list-style: none; margin: 0 0 8px; p
 
 /* ---------- Adventure hooks: the layer in Layers, the list and the section of a place's card ---------- */
 /* its own group, under a line as what the map shows */
-.atlas-hooks-layer { display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-top: 8px; padding-top: 6px; border-top: 1px solid #e6e6e6; }
+/* Master mode at the bottom of Layers, apart; its contents under it, indented */
+.atlas-master-layer { margin-top: 8px; padding-top: 6px; border-top: 1px solid #e6e6e6; }
+.atlas-master-layer[hidden], .atlas-master-subs[hidden] { display: none; }
+.atlas-master-layer > label { font-weight: 600; }
+.atlas-master-subs { padding-left: 22px; }
+.atlas-hooks-layer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .atlas-hooks-layer label { margin: 4px 0 0; } /* no bottom margin: in a flex row it would not collapse with the line below */
 .atlas-hooks-list { border: 0; background: none; padding: 2px 0; color: #1a73e8; font: inherit; font-size: 13px; cursor: pointer; }
 .atlas-hooks-list:hover { text-decoration: underline; }

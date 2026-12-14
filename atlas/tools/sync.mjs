@@ -212,6 +212,7 @@ function analyze(site = SITE) {
   }
 
   const cities = cityMaps(pages, matched, out, warn);
+  innerSites(pages, matched, out);
   const timeline = history({ root: ROOT, site, siteUrl: SITE_URL, languages: LANGUAGES, places, matched, slugify, warn });
   const roads = loadRoads(places, warn);
   const mv = multiverse({ root: ROOT, site, siteUrl: SITE_URL, languages: LANGUAGES, out, pages, matched, parsePage, plain, shorten, warn });
@@ -328,6 +329,34 @@ function cityMaps(pages, matched, out, warn) {
     }
   }
   return [...images];
+}
+
+/**
+ * The places inside a place (the Ars Amandi of Fivestar, the Porto dei Venti of Olovar): the headings one level
+ * under a place's heading, up to the next of its level, that are not places of the map themselves nor parts of
+ * the page ("Storia"). They are found by search and shown with their place: `place.within`. The capitals with
+ * a map have them already, as their sites and districts (cityMaps)
+ */
+const NOT_SITES = new Set(["storia", "distretti", "luoghi importanti"]);
+function innerSites(pages, matched, out) {
+  const keys = [...matched.values()].filter(h => h.i >= 0).map(h => `${h.page}:${h.i}`), isPlace = new Set(keys);
+  for (const [id, hit] of matched) {
+    // a place of its own heading: not one of the places sharing a section (the Portals under "## Portali")
+    if (hit.i < 0 || keys.filter(k => k === `${hit.page}:${hit.i}`).length > 1) continue;
+    const it = pages[hit.page].it.headings, level = it[hit.i].level, js = [];
+    if (level < 3) continue;
+    for (let j = hit.i + 1; j < it.length && it[j].level > level; j++)
+      if (it[j].level === level + 1 && !isPlace.has(`${hit.page}:${j}`) && !NOT_SITES.has(norm(it[j].text))) js.push(j);
+    if (!js.length) continue;
+    for (const [lang, list] of Object.entries(out)) {
+      const place = list.find(p => p.id === id);
+      if (!place || place.map) continue;
+      const page = pages[hit.page][lang], useIt = !page || page.misaligned, hs = useIt ? it : page.headings;
+      place.within = js.map(j => Object.fromEntries(Object.entries({
+        name: hs[j].text, text: hs[j].body.length ? hs[j].body : null, link: pageUrl(useIt ? "it" : lang, hit.page, hs[j].anchor),
+      }).filter(([, v]) => v != null)));
+    }
+  }
 }
 
 /** Ray casting: is the [y, x] point inside the polygon of [y, x] points? */

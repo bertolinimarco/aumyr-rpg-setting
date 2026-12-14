@@ -251,7 +251,8 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       map.fitBounds(boundsOf(place.loc), { padding: padFor(offset), animate, duration: 800 });
       return entry;
     }
-    const z = zoom ?? Math.max(map.getZoom(), Z(PLACE_ZOOM));
+    // at least the zoom of a place, and no deeper than the world map (out of a city, to a place's card)
+    const z = zoom ?? Math.min(Math.max(map.getZoom(), Z(PLACE_ZOOM)), Z(10));
     const opts = { center: fromAtlas(place.loc), zoom: z, offset: offset ? [offset[0] / 2, -offset[1] / 2] : [0, 0] };
     const done = () => open && hasCard(place) && popup(fromAtlas(place.loc), card(place));
     if (!animate) { map.easeTo({ ...opts, duration: 0 }); done(); return entry; } // jumpTo has no offset

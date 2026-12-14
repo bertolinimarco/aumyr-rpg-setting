@@ -37,6 +37,9 @@ const embedded = params.get("e") === "1";
 // Reader settings (the settings dialog): kept in this browser, not in the URL
 const SETTINGS = "aumyr-atlas-settings";
 const settings = { units: "metric", globe: true, daynight: false, ...JSON.parse(localStorage.getItem(SETTINGS) ?? "{}") };
+// Master mode: the contents for whoever runs the game (the adventure hooks, later the encounters), off for a
+// reader; a setting of the browser, never in a shared link. Who had the hooks on already is a master
+if (settings.master === undefined) settings.master = !!settings.hooks;
 const atlas = createAtlas(maplibregl, document.getElementById("map"), {
   data: window.ATLAS,
   view: readHash(),
@@ -270,21 +273,42 @@ function hookHtml(h, at = null) {
     (where.length ? `<p class="atlas-hook-where">${esc(HU.where)}: ${where.map(placeLink).join(", ")}</p>` : "") +
     `<a class="atlas-read-on" href="${esc(h.link)}" target="_blank" rel="noopener">${esc(ui.readOn)}</a></details>`;
 }
-const hooksSection = p => (settings.hooks && hooksOf.has(p.id) ? `<section class="atlas-panel-section"><h3>${esc(HU.title)}</h3>${hooksOf.get(p.id).map(h => hookHtml(h, p.id)).join("")}</section>` : "");
+// the hooks are shown in Master mode, with their layer on
+const hooksOn = () => !!(settings.master && settings.hooks);
+const hooksSection = p => (hooksOn() && hooksOf.has(p.id) ? `<section class="atlas-panel-section"><h3>${esc(HU.title)}</h3>${hooksOf.get(p.id).map(h => hookHtml(h, p.id)).join("")}</section>` : "");
 function hooksHome() {
-  return `<div class="atlas-panel-body"><h2>${esc(HK.title)}</h2><p>${esc(HU.intro)}</p>` +
+  return `<div class="atlas-panel-body atlas-hooks-home"><h2>${esc(HK.title)}</h2><p>${esc(HU.intro)}</p>` +
     HK.groups.map(g => `<section class="atlas-panel-section"><h3>${esc(g.name)}</h3>${g.items.map(h => hookHtml(h)).join("")}</section>`).join("") + `</div>`;
 }
 function setHooks(on) {
   settings.hooks = on;
   localStorage.setItem(SETTINGS, JSON.stringify(settings));
-  document.body.classList.toggle("show-hooks", on);
+  document.body.classList.toggle("show-hooks", hooksOn());
   for (const box of document.querySelectorAll("[data-switch=hooks]")) box.checked = on;
   layersBox.querySelector(".atlas-hooks-list").hidden = !on;
   const open = openPlace(); // the open card gets (or loses) its hooks
   if (open) { const top = panel.scrollTop; show(open, { move: false }); panel.scrollTop = top; }
 }
-document.body.classList.toggle("show-hooks", !!settings.hooks);
+document.body.classList.toggle("show-hooks", hooksOn());
+/* Master mode on or off (Layers, the badge beside the search): the hooks with their layer on to start with,
+   the row in Layers, the badge, the Master tab of the guide; out of it, the list of hooks closes */
+function setMaster(on) {
+  settings.master = on;
+  if (on) settings.hooks = true;
+  localStorage.setItem(SETTINGS, JSON.stringify(settings));
+  document.body.classList.toggle("is-master", on);
+  document.body.classList.toggle("show-hooks", hooksOn());
+  for (const box of document.querySelectorAll("[data-switch=hooks]")) box.checked = !!settings.hooks;
+  const list = layersBox.querySelector(".atlas-hooks-list");
+  if (list) list.hidden = !settings.hooks;
+  document.querySelector(".atlas-master-badge")?.toggleAttribute("hidden", !on);
+  syncLayersMenu();
+  syncGuideTabs();
+  if (!on && panel.querySelector(".atlas-hooks-home")) return closePanel();
+  const open = openPlace(); // the open card gets (or loses) its hooks
+  if (open) { const top = panel.scrollTop; show(open, { move: false }); panel.scrollTop = top; }
+}
+document.body.classList.toggle("is-master", !!settings.master);
 vector.on("ready", () => { for (const id of hooksOf.keys()) vector.labelOf.get(id)?.el.classList.add("lbl-hook"); });
 
 /* The panel's tools, round icons at its top right that stay while it scrolls: the page on the site (link), share
@@ -340,6 +364,22 @@ const directionsHtml = p => {
     acts.map(([k, label]) => k === "unstop" ? `<button type="button" data-unstop="${trip.stops.indexOf(p.id)}">${esc(label)}</button>`
       : `<button type="button" data-trip="${k}" data-place="${esc(p.id)}"><i class="atlas-dir-icon ${ACT_ICON[k]}" aria-hidden="true"></i>${esc(label)}</button>`).join("") + `</div>` : "";
 };
+// the places inside a place (place.within: the headings under it on the site), each with its own text
+const WI = ui.within;
+const withinSection = p => (p.within?.length ? `<section class="atlas-panel-section"><h3>${esc(WI.title)}</h3><ul class="atlas-list atlas-within-list">` +
+  p.within.map((w, i) => `<li><button type="button" data-within="${esc(p.id)}:${i}"><span>${esc(w.name)}</span></button></li>`).join("") + `</ul></section>` : "");
+function showWithin(id, i) {
+  const entry = byId.get(id), p = entry?.place, it = p?.within?.[i];
+  if (!it) return;
+  if (mv?.isOpen) mv.close();
+  if (city?.onPlanet) leaveCity();
+  openPanel(`<div class="atlas-panel-body">` +
+    `<button type="button" class="atlas-city-up" data-place="${esc(p.id)}">‹ ${esc(p.name)}</button>` +
+    `<h2>${esc(it.name)}</h2><div class="atlas-card-meta">${esc([WI.of.replace("{place}", p.name), atlas.regionName(p)].filter(Boolean).join(" · "))}</div>` +
+    (it.text ?? []).map(t => `<p>${esc(t)}</p>`).join("") + `</div>`, { link: it.link, share: true });
+  panel.dataset.place = p.id;
+  atlas.focus(entry, { offset: panelOffset() });
+}
 function placePanel(p) {
   const near = atlas.nearby(p, 5);
   const directions = `<div class="atlas-dir-slot">${directionsHtml(p)}</div>`;
@@ -349,7 +389,7 @@ function placePanel(p) {
     intro(p.pop, p.link) + wanderHtml(p) +
     (p.map ? `<button type="button" class="atlas-city-open" data-city="${esc(p.id)}"><i class="lbl-citymap"></i><span>${esc(ui.city.open)}</span>` +
       `<small>${esc([p.map.sites.length && `${p.map.sites.length} ${ui.city.places}`, p.map.districts.length && `${p.map.districts.length} ${ui.city.districts.toLowerCase()}`].filter(Boolean).join(" · "))}</small></button>` : "") +
-    directions + timeSlot(p) + hooksSection(p) + planesHtml(mv && [...(MV.void?.aumyr?.some(a => a.place === p.id) ? [{ id: "", name: MV.void.name, kind: "void" }] : []), ...mv.of(p.id)]) +
+    directions + withinSection(p) + timeSlot(p) + hooksSection(p) + planesHtml(mv && [...(MV.void?.aumyr?.some(a => a.place === p.id) ? [{ id: "", name: MV.void.name, kind: "void" }] : []), ...mv.of(p.id)]) +
     (p.type !== "region" && near.length
       ? `<section class="atlas-panel-section"><h3>${esc(ui.nearby)}</h3><ul class="atlas-list">` +
         near.map(({ place: n }) => `<li><button type="button" data-place="${esc(n.id)}"><img src="${esc(iconOf(n.type))}" alt=""><span>${esc(n.name)}</span><small>${esc(ui.types?.[n.type] ?? "")}</small></button></li>`).join("") +
@@ -433,7 +473,8 @@ function citySelect(key, { move = true } = {}) {
   openPanel(`<div class="atlas-panel-body">` +
     `<button type="button" class="atlas-city-up" data-city-home>‹ ${esc(p.name)}</button>` +
     `<h2 class="atlas-city-h">${it.n ? `<span class="atlas-city-n">${it.n}</span>` : ""}${esc(it.name)}</h2>` +
-    `<div class="atlas-card-meta">${esc(it.kind === "site" ? C.site : C.district)}</div>` +
+    // where it is: its city and region beside what it is (the way back above is not read as a place)
+    `<div class="atlas-card-meta">${esc([it.kind === "site" ? C.site : C.district, p.name, atlas.regionName(p)].filter(Boolean).join(" · "))}</div>` +
     (it.text ?? []).map(t => `<p>${esc(t)}</p>`).join("") + planesHtml(mv?.of(p.id, key)) +
     `</div>`, { link: it.link, share: true });
   if (move && it.ll) {
@@ -901,6 +942,7 @@ panel.addEventListener("click", async e => {
   if ("mvLeave" in t.dataset) return leaveMultiverse();
   if (t.dataset.city) return enterCity(t.dataset.city);
   if (t.dataset.cityKey) return citySelect(t.dataset.cityKey);
+  if (t.dataset.within) { const [id, i] = t.dataset.within.split(":"); return showWithin(id, +i); }
   if ("cityHome" in t.dataset) return cityHome();
   if (t.dataset.trip) {
     if (t.dataset.trip === "stop") trip.stops.push(t.dataset.place);
@@ -994,6 +1036,30 @@ function setTagFilter(tags) {
 }
 
 /* ---------- Search over every named place ---------- */
+/* The places inside places, found by search apart from the places of the map (two places may share a name): the
+   sites and districts of the capitals, the headings under a place on the site (place.within) */
+const INNER = [...byId.values()].flatMap(({ place: p }) => [
+  ...(p.map ? cityItems(p).map(it => ({ name: it.name, kind: it.kind, place: p, key: it.key })) : []),
+  ...(p.within ?? []).map((it, i) => ({ name: it.name, kind: "within", place: p, i })),
+]).map(inner => ({ inner, key: foldText(inner.name) }));
+function searchInner(q, limit = 8) {
+  q = foldText(q.trim());
+  if (!q) return [];
+  const hits = INNER.filter(r => r.key.includes(q))
+    .sort((a, b) => (b.key.startsWith(q) - a.key.startsWith(q)) || a.key.localeCompare(b.key))
+    .slice(0, limit);
+  // together under the place they are in, in the order of its best match
+  const order = [...new Set(hits.map(r => r.inner.place))];
+  return order.flatMap(p => hits.filter(r => r.inner.place === p));
+}
+function showInner(it) {
+  if (it.kind === "within") return showWithin(it.place.id, it.i);
+  // a site of a city map: on it if it is drawn there, else the city, then its text
+  const drawn = cityItems(it.place).find(i => i.key === it.key)?.ll;
+  if (drawn) return enterCity(it.place.id, { key: it.key });
+  enterCity(it.place.id);
+  citySelect(it.key, { move: false });
+}
 const searchBox = control("top-left", "atlas-search",
   `<input type="search" placeholder="${esc(ui.search)} ( / )" aria-label="${esc(ui.search)}" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="atlas-results">` +
   `<ul id="atlas-results" role="listbox" hidden></ul>`);
@@ -1010,6 +1076,14 @@ const searchInput = searchBox.querySelector("input");
           if (r.tag) return `<li ${at} class="atlas-tag-option"><span>#${esc(tagWord(r.tag))}</span><small>${esc(tagCount(r.n))}</small></li>`;
           if (r.all) return `<li ${at} class="atlas-tag-all"><span>${esc(ui.tagShowAll)}</span><small>${esc(tagCount(r.all.length))}</small></li>`;
           if (r.hex) return `<li ${at}><span>${esc(r.hex.code)}</span><small>${[distText(r.hex.km), HEX_TERRAIN[r.hex.t], ...r.hex.places.map(p => p.name)].filter(Boolean).map(esc).join(" · ")}</small></li>`;
+          if (r.inner) {
+            // apart from the places of the map, under the place they are in (its icon and name, as an address):
+            // two of the same name are told apart by it
+            const p = r.inner.place, head = results[i - 1]?.inner?.place === p ? "" :
+              `<li class="atlas-results-group${results[i - 1]?.inner ? "" : " is-first"}" role="presentation"><img src="${esc(iconOf(p.type))}" alt=""><span>${esc(p.name)}</span><small>${esc(atlas.regionName(p) ?? "")}</small></li>`;
+            const kind = r.inner.kind === "district" ? C.district : r.inner.kind === "site" ? C.site : "";
+            return `${head}<li ${at} class="is-inner"><span>${esc(r.inner.name)}</span><small>${esc(kind)}</small></li>`;
+          }
           const meta = [ui.types?.[r.place.type], atlas.regionName(r.place)].filter(Boolean).map(esc).join(" · ");
           return `<li ${at}><span>${esc(r.place.name)}</span><small>${meta}</small></li>`;
         }).join("")
@@ -1030,6 +1104,7 @@ const searchInput = searchBox.querySelector("input");
     input.blur();
     if (r.all) return atlas.fitPoints(r.all.map(p => p.loc));
     if (r.hex) { map.once("moveend", () => openHex(r.hex)); map.flyTo({ center: r.hex.center, zoom: r.hex.zoom, duration: 800 }); return; }
+    if (r.inner) { input.value = r.inner.name; return showInner(r.inner); }
     if (!tagFilter.size) input.value = r.place.name;
     show(r);
   };
@@ -1043,7 +1118,7 @@ const searchInput = searchBox.querySelector("input");
     } else {
       // with the hex numbers on (hex style), a code finds its hex
       const hexes = vector.style === "hex" && vector.hex ? vector.hexFind(input.value).map(hex => ({ hex })) : [];
-      results = [...hexes, ...atlas.search(input.value)];
+      results = [...hexes, ...atlas.search(input.value), ...searchInner(input.value)];
     }
     active = results.length ? 0 : -1;
     render();
@@ -1091,11 +1166,13 @@ layersBox.innerHTML =
   `<div class="atlas-styles">${STYLE_NAMES.map(s => `<button type="button" data-map-style="${s}"><i class="atlas-style-${s}"></i><span>${esc(ui.styles?.[s] ?? s)}</span></button>`).join("")}</div>` +
   `<label class="atlas-switch" data-for="relief"><input type="checkbox" data-switch="relief"> ${esc(ui.relief)}</label>` +
   `<label class="atlas-switch" data-for="hex"><input type="checkbox" data-switch="hex"> <span>${esc(ui.hexes)}</span></label>` +
-  (hooksOf.size ? `<div class="atlas-hooks-layer"><label><input type="checkbox" data-switch="hooks"${settings.hooks ? " checked" : ""}> ${esc(HU.title)}</label>` +
-    `<button type="button" class="atlas-hooks-list"${settings.hooks ? "" : " hidden"}>${esc(HU.list)}</button></div>` : "") +
   `<div class="atlas-layers-shown">` +
   layerKeys.map(k => `<label><input type="checkbox" data-layer="${k}"${atlas.isVisible(k) ? " checked" : ""}> ${esc(ui.layers[k])}</label>`).join("") +
   `</div>` +
+  // Master mode, apart at the bottom: on, its contents under it (the adventure hooks, later the encounters)
+  (hooksOf.size ? `<div class="atlas-master-layer"><label title="${esc(ui.settings.masterHint)}"><input type="checkbox" data-switch="master"${settings.master ? " checked" : ""}> ${esc(ui.settings.master)}</label>` +
+    `<div class="atlas-master-subs"${settings.master ? "" : " hidden"}><div class="atlas-hooks-layer"><label><input type="checkbox" data-switch="hooks"${settings.hooks ? " checked" : ""}> ${esc(HU.title)}</label>` +
+    `<button type="button" class="atlas-hooks-list"${settings.hooks ? "" : " hidden"}>${esc(HU.list)}</button></div></div></div>` : "") +
   `</div>`;
 const layersMenu = layersBox.querySelector(".atlas-layers-menu");
 const layersToggle = layersBox.querySelector(".atlas-layers-toggle");
@@ -1108,8 +1185,12 @@ function syncLayersMenu() {
     b.hidden = up && b.dataset.mapStyle === "hex";
   }
   layersBox.querySelector(".atlas-layers-shown").hidden = up;
-  const hooksRow = layersBox.querySelector(".atlas-hooks-layer");
-  if (hooksRow) hooksRow.hidden = up;
+  const masterRow = layersBox.querySelector(".atlas-master-layer");
+  if (masterRow) {
+    masterRow.hidden = up;
+    masterRow.querySelector("[data-switch=master]").checked = !!settings.master;
+    masterRow.querySelector(".atlas-master-subs").hidden = !settings.master;
+  }
   layersBox.querySelector("[data-switch=relief]").checked = vector.relief;
   layersBox.querySelector("[data-switch=hex]").checked = vector.hex;
   // terrain only in moderno; the hex grid is the map itself in the hex style
@@ -1136,6 +1217,7 @@ layersMenu.addEventListener("change", e => {
   if (t.dataset.switch === "relief") vector.setRelief(t.checked);
   else if (t.dataset.switch === "hex") vector.setHex(t.checked);
   else if (t.dataset.switch === "hooks") setHooks(t.checked);
+  else if (t.dataset.switch === "master") setMaster(t.checked);
   else if (t.dataset.layer) { atlas.setVisible(t.dataset.layer, t.checked); writeUrl(); }
 });
 /* Numbered hexes (hex style): a click on a hex shows its code, terrain and places, and copies the key of the
@@ -1352,7 +1434,7 @@ function syncSettings() {
     "ruleset-custom": settings.ruleset === "custom" ? `${speeds(travelOf())} ${per}` : S.yourOwn,
     "hexsize-10km": levels("10km"), "hexsize-6mi": levels("6mi"),
     "hexsize-custom": hexMode() === "custom" ? levels(hexSaved()) : S.yourOwn,
-    "daynight-off": "", "daynight-on": S.modernOnly,
+    "daynight-off": "", "daynight-on": S.modernOnly
   };
   for (const d of settingsDialog.querySelectorAll("[data-detail]")) d.textContent = detail[d.dataset.detail] ?? "";
   const value = { units: settings.units, ruleset: settings.ruleset ?? "generic", hexsize: hexMode(), daynight: night.on ? "on" : "off" };
@@ -1591,6 +1673,7 @@ const KEY_SVG = {
   stops: '<path d="M12 6v12" stroke-dasharray="1.5 2.2"/><circle cx="12" cy="4" r="2" fill="#fff"/><circle cx="12" cy="12" r="2" fill="#fff"/><circle cx="12" cy="20" r="2" fill="#333" stroke="none"/><path d="M18 9l2-2 2 2M18 15l2 2 2-2M20 7v10" stroke-width="1.4"/>',
   options: '<rect x="2" y="5" width="9" height="6" rx="3" fill="#f1e6cf" stroke="#775200"/><rect x="13" y="5" width="9" height="6" rx="3"/><rect x="2" y="13" width="12" height="6" rx="3" fill="#efe4f7" stroke="#7b4bb0"/>',
   copy: '<rect x="8" y="7" width="12" height="14" rx="2"/><path d="M5 17V5a2 2 0 0 1 2-2h9"/><path d="M11 12h6M11 16h4"/>',
+  master: '<path d="M12 2.5l8.5 5v9L12 21.5l-8.5-5v-9z" fill="#f1e6cf" stroke="#775200"/><path d="M12 2.5v6.5M3.5 7.5L12 9l8.5-1.5M12 9l-5 7.5h10z" stroke="#775200" stroke-width="1.2"/>',
   route: '<circle cx="5" cy="18" r="2.2" fill="#1a73e8" stroke="none"/><circle cx="19" cy="6" r="2.2" fill="#1a73e8" stroke="none"/><path d="M6.5 16.5C9 13 9 11 12 11" stroke="#1a73e8" stroke-width="2.4"/><path d="M12 11c3 0 3-2 5.5-3.5" stroke="#1a73e8" stroke-width="2.4" stroke-dasharray="2 2"/>',
 };
 const KEY_CONTROL = { layers: ".atlas-bar.atlas-layers", legend: ".atlas-bar.atlas-legend", "3d": ".atlas-bar.atlas-3d", compass: ".atlas-compass",
@@ -1605,7 +1688,8 @@ function guideKey(k) {
 const guideTab = (t, i) => `<section class="atlas-guide-panel" role="tabpanel" id="atlas-guide-${i}" ${i ? "hidden" : ""}><ul class="atlas-guide">` +
   t.items.map(([k, title, text]) => `<li><span class="atlas-guide-key" data-key="${esc(k)}" aria-hidden="true">${guideKey(k)}</span>` +
     `<div><strong>${esc(title)}</strong><p>${esc(text)}</p></div></li>`).join("") + `</ul>` +
-  (i === G.tabs.length - 1 ? `<p class="atlas-guide-about">${esc(I.about)}</p>` +
+  // what the atlas is and its credits: in the last tab for everyone (More), not in the Master one
+  (i === G.tabs.findLastIndex(t => !t.master) ? `<p class="atlas-guide-about">${esc(I.about)}</p>` +
     `<p class="atlas-info-links"><a href="${site}" target="_blank" rel="noopener">${esc(I.site)} ↗</a>` +
     `<a href="https://github.com/bertolinimarco/aumyr-rpg-setting" target="_blank" rel="noopener">${esc(I.source)} ↗</a></p>` +
     `<h3>${esc(I.credits)}</h3><ul class="atlas-info-credits">` +
@@ -1614,7 +1698,7 @@ const guideTab = (t, i) => `<section class="atlas-guide-panel" role="tabpanel" i
     `<li>${esc(I.software)}: <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre GL JS</a> · ${esc(I.font)}: <a href="https://fonts.google.com/specimen/Asul" target="_blank" rel="noopener">Asul</a></li></ul>` : "") +
   `</section>`;
 const infoDialog = dialog("atlas-info-dialog", G.title,
-  `<div class="atlas-guide-tabs" role="tablist">${G.tabs.map((t, i) => `<button type="button" role="tab" aria-controls="atlas-guide-${i}" aria-selected="${!i}">${esc(t.title)}</button>`).join("")}</div>` +
+  `<div class="atlas-guide-tabs" role="tablist">${G.tabs.map((t, i) => `<button type="button" role="tab" aria-controls="atlas-guide-${i}" aria-selected="${!i}"${t.master ? " data-master" : ""}>${esc(t.title)}</button>`).join("")}</div>` +
   G.tabs.map(guideTab).join(""));
 infoDialog.querySelector(".atlas-guide-tabs").addEventListener("click", e => {
   const tab = e.target.closest("[role=tab]");
@@ -1622,6 +1706,14 @@ infoDialog.querySelector(".atlas-guide-tabs").addEventListener("click", e => {
   infoDialog.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", b === tab));
   infoDialog.querySelectorAll("[role=tabpanel]").forEach(p => { p.hidden = p.id !== tab.getAttribute("aria-controls"); });
 });
+// the Master tab only in Master mode (out of it, the first tab if it was the one open)
+function syncGuideTabs() {
+  for (const tab of infoDialog.querySelectorAll("[role=tab][data-master]")) {
+    tab.hidden = !settings.master;
+    if (tab.hidden && tab.getAttribute("aria-selected") === "true") infoDialog.querySelector("[role=tab]").click();
+  }
+}
+syncGuideTabs();
 // the keys that are controls: a still copy of each, as it is on the map now
 function fillGuideKeys() {
   for (const el of infoDialog.querySelectorAll(".atlas-guide-key")) {
@@ -1846,6 +1938,15 @@ if (atlas.scale) {
     if (!el.isConnected || !name) continue;
     el.querySelector("a").insertAdjacentHTML("beforeend", `<span class="atlas-label">${esc(name)}</span>`);
     explore.append(el);
+  }
+  // Master mode on: said beside them, so it is not shown to the players by mistake; a click turns it off
+  if (!embedded) {
+    const badge = document.createElement("div");
+    badge.className = "atlas-bar atlas-master-badge";
+    badge.hidden = !settings.master;
+    badge.innerHTML = `<a href="#" role="button" title="${esc(S.masterOffTip)}" aria-label="${esc(S.masterOffTip)}">${esc(S.masterBadge)}</a>`;
+    badge.addEventListener("click", e => { e.preventDefault(); setMaster(false); });
+    explore.append(badge);
   }
 }
 
