@@ -46,6 +46,7 @@ const atlas = createAtlas(maplibregl, document.getElementById("map"), {
   style: styleFrom(params.get("s") ?? params.get("style")) ?? (linked ? DEFAULT_STYLE : styleFrom(saved.style)),
   relief: flag("r", "relief") ?? (linked ? false : saved.relief),
   hex: flag("x", "hex") ?? false,
+  civ: flag("cv", "civ") ?? (linked ? false : saved.civ),
   globe: settings.globe,
   hidden: [...new Set([...DEFAULT_HIDDEN.filter(k => !listParam("on").includes(k)), ...listParam("off")])],
   // embedded in a page: the wheel scrolls the page until the map is clicked
@@ -76,6 +77,7 @@ function stateQuery({ place = openPlace(), embed = embedded } = {}) {
   if (vector.style !== DEFAULT_STYLE) q.set("s", STYLE_KEY[vector.style]);
   if (vector.relief && vector.style === "moderno") q.set("r", "1");
   if (vector.hex) q.set("x", "1");
+  if (vector.civ && vector.style === "hex") q.set("cv", "1");
   if (vector.hex && hexSetting() !== "10km") q.set("hs", hexSetting());
   const on = layerKeys.filter(k => atlas.isVisible(k) && DEFAULT_HIDDEN.includes(k));
   const off = layerKeys.filter(k => !atlas.isVisible(k) && !DEFAULT_HIDDEN.includes(k));
@@ -110,7 +112,7 @@ function writeUrl() {
   const plain = query.replace(/[?&]e=1/, "").replace(/^&/, "?");
   for (const a of document.querySelectorAll("[data-lang-link]")) a.href = `/${a.lang}/${plain}${location.hash}`;
   if (embedded) for (const a of [openFull, document.querySelector(".atlas-home")]) a && (a.href = shareUrl({ embed: false }));
-  else localStorage.setItem(STORE, JSON.stringify({ style: vector.style, relief: vector.relief }));
+  else localStorage.setItem(STORE, JSON.stringify({ style: vector.style, relief: vector.relief, civ: vector.civ }));
 }
 let openFull = null;
 let mv = null; // the Multiverse, above the planet (atlas-multiverse.js)
@@ -274,7 +276,7 @@ function hookHtml(h, at = null) {
     `<a class="atlas-read-on" href="${esc(h.link)}" target="_blank" rel="noopener">${esc(ui.readOn)}</a></details>`;
 }
 // the hooks are shown in Master mode, with their layer on
-const hooksOn = () => !!(settings.master && settings.hooks);
+const hooksOn = () => !!settings.master && settings.hooks !== false;
 // the master's tables, each on unless turned off in Layers, in Master mode: the encounters of a journey
 // (Directions), the rumours of a town and a character met there (cards)
 const MASTER_SUBS = ["encounters", "rumours", "npcs"];
@@ -314,7 +316,7 @@ function reroll(id, kind) {
 }
 const dieBtn = (data, title) => `<button type="button" class="atlas-enc-roll" ${data} title="${esc(title)}" aria-label="${esc(title)}"></button>`;
 // the table on the site, a small icon at the end of the title
-const tableLink = t => `<a class="atlas-table-link" href="${esc(t.link)}" target="_blank" rel="noopener" title="${esc(`${ui.tableFrom} «${t.title}»`)}" aria-label="${esc(`${ui.tableFrom} «${t.title}»`)}"></a>`;
+const tableLink = (t, title = `${ui.tableFrom} «${t.title}»`) => `<a class="atlas-table-link" href="${esc(t.link)}" target="_blank" rel="noopener" title="${esc(title)}" aria-label="${esc(title)}"></a>`;
 function townHtml(p) {
   if (!TOWNS.has(p.type)) return "";
   let out = "";
@@ -328,7 +330,7 @@ function townHtml(p) {
   }
   return out;
 }
-const hooksPart = p => (hooksOn() && hooksOf.has(p.id) ? `<div class="atlas-master-part"><h3>${esc(HU.title)}</h3>${hooksOf.get(p.id).map(h => hookHtml(h, p.id)).join("")}</div>` : "");
+const hooksPart = p => (hooksOn() && hooksOf.has(p.id) ? `<div class="atlas-master-part atlas-roll-box"><h3><span>${esc(HU.title)}</span>${tableLink({ title: HK.title, link: HK.link }, HK.title)}</h3>${hooksOf.get(p.id).map(h => hookHtml(h, p.id)).join("")}</div>` : "");
 // all the master's parts of a card in one box: the hooks, the rumour, the character
 const masterSection = p => { const parts = hooksPart(p) + townHtml(p); return parts ? `<section ${MASTER_BOX}>${parts}</section>` : ""; };
 function hooksHome() {
@@ -340,7 +342,7 @@ function setHooks(on) {
   localStorage.setItem(SETTINGS, JSON.stringify(settings));
   document.body.classList.toggle("show-hooks", hooksOn());
   for (const box of document.querySelectorAll("[data-switch=hooks]")) box.checked = on;
-  layersBox.querySelector(".atlas-hooks-list").hidden = !on;
+  document.querySelector(".atlas-hooks-list")?.toggleAttribute("hidden", !on);
   const open = openPlace(); // the open card gets (or loses) its hooks
   if (open) { const top = panel.scrollTop; show(open, { move: false }); panel.scrollTop = top; }
 }
@@ -358,15 +360,10 @@ function setSub(k, on) {
    the row in Layers, the badge, the Master tab of the guide; out of it, the list of hooks closes */
 function setMaster(on) {
   settings.master = on;
-  if (on) { settings.hooks = true; for (const k of MASTER_SUBS) settings[k] = true; }
   localStorage.setItem(SETTINGS, JSON.stringify(settings));
   document.body.classList.toggle("is-master", on);
   document.body.classList.toggle("show-hooks", hooksOn());
-  for (const box of document.querySelectorAll("[data-switch=hooks]")) box.checked = !!settings.hooks;
-  for (const k of MASTER_SUBS) for (const box of document.querySelectorAll(`[data-switch=${k}]`)) box.checked = subOn(k);
-  const list = layersBox.querySelector(".atlas-hooks-list");
-  if (list) list.hidden = !settings.hooks;
-  syncLayersMenu();
+  syncMasterMenu();
   syncGuideTabs();
   if (!on && panel.querySelector(".atlas-hooks-home")) return closePanel();
   if (!panel.hidden && panel.querySelector(".atlas-trip")) { const top = panel.scrollTop; showTrip(); panel.scrollTop = top; return; } // its encounters
@@ -374,7 +371,6 @@ function setMaster(on) {
   if (open) { const top = panel.scrollTop; show(open, { move: false }); panel.scrollTop = top; }
 }
 document.body.classList.toggle("is-master", !!settings.master);
-document.getElementById("map").dataset.master = ui.settings.masterBadge; // the label on its frame (atlas.css)
 vector.on("ready", () => { for (const id of hooksOf.keys()) vector.labelOf.get(id)?.el.classList.add("lbl-hook"); });
 
 /* The panel's tools, round icons at its top right that stay while it scrolls: the page on the site (link), share
@@ -1181,8 +1177,10 @@ const searchInput = searchBox.querySelector("input");
   // results: places ({ place }), tags to complete ({ tag, n }) or all the places of the tags ({ all })
   let results = [];
   let active = -1;
+  // an empty search, focused: how the tags work, and the most used ones to start with
+  const hinting = () => !input.value.trim() && results.length > 0;
   const render = () => {
-    list.innerHTML = results.length
+    list.innerHTML = (hinting() ? `<li class="atlas-results-group is-first atlas-tag-hint" role="presentation"><span>${esc(ui.tagHint)}</span></li>` : "") + (results.length
       ? results.map((r, i) => {
           const at = `role="option" data-i="${i}" aria-selected="${i === active}"`;
           if (r.tag) return `<li ${at} class="atlas-tag-option"><span>#${esc(tagWord(r.tag))}</span><small>${esc(tagCount(r.n))}</small></li>`;
@@ -1199,8 +1197,8 @@ const searchInput = searchBox.querySelector("input");
           const meta = [ui.types?.[r.place.type], atlas.regionName(r.place)].filter(Boolean).map(esc).join(" · ");
           return `<li ${at}><span>${esc(r.place.name)}</span><small>${meta}</small></li>`;
         }).join("")
-      : `<li class="atlas-empty">${esc(ui.notFound)}</li>`;
-    list.hidden = !input.value.trim();
+      : `<li class="atlas-empty">${esc(ui.notFound)}</li>`);
+    list.hidden = !input.value.trim() && !hinting();
     input.setAttribute("aria-expanded", String(!list.hidden));
   };
   const pick = i => {
@@ -1208,7 +1206,7 @@ const searchInput = searchBox.querySelector("input");
     if (!r) return;
     if (r.tag) {
       // the tag completes the word being typed, and the search goes on with it
-      input.value = input.value.replace(/#\S*$/, `#${tagWord(r.tag)} `);
+      input.value = /#\S*$/.test(input.value) ? input.value.replace(/#\S*$/, `#${tagWord(r.tag)} `) : `${input.value}#${tagWord(r.tag)} `;
       input.focus();
       return update();
     }
@@ -1223,7 +1221,8 @@ const searchInput = searchBox.querySelector("input");
   function update() {
     const q = readTags(input.value);
     setTagFilter(q.tags);
-    if (q.partial != null) results = tagOptions(q);
+    if (!input.value.trim()) results = document.activeElement === input ? tagOptions({ ...q, partial: "" }).slice(0, 8) : [];
+    else if (q.partial != null) results = tagOptions(q);
     else if (q.tags.length) {
       const hits = tagHits(q.tags, q.text);
       results = hits.length ? [{ all: hits.map(e => e.place) }, ...hits] : [];
@@ -1267,7 +1266,7 @@ const searchInput = searchBox.querySelector("input");
     if (li) { e.preventDefault(); pick(+li.dataset.i); }
   });
   input.addEventListener("blur", () => setTimeout(() => (list.hidden = true), 150));
-  input.addEventListener("focus", () => input.value.trim() && results.length && (list.hidden = false));
+  input.addEventListener("focus", () => (input.value.trim() ? results.length && (list.hidden = false) : update()));
 }
 
 /* ---------- Layers: map style, terrain and hexes, what is shown ---------- */
@@ -1278,16 +1277,10 @@ layersBox.innerHTML =
   `<div class="atlas-styles">${STYLE_NAMES.map(s => `<button type="button" data-map-style="${s}"><i class="atlas-style-${s}"></i><span>${esc(ui.styles?.[s] ?? s)}</span></button>`).join("")}</div>` +
   `<label class="atlas-switch" data-for="relief"><input type="checkbox" data-switch="relief"> ${esc(ui.relief)}</label>` +
   `<label class="atlas-switch" data-for="hex"><input type="checkbox" data-switch="hex"> <span>${esc(ui.hexes)}</span></label>` +
+  `<label class="atlas-switch" data-for="civ" title="${esc(ui.civHint)}"><input type="checkbox" data-switch="civ"> ${esc(ui.civ)}</label>` +
   `<div class="atlas-layers-shown">` +
   layerKeys.map(k => `<label><input type="checkbox" data-layer="${k}"${atlas.isVisible(k) ? " checked" : ""}> ${esc(ui.layers[k])}</label>`).join("") +
   `</div>` +
-  // Master mode, apart at the bottom: on, its contents under it (the adventure hooks, the encounters)
-  (hooksOf.size ? `<div class="atlas-master-layer"><label title="${esc(ui.settings.masterHint)}"><input type="checkbox" data-switch="master"${settings.master ? " checked" : ""}> ${esc(ui.settings.master)}</label>` +
-    `<div class="atlas-master-subs"${settings.master ? "" : " hidden"}><div class="atlas-hooks-layer"><label><input type="checkbox" data-switch="hooks"${settings.hooks ? " checked" : ""}> ${esc(HU.title)}</label>` +
-    `<button type="button" class="atlas-hooks-list"${settings.hooks ? "" : " hidden"}>${esc(HU.list)}</button></div>` +
-    [["encounters", "road", ui.encounters.title], ["rumours", "town", ui.rumours.title], ["npcs", "looks", ui.npc.layer]].map(([k, table, name]) =>
-      (window.ATLAS.tables?.[table] ? `<label><input type="checkbox" data-switch="${k}"${settings[k] !== false ? " checked" : ""}> ${esc(name)}</label>` : "")).join("") +
-    `</div></div>` : "") +
   `</div>`;
 const layersMenu = layersBox.querySelector(".atlas-layers-menu");
 const layersToggle = layersBox.querySelector(".atlas-layers-toggle");
@@ -1300,14 +1293,11 @@ function syncLayersMenu() {
     b.hidden = up && b.dataset.mapStyle === "hex";
   }
   layersBox.querySelector(".atlas-layers-shown").hidden = up;
-  const masterRow = layersBox.querySelector(".atlas-master-layer");
-  if (masterRow) {
-    masterRow.hidden = up;
-    masterRow.querySelector("[data-switch=master]").checked = !!settings.master;
-    masterRow.querySelector(".atlas-master-subs").hidden = !settings.master;
-  }
   layersBox.querySelector("[data-switch=relief]").checked = vector.relief;
   layersBox.querySelector("[data-switch=hex]").checked = vector.hex;
+  // civilisation: an option of the hex style only
+  layersBox.querySelector("[data-switch=civ]").checked = vector.civ;
+  layersBox.querySelector("[data-for=civ]").hidden = up || vector.style !== "hex";
   // terrain only in moderno; the hex grid is the map itself in the hex style
   layersBox.querySelector("[data-for=relief]").hidden = up || vector.style !== "moderno";
   // in the hex style the hexes are the map: the same switch numbers them
@@ -1325,17 +1315,47 @@ layersToggle.addEventListener("click", () => {
 layersMenu.addEventListener("click", e => {
   const b = e.target.closest("[data-map-style]");
   if (b) vector.setStyle(b.dataset.mapStyle);
-  if (e.target.closest(".atlas-hooks-list")) { layersMenu.hidden = true; layersToggle.setAttribute("aria-expanded", "false"); showHooks(); }
 });
 layersMenu.addEventListener("change", e => {
   const t = e.target;
   if (t.dataset.switch === "relief") vector.setRelief(t.checked);
   else if (t.dataset.switch === "hex") vector.setHex(t.checked);
-  else if (t.dataset.switch === "hooks") setHooks(t.checked);
-  else if (t.dataset.switch === "master") setMaster(t.checked);
-  else if (MASTER_SUBS.includes(t.dataset.switch)) setSub(t.dataset.switch, t.checked);
+  else if (t.dataset.switch === "civ") { vector.setCiv(t.checked); if (!legendMenu.hidden) renderLegend(); }
   else if (t.dataset.layer) { atlas.setVisible(t.dataset.layer, t.checked); writeUrl(); }
 });
+/* ---------- Master mode: a button of its own (as 3D), a click turns it on or off; lit while on, with its menu (as
+   Layers) open on turning it on: what it shows, each on or off (the adventure hooks and their list, the encounters, rumours, characters) */
+const masterBox = embedded || !hooksOf.size ? null : control("top-right", "atlas-master");
+if (masterBox) masterBox.innerHTML =
+  `<button type="button" class="atlas-master-toggle" aria-expanded="false" title="${esc(ui.settings.master)}" aria-label="${esc(ui.settings.master)}"></button>` +
+  `<div class="atlas-layers-menu atlas-master-menu" hidden>` +
+  `<div class="atlas-master-head"><b>${esc(ui.settings.master)}</b>` +
+  `<i class="atlas-master-info" tabindex="0" role="img" title="${esc(ui.settings.masterHint)}" aria-label="${esc(ui.settings.masterHint)}"></i></div>` +
+  `<div class="atlas-master-subs"><div class="atlas-hooks-layer"><label><input type="checkbox" data-switch="hooks"${settings.hooks !== false ? " checked" : ""}> ${esc(HU.title)}</label>` +
+  `<button type="button" class="atlas-hooks-list"${settings.hooks !== false ? "" : " hidden"}>${esc(HU.list)}</button></div>` +
+  [["encounters", "road", ui.encounters.title], ["rumours", "town", ui.rumours.title], ["npcs", "looks", ui.npc.layer]].map(([k, table, name]) =>
+    (window.ATLAS.tables?.[table] ? `<label><input type="checkbox" data-switch="${k}"${settings[k] !== false ? " checked" : ""}> ${esc(name)}</label>` : "")).join("") +
+  `</div></div>`;
+const masterMenu = masterBox?.querySelector(".atlas-master-menu"), masterToggle = masterBox?.querySelector(".atlas-master-toggle");
+function syncMasterMenu() {
+  if (!masterBox) return;
+  masterBox.classList.toggle("is-on", !!settings.master);
+  masterToggle.setAttribute("aria-pressed", String(!!settings.master));
+}
+const openMasterMenu = open => { masterMenu.hidden = !open; masterToggle.setAttribute("aria-expanded", String(open)); };
+if (masterBox) {
+  syncMasterMenu();
+  // a click turns the mode on, with its menu open to choose what it shows, or off
+  masterToggle.addEventListener("click", () => { setMaster(!settings.master); openMasterMenu(!!settings.master); });
+  masterMenu.addEventListener("click", e => { if (e.target.closest(".atlas-hooks-list")) { openMasterMenu(false); showHooks(); } });
+  masterMenu.addEventListener("change", e => {
+    const t = e.target;
+    if (t.dataset.switch === "hooks") setHooks(t.checked);
+    else if (MASTER_SUBS.includes(t.dataset.switch)) setSub(t.dataset.switch, t.checked);
+  });
+  document.addEventListener("click", e => { if (!masterMenu.hidden && !masterBox.contains(e.target)) openMasterMenu(false); });
+}
+
 /* Numbered hexes (hex style): a click on a hex shows its code, terrain and places, and copies the key of the
    hexes in view that hold a place, for the master to complete */
 const HEX_TERRAIN = { c: ui.legend.clear, w: ui.legend.woods, f: ui.legend.forest, h: ui.legend.hill, m: ui.legend.mountain, d: ui.legend.desert, s: ui.legend.swamp, i: ui.legend.ice, "~": ui.legend.shallows, ".": ui.water.sea };
@@ -1345,6 +1365,8 @@ map.on("click", e => {
   const h = vector.hexInfo(e.lngLat);
   if (h) openHex(h);
 });
+// how settled a hex is (the Civilisation option of the hex style), on its card always
+const HEX_CIV = [ui.legend.civilised, ui.legend.borderlands, ui.legend.wilderness];
 function openHex(h) {
   const old = hexPopup;
   hexPopup = null;
@@ -1352,7 +1374,7 @@ function openHex(h) {
   // above the hex, which stays in sight with its red outline
   hexPopup = new maplibregl.Popup({ className: "atlas-popup atlas-point-menu atlas-hex-menu", maxWidth: "240px", offset: 4, anchor: "bottom" }).setLngLat(h.top).setHTML(
     `<div class="atlas-point-where"><strong>${esc(h.code)}</strong> <small>${esc(distText(h.km))}</small></div>` +
-    `<div class="atlas-point-row">${esc(HEX_TERRAIN[h.t] ?? "")}</div>` +
+    `<div class="atlas-point-row">${[HEX_TERRAIN[h.t], h.civ != null && HEX_CIV[h.civ]].filter(Boolean).map(esc).join(" · ")}</div>` +
     h.places.map(p => `<div class="atlas-point-row atlas-point-where"><button type="button" data-hex-place="${esc(p.id)}">${esc(p.name)}</button></div>`).join("") +
     `<div class="atlas-point-actions"><button type="button" data-hex-key>${esc(ui.hexKey)}</button></div>`).addTo(map);
   vector.markHex(h);
@@ -1364,7 +1386,7 @@ function openHex(h) {
     if (t.dataset.hexPlace) { hexPopup.remove(); show(t.dataset.hexPlace); return; }
     const key = vector.hexKey();
     if (!key) return;
-    const text = `${ui.hexKeyTitle} · ${distText(key.km)}\n\n` + key.rows.map(r => `${r.code} · ${HEX_TERRAIN[r.t] ?? ""} — ${r.places.map(p => p.name).join(", ")}`).join("\n");
+    const text = `${ui.hexKeyTitle} · ${distText(key.km)}\n\n` + key.rows.map(r => `${r.code} · ${[HEX_TERRAIN[r.t], r.civ != null && HEX_CIV[r.civ]].filter(Boolean).join(", ")} — ${r.places.map(p => p.name).join(", ")}`).join("\n");
     try { await navigator.clipboard.writeText(text); } catch { return; }
     t.textContent = ui.copiedText;
     setTimeout(() => { t.textContent = ui.hexKey; }, 1500);
@@ -1394,7 +1416,7 @@ function legendTerrain(t) {
   return `<span class="atlas-legend-sym${t.hex ? " is-hex" : ""}${t.swatch || t.pattern ? " is-area" : ""}" style="${bg}">${(t.img ?? []).map(src => `<img src="${src}" alt="">`).join("")}</span>`;
 }
 function renderLegend() {
-  const style = vector.style, { lines, terrain } = vector.legend(style);
+  const style = vector.style, { lines, terrain, civ } = vector.legend(style);
   const row = (sym, label) => `<li>${sym}<span>${esc(label)}</span></li>`;
   const icon = cls => `<span class="atlas-legend-sym"><span class="lbl ${cls}"><i class="lbl-ico"></i></span></span>`;
   legendMenu.dataset.style = style;
@@ -1406,7 +1428,8 @@ function renderLegend() {
     `<h3>${esc(L.routes)}</h3><ul>` + Object.entries(lines).map(([k, spec]) => row(legendLine(spec), L[k])).join("") + `</ul>` +
     (Object.keys(terrain).length
       ? `<h3>${esc(L.terrain)}</h3><ul>` + Object.entries(terrain).map(([k, t]) => row(legendTerrain(t), L[k.startsWith("hx-") ? HX_TERRAIN[k.slice(3)] : k])).join("") + `</ul>`
-      : "");
+      : "") +
+    (civ ? `<h3>${esc(ui.civ)}</h3><ul>` + Object.entries(civ).map(([k, t]) => row(legendTerrain(t), L[k])).join("") + `</ul>` : "");
 }
 legendMenu.addEventListener("click", e => {
   const b = e.target.closest("[data-city]");
@@ -1792,7 +1815,7 @@ const KEY_SVG = {
   master: '<path d="M12 2.5l8.5 5v9L12 21.5l-8.5-5v-9z" fill="#f1e6cf" stroke="#775200"/><path d="M12 2.5v6.5M3.5 7.5L12 9l8.5-1.5M12 9l-5 7.5h10z" stroke="#775200" stroke-width="1.2"/>',
   route: '<circle cx="5" cy="18" r="2.2" fill="#1a73e8" stroke="none"/><circle cx="19" cy="6" r="2.2" fill="#1a73e8" stroke="none"/><path d="M6.5 16.5C9 13 9 11 12 11" stroke="#1a73e8" stroke-width="2.4"/><path d="M12 11c3 0 3-2 5.5-3.5" stroke="#1a73e8" stroke-width="2.4" stroke-dasharray="2 2"/>',
 };
-const KEY_CONTROL = { layers: ".atlas-bar.atlas-layers", legend: ".atlas-bar.atlas-legend", "3d": ".atlas-bar.atlas-3d", compass: ".atlas-compass",
+const KEY_CONTROL = { master: ".atlas-bar.atlas-master", layers: ".atlas-bar.atlas-layers", legend: ".atlas-bar.atlas-legend", "3d": ".atlas-bar.atlas-3d", compass: ".atlas-compass",
   ruler: ".atlas-bar.atlas-ruler", share: ".atlas-bar.atlas-share", settings: ".atlas-bar.atlas-settings", print: ".atlas-bar.atlas-print",
   home: ".atlas-bar.atlas-brand", time: ".atlas-bar.atlas-time-btn", multiverse: ".atlas-bar.atlas-mv-btn" };
 function guideKey(k) {
@@ -2113,7 +2136,7 @@ button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.s
    (ruler, 3D), then the atlas (share, full screen, settings, guide), in groups; the view (zoom, and in 3D
    tilt, turn and the compass) at the bottom right, where the panel on the left never covers it */
 {
-  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-ruler", "atlas-3d"], ["atlas-share", "atlas-fs", "atlas-print", "atlas-settings", "atlas-info", "atlas-open"]];
+  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-ruler", "atlas-3d", "atlas-master"], ["atlas-share", "atlas-fs", "atlas-print", "atlas-settings", "atlas-info", "atlas-open"]];
   const top = corner["top-right"];
   for (const group of GROUPS) {
     const els = group.map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
@@ -2186,6 +2209,7 @@ document.addEventListener("keydown", e => {
   else if (e.key === "Escape") {
     if (measuring) stopMeasure();
     else if (!layersMenu.hidden) layersMenu.hidden = true;
+    else if (masterMenu && !masterMenu.hidden) openMasterMenu(false);
     else if (!legendMenu.hidden) toggleLegend(false);
     else if (!panel.hidden) { closePanel(); clearTrip(); }
     else if (mv?.isOpen) leaveMultiverse();

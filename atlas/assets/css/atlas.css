@@ -1308,22 +1308,45 @@ ul.atlas-modes { display: grid; grid-auto-flow: column; grid-auto-columns: minma
 .atlas-pace-verySlow { background: #f8e1dc; color: #9b2f1c; }
 /* Master mode: what only the master sees, in a box as the sidebars of a game book (parchment, its label on the top
    border): the hooks of a card, the encounters of a journey */
-.atlas-master-box { position: relative; margin: 18px 0 4px; padding: 12px 12px 10px; border: 1px solid #e3d4ad; border-radius: 8px; background: #faf4e6; }
+.atlas-master-box { position: relative; margin: 18px 0 4px; padding: 11px 14px 14px; border: 1px solid #e3d4ad; border-radius: 8px; background: #faf4e6; }
 .atlas-master-box::before { content: attr(data-label); position: absolute; top: -8px; left: 10px; padding: 1px 7px; border-radius: 3px;
   background: var(--brand); color: #fff; font: 600 9.5px/14px var(--ui); letter-spacing: 0.16em; text-transform: uppercase; }
 .atlas-master-box > h3 { margin-top: 2px; }
-.atlas-master-box .atlas-hook { border-color: #ebdfc2; }
-.atlas-master-box .atlas-hook:last-child { border-bottom: 0; padding-bottom: 0; }
+/* the same look in every master box: titles in gold, the text a size, parchment rules between the entries */
+.atlas-master-box .atlas-hook, .atlas-master-box .atlas-hook:last-child { border: 0; border-top: 1px solid #ebdfc2; } /* the general rule draws one below the last */
+.atlas-master-box h3 + .atlas-hook, .atlas-master-box h3 + .atlas-hook:last-child { border-top: 0; } /* the first, even when the only one */
+.atlas-master-box h3 + .atlas-hook > summary { padding-top: 0; } /* as far from its title as a rumour from its own */
+.atlas-master-box .atlas-hook > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0;
+  list-style: none; color: var(--brand); font-size: 13.5px; }
+.atlas-master-box .atlas-hook > summary::-webkit-details-marker { display: none; }
+/* the chevron in a box as wide as the book's above it: one under the other */
+.atlas-master-box .atlas-hook > summary::after { content: ""; flex: none; width: 22px; height: 22px; opacity: 0.6; transition: transform 0.15s;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23775200' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.atlas-master-box .atlas-hook[open] > summary::after { transform: rotate(180deg); }
+.atlas-master-box .atlas-hook > summary:hover { color: #5e4100; }
+.atlas-master-box .atlas-hook > p, .atlas-roll-box > p, .atlas-encounters li { font-size: 13.5px; line-height: 1.45; }
+.atlas-master-box .atlas-hook > p { margin: 0 0 6px; }
+.atlas-master-box a.atlas-read-on { color: var(--brand); }
+.atlas-master-box .atlas-hook-where { font-size: 13px; color: var(--muted); }
+.atlas-master-box .atlas-hook-where .atlas-link { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--brand); cursor: pointer; }
+.atlas-master-box .atlas-hook-where .atlas-link:hover { text-decoration: underline; }
 .atlas-master-box + .atlas-master-box { margin-top: 22px; }
-.atlas-master-part + .atlas-master-part { margin-top: 10px; padding-top: 10px; border-top: 1px solid #ebdfc2; }
+/* the box is a frame of its own: the section after it needs no rule over it */
+.atlas-master-box + :is(.atlas-panel-section, .atlas-trip-section) { margin-top: 16px; padding-top: 0; border-top: 0; }
+/* even room round the rules: 14px from the text above and to the title below (a closed hook keeps 6px of its own) */
+.atlas-master-part + .atlas-master-part { margin-top: 14px; padding-top: 10px; border-top: 1px solid #ebdfc2; }
+.atlas-master-part:has(> .atlas-hook:last-child) + .atlas-master-part { margin-top: 8px; }
+.atlas-master-box:has(> .atlas-master-part:last-child > .atlas-hook:last-child:not([open])) { padding-bottom: 8px; }
 .atlas-master-part > h3 { margin-top: 2px; }
 /* Master mode: the encounters of the journey, a day each, drawn again with the die */
 .atlas-encounters h3, .atlas-roll-box h3 { display: flex; align-items: center; gap: 4px; } /* the die by the title, the table at the end */
-.atlas-roll-box > p { margin: 4px 0 0; font-size: 14px; line-height: 1.45; }
+.atlas-roll-box > p { margin: 8px 0 0; } /* collapses with the title's 6px */
+/* the title rows all of a height: the die as tall as the book */
+.atlas-master-box h3 .atlas-enc-roll { height: 22px; }
 .atlas-encounters ol { margin: 6px 0 0; padding: 0; list-style: none; }
-.atlas-encounters li { display: grid; grid-template-columns: 1fr 28px; column-gap: 6px; padding: 6px 0; border-top: 1px solid #ebdfc2; font-size: 13px; line-height: 1.4; }
+.atlas-encounters li { display: grid; grid-template-columns: 1fr 28px; column-gap: 6px; padding: 6px 0; border-top: 1px solid #ebdfc2; }
 .atlas-encounters li:first-child { border-top: 0; }
-.atlas-encounters li > b { grid-column: 1; font-size: 12px; color: var(--brand); }
+.atlas-encounters li > b { grid-column: 1; font-weight: 600; color: var(--brand); }
 .atlas-encounters li > span { grid-column: 1; }
 .atlas-encounters li > .atlas-enc-roll { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
 .atlas-enc-roll { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; cursor: pointer;
@@ -1768,6 +1791,7 @@ ol.atlas-time-list, ul.atlas-time-figures { list-style: none; margin: 0 0 8px; p
 
 /* Tags in the search: a tag to complete, and the first line that shows all the places of the tags */
 .atlas-search li.atlas-tag-option span { color: var(--brand); font-weight: 600; }
+.atlas-search li.atlas-tag-hint span { white-space: normal; font-weight: 400; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .atlas-search li.atlas-tag-all span { color: var(--brand); }
 
 /* ---------- Explore (atlas.js): the timeline and the Multiverse, with their names, under the search ---------- */
@@ -1775,14 +1799,6 @@ ol.atlas-time-list, ul.atlas-time-figures { list-style: none; margin: 0 0 8px; p
 .atlas-ways > * { pointer-events: auto; }
 .atlas-ways .atlas-bar { border-radius: 17px; }
 /* Master mode on: a badge in the brand colour, beside the ways */
-/* Master mode on: a gilt frame round the map, with its name on a ribbon at the left edge, and the logo ringed, so
-   the master never shows it to the players by mistake; it is turned off in Layers */
-body.is-master:not(.atlas-embedded) #map::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  box-shadow: inset 0 0 0 3px var(--brand), inset 0 0 22px rgb(119 82 0 / 35%); }
-body.is-master:not(.atlas-embedded) #map::before { content: attr(data-master); position: absolute; z-index: 2; left: 0; top: 50%;
-  transform: translateY(-50%); writing-mode: vertical-rl; rotate: 180deg; padding: 12px 4px 12px 3px; border-radius: 0 6px 6px 0;
-  background: var(--brand); color: #fff; font: 600 11px var(--ui); letter-spacing: 0.16em; text-transform: uppercase; pointer-events: none; }
-body.is-master:not(.atlas-embedded) .atlas-brand { box-shadow: 0 0 0 2px var(--brand), 0 1px 4px rgb(0 0 0 / 20%); }
 .atlas-ways .atlas-bar > a { width: auto; padding: 0 13px 0 34px; background-position: 11px center; font: 500 13px/34px var(--ui); white-space: nowrap; }
 @media (min-width: 601px) {
   .has-panel:not(.panel-folded) .atlas-ways { left: calc(var(--side) + 10px); }
@@ -1808,10 +1824,21 @@ body.is-master:not(.atlas-embedded) .atlas-brand { box-shadow: 0 0 0 2px var(--b
 /* ---------- Adventure hooks: the layer in Layers, the list and the section of a place's card ---------- */
 /* its own group, under a line as what the map shows */
 /* Master mode at the bottom of Layers, apart; its contents under it, indented */
-.atlas-master-layer { margin: 10px -4px 0; padding: 4px 8px 6px; border: 1px solid #e3d4ad; border-radius: 8px; background: #faf4e6; } /* as the master boxes of the cards */
-.atlas-master-layer[hidden], .atlas-master-subs[hidden] { display: none; }
-.atlas-master-layer > label { font-weight: 600; }
-.atlas-master-subs { padding-left: 22px; }
+.atlas-master-subs[hidden] { display: none; }
+/* Master mode: its button (a d20, lit while on, as 3D) and its menu (as Layers) */
+.atlas-master { overflow: visible; position: relative; }
+.atlas-master-toggle { display: block; width: 34px; height: 34px; border: 0; border-radius: 8px; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 2.5l8.5 5v9L12 21.5l-8.5-5v-9z'/%3E%3Cpath d='M12 2.5v6.5M3.5 7.5L12 9l8.5-1.5M12 9l-5 7.5h10z' stroke-width='1.2'/%3E%3C/svg%3E") center / 19px no-repeat; }
+.atlas-master.is-on .atlas-master-toggle { background-color: #f1e6cf;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23775200' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 2.5l8.5 5v9L12 21.5l-8.5-5v-9z' fill='%23fff'/%3E%3Cpath d='M12 2.5v6.5M3.5 7.5L12 9l8.5-1.5M12 9l-5 7.5h10z' stroke-width='1.2'/%3E%3C/svg%3E"); }
+.atlas-master-toggle[aria-expanded="true"] { background-color: #f1e6cf; }
+.atlas-master-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+/* what the mode is, as a tooltip on a small "i" */
+.atlas-master-info { flex: none; width: 18px; height: 18px; border-radius: 50%; cursor: help; opacity: 0.55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5'/%3E%3Ccircle cx='12' cy='7.6' r='0.6' fill='%23333'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.atlas-master-info:hover, .atlas-master-info:focus-visible { opacity: 1; }
+.in-mv .atlas-master { display: none; }
+
 .atlas-hooks-layer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .atlas-hooks-layer label { margin: 4px 0 0; } /* no bottom margin: in a flex row it would not collapse with the line below */
 .atlas-hooks-list { border: 0; background: none; padding: 2px 0; color: #1a73e8; font: inherit; font-size: 13px; cursor: pointer; }
@@ -1838,7 +1865,6 @@ body.is-master:not(.atlas-embedded) .atlas-brand { box-shadow: 0 0 0 2px var(--b
 .atlas-bar.atlas-print > a:hover { background-color: #f4f4f4; }
 .atlas-print-sheet, .atlas-print-shot { display: none; }
 @media print {
-  #map::before, #map::after { display: none; } /* the Master frame */
   @page { margin: 0; } /* the margins as padding: some browsers paint the page's own margins with the sea */
   :root, body { height: auto; background: #fff !important; }
   body { padding: 10mm; box-sizing: border-box; box-decoration-break: clone; -webkit-box-decoration-break: clone; } /* :root: the sea of atlas-core.css, in the margins too */

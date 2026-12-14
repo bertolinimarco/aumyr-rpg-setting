@@ -58,14 +58,14 @@ class Heap {
 }
 const lineFeature = (points, properties = {}) => ({ type: "Feature", properties, geometry: { type: "LineString", coordinates: points.map(fromAtlas) } });
 
-export function createAtlas(ml, element, { data, base = "", mode = "app", hidden = ["region"], view, style, relief, hex, globe, options = {} } = {}) {
+export function createAtlas(ml, element, { data, base = "", mode = "app", hidden = ["region"], view, style, relief, hex, civ, globe, options = {} } = {}) {
   const { lang, ui, places, roads = [], config = {} } = data;
   const asset = url => (url && url.startsWith("/") ? base + url : url);
   const atlasUrl = base || (typeof location !== "undefined" ? location.origin : "");
 
   // the start view goes to the constructor: a jumpTo before the style loads is lost on the globe
   const start = view ? { center: view.lngLat ?? fromAtlas(view.center), zoom: view.zoom } : {};
-  const vector = createMap(ml, element, { data, base, style, relief, hex, globe, borders: !hidden.includes("region"), options: { ...start, ...options } });
+  const vector = createMap(ml, element, { data, base, style, relief, hex, civ, globe, borders: !hidden.includes("region"), options: { ...start, ...options } });
   const { map } = vector;
   const container = map.getContainer();
   container.classList.add(`atlas-mode-${mode}`);

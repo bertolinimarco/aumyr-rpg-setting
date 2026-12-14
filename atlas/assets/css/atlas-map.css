@@ -258,15 +258,16 @@
 
 /* Hex: black lettering on the colour hexes (a thin light halo keeps it readable on the browns),
    black settlement symbols as in classic */
+/* the halo takes the colour of the hex under the name (--halo, atlas-map.js): the name sits on its hex */
 [data-style="hex"] .lbl {
   color: #14110d;
   font-weight: 700;
-  text-shadow: 0 0 2px rgb(255 255 245 / 90%), 0 0 4px rgb(255 255 245 / 70%);
+  text-shadow: 0 0 2px var(--halo, #fffff5), 0 0 3px var(--halo, #fffff5), 0 0 5px var(--halo, #fffff5);
 }
 [data-style="hex"] .lbl-region {
   color: #14110d;
   letter-spacing: 0.25em;
-  text-shadow: 0 0 3px rgb(255 255 245 / 90%), 0 0 6px rgb(255 255 245 / 70%);
+  text-shadow: 0 0 3px var(--halo, #fffff5), 0 0 5px var(--halo, #fffff5), 0 0 8px var(--halo, #fffff5);
 }
 [data-style="hex"] .lbl-water {
   color: #f4f8fc;
@@ -277,48 +278,53 @@
   font-weight: 400;
 }
 [data-style="hex"] .lbl-ico {
-  width: 15px;
-  height: 15px;
-  margin-left: -7.5px;
-  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  filter: drop-shadow(0 0 1px var(--halo, #fff)) drop-shadow(0 0 1px var(--halo, #fff));
 }
 [data-style="hex"] .lbl-capital .lbl-ico {
-  width: 17px;
-  height: 17px;
-  margin-left: -8.5px;
+  width: 23px;
+  height: 23px;
+  margin-left: -11.5px;
+}
+[data-style="hex"] .lbl-city .lbl-ico {
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
 }
 [data-style="hex"] .lbl-village .lbl-ico {
-  width: 12px;
-  height: 12px;
-  margin-left: -6px;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
 }
-[data-style="hex"] .lbl-capital .lbl-ico { background-image: url("../pins/classic-capital.svg"); }
-[data-style="hex"] .lbl-city .lbl-ico { background-image: url("../pins/classic-city.svg"); }
-[data-style="hex"] .lbl-village .lbl-ico { background-image: url("../pins/classic-village.svg"); }
-[data-style="hex"] .lbl-keep .lbl-ico { background-image: url("../pins/classic-keep.svg"); }
-[data-style="hex"] .lbl-ruin .lbl-ico { background-image: url("../pins/classic-ruin.svg"); }
-[data-style="hex"] .lbl-observatory .lbl-ico { background-image: url("../pins/classic-observatory.svg"); }
-[data-style="hex"] .lbl-portal .lbl-ico { background-image: url("../pins/classic-portal.svg"); }
-[data-style="hex"] .lbl-location .lbl-ico { background-image: url("../pins/classic-location.svg"); }
+[data-style="hex"] .lbl-capital .lbl-ico { background-image: url("../pins/hex-capital.svg"); }
+[data-style="hex"] .lbl-city .lbl-ico { background-image: url("../pins/hex-city.svg"); }
+[data-style="hex"] .lbl-village .lbl-ico { background-image: url("../pins/hex-village.svg"); }
+[data-style="hex"] .lbl-keep .lbl-ico { background-image: url("../pins/hex-keep.svg"); }
+[data-style="hex"] .lbl-ruin .lbl-ico { background-image: url("../pins/hex-ruin.svg"); }
+[data-style="hex"] .lbl-observatory .lbl-ico { background-image: url("../pins/hex-observatory.svg"); }
+[data-style="hex"] .lbl-portal .lbl-ico { background-image: url("../pins/hex-portal.svg"); }
+[data-style="hex"] .lbl-location .lbl-ico { background-image: url("../pins/hex-location.svg"); }
 
-/* Hex close up (10 km hexes): each place takes its hex, the symbol nearly as big as the hex */
-.hex-places .lbl-ico {
+/* Hex close up: each place takes its hex, the symbol nearly as big as the hex (atlas-map.js snapPlaces) */
+.hex-places .hex-snap .lbl-ico {
   --size: calc(var(--hex) * 0.75);
   width: var(--size) !important;
   height: var(--size) !important;
   margin-left: calc(var(--size) / -2) !important;
 }
-.hex-places .lbl-capital .lbl-ico {
+.hex-places .hex-snap.lbl-capital .lbl-ico {
   --size: calc(var(--hex) * 0.85);
 }
-.hex-places .lbl-city .lbl-ico {
+.hex-places .hex-snap.lbl-city .lbl-ico {
   --size: calc(var(--hex) * 0.8);
 }
-.hex-places .lbl-village .lbl-ico,
-.hex-places .lbl-location .lbl-ico {
+.hex-places .hex-snap.lbl-village .lbl-ico,
+.hex-places .hex-snap.lbl-location .lbl-ico {
   --size: calc(var(--hex) * 0.55);
 }
-.hex-places .lbl:has(.lbl-ico) {
+.hex-places .hex-snap.lbl:has(.lbl-ico) {
   gap: calc(var(--hex) * 0.15);
 }
 
