@@ -1416,7 +1416,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     }
     emit("under", under);
   }
-  // the names below shown only below; under the surface, the big names of the surface stay as a ghost (CSS: .is-under)
+  // the names below shown only below; under the surface, the names of the surface stay as a ghost (CSS: .is-under)
   function syncUnderLabels() {
     for (const { el, place } of labelOf.values()) if (isBelow(place)) el.classList.toggle("lbl-off-level", !under);
     for (const { el } of underLabels) el.classList.toggle("lbl-off-level", !under);

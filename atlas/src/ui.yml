@@ -95,6 +95,7 @@ it:
           - [layers, Stili e livelli, "In Livelli lo stile della mappa (Moderno, Classico, Esagoni, Legacy), il rilievo, la griglia e cosa mostrare. La Legenda spiega simboli e colori dello stile in uso."]
           - [hex, Esagoni, "Nello stile Esagoni, in Livelli: i numeri (clic su un esagono per terreno, civiltà e luoghi, e per copiare la chiave della vista) e Civiltà, che colora le terre civilizzate, di confine e selvagge. Con le Regioni accese i confini seguono i lati degli esagoni. La misura è nelle Impostazioni."]
           - [3d, 3D, "Il pianeta diventa un globo; nelle città, edifici e rilievi. Ruota e inclina con il tasto destro, Ctrl + trascina, due dita o la bussola, che con un clic riporta il nord in alto."]
+          - [under, Sottosuolo, "Il pulsante sotto la Legenda scende sotto la superficie: acque, magma e funghi del sottosuolo con la loro profondità, e i luoghi che scendono sotto terra. La superficie resta in trasparenza come riferimento; lo stesso pulsante riporta su."]
           - [clock, Giorno e notte, "Nelle Impostazioni, solo nello stile Moderno: la notte avanza sul globo. Trascina l'orologio per cambiare ora."]
       - title: Luoghi
         items:
@@ -112,7 +113,7 @@ it:
           - [route, Indicazioni, "Dalla scheda di un luogo «Indicazioni da qui», poi «Indicazioni fin qui» su un altro, oppure dal clic destro sulla mappa. I campi si riempiono scrivendo un nome o cliccando sulla mappa; «Aggiungi tappa» ne mette una prima dell'arrivo, e i pallini si trascinano per cambiare l'ordine."]
           - [modes, Mezzi e opzioni, "A piedi, a cavallo, con un carro, in barca o in volo: ognuno ha il suo percorso e i suoi giorni, al passo scelto nelle Impostazioni; i mezzi che non arrivano sono spenti. Più veloce, più breve o più sicuro, ed evita i Portali. Sulla mappa il tratteggio è fuori strada, i puntini viola un salto tra Portali; sul Mare della Notte ci sono i traghetti. In volo si va in linea d'aria sopra qualunque terreno (nello stile Esagoni, con il numero di esagoni): anche per misurare una distanza."]
           - [copy, Riepilogo, "«Copia riepilogo» copia tappe, giorni e link, pronti per gli appunti della sessione. «Cancella», × o Esc chiudono le Indicazioni."]
-          - [rightclick, Cosa c'è qui, "Clic destro (o tieni premuto): luogo vicino, terreno, strada più vicina, e da lì partire, arrivare, fare tappa o copiare la posizione."]
+          - [rightclick, Cosa c'è qui, "Clic destro (o tieni premuto): luogo vicino, terreno, strada più vicina, e da lì partire, arrivare, fare tappa o copiare la posizione. Nel sottosuolo: il luogo più vicino che scende sotto terra, cosa c'è sotto e a che profondità."]
       - title: Altro
         items:
           - [share, Condividi e stampa, "Condividi dà un link alla vista o il codice per incorporare la mappa; anche l'indirizzo della pagina segue la vista. Nel menu ⋯, Stampa mette la vista su un foglio, con la scheda o le Indicazioni aperte, e c'è lo schermo intero."]
@@ -187,7 +188,8 @@ it:
     cart: Con un carro
     boat: In barca
     fly: In volo
-  underground: {title: Sottosuolo, down: "Sottosuolo: mostra cosa si sa sotto la superficie", up: "Torna in superficie", downTo: "nel sottosuolo fino a {depth}", at: "a {depth} di profondità", surface: in superficie}
+  underground: {title: Sottosuolo, down: "Sottosuolo: mostra cosa si sa sotto la superficie", up: "Torna in superficie", downTo: "nel sottosuolo fino a {depth}", at: "a {depth} di profondità", surface: in superficie,
+    kinds: {sea: Mare sotterraneo, lake: Lago sotterraneo, river: Fiume sotterraneo, abyss: Abisso, magma: Magma, acid: Acido, ice: Ghiaccio, swamp: Palude, fungus: Funghi}}
   elevation: Altitudine
   lowland: "meno di {n}"
   travelShort: {foot: Piedi, horse: Cavallo, cart: Carro, boat: Barca, fly: Volo}
@@ -304,6 +306,7 @@ en:
           - [layers, Styles and layers, "In Layers, the map style (Modern, Classic, Hex, Legacy), relief, the grid and what is shown. The Legend explains the symbols and colours of the style in use."]
           - [hex, Hexes, "In the Hex style, in Layers: the numbers (click a hex for its terrain, civilisation and places, and to copy the key of the view) and Civilisation, which colours the civilised lands, the borderlands and the wilderness. With Regions on, borders follow the sides of the hexes. The size is in Settings."]
           - [3d, 3D, "The planet becomes a globe; in cities, buildings and relief. Turn and tilt with the right button, Ctrl + drag, two fingers or the compass, which puts north up again with a click."]
+          - [under, Underground, "The button under the Legend goes below the surface: the waters, magma and fungi of the underground with their depth, and the places that go down. The surface stays faintly visible for reference; the same button brings you back up."]
           - [clock, Day and night, "In Settings, Modern style only: night moves over the globe. Drag the clock to change the hour."]
       - title: Places
         items:
@@ -321,7 +324,7 @@ en:
           - [route, Directions, "On a place's card, “Directions from here”, then “Directions to here” on another, or from a right-click on the map. The fields are filled by typing a name or clicking on the map; “Add a stop” puts one before the arrival, and the dots can be dragged to change the order."]
           - [modes, Ways and options, "On foot, on horseback, by cart, by boat or in flight: each has its own route and days, at the pace chosen in Settings; the ways that do not get there are greyed out. Fastest, shortest or safest, and avoid Portals. On the map, dashed means across country, purple dots a jump between Portals; the Night Sea has ferries. In flight goes as the crow flies over any terrain (in the Hex style, with the number of hexes): a way to measure a distance too."]
           - [copy, Summary, "“Copy summary” copies stops, days and link, ready for the session notes. “Clear”, × or Esc close Directions."]
-          - [rightclick, What's here, "Right-click (or press and hold): nearby place, terrain, nearest road, and from there start, end, add a stop or copy the location."]
+          - [rightclick, What's here, "Right-click (or press and hold): nearby place, terrain, nearest road, and from there start, end, add a stop or copy the location. Underground: the nearest place that goes down, what lies below and how deep."]
       - title: More
         items:
           - [share, Share and print, "Share gives a link to the view or the code to embed the map; the page address follows the view too. In the ⋯ menu, Print puts the view on a sheet, with the open card or Directions, and there is fullscreen."]
@@ -396,7 +399,8 @@ en:
     cart: By cart
     boat: By boat
     fly: In flight
-  underground: {title: Underground, down: "Underground: show what is known below the surface", up: "Back to the surface", downTo: "underground, down to {depth}", at: "{depth} deep", surface: on the surface}
+  underground: {title: Underground, down: "Underground: show what is known below the surface", up: "Back to the surface", downTo: "underground, down to {depth}", at: "{depth} deep", surface: on the surface,
+    kinds: {sea: Underground sea, lake: Underground lake, river: Underground river, abyss: Abyss, magma: Magma, acid: Acid, ice: Ice, swamp: Swamp, fungus: Fungi}}
   elevation: Elevation
   lowland: "less than {n}"
   travelShort: {foot: Foot, horse: Horse, cart: Cart, boat: Boat, fly: Flight}
@@ -513,6 +517,7 @@ fr:
           - [layers, Styles et calques, "Dans Calques, le style de la carte (Moderne, Classique, Hexagones, Legacy), le relief, la grille et ce qui est affiché. La Légende explique les symboles et couleurs du style en cours."]
           - [hex, Hexagones, "Dans le style Hexagones, dans Calques : les numéros (clic sur un hexagone pour son terrain, sa civilisation et ses lieux, et pour copier la clé de la vue) et Civilisation, qui colore les terres civilisées, les marches et les terres sauvages. Avec les Régions affichées, les frontières suivent les côtés des hexagones. La taille est dans les Paramètres."]
           - [3d, 3D, "La planète devient un globe ; dans les villes, bâtiments et relief. Tournez et inclinez avec le bouton droit, Ctrl + glisser, deux doigts ou la boussole, qui d'un clic remet le nord en haut."]
+          - [under, Souterrain, "Le bouton sous la Légende descend sous la surface : eaux, magma et champignons du souterrain avec leur profondeur, et les lieux qui descendent sous terre. La surface reste visible en transparence comme repère ; le même bouton fait remonter."]
           - [clock, Jour et nuit, "Dans les Paramètres, style Moderne uniquement : la nuit avance sur le globe. Faites glisser l'horloge pour changer l'heure."]
       - title: Lieux
         items:
@@ -530,7 +535,7 @@ fr:
           - [route, Itinéraire, "Sur la fiche d'un lieu, « Itinéraire depuis ici », puis « Itinéraire jusqu'ici » sur un autre, ou depuis un clic droit sur la carte. Les champs se remplissent en tapant un nom ou en cliquant sur la carte ; « Ajouter une étape » en place une avant l'arrivée, et les points se font glisser pour changer l'ordre."]
           - [modes, Moyens et options, "À pied, à cheval, en chariot, en bateau ou en vol : chacun a son itinéraire et ses jours, au rythme choisi dans les Paramètres ; les moyens qui n'arrivent pas sont grisés. Le plus rapide, le plus court ou le plus sûr, et éviter les Portails. Sur la carte, les tirets sont hors route, les points violets un saut entre Portails ; la Mer de la Nuit a des ferries. En vol, on va à vol d'oiseau au-dessus de tout terrain (dans le style Hexagones, avec le nombre d'hexagones) : aussi pour mesurer une distance."]
           - [copy, Résumé, "« Copier le résumé » copie étapes, jours et lien, prêts pour les notes de séance. « Effacer », × ou Échap ferment l'Itinéraire."]
-          - [rightclick, Qu'y a-t-il ici, "Clic droit (ou appui long) : lieu proche, terrain, route la plus proche, et de là partir, arriver, faire étape ou copier la position."]
+          - [rightclick, Qu'y a-t-il ici, "Clic droit (ou appui long) : lieu proche, terrain, route la plus proche, et de là partir, arriver, faire étape ou copier la position. Sous terre : le lieu le plus proche qui descend, ce qu'il y a dessous et à quelle profondeur."]
       - title: Plus
         items:
           - [share, Partager et imprimer, "Partager donne un lien vers la vue ou le code pour intégrer la carte ; l'adresse de la page suit aussi la vue. Dans le menu ⋯, Imprimer met la vue sur une feuille, avec la fiche ou l'Itinéraire ouverts, et il y a le plein écran."]
@@ -605,7 +610,8 @@ fr:
     cart: En chariot
     boat: En bateau
     fly: En vol
-  underground: {title: Souterrain, down: "Souterrain : montrer ce que l'on sait sous la surface", up: "Revenir à la surface", downTo: "sous terre jusqu'à {depth}", at: "à {depth} de profondeur", surface: en surface}
+  underground: {title: Souterrain, down: "Souterrain : montrer ce que l'on sait sous la surface", up: "Revenir à la surface", downTo: "sous terre jusqu'à {depth}", at: "à {depth} de profondeur", surface: en surface,
+    kinds: {sea: Mer souterraine, lake: Lac souterrain, river: Rivière souterraine, abyss: Abysse, magma: Magma, acid: Acide, ice: Glace, swamp: Marais, fungus: Champignons}}
   elevation: Altitude
   lowland: "moins de {n}"
   travelShort: {foot: Pied, horse: Cheval, cart: Chariot, boat: Bateau, fly: Vol}

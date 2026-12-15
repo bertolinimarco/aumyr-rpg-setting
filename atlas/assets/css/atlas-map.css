@@ -619,13 +619,15 @@
 /* a stop on the way: a smaller disc */
 .atlas-trip-end.is-via svg { width: 14px; height: 14px; }
 
-/* Levels under the surface: the places of the level shown only; the big names of the surface as a ghost under
-   the veil of rock */
+/* Levels under the surface: the places of the level in full; all the places of the surface as a ghost under the
+   veil of rock, for reference (the Layers checkboxes hide them as above) */
 .lbl-off-level { display: none !important; }
-.is-under .maplibregl-marker.lbl:not(.lbl-under):not(.lbl-both):not(.lbl-region):not(.lbl-capital):not(.lbl-city):not(.lbl-unknown):not(.lbl-cm-district) { display: none !important; }
 /* (only the names on the map, not the symbols of the legend; on the children: MapLibre sets the opacity of a marker itself) */
 .is-under .maplibregl-marker.lbl:not(.lbl-under):not(.lbl-both) { pointer-events: none; }
-.is-under .maplibregl-marker.lbl:not(.lbl-under):not(.lbl-both) > * { opacity: 0.3; filter: grayscale(1); }
+.is-under .maplibregl-marker.lbl:not(.lbl-under):not(.lbl-both) > .lbl-ico { opacity: 0.45; filter: grayscale(1); }
+/* their names light and faint (dark ink on the dark veil would leave the icon alone); in the colour, not the
+   opacity, as some names are bare text */
+.is-under .maplibregl-marker.lbl:not(.lbl-under):not(.lbl-both) { color: rgb(232 220 198 / 45%); text-shadow: none; }
 /* no patch of paper (Classic, Hex) over the veil: the names below are light lettering on the dark */
 [data-style].is-under .maplibregl-marker.lbl { background: none; }
 .is-under .maplibregl-marker.lbl-region, .is-under .lbl-cm-district:not(.lbl-under) { color: #e8dcc6; text-shadow: none; }

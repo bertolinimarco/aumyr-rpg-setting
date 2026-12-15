@@ -666,10 +666,10 @@ atlas.on("road", ({ road }) => {
 const isPoint = end => !!end?.startsWith("@");
 const pointLoc = end => end.slice(1).split(":").map(Number);
 const pointOf = lngLat => { const [y, x] = atlas.toAtlas(lngLat); return `@${y}:${x}`; };
-function nearestPlace(loc) {
+function nearestPlace(loc, ok = () => true) {
   let best = null, bd = Infinity;
   for (const p of atlas.places) {
-    if (!POI.includes(p.type)) continue;
+    if (!POI.includes(p.type) || !ok(p)) continue;
     const d = (p.loc[0] - loc[0]) ** 2 + (p.loc[1] - loc[1]) ** 2;
     if (d < bd) { bd = d; best = p; }
   }
@@ -1034,8 +1034,8 @@ const eleText = m => (settings.units === "imperial"
   ? (m < 50 ? ui.lowland.replace("{n}", "150 ft") : `≈ ${(Math.round((m * 3.28084) / 100) * 100).toLocaleString(lang)} ft`)
   : (m < 50 ? ui.lowland.replace("{n}", "50 m") : `≈ ${(Math.round(m / 50) * 50).toLocaleString(lang)} m`));
 function openPointMenu(lngLat) {
-  if (vector.under) return; // below the surface: the terrain, roads and routes are the surface's
   const end = pointOf(lngLat), loc = pointLoc(end);
+  if (vector.under) return openUnderMenu(lngLat, end, loc);
   const L = ui.legend, TERRAIN = { c: L.clear, w: L.woods, f: L.forest, h: L.hill, m: L.mountain, d: L.desert, s: L.swamp, i: L.ice, "~": L.shallows, ".": ui.water };
   const near = nearestPlace(loc), nearKm = near ? atlas.kmBetween(near.loc, loc) : 0;
   const region = atlas.regionAt(loc), water = waterAt(lngLat, loc), t = water ? null : atlas.landTerrainAt(loc), land = !!t;
@@ -1083,6 +1083,41 @@ function openPointMenu(lngLat) {
     if (act === "unstop") { trip.stops.splice(stopHere, 1); pointMenu.remove(); return showTrip(); }
     if (act === "unpin") { setPin(null); return pointMenu.remove(); }
     // the pin, and a link that opens the map on it
+    setPin(end);
+    const [lng, lat] = fromAtlas(loc);
+    const url = `${location.origin}/${lang}/${stateQuery({ place: null })}#${+map.getZoom().toFixed(2)}/${+lat.toFixed(4)}/${+lng.toFixed(4)}`;
+    try { await navigator.clipboard.writeText(url); } catch { return; }
+    b.textContent = ui.copied;
+    setTimeout(() => pointMenu.remove(), 1200);
+  }));
+}
+/* Below the surface: what is known there (the shallowest shape under the point: its kind, its depth),
+   the nearest place that goes down and the region above; no terrain, roads or routes, which are the surface's */
+// the colours of the shapes below near the surface (atlas-map.js KINDS)
+const UNDER_SWATCH = { sea: "#4f86a8", lake: "#5a95b5", river: "#5a95b5", abyss: "#2c5374", magma: "#ec7a3c", acid: "#a9c94a", ice: "#d7ecf5", swamp: "#93a463", fungus: "#b48cc0" };
+function openUnderMenu(lngLat, end, loc) {
+  const U = ui.underground, near = nearestPlace(loc, shownBelow), nearKm = near ? atlas.kmBetween(near.loc, loc) : 0;
+  const region = atlas.regionAt(loc);
+  const hits = map.getLayer("lv-under-fill") ? map.queryRenderedFeatures(map.project(lngLat), { layers: ["lv-under-fill", "lv-under-river"] }) : [];
+  const f = hits.sort((a, b) => a.properties.depth - b.properties.depth)[0];
+  // what it is, as the terrain on the surface (its name is on the map already)
+  const name = f && (U.kinds?.[f.properties.kind] ?? f.properties.kind);
+  const nearDepth = near && (near.depth != null ? U.at : U.downTo).replace("{depth}", vector.depthText(near.depth ?? near.below));
+  const rows = [
+    near ? `<div class="atlas-point-where">` +
+      (nearKm >= 1 ? `<small>${esc(ui.fromPlace.replace("{dist}", distText(nearKm)).replace("{dir}", bearing(near.loc, loc)))}</small> ` : "") +
+      `<button type="button" data-place="${esc(near.id)}">${esc(near.name)}</button>` +
+      `<div class="atlas-muted">${esc(nearDepth)}</div></div>` : "",
+    f ? `<div class="atlas-point-row"><i style="background:${UNDER_SWATCH[f.properties.kind] ?? UNDER_SWATCH.lake}"></i><span>${esc(name)}</span><small>${esc(vector.depthText(f.properties.depth))}</small></div>` : "",
+    region ? `<div class="atlas-point-row"><i style="background:#e8dcc6"></i><span>${esc(region.name)}</span><small>${esc(U.surface)}</small></div>` : "",
+  ];
+  const actions = [["pin", ui.copyPoint], ...(pin && pin.end === end ? [["unpin", ui.unpin]] : [])];
+  pointMenu.setLngLat(lngLat).setHTML(rows.join("") +
+    `<div class="atlas-point-actions">${actions.map(([k, label]) => `<button type="button" data-act="${k}">${esc(label)}</button>`).join("")}</div>`).addTo(map);
+  const el = pointMenu.getElement();
+  el.querySelector("[data-place]")?.addEventListener("click", e => { pointMenu.remove(); show(e.currentTarget.dataset.place); });
+  el.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", async () => {
+    if (b.dataset.act === "unpin") { setPin(null); return pointMenu.remove(); }
     setPin(end);
     const [lng, lat] = fromAtlas(loc);
     const url = `${location.origin}/${lang}/${stateQuery({ place: null })}#${+map.getZoom().toFixed(2)}/${+lat.toFixed(4)}/${+lng.toFixed(4)}`;
@@ -1956,7 +1991,7 @@ const KEY_SVG = {
 };
 const KEY_CONTROL = { master: ".atlas-bar.atlas-master", layers: ".atlas-bar.atlas-layers", legend: ".atlas-bar.atlas-legend", "3d": ".atlas-bar.atlas-3d", compass: ".atlas-compass",
 share: ".atlas-bar.atlas-share", settings: ".atlas-bar.atlas-settings", print: ".atlas-bar.atlas-print",
-  home: ".atlas-bar.atlas-brand", time: ".atlas-bar.atlas-time-btn", multiverse: ".atlas-bar.atlas-mv-btn" };
+  home: ".atlas-bar.atlas-brand", time: ".atlas-bar.atlas-time-btn", multiverse: ".atlas-bar.atlas-mv-btn", under: ".atlas-under" };
 function guideKey(k) {
   if (KEY_SVG[k]) return `<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${KEY_SVG[k]}</svg>`;
   if (k === "keys") return `<kbd>/</kbd><kbd>Esc</kbd>`;
