@@ -6,6 +6,19 @@ lang: fr-FR
 
 Aumyr est un cadre fantastique pour les jeux de rôle, conçu pour être libre, adaptable et prêt à jouer. Il peut accueillir de nombreux types de systèmes (d20™, Dungeons & Dragons®, Pathfinder®, Labyrinth Lord, etc.), pourvu qu'ils contiennent de la magie et des sorciers, des elfes, des dragons, des nains, des guerriers, etc. Pour une campagne se déroulant sur Aumyr, l'utilisation des manuels de base de votre jeu de rôle préféré est supposée. Aucune valeur type n'est fournie pour certains systèmes tels que la classe d'armure, les compétences, les jets de sauvegarde, les CD ou d'autres caractéristiques, de sorte qu'il appartient entièrement au Maître de mener la session de manière autonome.
 
+## Aumyr en bref
+
+Ce qui distingue Aumyr des autres mondes fantastiques, en quelques lignes.
+
+- **Un monde de colons.** Le calendrier compte les années depuis l'arrivée des Cinq (EC). Les races du Multivers sont arrivées par un Portail et ont bâti villages, villes et empires sur une terre qui n'était pas vide. On joue en 2372 EC.
+- **Les autochtones.** Le peuple originel d'Aumyr, avec sa Tradition et le culte du Grand Père et de la Grande Mère, vit encore dans ses capitales d'Inkari et garde un savoir plus ancien que les colons. [Société](society/#les-autochtones)
+- **Les Askari.** Une race disparue qui a laissé partout des ruines, des machines et des Veilleurs que personne ne comprend tout à fait. Leur Connaissance est le trésor que les aventuriers recherchent avant tout. [Askari](society/#askari) · [Veilleurs](geography/#veilleurs)
+- **La Confrérie.** Elle contrôle la plus grande partie du monde : de puissants mages qui gèrent aventuriers, primes, justice et commerce. Autour d'elle, des organisations comme la Société de Dorne, la Fraternité rouge et le Mercatus. [Organisations](society/#organisations)
+- **Portails et Multivers.** Cinq Portails relient Aumyr à d'autres mondes, et les voyages entre les plans font partie de l'histoire du continent. [Portails](geography/#portails) · [Multivers](multiverse/)
+- **Des lieux qui bougent.** Certains lieux ne restent pas en place : Olovar, une ville-donjon de roche, survole le continent poussée par le vent. [Olovar](geography/#olovar)
+
+Pour commencer, il suffit de choisir un lieu, sur la carte ou dans l'[atlas](https://atlas.aumyr.world), et d'en lire la description : chaque lieu contient déjà de quoi jouer une première séance. Dans l'atlas, le mode Maître ajoute accroches, rumeurs et gens du coin.
+
 ## Le monde est à vous
 
 Vous ne trouverez dans ces pages que quelques informations sur l'histoire, les divinités et la géographie du monde : ce sera à vous de donner vie et couleur à tout le reste. Aumyr est conçu pour être utilisé aussi bien par les maîtres qui aiment planifier leurs sessions de jeu que par ceux qui aiment improviser et se laisser guider par le roleplay. Dans le premier cas, vous aurez plusieurs détails sur le décor, dans le second, le maître n'aura qu'à prendre ce qu'il veut pour commencer à jouer.

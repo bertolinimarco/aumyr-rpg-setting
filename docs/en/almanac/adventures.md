@@ -219,3 +219,331 @@ A character is assigned to escort a convoy and it would seem an easy and well pa
 ### Visions from the Future
 
 A powerful cleric from Melian possesses the gift of a vision of future events. This puts the faith of many people, who consider it a liar, in crisis and attracts speculation by other clerics about the nature of his powers. Merciless or Truth? If this prophet was not a Melian's Choice, but the herald of some demonic creature interested in acquiring new followers?
+
+## Capitals
+
+Each capital has a tension under way, a secret only the Master knows and a few hooks to draw the characters in. Use them as they are or change them as you like.
+
+### Dunmere
+
+**Tension.** This year too many Young Wolves come back from the Trial changed. The clans blame the Temple of the Three Truths; the hermits say nothing.
+
+**Secret.** The Trial rests on the crystals of the Crystal Caves: someone is mining them, and the Trial is losing its balance.
+
+**Hooks.** A clan asks the characters to walk a son along the Trial Trails and bring him back whole. The cabin to Giant's Rock has stopped halfway up, with a diplomat inside.
+
+### Brean
+
+**Tension.** The dwarves of the Emerald Mountains accuse the Mercatus of digging beyond the borders set by the agreements of 1300 CE, and there is talk of breaking the pacts.
+
+**Secret.** The tunnels of the dwarven siege of 900 CE were never closed: they run under The Long Walk up to the Celestial Tower.
+
+**Hooks.** A debt at The Cornerstone can only be paid by taking something from the upper floors of the Celestial Tower. The Dorne Society pays anyone who spends a night in the House of Eternal Sighs, where the areas of dead magic are growing.
+
+### Nordur
+
+**Tension.** The Ritual Area spreads as the ground of ashes hardens: the rich centre wants to build on it, the District holds it sacred.
+
+**Secret.** The Three Sisters cure curses in ways very like those of the Grey Witches.
+
+**Hooks.** The Absorbed of the Cave of Lights all begin to talk about Dreamer's Rock. A patron of the Arcadia wants something still in the sunken hold of the wreck.
+
+### Highpine
+
+**Tension.** The Assembly rules from a castle it mostly does not know, and in the North Quarter word goes round that an heir of the Highpines is still alive.
+
+**Secret.** The death of Arrus Highpine in 1901 CE was no hunting accident, and the proof is in a sealed wing of the Castle of the Houses.
+
+**Hooks.** The Assembly hires explorers to map the Castle. A fever like the Great Epidemic breaks out in the North Quarter, and the sick go down the Well of Hope.
+
+### Silverstone
+
+**Tension.** The Veiled Runes work less and less. Mending them costs, and the Red Brotherhood and the government quarrel over who should pay.
+
+**Secret.** Gherzul was never fully defeated: something underground is weakening the Runes.
+
+**Hooks.** An object left in pledge at The Tradehouse draws the undead. The school of magic of Eiburn finds a cell from the days when the building was a prison, and it is still occupied.
+
+### Khoralis
+
+**Tension.** The outsiders of The Crater challenge the natives in the Circle of Strength more and more often, and every duel becomes a political matter.
+
+**Secret.** Someone has reopened the Burning Well to dig out the meteoric rock.
+
+**Hooks.** A character is challenged in the Circle over a dispute they know nothing about. The smith of The Eternal Forge wants meteoric rock, and the only place to find it is the Burning Well.
+
+### Meentum
+
+**Tension.** The Dorne Society and the Council press to enter the Askari tomb under The Broken Blade; the Matriarchs keep refusing.
+
+**Secret.** The Matriarchs know what lies in the tomb, and it is what keeps The Platforms aloft.
+
+**Hooks.** A Platform falls, and the city may be cut off. At The Whitelight an expedition is being formed into the Umbral, which is spreading into new houses.
+
+### Atanis
+
+**Tension.** The federation is young, and the new nobles of The Two Springs are rebuilding the power of the old landowners. Many look on the Council at Greymanor with suspicion.
+
+**Secret.** The suspicions about the events of 1820 CE were right, and the proof is still at Greymanor.
+
+**Hooks.** Someone steals from the Great Granary on the eve of a federal council on Crossroads Island. A descendant of the old landowners comes back with the title deeds to the People's Land.
+
+### Feldris
+
+**Tension.** The Syndicate sells houses at rock-bottom prices, and nobody knows why.
+
+**Secret.** The reclaimed ground of The Old Swamp is giving way, and those who dwelt in the swamp never quite left.
+
+**Hooks.** Whoever buys a house in the Lakes District finds the cellar flooded with black water. The elves of the Red Brotherhood ask for help at Ounemuïl, where what rises from below is waking the dead.
+
+### Fivestar
+
+**Tension.** A cult working in secret has been found in the District of the Gods: the Union Treaty demands it be banned, but the cult has powerful protectors.
+
+**Secret.** The sealed ways into The Necropolis lead to an underground older than the city.
+
+**Hooks.** A volume disappears from The White Hand, and the Council wants it back without a scandal. A duel in the courtyard of the Grey Academy ends in tragedy.
+
+### Veloras
+
+**Tension.** Ravenmount runs the city's illicit trade and has long been buying votes in Parliament.
+
+**Secret.** The coven that comes in pilgrimage to the Temple of the Source is trying to repeat the spell of 204 CE, the one that made the Spirit Islands.
+
+**Hooks.** Someone uses the power of Lovers Square to bend a vote. The Oracle Tower answers a character who asked it nothing.
+
+### Kaphnur
+
+**Tension.** The Mouth shows signs of waking, and the Emperor hides the danger so as not to bring down the glass trade.
+
+**Secret.** The abyss of 2101 CE was not natural: under The Old City something is still digging.
+
+**Hooks.** The Emperor's advisers look for someone to go down into The Mouth. In the Mirror Halls a theft is carried out with the almost invisible glass.
+
+### Pendor
+
+**Tension.** The old capital has emptied, the old families take over the abandoned palaces and the Mind Refuge is growing.
+
+**Secret.** The palaces their own owners burned in 2099 CE held traces of the Whispers Cult, and the fire was meant to erase them.
+
+**Hooks.** The unlawful digs of The Forgotten Square break into chambers full of snakes. A family pays to learn who set fire to its palace, and why.
+
+### Viriana
+
+**Tension.** The Pit hosts fights of slaves and beasts again, as in the days of Pendor, and half of the Ten Elders say nothing.
+
+**Secret.** The tunnels of The Fifth Moon really lead into the Reserve of the Ancients.
+
+**Hooks.** A native who fled the Reserve asks the characters for refuge. At the black market of the Grey Caverns objects turn up that can only come from the Reserve.
+
+### Nayalis
+
+**Tension.** The elves want back the Seed of the World, kept by the Council since 1512 CE, while Mistdeep disputes Nayalis's place as capital.
+
+**Secret.** The Seed of the World did not come back wholly pure, and the Ruins of Mel’Shir feel it.
+
+**Hooks.** The Awakened close their enclave and let no one out. The roots of Dael-Madras are moving towards Mel’Shir.
+
+### Elerin
+
+**Tension.** The Independent Quarter rejects the government, and the Council and the Dorne Society vie for control of The Great Wheel.
+
+**Secret.** The Great Wheel is only one part of a much larger Askari mechanism, and Xomaxan is another.
+
+**Hooks.** The dome closes over The Nucleus with no one having ordered it. At the Aureum a deposit vanishes that was never on any record.
+
+### Kartar
+
+**Tension.** Service is compulsory and prisoners work in the Kartar Mines. The deeper they dig, the more unknown chambers open, and the Dorne Society wants in.
+
+**Secret.** Those chambers are not natural, and The Keep hides what is in them.
+
+**Hooks.** A character is framed and ends up in the prisons of The Keep. Through the transparent floor of The Red Cave someone sees something move in the old lair of Kartaros.
+
+### Damodar
+
+**Tension.** The Consortium, born of corsairs, rules the Night Sea, and the Great Council of the Republics fears it is now only a front.
+
+**Secret.** The sect of assassins of the Night of Terrors never went away, and it works for the Consortium.
+
+**Hooks.** The Skyreel Tournament opens, and the prize is a mansion in The Wizard Routes. The blue lines of The First Stone go dark.
+
+## Places
+
+Cities, ruins and fortresses with a tension, a secret and a few hooks, as the capitals.
+
+### Daxxos
+
+**Tension.** The acid wind eats away at the platforms faster than they can be repaired, and whoever controls the energy bridges decides who stays and who falls.
+
+**Secret.** The platforms are not held up by the magic of those who built them: they stay in the air thanks to something breathing under the Jaws of Orne, and they are waking it.
+
+**Hooks.** A batch of items stolen from the Council turns up on the black market, and the buyer wants an escort to get them out. An energy bridge goes dark with a whole family on the cut-off platform.
+
+### Raven's Cove
+
+**Tension.** All the crime of Laangor is here, and the gangs fight over the adventurers willing to die for a chest of gold.
+
+**Secret.** The messenger ravens never stopped flying: someone still reads the mail of half the continent.
+
+**Hooks.** A raven delivers to the characters a message meant for someone else, and whoever is looking for it is ready to kill. A gang offers an easy, well-paid job, and none of those who took it before have come back.
+
+### Gherzul
+
+**Tension.** The Red Brotherhood holds the Temple of Life as its base camp, but the Council's funds are shrinking and the expeditions are getting riskier.
+
+**Secret.** The "plug" at the bottom of the Ossuary has been moved, and since then the undead of the Catacombs of Resurrection all move in the same direction.
+
+**Hooks.** A tome describing the Ossuary goes up for auction, and whoever buys it is looking for a team. The Red Brotherhood has lost contact with a patrol in the Conservation Chambers.
+
+### Irem
+
+**Tension.** More and more seekers set out into the desert on the trail of the pillars of the Lost Path, and almost none come back.
+
+**Secret.** Those who cannot find the way out become part of the city: some of Irem's inhabitants were adventurers, and no longer know it.
+
+**Hooks.** A survivor comes back from Irem with no memories and an object from the city in a pocket. A family pays to find a son left behind in the dream, and getting out will take a strong memory of Aumyr.
+
+### Kandros
+
+**Tension.** Only a handful of people in the world know where the Ancient Forge is, and everyone is trying to get there first.
+
+**Secret.** The Ancient Forge is still lit, and every object it makes changes the mountain around it a little.
+
+**Hooks.** One of the few who know the way to the Forge is looking for an escort through the Black Chimneys. An artifact comes out of Uulumatsu's lair, and the black dragon wants it back.
+
+### Lheng
+
+**Tension.** The Dorne Society wants to know what the chains of Koiansterruu are, and is looking for people willing to go down.
+
+**Secret.** The chains are not there to catch those who fall, but to hold down the creature of Tholkor's Lair.
+
+**Hooks.** A wizard who saw the tentacles at the bottom has gone mad and talks only of Lheng. A group of explorers is stuck halfway down, and the gargoyles will let them go neither up nor down.
+
+### Lornat
+
+**Tension.** The diary of Arvath Lindale, kept by the Dorne Society, has been copied and is going round among treasure hunters.
+
+**Secret.** The Fountain has not dried up: it only opens to those who come looking for an answer about their own future.
+
+**Hooks.** Someone offers the characters the missing pages of Lindale's diary. An explorer comes back from the Mysteries sure he knows how he will die, and wants someone to stop it.
+
+### Olovar
+
+**Tension.** Olovar is drifting towards an inhabited volcano, and the villages beneath its course fear what might fall from the sky.
+
+**Secret.** The Skydragon is not entirely petrified, and the cult living inside it is waking it up.
+
+**Hooks.** A flying ship's captain is looking for a crew to dock at the Winding Docks. A crystal broken off from the Shouting Caves falls on a town, and keeps trying to rise again.
+
+### Perdol
+
+**Tension.** The fragile structures on the sides of the Scar draw those who hope to find the riches of the buried city.
+
+**Secret.** The earthquake that swallowed Perdol was not natural, and the spirits at the bottom are waiting for someone to admit it.
+
+**Hooks.** From the mists of the Deep Swamp a voice rises, calling one of the characters by name. A descendant of the people of Perdol wants to recover a family heirloom from the City of Bridges.
+
+### Valimar
+
+**Tension.** The sea creatures look with suspicion on anyone who comes from the surface, and trade with outsiders is getting harder and harder.
+
+**Secret.** The seaweed that lets people breathe underwater binds its users to the city: those who overuse it can no longer live on the surface.
+
+**Hooks.** A sailor claims he has found the Island, and is looking for people to go with him. A ship sunk at Valimar holds a cargo that someone on the surface wants at any cost.
+
+### Xartar
+
+**Tension.** The Explorer's Outpost moves more and more often: the hordes drawn by the Obelisk are getting closer to the surface.
+
+**Secret.** The Obelisk does not just power the city's machines: it keeps Orgul chained in the Well of the Ascension, and it is growing weaker.
+
+**Hooks.** The Dorne Society is looking for someone to find the Outpost after its last move. The psionics of the West Quarter offer a prisoner exchange.
+
+### Zimara
+
+**Tension.** In the Zimara Mines the prospectors fight over the best veins, and the quarrels often end in the tunnels.
+
+**Secret.** The psychic creature that controls the Shining City uses the minerals sold on the surface to see through those who carry them.
+
+**Hooks.** A jeweller pays a fortune for a mineral found only in the Ruins of the Shining City. A group of outcasts from the circular tunnels asks for help against the crystal constructs.
+
+### Faux Edge
+
+**Tension.** The elders of the nearby villages keep sending heroes towards the fortress, and none has ever come back.
+
+**Secret.** The monastery is still inhabited, and those who make it up there are not held back: they choose to stay.
+
+**Hooks.** A letter arrives from the fortress, signed by a hero who left years ago. An elder asks the characters to go up, but only to bring his son back.
+
+### Void Citadel
+
+**Tension.** Travellers and pilgrims find rest in the Citadel, but many adventurers think its activities cover darker purposes.
+
+**Secret.** The globular spirit that governs the Citadel does not decide alone: it answers to someone on another plane.
+
+**Hooks.** A pilgrim disappears from the Citadel, and his name is in no register. A merchant of the free port offers a passage to another plane.
+
+### Sunset Halls
+
+**Tension.** The adventurers' outpost has been abandoned, but someone has recently repaired the palisade.
+
+**Secret.** The central chamber fills with corpses only when someone enters the fortress, and those bodies belong to whoever went in before.
+
+**Hooks.** A family asks for a body seen hanging in the central chamber to be brought home. The ghostly sentinels let only one of the characters through.
+
+### Halls of Memories
+
+**Tension.** The Sapienti defend the halls from anyone who wants to study them too closely, and the Dorne Society resents being kept out.
+
+**Secret.** Behind the carvings there is a hall no one has ever seen, and the Natives in the group of Sapienti know it.
+
+**Hooks.** A carving is damaged, and Askari writing appears underneath. One of the Sapienti secretly asks the characters to smuggle out a copy of a fresco.
+
+### Amakur
+
+**Tension.** The restored prisons hold some of the worst criminals in the Regions, and the soldiers on guard take the posting as a punishment.
+
+**Secret.** The tunnels found during the digs reach all the way to the cells, and someone among the prisoners knows them.
+
+**Hooks.** A prisoner asks to speak with the characters: he knows something about the tunnels. The garrison is looking for someone to go down into the tunnels and seal them once and for all.
+
+### The Lone Tower
+
+**Tension.** Adventurers comb the Hills of Silence looking for the tower, and the Council has never managed to stop it.
+
+**Secret.** The tower does not move at random: it is following someone, and that someone has just arrived in the hills.
+
+**Hooks.** The tower appears next to the characters' camp, with its door open. An old adventurer sells a map of its movements.
+
+### Blackguard
+
+**Tension.** A group of renegade rangers and druids gathers in the ruins of the old fortress, and the region fears for its safety.
+
+**Secret.** The renegades do not mean to threaten the forest: they want to defend it from something the Wolf Guard has chosen to ignore.
+
+**Hooks.** The Wolf Guard asks the characters to infiltrate the renegades. A renegade druid asks for help, and brings proof.
+
+### City of Dawn
+
+**Tension.** The archaeological site draws pilgrims of the Will of Vel-Shar, and the digs go on despite the nausea of those who work there.
+
+**Secret.** The structure does not age because something inside it is still alive, or at least not entirely dead.
+
+**Hooks.** One of the archaeologists vanishes during the night and comes back different. A pilgrimage of initiates arrives on a day when the site should be closed.
+
+### Firemag Castle
+
+**Tension.** No one knows how many elemental mages live in the castle, and the Council's clean-ups have never erased its reputation.
+
+**Secret.** One of the demonic pacts of the old inhabitants was never broken, and the new mages are paying the price.
+
+**Hooks.** An apprentice flees the castle and asks for protection. The Council is looking for someone to enter the castle and check what the mages are up to.
+
+### Exus
+
+**Tension.** The cells of Exus are an archive of demi-planes in the infinite Void, and every so often someone tries to free those inside.
+
+**Secret.** The underground complex beneath the largest island is the true heart of Exus, and not even all the Guardians know what it holds.
+
+**Hooks.** A newborn chosen to become a Guardian is kidnapped before leaving for the island. A prisoner of Exus speaks to one of the characters in dreams.

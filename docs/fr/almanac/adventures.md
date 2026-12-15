@@ -221,3 +221,331 @@ Les personnages sont chargés d'escorter un convoi et cela semble être un trava
 ### Visions du futur
 
 Un puissant clerc mélien possède le don de vision des événements futurs. Cela remet en cause la foi de nombreuses personnes, qui le considèrent comme un menteur, et attire les spéculations des autres clercs sur la nature de ses pouvoirs. Mensonge ou vérité ? Et si ce prophète n'était pas un élu de Melian, mais le héraut d'une créature démoniaque désireuse d'acquérir de nouveaux adeptes ?
+
+## Capitales
+
+Chaque capitale a une tension en cours, un secret que seul le Maître connaît et quelques accroches pour impliquer les personnages. À utiliser tels quels ou à modifier à votre guise.
+
+### Dunmere
+
+**Tension.** Cette année, trop de Jeunes Loups reviennent de l'Épreuve changés. Les clans accusent le Temple des trois vérités ; les ermites se taisent.
+
+**Secret.** L'Épreuve repose sur les cristaux de la Grotte de cristaux : quelqu'un les extrait, et l'Épreuve perd son équilibre.
+
+**Accroches.** Un clan demande aux personnages d'accompagner un fils sur les Pistes d'essai et de le ramener entier. La cabine du Giant's Rock s'est arrêtée à mi-pente, avec un diplomate à bord.
+
+### Brean
+
+**Tension.** Les nains des Montagnes d'Émeraude accusent le Mercatus de creuser au-delà des limites fixées par les accords de 1300 EC, et l'on parle de rompre les pactes.
+
+**Secret.** Les galeries du siège nain de 900 EC n'ont jamais été fermées : elles passent sous Ruelongue jusqu'à la Tour céleste.
+
+**Accroches.** Une dette à La clé de la chambre forte ne s'éteint qu'en emportant quelque chose des étages supérieurs de la Tour céleste. La Société de Dorne paie qui passe une nuit dans la Maison des soupirs éternels, où les zones de magie morte s'étendent.
+
+### Nordur
+
+**Tension.** La Zone rituelle s'étend à mesure que le sol de cendres se solidifie : le centre riche veut y bâtir, le District la tient pour sacrée.
+
+**Secret.** Les trois sœurs soignent les malédictions avec des méthodes très proches de celles des Sorcières grises.
+
+**Accroches.** Les Absorbés de la Grotte des lumières se mettent tous à parler du Rocher du Rêveur. Un client de l'Arcadia veut quelque chose qui se trouve encore dans la cale engloutie de l'épave.
+
+### Highpine
+
+**Tension.** L'Assemblée gouverne depuis un château qu'elle connaît à peine, et dans le Quartier Nord on murmure qu'un héritier des Highpine serait encore en vie.
+
+**Secret.** La mort d'Arrus Highpine en 1901 EC n'était pas un accident de chasse, et la preuve se trouve dans une aile scellée du Château des Chambres.
+
+**Accroches.** L'Assemblée engage des explorateurs pour cartographier le Château. Une fièvre qui rappelle la Grande Épidémie apparaît dans le Quartier Nord, et les malades descendent dans le Puits d'espoir.
+
+### Silverstone
+
+**Tension.** Les Runes du voile fonctionnent de moins en moins. Les réparer coûte cher, et la Fraternité rouge et le gouvernement se disputent pour savoir qui doit payer.
+
+**Secret.** Gherzul n'a jamais été vaincue tout à fait : quelque chose sous terre affaiblit les Runes.
+
+**Accroches.** Un objet laissé en gage à la Maison du commerce attire les morts-vivants. L'école de magie d'Eiburn découvre une cellule du temps où le bâtiment était une prison, et elle est encore occupée.
+
+### Khoralis
+
+**Tension.** Les étrangers du Cratère défient de plus en plus souvent les natifs dans le Cercle de force, et chaque duel devient une affaire politique.
+
+**Secret.** Quelqu'un a rouvert le Puits ardent pour en extraire la roche météorique.
+
+**Accroches.** Un personnage est défié dans le Cercle pour une querelle dont il ne sait rien. Le forgeron de La forge éternelle cherche de la roche météorique, et le seul endroit où en trouver est le Puits ardent.
+
+### Meentum
+
+**Tension.** La Société de Dorne et la Confrérie insistent pour entrer dans le tombeau Askari sous La lame brisée ; les Matriarches refusent toujours.
+
+**Secret.** Les Matriarches savent ce que contient le tombeau, et c'est précisément ce qui fait léviter les Plates-formes.
+
+**Accroches.** Une Plate-forme s'écrase, et la ville risque d'être coupée du monde. À La lumière blanche s'organise une expédition dans l'Umbral, qui envahit de nouvelles maisons.
+
+### Atanis
+
+**Tension.** La fédération est jeune, et les nouveaux nobles des Deux sources reconstruisent le pouvoir des anciens propriétaires terriens. Beaucoup regardent avec méfiance la Confrérie de Casagrigia.
+
+**Secret.** Les soupçons sur les événements de 1820 EC étaient fondés, et les preuves se trouvent encore à Casagrigia.
+
+**Accroches.** Quelqu'un vole dans la Grande Grange à la veille d'un conseil fédéral sur l'Île du carrefour. Un descendant des anciens propriétaires revient avec les titres de propriété des Terres du peuple.
+
+### Feldris
+
+**Tension.** Le Syndicat vend des maisons à des prix dérisoires, et personne ne sait pourquoi.
+
+**Secret.** Le sol assaini du Vieux marais cède, et ceux qui habitaient le marais ne sont jamais tout à fait partis.
+
+**Accroches.** Qui achète une maison dans le District des lacs trouve sa cave inondée d'eau noire. Les elfes de la Fraternité rouge demandent de l'aide à Ounemuïl, où ce qui monte du sous-sol réveille les morts.
+
+### Fivestar
+
+**Tension.** Un culte qui agissait en secret a été découvert dans le District des Dieux : le Traité de l'Union impose de le bannir, mais le culte a des protecteurs puissants.
+
+**Secret.** Les accès scellés de la Nécropole mènent à un sous-sol plus ancien que la ville.
+
+**Accroches.** Un volume disparaît de La main blanche, et la Confrérie veut le récupérer sans scandale. Un duel dans la cour de l'Académie Grise tourne au drame.
+
+### Veloras
+
+**Tension.** Montcorbeau tient les trafics illicites de la ville et achète depuis longtemps des voix au Parlement.
+
+**Secret.** Le cercle de mages qui vient en pèlerinage au Temple de la Fontaine cherche à répéter le sortilège de 204 EC, celui qui créa les Îles de l'Esprit.
+
+**Accroches.** Quelqu'un se sert du pouvoir de la Place des Amoureux pour faire plier un vote. La Tour de l'Oracle répond à un personnage qui ne lui a rien demandé.
+
+### Kaphnur
+
+**Tension.** La Bouche donne des signes d'activité, et l'Empereur cache le danger pour ne pas faire s'effondrer le commerce du verre.
+
+**Secret.** Le gouffre de 2101 EC n'était pas naturel : sous la Vieille ville, quelque chose continue de creuser.
+
+**Accroches.** Les conseillers de l'Empereur cherchent qui descendra dans la Bouche. Dans les Salles des miroirs, un vol est commis avec le verre presque invisible.
+
+### Pendor
+
+**Tension.** L'ancienne capitale s'est vidée, les vieilles familles occupent les palais abandonnés et le Refuge de l'esprit grandit.
+
+**Secret.** Les palais brûlés par leurs propres propriétaires en 2099 EC gardaient des traces de la Secte des Chuchoteurs, et le feu devait les effacer.
+
+**Accroches.** Les fouilles illégales de La place oubliée débouchent sur des salles pleines de serpents. Une famille paie pour savoir qui a mis le feu à son palais, et pourquoi.
+
+### Viriana
+
+**Tension.** La fosse accueille de nouveau des combats d'esclaves et de bêtes, comme au temps de Pendor, et la moitié des Dix Anciens se tait.
+
+**Secret.** Les tunnels des Cinq lunes mènent vraiment à l'intérieur de la Réserve des Anciens.
+
+**Accroches.** Un natif enfui de la Réserve demande asile aux personnages. Au marché noir des Grottes grises apparaissent des objets qui ne peuvent venir que de la Réserve.
+
+### Nayalis
+
+**Tension.** Les elfes réclament la Graine du Monde, gardée par la Confrérie depuis 1512 EC, tandis que Mistdeep conteste à Nayalis son rang de capitale.
+
+**Secret.** La Graine du Monde n'est pas revenue tout à fait pure, et les Ruines de Mel'Shir le sentent.
+
+**Accroches.** Les Éveillés ferment leur enclave et ne laissent plus sortir personne. Les racines de Dael-Madras se déplacent vers Mel'Shir.
+
+### Elerin
+
+**Tension.** Le Quartier indépendant rejette le gouvernement, et la Confrérie et la Société de Dorne se disputent le contrôle de la Grande Roue.
+
+**Secret.** La Grande Roue n'est qu'une partie d'un mécanisme Askari bien plus grand, et Xomaxan en est une autre.
+
+**Accroches.** La coupole se referme sur le Noyau sans que personne ne l'ait commandé. À l'Aureum disparaît un dépôt qui ne figurait nulle part.
+
+### Kartar
+
+**Tension.** Le service est obligatoire et les prisonniers travaillent dans les Mines. Plus on creuse, plus des salles inconnues s'ouvrent, et la Société de Dorne veut y entrer.
+
+**Secret.** Ces salles ne sont pas naturelles, et la Forteresse cache ce qu'elles contiennent.
+
+**Accroches.** Un personnage est piégé et finit dans les prisons de la Forteresse. À travers le sol transparent de La caverne rouge, quelqu'un voit bouger quelque chose dans l'ancien repaire de Kartaros.
+
+### Damodar
+
+**Tension.** Le Consortium, né des corsaires, domine la mer de la Nuit, et le Grand Conseil des Républiques craint de n'être plus qu'une façade.
+
+**Secret.** La secte d'assassins de la Nuit des Terreurs n'a jamais disparu, et elle travaille pour le Consortium.
+
+**Accroches.** Le tournoi de Skyreel s'ouvre, et le prix est une demeure dans les Vie del Mago. Les lignes bleues de la Première pierre s'éteignent.
+
+## Lieux
+
+Villes, ruines et forteresses avec une tension, un secret et quelques accroches, comme les capitales.
+
+### Daxxos
+
+**Tension.** Le vent acide ronge les plates-formes plus vite qu'on ne parvient à les réparer, et qui contrôle les ponts d'énergie décide qui reste et qui tombe.
+
+**Secret.** Les plates-formes ne flottent pas grâce à la magie de leurs bâtisseurs : elles tiennent en l'air grâce à ce qui respire sous les Dents de l'Orne, et elles sont en train de le réveiller.
+
+**Accroches.** Un lot d'objets volés à la Confrérie apparaît au marché noir, et l'acheteur veut une escorte pour les emporter. Un pont d'énergie s'éteint alors qu'une famille entière se trouve sur la plate-forme isolée.
+
+### Raven's Cove
+
+**Tension.** Toute la pègre de Laangor est ici, et les bandes se disputent les aventuriers prêts à mourir pour un coffre d'or.
+
+**Secret.** Les corbeaux messagers n'ont jamais cessé de voler : quelqu'un lit encore le courrier de la moitié du continent.
+
+**Accroches.** Un corbeau remet aux personnages un message destiné à quelqu'un d'autre, et celui qui le cherche est prêt à tuer. Une bande propose un travail facile et bien payé, et aucun de ceux qui l'ont accepté avant n'est revenu.
+
+### Gherzul
+
+**Tension.** La Fraternité rouge tient le Temple de la vie comme camp de base, mais les fonds de la Confrérie diminuent et les expéditions deviennent plus risquées.
+
+**Secret.** Le "bouchon" au fond de l'Ossuaire a été déplacé, et depuis, les morts-vivants des Catacombes de la Résurrection se déplacent tous dans la même direction.
+
+**Accroches.** Un tome décrivant l'Ossuaire est mis aux enchères, et son acheteur cherche une équipe. La Fraternité rouge a perdu le contact avec une patrouille dans les Chambres de conservation.
+
+### Irem
+
+**Tension.** De plus en plus de chercheurs partent dans le désert sur les traces des piliers de la Piste perdue, et presque aucun ne revient.
+
+**Secret.** Ceux qui ne trouvent pas le chemin de la sortie deviennent une partie de la cité : certains habitants d'Irem étaient des aventuriers, et ne le savent plus.
+
+**Accroches.** Un survivant revient d'Irem sans souvenirs, avec un objet de la cité dans sa poche. Une famille paie pour retrouver un fils resté dans le rêve, et pour en sortir il faudra un souvenir fort d'Aumyr.
+
+### Kandros
+
+**Tension.** Seules quelques personnes au monde savent où se trouve la Forge Ancienne, et chacun cherche à y arriver avant les autres.
+
+**Secret.** La Forge Ancienne est toujours allumée, et chaque objet qu'elle crée change un peu la montagne autour d'elle.
+
+**Accroches.** L'un des rares à connaître le chemin de la Forge cherche une escorte à travers les Cheminées sombres. Un artefact sort de l'antre d'Uulumatsu, et le dragon noir veut le récupérer.
+
+### Lheng
+
+**Tension.** La Société de Dorne veut savoir ce que sont les chaînes de Koiansterruu, et cherche des volontaires pour descendre.
+
+**Secret.** Les chaînes ne servent pas à rattraper ceux qui tombent, mais à retenir la créature du Nid de Tholkor.
+
+**Accroches.** Un mage qui a vu les tentacules au fond est devenu fou et ne parle plus que de Lheng. Un groupe d'explorateurs est bloqué à mi-descente, et les gargouilles ne les laissent ni monter ni descendre.
+
+### Lornat
+
+**Tension.** Le journal d'Arvath Lindale, conservé par la Société de Dorne, a été copié et circule parmi les chasseurs de trésors.
+
+**Secret.** La Source n'est pas tarie : elle ne s'ouvre qu'à ceux qui viennent chercher une réponse sur leur propre avenir.
+
+**Accroches.** Quelqu'un propose aux personnages les pages manquantes du journal de Lindale. Un explorateur revient des Mystères convaincu de savoir comment il mourra, et veut que quelqu'un l'en empêche.
+
+### Olovar
+
+**Tension.** Olovar s'approche d'un volcan habité, et les villages sous sa route craignent ce qui pourrait tomber du ciel.
+
+**Secret.** Le Dragon du ciel n'est pas entièrement pétrifié, et le culte qui vit en lui est en train de le réveiller.
+
+**Accroches.** Un capitaine de navire volant cherche un équipage pour accoster au Port des Vents. Un cristal détaché des Grottes hurlantes tombe sur une ville, et ne cesse d'essayer de remonter.
+
+### Perdol
+
+**Tension.** Les fragiles structures accrochées aux flancs de la Faille attirent ceux qui espèrent trouver les richesses de la ville engloutie.
+
+**Secret.** Le tremblement de terre qui a englouti Perdol n'était pas naturel, et les esprits du fond attendent que quelqu'un l'admette.
+
+**Accroches.** Des brumes du Marais profond monte une voix qui appelle l'un des personnages par son nom. Un descendant des habitants de Perdol veut récupérer un objet de famille dans la Ville des ponts.
+
+### Valimar
+
+**Tension.** Les créatures de la mer regardent avec méfiance quiconque vient de la surface, et le commerce avec les étrangers est de plus en plus difficile.
+
+**Secret.** L'algue qui permet de respirer sous l'eau lie ceux qui l'utilisent à la cité : ceux qui en abusent ne peuvent plus vivre à la surface.
+
+**Accroches.** Un marin affirme avoir trouvé l'Île, et cherche qui l'accompagnera. Un navire coulé à Valimar renferme une cargaison que quelqu'un à la surface veut à tout prix.
+
+### Xartar
+
+**Tension.** L'Avant-poste des explorateurs change de place de plus en plus souvent : les hordes attirées par l'Obélisque se rapprochent de la surface.
+
+**Secret.** L'Obélisque n'alimente pas seulement les machines de la cité : il tient Orgul enchaîné dans le Puits de l'Ascension, et il faiblit.
+
+**Accroches.** La Société de Dorne cherche quelqu'un pour retrouver l'Avant-poste après son dernier déplacement. Les psioniques du Quartier Ouest proposent un échange de prisonniers.
+
+### Zimara
+
+**Tension.** Aux Mines de Zimara, les prospecteurs se disputent les meilleurs filons, et les querelles finissent souvent dans les tunnels.
+
+**Secret.** La créature psychique qui contrôle la Cité brillante se sert des minéraux vendus à la surface pour voir à travers ceux qui les portent.
+
+**Accroches.** Un joaillier paie à prix d'or un minéral qu'on ne trouve que dans les Ruines de la cité brillante. Un groupe de parias des tunnels circulaires demande de l'aide contre les constructions de cristal.
+
+### Faux Edge
+
+**Tension.** Les anciens des villages voisins continuent d'envoyer des héros vers la forteresse, et aucun n'est jamais revenu.
+
+**Secret.** Le monastère est toujours habité, et ceux qui arrivent jusque-là ne sont pas retenus : ils choisissent de rester.
+
+**Accroches.** Une lettre arrive de la forteresse, signée par un héros parti il y a des années. Un ancien demande aux personnages de monter, mais seulement pour ramener son fils.
+
+### Citadelle du vide
+
+**Tension.** Voyageurs et pèlerins trouvent le repos à la Citadelle, mais beaucoup d'aventuriers pensent que ses activités couvrent des desseins plus sombres.
+
+**Secret.** L'esprit globulaire qui gouverne la Citadelle ne décide pas seul : il répond à quelqu'un sur un autre plan.
+
+**Accroches.** Un pèlerin disparaît de la Citadelle, et son nom ne figure dans aucun registre. Un marchand du port franc propose un passage vers un autre plan.
+
+### Les salles du crépuscule
+
+**Tension.** L'avant-poste des aventuriers a été abandonné, mais quelqu'un a récemment réparé la palissade.
+
+**Secret.** La salle centrale ne se remplit de cadavres que lorsque quelqu'un entre dans la forteresse, et ces corps sont ceux des visiteurs précédents.
+
+**Accroches.** Une famille demande qu'on ramène à la maison un corps vu pendu dans la salle centrale. Les sentinelles fantomatiques ne laissent passer qu'un seul des personnages.
+
+### Salles du souvenir
+
+**Tension.** Les sages défendent les salles contre ceux qui veulent les étudier de trop près, et la Société de Dorne supporte mal de ne pas y avoir accès.
+
+**Secret.** Derrière les bas-reliefs se trouve une salle que personne n'a jamais vue, et les autochtones du groupe de sages le savent.
+
+**Accroches.** Un bas-relief est endommagé, et une inscription askari apparaît dessous. Un des sages demande en secret aux personnages de faire sortir la copie d'une fresque.
+
+### Amakur
+
+**Tension.** Les prisons restaurées accueillent certains des pires criminels des Régions, et les soldats de garde vivent leur affectation comme une punition.
+
+**Secret.** Les tunnels découverts pendant les fouilles arrivent jusqu'aux cellules, et quelqu'un parmi les prisonniers les connaît.
+
+**Accroches.** Un prisonnier demande à parler aux personnages : il sait quelque chose sur les tunnels. La garnison cherche quelqu'un pour descendre dans les tunnels et les fermer une fois pour toutes.
+
+### Tour solitaire
+
+**Tension.** Les aventuriers battent les collines du Silence à la recherche de la tour, et la Confrérie n'a jamais réussi à l'arrêter.
+
+**Secret.** La tour ne se déplace pas au hasard : elle suit quelqu'un, et ce quelqu'un vient d'arriver dans les collines.
+
+**Accroches.** La tour apparaît à côté du campement des personnages, la porte ouverte. Un vieil aventurier vend une carte de ses déplacements.
+
+### Gardenoir
+
+**Tension.** Un groupe de rangers et de druides renégats se réunit dans les ruines de l'ancienne forteresse, et la région craint pour sa sécurité.
+
+**Secret.** Les renégats ne veulent pas menacer la forêt : ils veulent la défendre contre quelque chose que la Garde du Loup a décidé d'ignorer.
+
+**Accroches.** La Garde du Loup demande aux personnages d'infiltrer les renégats. Un druide renégat demande de l'aide, et apporte une preuve.
+
+### Cité de l'Aube
+
+**Tension.** Le site archéologique attire les pèlerins de la Volonté de Vel-Shar, et les fouilles continuent malgré la nausée de ceux qui y travaillent.
+
+**Secret.** La structure ne vieillit pas parce que quelque chose à l'intérieur est encore vivant, ou du moins pas tout à fait mort.
+
+**Accroches.** L'un des archéologues disparaît pendant la nuit et revient changé. Un pèlerinage d'initiés arrive un jour où le site devrait être fermé.
+
+### Château de Firemag
+
+**Tension.** Personne ne sait combien de mages élémentaires vivent au château, et les assainissements de la Confrérie n'ont jamais effacé sa réputation.
+
+**Secret.** L'un des pactes démoniaques des anciens habitants n'a jamais été rompu, et les nouveaux mages en paient le prix.
+
+**Accroches.** Un apprenti s'enfuit du château et demande protection. La Confrérie cherche quelqu'un pour entrer dans le château et vérifier ce que font les mages.
+
+### Exus
+
+**Tension.** Les cellules d'Exus sont une archive de demi-plans dans le vide astral, et de temps en temps quelqu'un tente de libérer ceux qui s'y trouvent.
+
+**Secret.** Le complexe souterrain sous la plus grande île est le véritable cœur d'Exus, et même les gardiens ne savent pas tous ce qu'il contient.
+
+**Accroches.** Un nouveau-né choisi pour devenir gardien est enlevé avant de partir pour l'île. Un prisonnier d'Exus parle en rêve à l'un des personnages.

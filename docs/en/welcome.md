@@ -2,6 +2,19 @@
 
 Aumyr is a fantasy setting for role-playing games, born with the aim of being free, adaptable and ready to be played. It can accommodate many types of systems (d20™, Dungeons & Dragons®, Pathfinder®, Labyrinth Lord, etc...), provided they contain classic fantasy tropes as magic and wizards, elves, dragons, dwarves, warriors and so on. For a campaign set on Aumyr, use the basic rules for your favorite role-playing game. No value is provided typical of some systems such as Armor Class, Skill, Saving Throws, Difficulty Class or other mechanics, so that it is entirely entrusted to the narrator the ability to conduct the session independently.
 
+## Aumyr at a glance
+
+What sets Aumyr apart from other fantasy worlds, in a few lines.
+
+- **A world of settlers.** The calendar counts the years from the arrival of the Five (CE). The races of the Multiverse came through a Portal and built villages, cities and empires on a land that was not empty. The game is set in 2372 CE.
+- **The Natives.** The first people of Aumyr, with their Tradition and the worship of the Great Father and the Great Mother, still live in their capitals of Inkari and keep a knowledge older than the settlers. [Society](society/#natives)
+- **The Askari.** A vanished race that left ruins, machines and Observatories everywhere, which nobody fully understands. Their Knowledge is the treasure adventurers seek above all. [Askari](society/#askari) · [Observatories](geography/#observatories)
+- **The Council.** It controls most of the world: powerful wizards who manage adventurers, bounties, justice and trade. Around it, organizations such as the Dorne Society, the Red Brotherhood and the Mercatus. [Organizations](society/#organizations)
+- **Portals and the Multiverse.** Five Portals link Aumyr to other worlds, and travel between the planes is part of the history of the continent. [Portals](geography/#portals) · [Multiverse](multiverse/)
+- **Places that move.** Some places do not stay put: Olovar, a dungeon-city of rock, flies over the continent driven by the wind. [Olovar](geography/#olovar)
+
+To begin, just pick a place, on the map or in the [atlas](https://atlas.aumyr.world), and read its description: every place already holds enough for a first session. In the atlas, Master mode adds hooks, rumours and locals.
+
 ## The world is yours
 
 In these pages you will find only some information about world history, deities and geography: it will be up to you to give life and color to everything else. Aumyr is designed to be used both by Masters who like to schedule their own game sessions, and for those who like to improvise and let themselves be guided by roleplay. In the first case you will have several details on the setting, in the second it will be enough for the Master to take what he wants to start playing.
