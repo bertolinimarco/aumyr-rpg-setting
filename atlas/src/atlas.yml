@@ -19,6 +19,9 @@ travel:
   horse: 50
   cart: 25
 
+# In flight (a griffon, an airship, a spell): as the crow flies, over any terrain, the km a day
+flight: 80
+
 # By water: on board the party travels at the boat's pace, whatever its way on land (km a day)
 # Places no route leads to: they have no fixed place (Olovar, the flying city, moves on all the time)
 unreachable: [olovar]

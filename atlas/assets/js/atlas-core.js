@@ -102,7 +102,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   const isVisible = key => !hiddenKeys.has(key);
   for (const key of hiddenKeys) container.classList.add(`hide-${key}`);
 
-  /* ---------- Overlays: focused region, roads (src/roads.yml), routes and measures ---------- */
+  /* ---------- Overlays: focused region, roads (src/roads.yml), routes ---------- */
   const regions = places.filter(p => p.type === "region");
   const roadFeature = r => lineFeature(r.points.map(pt => pt.loc), { id: r.id });
   const vis = key => ({ visibility: isVisible(key) ? "visible" : "none" });
@@ -115,10 +115,10 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       paint: { "line-color": "#c0392b", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.5, 9, 4], "line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.7] } }));
     // a wider invisible line: easier to hover and click
     map.addLayer({ id: "atlas-roads-hit", type: "line", source: "atlas-roads", layout: vis("roads"), paint: { "line-color": "#000", "line-opacity": 0, "line-width": 14 } });
-    map.addLayer({ id: "atlas-trace", type: "line", source: "atlas-trace", filter: ["match", ["get", "kind"], ["off", "portal", "water"], false, true], layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": ["match", ["get", "kind"], "measure", "#1b1a17", "#1a73e8"], "line-width": ["match", ["get", "kind"], "measure", 3, 5], "line-opacity": 0.9 } });
+    map.addLayer({ id: "atlas-trace", type: "line", source: "atlas-trace", filter: ["match", ["get", "kind"], ["off", "portal", "water", "air"], false, true], layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": "#1a73e8", "line-width": 5, "line-opacity": 0.9 } });
     // a wider invisible line over the route: easier to hover (the app shows where along the way)
-    map.addLayer({ id: "atlas-trace-hit", type: "line", source: "atlas-trace", filter: ["!=", ["get", "kind"], "measure"], paint: { "line-width": 18, "line-opacity": 0 } });
+    map.addLayer({ id: "atlas-trace-hit", type: "line", source: "atlas-trace", paint: { "line-width": 18, "line-opacity": 0 } });
     // the stops of a route (atlas-trip-stops: showStops)
     map.addSource("atlas-trip-stops", { type: "geojson", data: fc([]) });
     // the legs of a route across country, off the roads: dashed
@@ -127,6 +127,9 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     // on the water, by ferry or by boat: a dashed line of the colour of the sea routes
     map.addLayer({ id: "atlas-trace-water", type: "line", source: "atlas-trace", filter: ["==", ["get", "kind"], "water"], layout: { "line-join": "round" },
       paint: { "line-color": "#0b7a8f", "line-width": 4, "line-dasharray": [2.2, 1.2], "line-opacity": 0.9 } });
+    // in flight, as the crow flies: long dashes, over whatever is below
+    map.addLayer({ id: "atlas-trace-air", type: "line", source: "atlas-trace", filter: ["==", ["get", "kind"], "air"], layout: { "line-cap": "round" },
+      paint: { "line-color": "#1a73e8", "line-width": 3.5, "line-dasharray": [3, 1.6], "line-opacity": 0.9 } });
     // a jump through the Portals (from one to another, at once): a thin dotted line
     map.addLayer({ id: "atlas-trace-portal", type: "line", source: "atlas-trace", filter: ["==", ["get", "kind"], "portal"], layout: { "line-cap": "round" },
       paint: { "line-color": "#7b3fa0", "line-width": 3, "line-dasharray": [0.1, 2], "line-opacity": 0.9 } });
@@ -170,7 +173,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       if (!clickable(place)) continue;
       el.classList.add("is-link");
       el.addEventListener("click", e => {
-        e.stopPropagation(); // not a click on the map (measure, editor)
+        e.stopPropagation(); // not a click on the map (directions, editor)
         const entry = byId.get(id);
         if (place.map && e.target.closest(".lbl-citymap") && !api.intercept) {
           if (mode === "widget") window.open(cityUrl(id), "_blank", "noopener");
@@ -263,7 +266,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   function select(target, opts) {
     const entry = typeof target === "string" ? byId.get(target) : target;
     if (!entry) return null;
-    if (api.intercept?.(entry)) return entry; // e.g. the road editor and the ruler use place clicks as points
+    if (api.intercept?.(entry)) return entry; // e.g. the road editor uses place clicks as points
     emit("select", entry, opts);
     return entry;
   }
@@ -846,10 +849,10 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       : `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="#775200" stroke="#fff" stroke-width="1.6"/><circle cx="10" cy="10" r="3.2" fill="#fff"/></svg>`;
     return el;
   };
-  /** Route or measured line on the map (kind "route" or "measure"); null clears it. offset: see focus. */
+  /** A route on the map; null clears it. offset: see focus. */
   function showLine(points, { fit = true, kind = "route", offset, legs, stops = [] } = {}) {
     // legs: [{ points, off }] of a route, the ones across country dashed; stops: its stops, [{ loc, i, end }]
-    const lines = legs ? legs.map(l => lineFeature(l.points, { kind: l.portal ? "portal" : l.water ? "water" : l.off ? "off" : kind })) : points?.length > 1 ? [lineFeature(points, { kind })] : [];
+    const lines = legs ? legs.map(l => lineFeature(l.points, { kind: l.portal ? "portal" : l.water ? "water" : l.air ? "air" : l.off ? "off" : kind })) : points?.length > 1 ? [lineFeature(points, { kind })] : [];
     const set = () => {
       map.getSource("atlas-trace").setData(fc(lines));
       map.getSource("atlas-trip-stops").setData(fc(stops.map(({ loc, ...p }) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: fromAtlas(loc) } }))));

@@ -528,6 +528,12 @@ for _, (sx, sy), target, _, _ in SUMMITS[1:]:
     yy, xx = np.mgrid[win]
     metres[win] *= 1 + (target / top - 1) * np.exp(-((xx - tx) ** 2 + (yy - ty) ** 2) / (2 * 230.0 ** 2))
 del m0
+# The elevation of any point (the app's "what is here"): a grid of a quarter of the painting, each cell the highest
+# point in it (so a summit reads as on the map), one byte in steps of 25 m (0-6000 m), a grey PNG
+ELE_STEP, ELE_CELL = 25, 4
+gh, gw = H // ELE_CELL, W // ELE_CELL
+ele = metres[:gh * ELE_CELL, :gw * ELE_CELL].reshape(gh, ELE_CELL, gw, ELE_CELL).max(axis=(1, 3))
+cv2.imwrite(str(OUT / "elevation.png"), np.clip(np.rint(ele / ELE_STEP), 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])
 contours = []
 for level in range(250, 6001, 250):
     for c in find_contours(metres, level):

@@ -91,46 +91,36 @@ it:
     tabs:
       - title: Mappa
         items:
-          - [drag, Muoversi, "Trascina per spostarti; rotella, pizzico o + e − per lo zoom."]
-          - [home, Vista iniziale, "Clic sul logo in alto a sinistra per tornare al mondo intero, chiudendo la scheda aperta."]
-          - [layers, Livelli, "Lo stile della mappa (Moderno, Classico, Esagoni, Legacy), il rilievo, la griglia e cosa mostrare."]
-          - [hex, Esagoni, "Nello stile Esagoni accendi i numeri in Livelli: clic su un esagono per terreno e luoghi, e per copiare la chiave della vista. La misura (10 km, 6 miglia o a scelta) è nelle Impostazioni."]
-          - [legend, Legenda, "Cosa vogliono dire simboli e colori nello stile in uso."]
-          - [3d, 3D, "Il pianeta diventa un globo; nelle città, edifici e rilievi in 3D. Ruota e inclina con il tasto destro, Ctrl + trascina o due dita."]
-          - [compass, Bussola, "In 3D: trascinala per ruotare e inclinare, clic per riportare il nord in alto."]
-          - [clock, Giorno e notte, "Da attivare nelle Impostazioni (stile Moderno): la notte avanza sul globo. Trascina l'orologio per cambiare ora."]
+          - [drag, Muoversi, "Trascina per spostarti; rotella, pizzico o + e − per lo zoom. Il logo in alto a sinistra riporta al mondo intero."]
+          - [layers, Stili e livelli, "In Livelli lo stile della mappa (Moderno, Classico, Esagoni, Legacy), il rilievo, la griglia e cosa mostrare. La Legenda spiega simboli e colori dello stile in uso."]
+          - [hex, Esagoni, "Nello stile Esagoni, in Livelli: i numeri (clic su un esagono per terreno, civiltà e luoghi, e per copiare la chiave della vista) e Civiltà, che colora le terre civilizzate, di confine e selvagge. Con le Regioni accese i confini seguono i lati degli esagoni. La misura è nelle Impostazioni."]
+          - [3d, 3D, "Il pianeta diventa un globo; nelle città, edifici e rilievi. Ruota e inclina con il tasto destro, Ctrl + trascina, due dita o la bussola, che con un clic riporta il nord in alto."]
+          - [clock, Giorno e notte, "Nelle Impostazioni, solo nello stile Moderno: la notte avanza sul globo. Trascina l'orologio per cambiare ora."]
       - title: Luoghi
         items:
-          - [search, Cerca, "Scrivi il nome di un luogo, o premi / per iniziare. Con # cerchi per tag (#rovina #neve, #fortezza #montagna): i luoghi trovati restano in evidenza. Con i numeri degli esagoni accesi, anche un codice come 056053."]
-          - [place, Schede, "Clic su un nome: descrizione, immagine, dintorni e link al sito."]
-          - [panel, Pannello, "Su computer le schede si aprono nel pannello a sinistra: la linguetta sul suo bordo lo comprime e lo riapre."]
+          - [search, Cerca, "Scrivi il nome di un luogo, o premi / per iniziare. Con # cerchi per tipo, terreno o regione, anche più tag insieme (#rovina #neve): nella casella vuota compaiono i più usati. Con i numeri degli esagoni accesi, anche un codice come 056053."]
+          - [place, Schede, "Clic su un nome: descrizione, immagine, dintorni e link al sito. Su computer si aprono nel pannello a sinistra, che la linguetta sul bordo comprime e riapre."]
           - [city, Città, "Avvicinati a una città per vederne la mappa; dalla sua scheda, «Mappa della città» per entrarci e vedere i luoghi numerati."]
+          - [wander, Luoghi erranti, "Alcuni luoghi non stanno fermi, come Olovar: la mappa li mostra dove si trovano nell'anno scelto nella Cronologia, e la scheda dice sopra cosa sono o verso dove volano."]
       - title: Storia
         items:
-          - [time, Cronologia, "Trascina il cursore o usa ‹ › per passare da un evento all'altro. La mappa mostra il mondo di quell'anno: luoghi non ancora fondati, rovine, città che crescono e vengono distrutte."]
-          - [timezoom, Zoom nel tempo, "Le schede delle epoche ingrandiscono la barra su quell'epoca; dove gli eventi sono fitti diventano colonne, clic per andare più vicino. Il percorso sopra le schede riporta indietro. Si può anche trascinare la barra, o usare rotella e pizzico."]
+          - [time, Cronologia, "Trascina il cursore o usa ‹ › per andare da un evento all'altro: la mappa mostra il mondo di quell'anno. Le schede delle epoche ingrandiscono la barra, e dove gli eventi sono fitti un clic avvicina. Chiusa la barra l'anno resta in alto: clic per riaprirla, ↺ per tornare a oggi."]
           - [history, Storia di un luogo, "Nella scheda, la sezione Storia raccoglie gli eventi del luogo e le figure del tempo: clic su un evento per andare a quell'anno."]
-          - [year, Anno, "Chiusa la barra, l'anno scelto resta in alto: clic per riaprirla, ↺ per tornare a oggi."]
-          - [multiverse, Multiverso, "Al massimo dello zoom indietro continua a scorrere, o usa il suo pulsante: il pianeta diventa il Piano Materiale nel diagramma dei piani. Clic su un piano per la sua scheda; riavvicinati, o clic sul logo, per tornare su Aumyr."]
+          - [multiverse, Multiverso, "Allontanati oltre il massimo, o usa il suo pulsante: il pianeta diventa il Piano Materiale nel diagramma dei piani. Clic su un piano per la sua scheda; riavvicinati, o clic sul logo, per tornare su Aumyr."]
       - title: Viaggi
         items:
-          - [route, Indicazioni, "Dalla scheda di un luogo «Indicazioni da qui», poi «Indicazioni fin qui» su un altro; oppure dal clic destro sulla mappa."]
-          - [stops, Tappe, "Ogni campo si riempie scrivendo il nome di un luogo o cliccando sulla mappa. «Aggiungi tappa» ne mette una prima dell'arrivo; trascina i pallini per cambiare l'ordine."]
-          - [modes, Mezzi, "A piedi, a cavallo, con un carro o in barca: ognuno ha il suo percorso e i suoi giorni, al passo del regolamento scelto nelle Impostazioni. I mezzi che non arrivano sono spenti; la barca c'è solo se il percorso passa dall'acqua."]
-          - [options, Opzioni, "Più veloce, più breve o più sicuro (sulle strade), ed evita i Portali. Sulla mappa il tratteggio è fuori strada, i puntini viola un salto tra Portali; le città sul Mare della Notte hanno i traghetti."]
+          - [route, Indicazioni, "Dalla scheda di un luogo «Indicazioni da qui», poi «Indicazioni fin qui» su un altro, oppure dal clic destro sulla mappa. I campi si riempiono scrivendo un nome o cliccando sulla mappa; «Aggiungi tappa» ne mette una prima dell'arrivo, e i pallini si trascinano per cambiare l'ordine."]
+          - [modes, Mezzi e opzioni, "A piedi, a cavallo, con un carro, in barca o in volo: ognuno ha il suo percorso e i suoi giorni, al passo scelto nelle Impostazioni; i mezzi che non arrivano sono spenti. Più veloce, più breve o più sicuro, ed evita i Portali. Sulla mappa il tratteggio è fuori strada, i puntini viola un salto tra Portali; sul Mare della Notte ci sono i traghetti. In volo si va in linea d'aria sopra qualunque terreno (nello stile Esagoni, con il numero di esagoni): anche per misurare una distanza."]
           - [copy, Riepilogo, "«Copia riepilogo» copia tappe, giorni e link, pronti per gli appunti della sessione. «Cancella», × o Esc chiudono le Indicazioni."]
-          - [rightclick, Cosa c'è qui, "Clic destro (o tieni premuto): luogo vicino, terreno, strada più vicina. Da lì partire, arrivare, misurare o copiare la posizione."]
-          - [ruler, Misura, "La distanza in linea d'aria: clic sulla mappa per aggiungere punti, di nuovo il righello per finire. I giorni di viaggio sono nelle Indicazioni."]
+          - [rightclick, Cosa c'è qui, "Clic destro (o tieni premuto): luogo vicino, terreno, strada più vicina, e da lì partire, arrivare, fare tappa o copiare la posizione."]
       - title: Altro
         items:
-          - [share, Condividi, "Un link a questa vista, o il codice per incorporare la mappa. Anche l'indirizzo della pagina segue la vista."]
-          - [print, Stampa, "Nel menu ⋯: la vista su un foglio, con la scheda o le Indicazioni aperte."]
-          - [settings, Impostazioni, "Nel menu ⋯: lingua, distanze, velocità dei viaggi, misura degli esagoni e ciclo giorno-notte. Le scelte sono tutte in vista, quella attiva evidenziata: un clic per cambiare."]
-          - [keys, Tastiera, "/ per cercare, Esc per chiudere (anche le Indicazioni)."]
-          - [master, Modalità Master, "Il pulsante con il dado, sotto il 3D, per chi conduce il gioco: aggiunge gli spunti d'avventura, gli incontri nei viaggi, voci e personaggi dei luoghi e la scheda Master di questa guida. Un clic la accende e la spegne; mentre è attiva il pulsante resta acceso. Accendendola si apre il suo menu, per scegliere cosa mostrare. I contenuti Master stanno in un riquadro color pergamena."]
+          - [share, Condividi e stampa, "Condividi dà un link alla vista o il codice per incorporare la mappa; anche l'indirizzo della pagina segue la vista. Nel menu ⋯, Stampa mette la vista su un foglio, con la scheda o le Indicazioni aperte, e c'è lo schermo intero."]
+          - [settings, Impostazioni, "Nel menu ⋯: lingua, distanze, velocità dei viaggi, misura degli esagoni e ciclo giorno-notte."]
       - title: Master
         master: true
         items:
+          - [master, Modalità Master, "Il pulsante con il dado, per chi conduce il gioco: nel suo menu la casella «Modalità Master» la accende, e sotto scegli cosa mostrare (spunti d'avventura, incontri, voci, gente del posto). Mentre è attiva il dado resta acceso, e i contenuti Master stanno in un riquadro color pergamena."]
           - [master, Spunti d'avventura, "Nel menu Master, «Spunti d'avventura» segna i luoghi nominati dalle campagne e avventure del sito e le aggiunge alle loro schede; «Elenco» le mostra tutte, anche quelle senza un luogo."]
           - [master, Incontri, "Nel menu Master, «Incontri lungo la via» li mostra nelle Indicazioni, sotto il percorso: un incontro in media ogni tre giorni di viaggio, dalla tabella «Lungo la via» del sito. Il dado accanto a un incontro ne tira un altro, quello del titolo li ritira tutti; finiscono anche nel riepilogo copiato."]
           - [master, Voci e gente del posto, "Nel menu Master, «Voci di paese» e «Gente del posto» aggiungono alle schede di città, villaggi e fortezze una diceria del posto e un personaggio che si incontra lì, con nome, aspetto, carattere e cosa porta con sé. Il dado ne tira un altro; l'icona del libro apre la tabella sul sito."]
@@ -182,23 +172,25 @@ it:
   fromPlace: "{dist} a {dir} di"
   here: qui
   compass: [N, NE, E, SE, S, SO, O, NO]
-  measureFrom: Misura da qui
   copyPoint: Copia posizione
   unpin: Togli segnaposto
-  measure: Misura una distanza
   more: Altro
   hooks:
     title: Spunti d'avventura
     intro: "Campagne e avventure da usare con qualsiasi regolamento. Quelle che nominano un luogo sono segnate sulla mappa e si trovano anche nella sua scheda."
     list: Elenco
     where: Dove
-  measureHint: Clicca sulla mappa per aggiungere punti
   clear: Cancella
   travel:
     foot: A piedi
     horse: A cavallo
     cart: Con un carro
     boat: In barca
+    fly: In volo
+  elevation: Altitudine
+  lowland: "meno di {n}"
+  travelShort: {foot: Piedi, horse: Cavallo, cart: Carro, boat: Barca, fly: Volo}
+  hexCount: "{n} esagoni"
   day: giorno
   days: giorni
   explore: Clicca per esplorare la mappa
@@ -307,46 +299,36 @@ en:
     tabs:
       - title: Map
         items:
-          - [drag, Moving around, "Drag to move; scroll wheel, pinch or + and − to zoom."]
-          - [home, Start view, "Click the logo at the top left to go back to the whole world, closing the open card."]
-          - [layers, Layers, "The map style (Modern, Classic, Hex, Legacy), relief, the grid and what is shown."]
-          - [hex, Hexes, "In the Hex style turn the numbers on in Layers: click a hex for its terrain and places, and to copy the key of the view. The size (10 km, 6 miles or your own) is in Settings."]
-          - [legend, Legend, "What the symbols and colours of the style in use mean."]
-          - [3d, 3D, "The planet becomes a globe; in cities, buildings and relief in 3D. Turn and tilt with the right button, Ctrl + drag or two fingers."]
-          - [compass, Compass, "In 3D: drag it to turn and tilt, click it to put north up again."]
-          - [clock, Day and night, "Turn it on in the Settings (Modern style): night moves over the globe. Drag the clock to change the hour."]
+          - [drag, Moving around, "Drag to move; scroll wheel, pinch or + and − to zoom. The logo at the top left takes you back to the whole world."]
+          - [layers, Styles and layers, "In Layers, the map style (Modern, Classic, Hex, Legacy), relief, the grid and what is shown. The Legend explains the symbols and colours of the style in use."]
+          - [hex, Hexes, "In the Hex style, in Layers: the numbers (click a hex for its terrain, civilisation and places, and to copy the key of the view) and Civilisation, which colours the civilised lands, the borderlands and the wilderness. With Regions on, borders follow the sides of the hexes. The size is in Settings."]
+          - [3d, 3D, "The planet becomes a globe; in cities, buildings and relief. Turn and tilt with the right button, Ctrl + drag, two fingers or the compass, which puts north up again with a click."]
+          - [clock, Day and night, "In Settings, Modern style only: night moves over the globe. Drag the clock to change the hour."]
       - title: Places
         items:
-          - [search, Search, "Type the name of a place, or press / to start. With # you search by tag (#ruin #snow, #keep #mountain): the places found stand out. With the hex numbers on, a code such as 056053 too."]
-          - [place, Cards, "Click a name: description, image, nearby places and a link to the website."]
-          - [panel, Side panel, "On a computer, cards open in the panel on the left: the tab on its edge folds it away and back."]
+          - [search, Search, "Type the name of a place, or press / to start. With # you search by type, terrain or region, several tags at once too (#ruin #snow): the most used show up in the empty box. With the hex numbers on, a code such as 056053 too."]
+          - [place, Cards, "Click a name: description, image, nearby places and a link to the website. On a computer they open in the panel on the left, which the tab on its edge folds away and back."]
           - [city, Cities, "Zoom in on a city to see its map; on its card, “City map” to enter and see its numbered places."]
+          - [wander, Wandering places, "Some places do not stay put, such as Olovar: the map shows them where they are in the year chosen in the Timeline, and the card tells what they hover over or where they are flying to."]
       - title: History
         items:
-          - [time, Timeline, "Drag the handle or use ‹ › to go from one event to the next. The map shows the world of that year: places not yet founded, ruins, cities growing and being destroyed."]
-          - [timezoom, Zooming in time, "The tabs of the ages zoom the bar on that age; where events crowd they become columns, click to go closer. The trail above the tabs goes back. You can also drag the bar, or use the wheel and pinch."]
+          - [time, Timeline, "Drag the handle or use ‹ › to go from one event to the next: the map shows the world of that year. The tabs of the ages zoom the bar, and where events crowd a click takes you closer. With the bar closed the year stays at the top: click it to open the bar again, ↺ to come back to today."]
           - [history, A place's history, "On a card, the History section gathers the events of the place and the figures of its time: click an event to go to that year."]
-          - [year, Year, "With the bar closed, the chosen year stays at the top: click it to open the bar again, ↺ to come back to today."]
-          - [multiverse, Multiverse, "Fully zoomed out, keep scrolling, or use its button: the planet becomes the Material Plane in the diagram of the planes. Click a plane for its card; zoom back in, or click the logo, to come back to Aumyr."]
+          - [multiverse, Multiverse, "Zoom out past the end, or use its button: the planet becomes the Material Plane in the diagram of the planes. Click a plane for its card; zoom back in, or click the logo, to come back to Aumyr."]
       - title: Travel
         items:
-          - [route, Directions, "On a place's card, “Directions from here”, then “Directions to here” on another; or from a right-click on the map."]
-          - [stops, Stops, "Each field is filled by typing a place's name or by clicking on the map. “Add a stop” puts one before the arrival; drag the dots to change the order."]
-          - [modes, Ways of travelling, "On foot, on horseback, by cart or by boat: each has its own route and days, at the pace of the ruleset chosen in Settings. The ways that do not get there are greyed out; the boat shows only when the route crosses water."]
-          - [options, Options, "Fastest, shortest or safest (on roads), and avoid Portals. On the map, dashed means across country, purple dots a jump between Portals; the towns on the Night Sea have ferries."]
+          - [route, Directions, "On a place's card, “Directions from here”, then “Directions to here” on another, or from a right-click on the map. The fields are filled by typing a name or clicking on the map; “Add a stop” puts one before the arrival, and the dots can be dragged to change the order."]
+          - [modes, Ways and options, "On foot, on horseback, by cart, by boat or in flight: each has its own route and days, at the pace chosen in Settings; the ways that do not get there are greyed out. Fastest, shortest or safest, and avoid Portals. On the map, dashed means across country, purple dots a jump between Portals; the Night Sea has ferries. In flight goes as the crow flies over any terrain (in the Hex style, with the number of hexes): a way to measure a distance too."]
           - [copy, Summary, "“Copy summary” copies stops, days and link, ready for the session notes. “Clear”, × or Esc close Directions."]
-          - [rightclick, What's here, "Right-click (or press and hold): nearby place, terrain, nearest road. From there start, end, measure or copy the location."]
-          - [ruler, Measure, "The distance as the crow flies: click on the map to add points, the ruler again to finish. Travel days are in Directions."]
+          - [rightclick, What's here, "Right-click (or press and hold): nearby place, terrain, nearest road, and from there start, end, add a stop or copy the location."]
       - title: More
         items:
-          - [share, Share, "A link to this view, or the code to embed the map. The page address follows the view too."]
-          - [print, Print, "In the ⋯ menu: the view on a sheet, with the open card or Directions."]
-          - [settings, Settings, "In the ⋯ menu: language, distances, travel speeds, hex size and day-night cycle. All the choices are in sight, the active one highlighted: one click to change."]
-          - [keys, Keyboard, "/ to search, Esc to close (Directions too)."]
-          - [master, Master mode, "The button with the die, below 3D, for whoever runs the game: it adds the adventure hooks, the encounters on journeys, the rumours and characters of places and the Master tab of this guide. A click turns it on and off; while it is on the button stays lit. Turning it on opens its menu, to choose what is shown. Master contents sit in a parchment box."]
+          - [share, Share and print, "Share gives a link to the view or the code to embed the map; the page address follows the view too. In the ⋯ menu, Print puts the view on a sheet, with the open card or Directions, and there is fullscreen."]
+          - [settings, Settings, "In the ⋯ menu: language, distances, travel speeds, hex size and day-night cycle."]
       - title: Master
         master: true
         items:
+          - [master, Master mode, "The button with the die, for whoever runs the game: in its menu the “Master mode” box turns it on, and below you choose what is shown (adventure hooks, encounters, rumours, locals). While it is on the die stays lit, and Master contents sit in a parchment box."]
           - [master, Adventure hooks, "In the Master menu, “Adventure hooks” marks the places named by the site's campaigns and adventures and adds them to their cards; “List” shows them all, those with no place too."]
           - [master, Encounters, "In the Master menu, “Encounters on the road” shows them in Directions, below the route: an encounter every three days of travel on average, from the site's “On the road” table. The die beside an encounter rolls another, the one by the title rolls them all again; they go in the copied summary too."]
           - [master, Rumours and locals, "In the Master menu, “Local rumours” and “Locals” add to the cards of towns, villages and keeps a rumour of the place and a character met there, with a name, looks, character and what they carry. The die rolls another; the book icon opens the table on the site."]
@@ -398,23 +380,25 @@ en:
   fromPlace: "{dist} {dir} of"
   here: here
   compass: [N, NE, E, SE, S, SW, W, NW]
-  measureFrom: Measure from here
   copyPoint: Copy location
   unpin: Remove pin
-  measure: Measure a distance
   more: More
   hooks:
     title: Adventure hooks
     intro: "Campaigns and adventures to use with any ruleset. Those that name a place are marked on the map and are also in its card."
     list: List
     where: Where
-  measureHint: Click on the map to add points
   clear: Clear
   travel:
     foot: On foot
     horse: On horseback
     cart: By cart
     boat: By boat
+    fly: In flight
+  elevation: Elevation
+  lowland: "less than {n}"
+  travelShort: {foot: Foot, horse: Horse, cart: Cart, boat: Boat, fly: Flight}
+  hexCount: "{n} hexes"
   day: day
   days: days
   explore: Click to explore the map
@@ -523,46 +507,36 @@ fr:
     tabs:
       - title: Carte
         items:
-          - [drag, Se déplacer, "Faites glisser pour vous déplacer ; molette, pincement ou + et − pour le zoom."]
-          - [home, Vue initiale, "Clic sur le logo en haut à gauche pour revenir au monde entier, en fermant la fiche ouverte."]
-          - [layers, Calques, "Le style de la carte (Moderne, Classique, Hexagones, Legacy), le relief, la grille et ce qui est affiché."]
-          - [hex, Hexagones, "Dans le style Hexagones, activez les numéros dans Calques : clic sur un hexagone pour son terrain et ses lieux, et pour copier la clé de la vue. La taille (10 km, 6 miles ou au choix) est dans les Paramètres."]
-          - [legend, Légende, "Ce que veulent dire symboles et couleurs dans le style en cours."]
-          - [3d, 3D, "La planète devient un globe ; dans les villes, bâtiments et relief en 3D. Tournez et inclinez avec le bouton droit, Ctrl + glisser ou deux doigts."]
-          - [compass, Boussole, "En 3D : faites-la glisser pour tourner et incliner, clic pour remettre le nord en haut."]
-          - [clock, Jour et nuit, "À activer dans les Paramètres (style Moderne) : la nuit avance sur le globe. Faites glisser l'horloge pour changer l'heure."]
+          - [drag, Se déplacer, "Faites glisser pour vous déplacer ; molette, pincement ou + et − pour le zoom. Le logo en haut à gauche ramène au monde entier."]
+          - [layers, Styles et calques, "Dans Calques, le style de la carte (Moderne, Classique, Hexagones, Legacy), le relief, la grille et ce qui est affiché. La Légende explique les symboles et couleurs du style en cours."]
+          - [hex, Hexagones, "Dans le style Hexagones, dans Calques : les numéros (clic sur un hexagone pour son terrain, sa civilisation et ses lieux, et pour copier la clé de la vue) et Civilisation, qui colore les terres civilisées, les marches et les terres sauvages. Avec les Régions affichées, les frontières suivent les côtés des hexagones. La taille est dans les Paramètres."]
+          - [3d, 3D, "La planète devient un globe ; dans les villes, bâtiments et relief. Tournez et inclinez avec le bouton droit, Ctrl + glisser, deux doigts ou la boussole, qui d'un clic remet le nord en haut."]
+          - [clock, Jour et nuit, "Dans les Paramètres, style Moderne uniquement : la nuit avance sur le globe. Faites glisser l'horloge pour changer l'heure."]
       - title: Lieux
         items:
-          - [search, Rechercher, "Tapez le nom d'un lieu, ou appuyez sur / pour commencer. Avec # vous cherchez par tag (#ruine #neige, #forteresse #montagne) : les lieux trouvés ressortent. Avec les numéros des hexagones, aussi un code comme 056053."]
-          - [place, Fiches, "Clic sur un nom : description, image, alentours et lien vers le site."]
-          - [panel, Panneau, "Sur ordinateur, les fiches s'ouvrent dans le panneau de gauche : l'onglet sur son bord le replie et le rouvre."]
+          - [search, Rechercher, "Tapez le nom d'un lieu, ou appuyez sur / pour commencer. Avec # vous cherchez par type, terrain ou région, plusieurs tags à la fois aussi (#ruine #neige) : les plus utilisés apparaissent dans la case vide. Avec les numéros des hexagones, aussi un code comme 056053."]
+          - [place, Fiches, "Clic sur un nom : description, image, alentours et lien vers le site. Sur ordinateur elles s'ouvrent dans le panneau de gauche, que l'onglet sur son bord replie et rouvre."]
           - [city, Villes, "Approchez-vous d'une ville pour voir son plan ; sur sa fiche, « Plan de la ville » pour y entrer et voir ses lieux numérotés."]
+          - [wander, Lieux errants, "Certains lieux ne restent pas en place, comme Olovar : la carte les montre là où ils sont l'année choisie dans la Chronologie, et la fiche dit au-dessus de quoi ils se trouvent ou vers où ils volent."]
       - title: Histoire
         items:
-          - [time, Chronologie, "Faites glisser le curseur ou utilisez ‹ › pour passer d'un événement à l'autre. La carte montre le monde de cette année : lieux pas encore fondés, ruines, villes qui grandissent et sont détruites."]
-          - [timezoom, Zoom dans le temps, "Les onglets des époques agrandissent la barre sur cette époque ; là où les événements se serrent ils deviennent des colonnes, clic pour aller plus près. Le chemin au-dessus des onglets revient en arrière. On peut aussi faire glisser la barre, ou utiliser molette et pincement."]
+          - [time, Chronologie, "Faites glisser le curseur ou utilisez ‹ › pour passer d'un événement à l'autre : la carte montre le monde de cette année. Les onglets des époques agrandissent la barre, et là où les événements se serrent un clic rapproche. Barre fermée, l'année reste en haut : clic pour la rouvrir, ↺ pour revenir à aujourd'hui."]
           - [history, Histoire d'un lieu, "Sur une fiche, la section Histoire réunit les événements du lieu et les figures de son temps : clic sur un événement pour aller à cette année."]
-          - [year, Année, "Barre fermée, l'année choisie reste en haut : clic pour rouvrir la barre, ↺ pour revenir à aujourd'hui."]
-          - [multiverse, Multivers, "Au dézoom maximal, continuez à faire défiler, ou utilisez son bouton : la planète devient le Plan matériel dans le diagramme des plans. Clic sur un plan pour sa fiche ; zoomez à nouveau, ou clic sur le logo, pour revenir sur Aumyr."]
+          - [multiverse, Multivers, "Dézoomez au-delà du maximum, ou utilisez son bouton : la planète devient le Plan matériel dans le diagramme des plans. Clic sur un plan pour sa fiche ; zoomez à nouveau, ou clic sur le logo, pour revenir sur Aumyr."]
       - title: Voyages
         items:
-          - [route, Itinéraire, "Sur la fiche d'un lieu, « Itinéraire depuis ici », puis « Itinéraire jusqu'ici » sur un autre ; ou depuis un clic droit sur la carte."]
-          - [stops, Étapes, "Chaque champ se remplit en tapant le nom d'un lieu ou en cliquant sur la carte. « Ajouter une étape » en place une avant l'arrivée ; faites glisser les points pour changer l'ordre."]
-          - [modes, Moyens de voyage, "À pied, à cheval, en chariot ou en bateau : chacun a son itinéraire et ses jours, au rythme des règles choisies dans les Paramètres. Les moyens qui n'arrivent pas sont grisés ; le bateau n'apparaît que si l'itinéraire passe par l'eau."]
-          - [options, Options, "Le plus rapide, le plus court ou le plus sûr (sur les routes), et éviter les Portails. Sur la carte, les tirets sont hors route, les points violets un saut entre Portails ; les villes de la Mer de la Nuit ont des ferries."]
+          - [route, Itinéraire, "Sur la fiche d'un lieu, « Itinéraire depuis ici », puis « Itinéraire jusqu'ici » sur un autre, ou depuis un clic droit sur la carte. Les champs se remplissent en tapant un nom ou en cliquant sur la carte ; « Ajouter une étape » en place une avant l'arrivée, et les points se font glisser pour changer l'ordre."]
+          - [modes, Moyens et options, "À pied, à cheval, en chariot, en bateau ou en vol : chacun a son itinéraire et ses jours, au rythme choisi dans les Paramètres ; les moyens qui n'arrivent pas sont grisés. Le plus rapide, le plus court ou le plus sûr, et éviter les Portails. Sur la carte, les tirets sont hors route, les points violets un saut entre Portails ; la Mer de la Nuit a des ferries. En vol, on va à vol d'oiseau au-dessus de tout terrain (dans le style Hexagones, avec le nombre d'hexagones) : aussi pour mesurer une distance."]
           - [copy, Résumé, "« Copier le résumé » copie étapes, jours et lien, prêts pour les notes de séance. « Effacer », × ou Échap ferment l'Itinéraire."]
-          - [rightclick, Qu'y a-t-il ici, "Clic droit (ou appui long) : lieu proche, terrain, route la plus proche. De là partir, arriver, mesurer ou copier la position."]
-          - [ruler, Mesurer, "La distance à vol d'oiseau : clic sur la carte pour ajouter des points, à nouveau la règle pour terminer. Les jours de voyage sont dans l'Itinéraire."]
+          - [rightclick, Qu'y a-t-il ici, "Clic droit (ou appui long) : lieu proche, terrain, route la plus proche, et de là partir, arriver, faire étape ou copier la position."]
       - title: Plus
         items:
-          - [share, Partager, "Un lien vers cette vue, ou le code pour intégrer la carte. L'adresse de la page suit aussi la vue."]
-          - [print, Imprimer, "Dans le menu ⋯ : la vue sur une feuille, avec la fiche ou l'Itinéraire ouverts."]
-          - [settings, Paramètres, "Dans le menu ⋯ : langue, distances, vitesses de voyage, taille des hexagones et cycle jour-nuit. Tous les choix sont en vue, l'actif mis en évidence : un clic pour changer."]
-          - [keys, Clavier, "/ pour rechercher, Échap pour fermer (l'Itinéraire aussi)."]
-          - [master, Mode Maître, "Le bouton au dé, sous la 3D, pour qui mène le jeu : il ajoute les accroches d'aventure, les rencontres en voyage, les rumeurs et personnages des lieux et l'onglet Maître de ce guide. Un clic l'active et le désactive ; tant qu'il est actif, le bouton reste allumé. En l'activant, son menu s'ouvre pour choisir ce qui est affiché. Les contenus Maître sont dans un encadré couleur parchemin."]
+          - [share, Partager et imprimer, "Partager donne un lien vers la vue ou le code pour intégrer la carte ; l'adresse de la page suit aussi la vue. Dans le menu ⋯, Imprimer met la vue sur une feuille, avec la fiche ou l'Itinéraire ouverts, et il y a le plein écran."]
+          - [settings, Paramètres, "Dans le menu ⋯ : langue, distances, vitesses de voyage, taille des hexagones et cycle jour-nuit."]
       - title: Maître
         master: true
         items:
+          - [master, Mode Maître, "Le bouton au dé, pour qui mène le jeu : dans son menu, la case « Mode Maître » l'active, et dessous vous choisissez ce qui est affiché (accroches d'aventure, rencontres, rumeurs, gens du coin). Tant qu'il est actif, le dé reste allumé, et les contenus Maître sont dans un encadré couleur parchemin."]
           - [master, Accroches d'aventure, "Dans le menu Maître, « Accroches d'aventure » signale les lieux nommés par les campagnes et aventures du site et les ajoute à leurs fiches ; « Liste » les montre toutes, même celles sans lieu."]
           - [master, Rencontres, "Dans le menu Maître, « Rencontres en chemin » les affiche dans Itinéraire, sous le parcours : une rencontre tous les trois jours de voyage en moyenne, d'après la table « En chemin » du site. Le dé à côté d'une rencontre en tire une autre, celui du titre les retire toutes ; elles figurent aussi dans le résumé copié."]
           - [master, Rumeurs et gens du coin, "Dans le menu Maître, « Rumeurs du coin » et « Gens du coin » ajoutent aux fiches des villes, villages et forteresses une rumeur du lieu et un personnage qu'on y croise, avec nom, apparence, caractère et ce qu'il porte. Le dé en tire un autre ; l'icône du livre ouvre la table sur le site."]
@@ -614,23 +588,25 @@ fr:
   fromPlace: "{dist} au {dir} de"
   here: ici
   compass: [N, NE, E, SE, S, SO, O, NO]
-  measureFrom: Mesurer d'ici
   copyPoint: Copier la position
   unpin: Retirer l'épingle
-  measure: Mesurer une distance
   more: Plus
   hooks:
     title: Accroches d'aventure
     intro: "Campagnes et aventures à utiliser avec n'importe quelles règles. Celles qui nomment un lieu sont signalées sur la carte et se trouvent aussi dans sa fiche."
     list: Liste
     where: Où
-  measureHint: Cliquez sur la carte pour ajouter des points
   clear: Effacer
   travel:
     foot: À pied
     horse: À cheval
     cart: En chariot
     boat: En bateau
+    fly: En vol
+  elevation: Altitude
+  lowland: "moins de {n}"
+  travelShort: {foot: Pied, horse: Cheval, cart: Chariot, boat: Bateau, fly: Vol}
+  hexCount: "{n} hexagones"
   day: jour
   days: jours
   explore: Cliquez pour explorer la carte

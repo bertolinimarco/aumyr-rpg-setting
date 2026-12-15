@@ -164,11 +164,13 @@ function fold(on) {
 fold(false);
 panelTab.addEventListener("click", () => fold(!folded()));
 // directions: the ends (a place id, or "@y:x", a point on the map) and the way of travelling (src/atlas.yml
-// `travel`: foot, horse, cart; or "boat": a boat of one's own, across the water, on foot ashore), kept in this browser
+// `travel`: foot, horse, cart; "boat": a boat of one's own, across the water, on foot ashore; "fly": in flight, as the
+// crow flies, src/atlas.yml `flight`), kept in this browser
 const MODES = Object.keys(window.ATLAS.config?.travel ?? {});
-const BOAT = "boat", WAYS = [...MODES, BOAT];
+const BOAT = "boat", FLY = "fly", WAYS = [...MODES, BOAT, ...(window.ATLAS.config?.flight ? [FLY] : [])];
 const byBoat = () => trip.mode === BOAT;
-const landMode = () => (byBoat() ? MODES[0] : trip.mode); // the pace ashore
+const flying = () => trip.mode === FLY;
+const landMode = () => (byBoat() || flying() ? MODES[0] : trip.mode); // the pace ashore
 let pin = null; // a pin on the map: setPin
 // the route's options, as on a road map: what it keeps low (fast: the days, short: the km, safe: keeps to the
 // roads) and the Portals (used or not)
@@ -179,7 +181,23 @@ const routeOpts = () => ({ prefer: trip.prefer, portals: trip.portals });
 // the route of a way of travelling: the boat's goes on the water where it can, on foot ashore
 // a place no road or path reaches (a desert, a forest): reached as a point, at its centre, across country
 const asEnd = e => (isPoint(e) || atlas.onRoad(e) ? e : byId.has(e) ? `@${Math.round(byId.get(e).place.loc[0])}:${Math.round(byId.get(e).place.loc[1])}` : e);
-const legOf = (from, to, m) => atlas.route(asEnd(from), asEnd(to), m === BOAT ? { mode: MODES[0], ...routeOpts(), boat: true } : { mode: m, ...routeOpts() });
+const endLoc = e => (isPoint(e) ? pointLoc(e) : byId.get(e)?.place.loc);
+/* In flight: a straight line from end to end, whatever is under it, in points every few km (the tips along the
+   way); the places it passes over are its stops */
+function flightOf(from, to) {
+  const a = endLoc(from), b = endLoc(to);
+  if (!a || !b) return null;
+  const km = atlas.kmBetween(a, b), n = Math.max(1, Math.ceil(km / 5));
+  const points = Array.from({ length: n + 1 }, (_, i) => [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n]);
+  const at = points.map((_, i) => ({ km: (km * i) / n, effort: (km * i) / n, t: i ? "air" : null, road: null, portal: false }));
+  const stops = [], stopAt = [];
+  for (const [i, pt] of points.entries()) for (const p of atlas.places) {
+    if (!POI.includes(p.type) || stops.includes(p) || atlas.kmBetween(p.loc, pt) > 3) continue;
+    stops.push(p); stopAt.push(i);
+  }
+  return { points, at, length: km, effort: km, legs: [{ air: true, points }], terrain: {}, terrainEffort: {}, road: 0, stops, stopAt, roads: [], portals: [], ferries: [] };
+}
+const legOf = (from, to, m) => m === FLY ? flightOf(from, to) : atlas.route(asEnd(from), asEnd(to), m === BOAT ? { mode: MODES[0], ...routeOpts(), boat: true } : { mode: m, ...routeOpts() });
 // the ends of the trip: start, the stops in between (Add a stop, on a place's card), arrival
 const tripEnds = () => [trip.from, ...trip.stops, trip.to];
 /* A route through stops: one route per leg, joined into one with the same fields (atlas-core.js route); joints:
@@ -237,20 +255,22 @@ function travelHtml(kms, effort, note = "", { pick = false, days } = {}) {
   // pick: the tiles are buttons, the chosen one pressed (directions: it picks the route on the map, the table, the tips)
   const tile = (k, d) => {
     if (k === BOAT && d === null) return ""; // no water on the way: the boat is the walk
-    const inner = `<span class="atlas-mode atlas-mode-${esc(k)}" aria-hidden="true"></span><b>${d === undefined ? "…" : d == null ? "—" : daysText(d)}</b><small>${esc(ui.travel?.[k] ?? k)}</small>`;
-    // a way that does not get there: its tile off
-    return pick ? `<li><button type="button" data-mode="${esc(k)}" aria-pressed="${k === trip.mode}"${d === null ? " disabled" : ""}>${inner}</button></li>` : `<li title="${esc(ui.travel?.[k] ?? k)}">${inner}</li>`;
+    const name = ui.travel?.[k] ?? k;
+    // directions: compact buttons, the icon, the days and a short name (the full one in the tooltip)
+    if (pick) return `<li><button type="button" data-mode="${esc(k)}" aria-pressed="${k === trip.mode}" title="${esc(name)}" aria-label="${esc(name)}"${d === null ? " disabled" : ""}>` +
+      `<span class="atlas-mode atlas-mode-${esc(k)}" aria-hidden="true"></span><b>${d === undefined ? "…" : d == null ? "—" : esc(daysShort(d))}</b><small>${esc(ui.travelShort?.[k] ?? name)}</small></button></li>`;
+    return `<li title="${esc(name)}"><span class="atlas-mode atlas-mode-${esc(k)}" aria-hidden="true"></span><b>${d == null ? "—" : daysText(d)}</b><small>${esc(name)}</small></li>`;
   };
   return `<div class="atlas-distance">${kms == null ? "" : `<strong>${esc(distText(m.value))}</strong>`}${note ? `<small>${esc(note)}</small>` : ""}` +
     `<ul class="atlas-modes${pick ? " is-pick" : ""}">${Object.entries(m.days).map(([k, d]) => tile(k, d)).join("")}</ul></div>`;
 }
 /* The pace across a terrain, the same in any rules: how far a day goes there with the chosen way of travelling
    (src/atlas.yml: travel over the terrain's factor), and a word for it */
-const modeKm = () => atlas.data.config.travel?.[landMode()] ?? null;
+const modeKm = () => (flying() ? atlas.data.config.flight : atlas.data.config.travel?.[landMode()]) ?? null;
 const modeName = () => ui.travel?.[trip.mode] ?? trip.mode;
 // on the water the boat sets the pace: a ferry, or a boat of one's own
 const waterKm = t => (t === "ferry" ? atlas.data.config.water?.ferries?.km : t === "water" ? atlas.data.config.water?.boat : null);
-const dayKm = t => waterKm(t) ?? (modeKm() ? modeKm() * atlas.speedOf(t, landMode()) : null);
+const dayKm = t => (t === "air" ? atlas.data.config.flight : null) ?? waterKm(t) ?? (modeKm() ? modeKm() * atlas.speedOf(t, landMode()) : null);
 const perDay = t => (dayKm(t) == null ? "" : fmt(inUnits(dayKm(t))[0])); // the number only: the unit is in the header
 const perDayText = t => (dayKm(t) == null ? "" : `${fmt(inUnits(dayKm(t))[0])} ${inUnits(1)[1]}/${ui.dayShort}`);
 function paceHtml(t) {
@@ -357,14 +377,13 @@ function setSub(k, on) {
   panel.scrollTop = top;
 }
 /* Master mode on or off (Layers, the badge beside the search): the hooks with their layer on to start with,
-   the row in Layers, the badge, the Master tab of the guide; out of it, the list of hooks closes */
+   its button and menu; out of it, the list of hooks closes */
 function setMaster(on) {
   settings.master = on;
   localStorage.setItem(SETTINGS, JSON.stringify(settings));
   document.body.classList.toggle("is-master", on);
   document.body.classList.toggle("show-hooks", hooksOn());
   syncMasterMenu();
-  syncGuideTabs();
   if (!on && panel.querySelector(".atlas-hooks-home")) return closePanel();
   if (!panel.hidden && panel.querySelector(".atlas-trip")) { const top = panel.scrollTop; showTrip(); panel.scrollTop = top; return; } // its encounters
   const open = openPlace(); // the open card gets (or loses) its hooks
@@ -588,6 +607,7 @@ const routeDays = m => {
   if (!(m in tripRoutes.routes)) return undefined;
   const r = tripRoutes.routes[m];
   if (m === BOAT) return r?.terrain.water ? r.effort / atlas.data.config.travel[MODES[0]] : null; // the boat only where it sails
+  if (m === FLY) return r ? r.effort / atlas.data.config.flight : null;
   return r ? r.effort / atlas.data.config.travel[m] : null;
 };
 /* The other ways of travelling, one search per turn of the browser (it paints in between): each tile gets its
@@ -602,7 +622,7 @@ function laterRoutes() {
     if (WAYS.every(k => k in routes && !routes[k])) return showTrip();
     const b = panel.querySelector(`[data-mode="${m}"] b`), d = routeDays(m);
     if (b && m === BOAT && d == null) b.closest("li").remove(); // the boat sails nowhere on this way
-    else if (b) { b.textContent = d != null ? daysText(d) : "—"; b.closest("button").disabled = d == null; }
+    else if (b) { b.textContent = d != null ? daysShort(d) : "—"; b.closest("button").disabled = d == null; }
     laterRoutes();
   }, 0);
 }
@@ -610,13 +630,14 @@ function laterRoutes() {
 /* ---------- Ruleset (Settings): the km a day of each way of travelling. Generic: Aumyr's own (src/atlas.yml);
    miles24: the pace most d20 and old-school games share, 24 miles a day whatever the way; custom: the master's
    own (a ruleset that rides faster, for one). The terrain slows a day as always ---------- */
-const TRAVEL_BASE = { ...atlas.data.config.travel, [BOAT]: atlas.data.config.water?.boat };
+const TRAVEL_BASE = { ...atlas.data.config.travel, [BOAT]: atlas.data.config.water?.boat, ...(atlas.data.config.flight ? { [FLY]: atlas.data.config.flight } : {}) };
 const RULESETS = { generic: TRAVEL_BASE, miles24: { ...TRAVEL_BASE, ...Object.fromEntries(MODES.map(m => [m, 24 * KM_PER_MI])) } };
 const travelOf = () => (settings.ruleset === "custom" ? { ...TRAVEL_BASE, ...settings.travel } : RULESETS[settings.ruleset] ?? TRAVEL_BASE);
 function applyRuleset() {
   const v = travelOf();
   for (const m of MODES) atlas.data.config.travel[m] = v[m];
   if (atlas.data.config.water) atlas.data.config.water.boat = v[BOAT];
+  if (v[FLY]) atlas.data.config.flight = v[FLY];
   tripRoutes = { key: null, ends: [], routes: {} }; // the boat's pace changes the routes on the water
 }
 applyRuleset();
@@ -845,7 +866,9 @@ function showTrip() {
       // the stops in between and the roads, in a line each (the stops are on the map: hover them, or the way)
       // the Portals of a jump have their own line
       const via = r.stops.filter(p => !tripEnds().includes(p.id) && !r.portals.flat().includes(p) && !r.ferries.some(f => f.from === p || f.to === p));
-      body += travelHtml(r.length, r.effort, off && r.road >= 1 ? `${distText(r.road)} ${ui.onRoads}` : "", { pick: true, days }) +
+      // in flight, in the Hex style: how many hexes as the crow flies (of the size in Settings)
+      const hexes = flying() && vector.style === "hex" ? ui.hexCount.replace("{n}", fmt(Math.max(1, Math.round(r.length / hexKmOf(hexSetting()))))) : "";
+      body += travelHtml(r.length, r.effort, hexes || (off && r.road >= 1 ? `${distText(r.road)} ${ui.onRoads}` : ""), { pick: true, days }) +
         `<div class="atlas-trip-via">` +
         (via.length ? `<p><span>${esc(ui.via)}</span> ${via.map(p => `<button type="button" data-place="${esc(p.id)}">${esc(p.name)}</button>`).join(", ")}</p>` : "") +
         r.ferries.map(f => `<p class="atlas-trip-portal atlas-trip-ferry">${[f.from, ...f.stops, f.to].map(p => `<button type="button" data-place="${esc(p.id)}">${esc(p.name)}</button>`).join(" → ")}` +
@@ -856,7 +879,7 @@ function showTrip() {
       // the same as text, for notes or a chat: the ends, distance and days, via, what it crosses, the link
       const total = days[trip.mode];
       tripText = [tripEnds().map(endName).join(" → "),
-        `${distText(r.length)}${total != null ? ` · ${daysText(total)} (${modeName().toLowerCase()})` : ""}`,
+        `${distText(r.length)}${hexes ? ` (${hexes})` : ""}${total != null ? ` · ${daysText(total)} (${modeName().toLowerCase()})` : ""}`,
         via.length ? `${ui.via} ${via.map(p => p.name).join(", ")}` : "",
         ...r.portals.map(([a, b]) => `${ui.types.portal}: ${a.name} → ${b.name}`),
         ...r.ferries.map(f => `${ui.routeOpts.ferry}: ${[f.from, ...f.stops, f.to].map(p => p.name).join(" → ")}`),
@@ -896,7 +919,7 @@ function clearTrip() {
 
 /* What is here: right-click on the map, or a long press on a phone. Where it is (the nearest place, how far and
    which way, the region), the terrain and how fast it is crossed, the nearest road; then directions from or to
-   it (where the party is), a measure from it, and a link to it with a pin ("we are here") */
+   it (where the party is), and a link to it with a pin ("we are here") */
 const pointMenu = new maplibregl.Popup({ closeButton: false, className: "atlas-popup atlas-point-menu", offset: 6, maxWidth: "260px" });
 const bearing = (from, to) => ui.compass[Math.round((Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI / 45 + 8) % 8];
 /* Water at a point: the hexes tell ocean, closed sea and lake (atlas-core.js waterAt); the small lakes drawn on
@@ -909,8 +932,32 @@ function waterAt(lngLat, loc) {
   if (map.getLayer("land")) return map.queryRenderedFeatures(pt, { layers: ["land"] }).length ? null : atlas.waterAt(loc) ?? "lake";
   return atlas.waterAt(loc);
 }
+/* Elevation of a point (maps/vector/elevation.png, tools/vector/build.py): a grey grid, a cell every 4 px of the
+   painting, its value in steps of 25 m; loaded at the first "what is here". null outside the painting */
+const ELE_CELL = 4, ELE_STEP = 25;
+const PAINT_H = atlas.data.config.frame?.size?.[1] ?? 3200;
+let elevation = null;
+const loadElevation = () => (elevation ??= fetch(atlas.asset("/maps/vector/elevation.png"))
+  .then(r => (r.ok ? r.blob() : Promise.reject(new Error(r.status))))
+  .then(b => createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" }))
+  .then(img => {
+    const c = document.createElement("canvas");
+    c.width = img.width; c.height = img.height;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.drawImage(img, 0, 0);
+    const px = g.getImageData(0, 0, img.width, img.height).data;
+    return ([y, x]) => {
+      // the atlas counts y from the bottom of the painting, the grid from its top
+      const gx = Math.floor(x / ELE_CELL), gy = Math.floor((PAINT_H - y) / ELE_CELL);
+      return gx < 0 || gy < 0 || gx >= img.width || gy >= img.height ? null : px[(gy * img.width + gx) * 4] * ELE_STEP;
+    };
+  })
+  .catch(() => () => null));
+// about, in the units of the settings: metres to the 50, feet to the 100; by the sea, "less than"
+const eleText = m => (settings.units === "imperial"
+  ? (m < 50 ? ui.lowland.replace("{n}", "150 ft") : `≈ ${(Math.round((m * 3.28084) / 100) * 100).toLocaleString(lang)} ft`)
+  : (m < 50 ? ui.lowland.replace("{n}", "50 m") : `≈ ${(Math.round(m / 50) * 50).toLocaleString(lang)} m`));
 function openPointMenu(lngLat) {
-  if (measuring) return;
   const end = pointOf(lngLat), loc = pointLoc(end);
   const L = ui.legend, TERRAIN = { c: L.clear, w: L.woods, f: L.forest, h: L.hill, m: L.mountain, d: L.desert, s: L.swamp, i: L.ice, "~": L.shallows, ".": ui.water };
   const near = nearestPlace(loc), nearKm = near ? atlas.kmBetween(near.loc, loc) : 0;
@@ -927,6 +974,8 @@ function openPointMenu(lngLat) {
     water ? `<div class="atlas-point-row"><i style="background:${water === "lake" ? "#9fcfe3" : "#7fb3d8"}"></i><span>${esc(water === "lake" ? L.lake : ui.water[water])}</span></div>` : "",
     t ? `<div class="atlas-point-row"><i style="background:${TERRAIN_COLOR[t] ?? "#9cc3e6"}"></i><span>${esc(TERRAIN[t] ?? t)}</span>` +
       (pace ? `<small>${pace}</small>` : "") + `</div>` : "",
+    // the elevation, filled in once its grid is there
+    land ? `<div class="atlas-point-row" data-ele hidden><i class="is-ele"></i><span>${esc(ui.elevation)}</span><small></small></div>` : "",
     road ? `<div class="atlas-point-row"><i class="is-road"></i><span>${esc(road.name ?? (road.kind === "trail" ? L.trail : L.road))}</span><small>${esc(road.km < 1 ? ui.here : distText(road.km))}</small></div>` : "",
   ];
   // an end of the route within a few pixels counts as that end: a stop is taken away, the start and the arrival
@@ -936,19 +985,25 @@ function openPointMenu(lngLat) {
   const stopHere = hit > 0 && hit < ends.length - 1 ? hit - 1 : -1;
   const actions = [
     ...(atlas.scale && (land || stopHere >= 0) ? routeActs(hit >= 0 ? ends[hit] : end, stopHere) : []),
-    ["measure", ui.measureFrom], ["pin", ui.copyPoint],
+    ["pin", ui.copyPoint],
     ...(pin && pin.end === end ? [["unpin", ui.unpin]] : []),
   ];
   pointMenu.setLngLat(lngLat).setHTML(rows.join("") +
     `<div class="atlas-point-actions">${actions.map(([k, label]) => `<button type="button" data-act="${k}">${esc(label)}</button>`).join("")}</div>`).addTo(map);
   const el = pointMenu.getElement();
+  const eleRow = el.querySelector("[data-ele]");
+  if (eleRow) loadElevation().then(at => {
+    const m = at(loc);
+    if (m == null || !eleRow.isConnected) return;
+    eleRow.querySelector("small").textContent = eleText(m);
+    eleRow.hidden = false;
+  });
   el.querySelector("[data-place]")?.addEventListener("click", e => { pointMenu.remove(); show(e.currentTarget.dataset.place); });
   el.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", async () => {
     const act = b.dataset.act;
     if (act === "from" || act === "to") { trip[act] = end; pointMenu.remove(); showTrip(); return focusEmptyEnd(); }
     if (act === "stop") { trip.stops.push(end); pointMenu.remove(); return showTrip(); }
     if (act === "unstop") { trip.stops.splice(stopHere, 1); pointMenu.remove(); return showTrip(); }
-    if (act === "measure") { pointMenu.remove(); stopMeasure(); document.querySelector(".atlas-ruler")?.classList.add("is-on"); return startMeasure(loc); }
     if (act === "unpin") { setPin(null); return pointMenu.remove(); }
     // the pin, and a link that opens the map on it
     setPin(end);
@@ -991,6 +1046,7 @@ function routeTipAt(i, place) {
   const what = place ? `<strong>${esc(place.name)}</strong> <small>${esc(ui.types?.[place.type] ?? "")}</small>`
     : a.portal ? `<strong>${esc(ui.types.portal)}</strong> <small>${esc(ui.portalJump)}</small>`
     : a.ferry ? `<strong>${esc(ui.routeOpts.ferry)}</strong>`
+    : a.t === "air" ? `<strong>${esc(ui.travel.fly)}</strong> <small>${esc(perDayText("air"))}</small>`
     : a.t && ".~".includes(a.t) ? `<strong>${esc(ui.routeOpts.boat)}</strong> <small>${esc(perDayText("water"))}</small>`
     : `<strong>${esc(a.t ? TERRAIN[a.t] ?? a.t : a.road ?? L.road)}</strong> <small>${a.t ? `${esc(ui.offRoadShort)} · ` : ""}${esc(perDayText(a.t))}</small>`;
   const days = modeKm() ? a.effort / modeKm() : null;
@@ -1006,7 +1062,7 @@ map.on("mousemove", e => {
   routeHoverFrame ||= requestAnimationFrame(() => { routeHoverFrame = 0; routeHover(routeHoverEvent); });
 });
 function routeHover(e) {
-  if (!tripRoute || measuring || !map.getLayer("atlas-trace-hit")) return;
+  if (!tripRoute || !map.getLayer("atlas-trace-hit")) return;
   const stop = map.queryRenderedFeatures(e.point, { layers: ["atlas-trip-stops"] })[0];
   if (stop) {
     map.getCanvas().style.cursor = "pointer";
@@ -1323,15 +1379,16 @@ layersMenu.addEventListener("change", e => {
   else if (t.dataset.switch === "civ") { vector.setCiv(t.checked); if (!legendMenu.hidden) renderLegend(); }
   else if (t.dataset.layer) { atlas.setVisible(t.dataset.layer, t.checked); writeUrl(); }
 });
-/* ---------- Master mode: a button of its own (as 3D), a click turns it on or off; lit while on, with its menu (as
-   Layers) open on turning it on: what it shows, each on or off (the adventure hooks and their list, the encounters, rumours, characters) */
+/* ---------- Master mode: a button of its own with its menu (as Layers): on top the mode on or off, below what it
+   shows, each on or off (the adventure hooks and their list, the encounters, rumours, characters). The button is lit
+   while the mode is on */
 const masterBox = embedded || !hooksOf.size ? null : control("top-right", "atlas-master");
 if (masterBox) masterBox.innerHTML =
   `<button type="button" class="atlas-master-toggle" aria-expanded="false" title="${esc(ui.settings.master)}" aria-label="${esc(ui.settings.master)}"></button>` +
   `<div class="atlas-layers-menu atlas-master-menu" hidden>` +
-  `<div class="atlas-master-head"><b>${esc(ui.settings.master)}</b>` +
+  `<div class="atlas-master-head"><label><input type="checkbox" data-switch="master"${settings.master ? " checked" : ""}> <b>${esc(ui.settings.master)}</b></label>` +
   `<i class="atlas-master-info" tabindex="0" role="img" title="${esc(ui.settings.masterHint)}" aria-label="${esc(ui.settings.masterHint)}"></i></div>` +
-  `<div class="atlas-master-subs"><div class="atlas-hooks-layer"><label><input type="checkbox" data-switch="hooks"${settings.hooks !== false ? " checked" : ""}> ${esc(HU.title)}</label>` +
+  `<div class="atlas-master-subs"${settings.master ? "" : " hidden"}><div class="atlas-hooks-layer"><label><input type="checkbox" data-switch="hooks"${settings.hooks !== false ? " checked" : ""}> ${esc(HU.title)}</label>` +
   `<button type="button" class="atlas-hooks-list"${settings.hooks !== false ? "" : " hidden"}>${esc(HU.list)}</button></div>` +
   [["encounters", "road", ui.encounters.title], ["rumours", "town", ui.rumours.title], ["npcs", "looks", ui.npc.layer]].map(([k, table, name]) =>
     (window.ATLAS.tables?.[table] ? `<label><input type="checkbox" data-switch="${k}"${settings[k] !== false ? " checked" : ""}> ${esc(name)}</label>` : "")).join("") +
@@ -1340,17 +1397,18 @@ const masterMenu = masterBox?.querySelector(".atlas-master-menu"), masterToggle 
 function syncMasterMenu() {
   if (!masterBox) return;
   masterBox.classList.toggle("is-on", !!settings.master);
-  masterToggle.setAttribute("aria-pressed", String(!!settings.master));
+  masterBox.querySelector('[data-switch="master"]').checked = !!settings.master;
+  masterBox.querySelector(".atlas-master-subs").hidden = !settings.master;
 }
 const openMasterMenu = open => { masterMenu.hidden = !open; masterToggle.setAttribute("aria-expanded", String(open)); };
 if (masterBox) {
   syncMasterMenu();
-  // a click turns the mode on, with its menu open to choose what it shows, or off
-  masterToggle.addEventListener("click", () => { setMaster(!settings.master); openMasterMenu(!!settings.master); });
+  masterToggle.addEventListener("click", () => openMasterMenu(masterMenu.hidden));
   masterMenu.addEventListener("click", e => { if (e.target.closest(".atlas-hooks-list")) { openMasterMenu(false); showHooks(); } });
   masterMenu.addEventListener("change", e => {
     const t = e.target;
-    if (t.dataset.switch === "hooks") setHooks(t.checked);
+    if (t.dataset.switch === "master") setMaster(t.checked);
+    else if (t.dataset.switch === "hooks") setHooks(t.checked);
     else if (MASTER_SUBS.includes(t.dataset.switch)) setSub(t.dataset.switch, t.checked);
   });
   document.addEventListener("click", e => { if (!masterMenu.hidden && !masterBox.contains(e.target)) openMasterMenu(false); });
@@ -1361,7 +1419,7 @@ if (masterBox) {
 const HEX_TERRAIN = { c: ui.legend.clear, w: ui.legend.woods, f: ui.legend.forest, h: ui.legend.hill, m: ui.legend.mountain, d: ui.legend.desert, s: ui.legend.swamp, i: ui.legend.ice, "~": ui.legend.shallows, ".": ui.water.sea };
 let hexPopup = null;
 map.on("click", e => {
-  if (vector.style !== "hex" || !vector.hex || atlas.intercept || picking || map.getContainer().classList.contains("is-measuring")) return;
+  if (vector.style !== "hex" || !vector.hex || atlas.intercept || picking) return;
   const h = vector.hexInfo(e.lngLat);
   if (h) openHex(h);
 });
@@ -1813,10 +1871,12 @@ const KEY_SVG = {
   options: '<rect x="2" y="5" width="9" height="6" rx="3" fill="#f1e6cf" stroke="#775200"/><rect x="13" y="5" width="9" height="6" rx="3"/><rect x="2" y="13" width="12" height="6" rx="3" fill="#efe4f7" stroke="#7b4bb0"/>',
   copy: '<rect x="8" y="7" width="12" height="14" rx="2"/><path d="M5 17V5a2 2 0 0 1 2-2h9"/><path d="M11 12h6M11 16h4"/>',
   master: '<path d="M12 2.5l8.5 5v9L12 21.5l-8.5-5v-9z" fill="#f1e6cf" stroke="#775200"/><path d="M12 2.5v6.5M3.5 7.5L12 9l8.5-1.5M12 9l-5 7.5h10z" stroke="#775200" stroke-width="1.2"/>',
+  // a place adrift: an island of rock, with the dotted way it flies
+  wander: '<path d="M3 19c3-5 7-8 12-9" stroke-dasharray="1.6 2.2"/><path d="M14 8h7l-2 3.5h-3z" fill="#e9dcb8" stroke="#775200"/><path d="M17 11.5l-.8 2.5" stroke="#775200"/>',
   route: '<circle cx="5" cy="18" r="2.2" fill="#1a73e8" stroke="none"/><circle cx="19" cy="6" r="2.2" fill="#1a73e8" stroke="none"/><path d="M6.5 16.5C9 13 9 11 12 11" stroke="#1a73e8" stroke-width="2.4"/><path d="M12 11c3 0 3-2 5.5-3.5" stroke="#1a73e8" stroke-width="2.4" stroke-dasharray="2 2"/>',
 };
 const KEY_CONTROL = { master: ".atlas-bar.atlas-master", layers: ".atlas-bar.atlas-layers", legend: ".atlas-bar.atlas-legend", "3d": ".atlas-bar.atlas-3d", compass: ".atlas-compass",
-  ruler: ".atlas-bar.atlas-ruler", share: ".atlas-bar.atlas-share", settings: ".atlas-bar.atlas-settings", print: ".atlas-bar.atlas-print",
+share: ".atlas-bar.atlas-share", settings: ".atlas-bar.atlas-settings", print: ".atlas-bar.atlas-print",
   home: ".atlas-bar.atlas-brand", time: ".atlas-bar.atlas-time-btn", multiverse: ".atlas-bar.atlas-mv-btn" };
 function guideKey(k) {
   if (KEY_SVG[k]) return `<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${KEY_SVG[k]}</svg>`;
@@ -1845,14 +1905,6 @@ infoDialog.querySelector(".atlas-guide-tabs").addEventListener("click", e => {
   infoDialog.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", b === tab));
   infoDialog.querySelectorAll("[role=tabpanel]").forEach(p => { p.hidden = p.id !== tab.getAttribute("aria-controls"); });
 });
-// the Master tab only in Master mode (out of it, the first tab if it was the one open)
-function syncGuideTabs() {
-  for (const tab of infoDialog.querySelectorAll("[role=tab][data-master]")) {
-    tab.hidden = !settings.master;
-    if (tab.hidden && tab.getAttribute("aria-selected") === "true") infoDialog.querySelector("[role=tab]").click();
-  }
-}
-syncGuideTabs();
 // the keys that are controls: a still copy of each, as it is on the map now
 function fillGuideKeys() {
   for (const el of infoDialog.querySelectorAll(".atlas-guide-key")) {
@@ -2042,16 +2094,8 @@ if (document.fullscreenEnabled) {
   document.addEventListener("fullscreenchange", () => { label(); el.classList.toggle("is-on", !!document.fullscreenElement); });
 }
 
-/* ---------- Measure and scale bar (only with a scale in src/atlas.yml) ---------- */
-let measuring = null;
+/* ---------- Scale bar (only with a scale in src/atlas.yml); distances as the crow flies: Directions, in flight ---------- */
 if (atlas.scale) {
-  const el = control("top-right", "atlas-ruler", `<a href="#" role="button" class="atlas-measure" title="${esc(ui.measure)}" aria-label="${esc(ui.measure)}"></a>`);
-  el.addEventListener("click", e => {
-    e.preventDefault();
-    measuring ? stopMeasure() : startMeasure();
-    el.classList.toggle("is-on", !!measuring);
-  });
-
   const bar = document.createElement("div");
   bar.className = "atlas-scale";
   corner["bottom-left"].append(bar);
@@ -2133,10 +2177,10 @@ if (atlas.scale) {
 button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.showModal(); });
 
 /* The order of the controls, by use: on the right what is seen (layers, legend), the tools of the table
-   (ruler, 3D), then the atlas (share, full screen, settings, guide), in groups; the view (zoom, and in 3D
+   (3D, Master), then the atlas (share, full screen, settings, guide), in groups; the view (zoom, and in 3D
    tilt, turn and the compass) at the bottom right, where the panel on the left never covers it */
 {
-  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-ruler", "atlas-3d", "atlas-master"], ["atlas-share", "atlas-fs", "atlas-print", "atlas-settings", "atlas-info", "atlas-open"]];
+  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-3d", "atlas-master"], ["atlas-share", "atlas-fs", "atlas-print", "atlas-settings", "atlas-info", "atlas-open"]];
   const top = corner["top-right"];
   for (const group of GROUPS) {
     const els = group.map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
@@ -2175,40 +2219,13 @@ button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.s
   }
 }
 
-function startMeasure(from) {
-  const pts = from ? [from] : [];
-  const box = document.createElement("div");
-  box.className = "atlas-measure-box";
-  corner["bottom-right"].append(box);
-  const render = () => {
-    // as the crow flies: the distance only (the days are the route's, on the real ground)
-    box.innerHTML = pts.length > 1 ? `<div class="atlas-distance"><strong>${esc(distText(atlas.measure(atlas.length(pts)).value))}</strong></div>`
-      : `<p class="atlas-muted">${esc(ui.measureHint)}</p>`;
-  };
-  const push = loc => { pts.push(loc); atlas.showLine(pts, { kind: "measure", fit: false }); render(); };
-  const add = e => push(atlas.toAtlas(e.lngLat));
-  map.on("click", add);
-  // Clicking a place measures to it instead of opening its card
-  atlas.intercept = entry => (entry.place.type !== "region" && push(entry.place.loc), true);
-  map.getContainer().classList.add("is-measuring");
-  if (from) atlas.showLine(pts, { kind: "measure", fit: false });
-  render();
-  onUnits.push(render);
-  measuring = { stop: () => { onUnits.splice(onUnits.indexOf(render), 1); atlas.intercept = null; map.off("click", add); (tripRoute = null, hideRouteTip(), atlas.showLine(null)); box.remove(); map.getContainer().classList.remove("is-measuring"); } };
-}
-function stopMeasure() {
-  measuring?.stop();
-  measuring = null;
-  document.querySelector(".atlas-ruler")?.classList.remove("is-on");
-}
 
 /* ---------- Keyboard: "/" search, Esc closes ---------- */
 document.addEventListener("keydown", e => {
   if (e.target.closest?.("input, textarea, [contenteditable]")) return;
   if (e.key === "/") { e.preventDefault(); searchInput.focus(); }
   else if (e.key === "Escape") {
-    if (measuring) stopMeasure();
-    else if (!layersMenu.hidden) layersMenu.hidden = true;
+    if (!layersMenu.hidden) layersMenu.hidden = true;
     else if (masterMenu && !masterMenu.hidden) openMasterMenu(false);
     else if (!legendMenu.hidden) toggleLegend(false);
     else if (!panel.hidden) { closePanel(); clearTrip(); }

@@ -375,8 +375,7 @@ body {
   margin: 0 0 10px;
   color: #333;
 }
-.atlas-panel .atlas-muted,
-.atlas-measure-box .atlas-muted {
+.atlas-panel .atlas-muted {
   color: var(--muted);
   font-size: 13px;
   margin: 0;
@@ -475,11 +474,7 @@ body {
   padding: 2px 0;
 }
 
-/* Measure and scale bar */
-.atlas-bar > a.atlas-measure {
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17 17 3l4 4L7 21z'/%3E%3Cpath d='m7 13 2 2M10 10l2 2M13 7l2 2'/%3E%3C/svg%3E") center / 16px no-repeat;
-}
-.is-on > a.atlas-measure,
+/* 3D on */
 .is-on > a.atlas-globe {
   background-color: #f1e6cf;
 }
@@ -491,20 +486,6 @@ body {
   text-align: center;
   text-decoration: none;
   color: #333;
-}
-.is-measuring .maplibregl-canvas-container {
-  cursor: crosshair;
-}
-.atlas-measure-box {
-  min-width: 180px;
-  padding: 10px 12px;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 1px 6px rgb(0 0 0 / 30%);
-  font: 14px var(--ui);
-}
-.atlas-measure-box .atlas-distance ul {
-  margin: 0;
 }
 .atlas-scale {
   box-sizing: border-box;
@@ -727,7 +708,6 @@ body {
 .atlas-embedded .atlas-search,
 .atlas-embedded .atlas-layers,
 .atlas-embedded .atlas-fs,
-.atlas-embedded .atlas-ruler,
 .atlas-embedded .atlas-card-share {
   display: none;
 }
@@ -1263,14 +1243,17 @@ ul.atlas-modes { display: grid; grid-auto-flow: column; grid-auto-columns: minma
 .atlas-mode-horse { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23775200' d='M6 22h12.5v-1.6c0-.8-.6-1.4-1.4-1.4H17c-.6-2.6-.3-4.6.2-6.8.7-3.3-.4-6.6-3.3-8.2L13.3 2l-1.6 1.8C9 4.4 6.4 7 5.4 10.2l-.9 2.6c-.3.9.3 1.8 1.2 1.8.6 0 1.1-.3 1.4-.8l.9-1.4 1.6-.3c.4.8 0 1.6-.6 2.2L7.4 16.4c-.8.8-1 1.7-.9 2.6H7c-.6 0-1 .5-1 1z'/%3E%3Ccircle cx='11.4' cy='7.6' r='.9' fill='%23f6f3ec'/%3E%3C/svg%3E"); }
 .atlas-mode-cart { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23775200' d='M3 12.5V9.4C3 6.4 6.4 4 10.5 4S18 6.4 18 9.4v3.1z'/%3E%3Cpath d='M6.6 5.6 6 12.5M10.5 4v8.5M14.4 5.6l.6 6.9' stroke='%23f6f3ec' stroke-width='1'/%3E%3Cpath fill='%23775200' d='M2 13h17.5v2.2H2z'/%3E%3Cpath d='M19 14.2 23 12.6' stroke='%23775200' stroke-width='1.6' stroke-linecap='round'/%3E%3Cg fill='none' stroke='%23775200' stroke-width='1.6'%3E%3Ccircle cx='6' cy='18.6' r='3'/%3E%3Ccircle cx='15.2' cy='18.6' r='3'/%3E%3Cpath d='M6 15.6v6M3 18.6h6M15.2 15.6v6M12.2 18.6h6' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E"); }
 .atlas-mode-boat { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23775200' d='M11 2v12H4.5L11 2zM12.4 4.5c3 2.4 5.2 5.6 6.1 9.5h-6.1z'/%3E%3Cpath fill='%23775200' d='M2.5 15.5h19l-2.6 4.2c-.4.6-1 .8-1.7.8H6.8c-.7 0-1.3-.2-1.7-.8z'/%3E%3Cpath d='M1.5 22.3c1.5 0 1.5-.8 3-.8s1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8 1.5-.8 3-.8' fill='none' stroke='%23775200' stroke-width='.9'/%3E%3C/svg%3E"); }
-.atlas-measure-box ul.atlas-modes { margin: 8px 0 0; }
+.atlas-mode-fly { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23775200' d='M2 15.5c3.2.2 5.8-.9 8-3.4C12.4 9.4 13.5 6 13.6 2.5c2.6 2.3 3.6 5.4 3 8.6 1.8-.9 3.6-1.2 5.4-.9-1.3 2.9-3.7 4.6-6.6 5.2 1.3.6 2.3 1.6 2.9 3-3.1.6-6-.1-8.3-2-2.4.5-5 .1-8-.9z'/%3E%3C/svg%3E"); }
 /* directions: the tiles pick the way of travelling (the table and the tips follow it) */
 .atlas-modes.is-pick li { padding: 0; background: none; }
-.atlas-modes.is-pick button { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; padding: 8px 4px 6px;
+.atlas-modes.is-pick { gap: 4px; }
+.atlas-modes.is-pick button { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; padding: 7px 2px 6px;
   border: 1.5px solid transparent; border-radius: 8px; background: #f6f3ec; font: inherit; cursor: pointer; }
 .atlas-modes.is-pick button:hover:not(:disabled) { border-color: rgb(119 82 0 / 25%); }
 /* a way that does not get there */
 .atlas-modes.is-pick button:disabled { opacity: 0.4; cursor: default; }
+.atlas-modes.is-pick .atlas-mode { width: 22px; height: 22px; }
+.atlas-modes.is-pick small { font-size: 11px; line-height: 1.1; white-space: nowrap; }
 .atlas-modes.is-pick button[aria-pressed="true"] { border-color: var(--brand); background: #fff; box-shadow: 0 1px 4px rgb(119 82 0 / 18%); }
 /* what is here (right-click, long press): where, terrain, road, then the actions */
 .atlas-point-menu .maplibregl-popup-content { padding: 10px 12px; font: 13px/1.4 var(--ui); }
@@ -1280,6 +1263,9 @@ ul.atlas-modes { display: grid; grid-auto-flow: column; grid-auto-columns: minma
 .atlas-point-where small, .atlas-point-row small { color: var(--muted); }
 .atlas-point-row { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-top: 1px solid rgb(0 0 0 / 6%); }
 .atlas-point-row i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+/* the elevation: a small summit */
+.atlas-point-row i.is-ele { width: 12px; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M0 10 4.5 2l2 3.2L8 3l4 7z' fill='%23857a68'/%3E%3C/svg%3E") center / contain no-repeat; }
+.atlas-point-row[hidden] { display: none; }
 .atlas-point-row i.is-road { height: 3px; border-radius: 2px; background: #c0392b; }
 .atlas-point-row small { display: flex; align-items: center; gap: 4px; margin-left: auto; white-space: nowrap; }
 .atlas-point-row .atlas-mode { width: 16px; height: 16px; background-size: contain; }
@@ -1766,7 +1752,7 @@ ol.atlas-time-list, ul.atlas-time-figures { list-style: none; margin: 0 0 8px; p
 @media (max-width: 600px) { .atlas-mv-stage { inset: 60px 50px 12px 8px; } .has-panel .atlas-mv-stage { bottom: 45vh; } }
 /* up here the map's own tools have nothing to work on */
 /* (the buttons on the right go, so their column closes up) */
-.in-mv .atlas-legend, .in-mv .atlas-ruler, .in-mv .atlas-3d { display: none; }
+.in-mv .atlas-legend, .in-mv .atlas-3d { display: none; }
 .in-mv .atlas-time-btn, .in-mv .atlas-zoom, .in-mv .atlas-compass,
 .in-mv .atlas-scale, .in-mv .atlas-clock, .in-mv .atlas-time, .in-mv .atlas-time-chip, .in-mv .atlas-ctl-bottom-left,
 .in-mv .maplibregl-marker, .in-mv .maplibregl-popup { visibility: hidden; }
@@ -1877,7 +1863,7 @@ ol.atlas-time-list, ul.atlas-time-figures { list-style: none; margin: 0 0 8px; p
   #map { position: relative; inset: auto; width: var(--map-w); height: var(--map-h); zoom: var(--print-zoom-l, 0.5); flex: none; break-after: page; border: 1px solid #999; overflow: hidden; }
   #map .atlas-print-shot { display: block; position: absolute; left: 0; top: 0; width: var(--map-w); height: var(--map-h); }
   #map .atlas-ctl:not(.atlas-ctl-bottom-left), #map .atlas-ctl > :not(.atlas-scale), #map .atlas-panel, #map .atlas-panel-toggle, #map .atlas-ways, #map .atlas-time,
-  #map .atlas-time-chip, #map .atlas-clock, #map .atlas-mv, #map .maplibregl-popup, #map .maplibregl-control-container, .atlas-measure-box { display: none !important; }
+  #map .atlas-time-chip, #map .atlas-clock, #map .atlas-mv, #map .maplibregl-popup, #map .maplibregl-control-container { display: none !important; }
   /* the scale in the corner of the map: the panel and the timeline beside it are not printed */
   #map .atlas-ctl-bottom-left { display: flex !important; left: 0 !important; bottom: 0 !important; }
   .atlas-print-card { font: 12px/1.45 var(--ui); color: #000; columns: 2; column-gap: 8mm; }
