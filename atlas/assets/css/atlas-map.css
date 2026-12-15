@@ -58,12 +58,6 @@
   font-style: italic;
   color: #6b4a2a;
 }
-.lbl-pit {
-  font-weight: 700;
-  font-size: 13px;
-  font-style: italic;
-  color: #3a1a0a;
-}
 
 /* Importance by zoom */
 .far .lbl-village,
@@ -82,9 +76,13 @@
 .mid .lbl-road {
   visibility: hidden;
 }
-/* a flying city is seen from afar: at every zoom, before the other names */
+/* a flying city is seen from afar: at every zoom, before the other names; so the few names of a level below */
 .far .lbl-wander,
-.mid .lbl-wander {
+.mid .lbl-wander,
+.far .lbl-under,
+.mid .lbl-under,
+.is-under.far .lbl-both,
+.is-under.mid .lbl-both {
   visibility: visible;
 }
 /* hidden where it would touch a more important name (app.js, declutter) */
@@ -158,8 +156,7 @@
 /* Modern, but still Aumyr: Asul for regions, waters and natural places */
 [data-style="moderno"] .lbl-region,
 [data-style="moderno"] .lbl-water,
-[data-style="moderno"] .lbl-geo,
-[data-style="moderno"] .lbl-pit {
+[data-style="moderno"] .lbl-geo {
   font-family: "Asul", serif;
 }
 [data-style="moderno"] .lbl-region {
@@ -486,7 +483,6 @@
 .hide-geography .lbl-geo,
 .hide-geography .lbl-water,
 .hide-geography .lbl-road,
-.hide-geography .lbl-pit,
 .hide-capital .lbl-capital,
 .hide-city .lbl-city,
 .hide-keep .lbl-keep,
@@ -622,3 +618,28 @@
 }
 /* a stop on the way: a smaller disc */
 .atlas-trip-end.is-via svg { width: 14px; height: 14px; }
+
+/* Levels under the surface: the places of the level shown only; the big names of the surface as a ghost under
+   the veil of rock */
+.lbl-off-level { display: none !important; }
+.is-under .maplibregl-marker.lbl:not(.lbl-under):not(.lbl-both):not(.lbl-region):not(.lbl-capital):not(.lbl-city):not(.lbl-unknown):not(.lbl-cm-district) { display: none !important; }
+/* (only the names on the map, not the symbols of the legend; on the children: MapLibre sets the opacity of a marker itself) */
+.is-under .maplibregl-marker.lbl:not(.lbl-under):not(.lbl-both) { pointer-events: none; }
+.is-under .maplibregl-marker.lbl:not(.lbl-under):not(.lbl-both) > * { opacity: 0.3; filter: grayscale(1); }
+/* no patch of paper (Classic, Hex) over the veil: the names below are light lettering on the dark */
+[data-style].is-under .maplibregl-marker.lbl { background: none; }
+.is-under .maplibregl-marker.lbl-region, .is-under .lbl-cm-district:not(.lbl-under) { color: #e8dcc6; text-shadow: none; }
+/* the waters of a level, over the veil: light, as the names of the level */
+/* the names below, over the veil: light on a dark halo (stronger than the styles' own colours and white halos) */
+.is-under .lbl.lbl-under, .is-under .lbl.lbl-both {
+  color: #f4e9d4; text-shadow: 0 0 2px #120f0d, 0 0 4px #120f0d, 0 0 6px #120f0d;
+}
+.is-under .lbl.lbl-under-water { color: #cfe4f0; letter-spacing: 0.06em; }
+/* the places of a city that go down: its names at city zoom, light on the dark below; of its surface names, the
+   districts stay, ghosted (as the regions of the world) */
+.is-under .lbl-cm.lbl-under-site { display: none; }
+.is-under.city-zoom .lbl-cm.lbl-under-site { display: flex; }
+.is-under .lbl-under-site span { display: inline !important; }
+.is-under .lbl-cm-district.lbl-under-site { font-style: italic; }
+.lbl-under-site small { font-size: 0.85em; font-weight: 400; color: #e8dcc6; opacity: 0.85; }
+.lbl-under-water small { font-size: 0.8em; font-style: normal; letter-spacing: 0; color: #e8dcc6; opacity: 0.85; }

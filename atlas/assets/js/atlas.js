@@ -78,6 +78,7 @@ function stateQuery({ place = openPlace(), embed = embedded } = {}) {
   if (vector.relief && vector.style === "moderno") q.set("r", "1");
   if (vector.hex) q.set("x", "1");
   if (vector.civ && vector.style === "hex") q.set("cv", "1");
+  if (vector.under) q.set("u", "1"); // below the surface
   if (vector.hex && hexSetting() !== "10km") q.set("hs", hexSetting());
   const on = layerKeys.filter(k => atlas.isVisible(k) && DEFAULT_HIDDEN.includes(k));
   const off = layerKeys.filter(k => !atlas.isVisible(k) && !DEFAULT_HIDDEN.includes(k));
@@ -289,11 +290,19 @@ const HK = window.ATLAS.hooks, HU = ui.hooks;
 const hooksOf = new Map(); // place id → the hooks that name it
 if (HK && HU) for (const g of HK.groups) for (const h of g.items) for (const id of h.places ?? []) (hooksOf.get(id) ?? hooksOf.set(id, []).get(id)).push(h);
 const placeLink = id => `<button type="button" class="atlas-link" data-place="${esc(id)}">${esc(byId.get(id)?.place.name ?? id)}</button>`;
-function hookHtml(h, at = null) {
+// a place's own hook (one titled with its name, as those of the capitals) is open in its card, its parts
+// ("Tensione.", "Segreto.", …) in bold; the others close, under their title
+const ownHook = (h, p) => !!p && h.title === p.name.replace(/\s*\(.*\)$/, ""); // "Pendor (The Old City)": the name without its gloss
+const hookPara = (t, own) => {
+  const m = own && t.match(/^([\p{L}' ]{3,14}\.)\s+(.*)$/su);
+  return m ? `<p><b>${esc(m[1])}</b> ${esc(m[2])}</p>` : `<p>${esc(t)}</p>`;
+};
+function hookHtml(h, at = null, own = false) {
   const where = (h.places ?? []).filter(id => id !== at && byId.has(id));
-  return `<details class="atlas-hook"><summary>${esc(h.title)}</summary>` + h.text.map(t => `<p>${esc(t)}</p>`).join("") +
+  const body = h.text.map(t => hookPara(t, own)).join("") +
     (where.length ? `<p class="atlas-hook-where">${esc(HU.where)}: ${where.map(placeLink).join(", ")}</p>` : "") +
-    `<a class="atlas-read-on" href="${esc(h.link)}" target="_blank" rel="noopener">${esc(ui.readOn)}</a></details>`;
+    `<a class="atlas-read-on" href="${esc(h.link)}" target="_blank" rel="noopener">${esc(ui.readOn)}</a>`;
+  return own ? `<div class="atlas-hook atlas-hook-own">${body}</div>` : `<details class="atlas-hook"><summary>${esc(h.title)}</summary>${body}</details>`;
 }
 // the hooks are shown in Master mode, with their layer on
 const hooksOn = () => !!settings.master && settings.hooks !== false;
@@ -350,7 +359,7 @@ function townHtml(p) {
   }
   return out;
 }
-const hooksPart = p => (hooksOn() && hooksOf.has(p.id) ? `<div class="atlas-master-part atlas-roll-box"><h3><span>${esc(HU.title)}</span>${tableLink({ title: HK.title, link: HK.link }, HK.title)}</h3>${hooksOf.get(p.id).map(h => hookHtml(h, p.id)).join("")}</div>` : "");
+const hooksPart = p => (hooksOn() && hooksOf.has(p.id) ? `<div class="atlas-master-part atlas-roll-box"><h3><span>${esc(HU.title)}</span>${tableLink({ title: HK.title, link: HK.link }, HK.title)}</h3>${[...hooksOf.get(p.id)].sort((a, b) => ownHook(b, p) - ownHook(a, p)).map(h => hookHtml(h, p.id, ownHook(h, p))).join("")}</div>` : "");
 // all the master's parts of a card in one box: the hooks, the rumour, the character
 const masterSection = p => { const parts = hooksPart(p) + townHtml(p); return parts ? `<section ${MASTER_BOX}>${parts}</section>` : ""; };
 function hooksHome() {
@@ -440,15 +449,49 @@ function routeActs(end, stop = trip.stops.indexOf(end)) {
 const ACT_ICON = { from: "is-from", to: "is-to", stop: "is-via" };
 // directions: only where a way over land arrives (known once the roads are read: atlas.ready)
 const directionsHtml = p => {
-  const acts = atlas.scale && p.type !== "region" && atlas.onRoad(p.id) ? routeActs(p.id) : [];
+  const acts = atlas.scale && p.type !== "region" && !vector.isBelow(p) && atlas.onRoad(p.id) ? routeActs(p.id) : [];
   return acts.length ? `<div class="atlas-panel-buttons atlas-directions" role="group" aria-label="${esc(ui.directions)}">` +
     acts.map(([k, label]) => k === "unstop" ? `<button type="button" data-unstop="${trip.stops.indexOf(p.id)}">${esc(label)}</button>`
       : `<button type="button" data-trip="${k}" data-place="${esc(p.id)}"><i class="atlas-dir-icon ${ACT_ICON[k]}" aria-hidden="true"></i>${esc(label)}</button>`).join("") + `</div>` : "";
 };
 // the places inside a place (place.within: the headings under it on the site), each with its own text
 const WI = ui.within;
-const withinSection = p => (p.within?.length ? `<section class="atlas-panel-section"><h3>${esc(WI.title)}</h3><ul class="atlas-list atlas-within-list">` +
-  p.within.map((w, i) => `<li><button type="button" data-within="${esc(p.id)}:${i}"><span>${esc(w.name)}</span></button></li>`).join("") + `</ul></section>` : "");
+const withinSection = p => (p.within?.length ? `<section class="atlas-panel-section"><h3>${esc(p.below ? ui.underground?.title ?? WI.title : WI.title)}</h3><ul class="atlas-list atlas-within-list">` +
+  // a complex that goes down (place.below): from the surface to the deepest
+  p.within.map((w, i) => [w, i]).sort(([a], [b]) => (p.below ? (a.depth ?? 0) - (b.depth ?? 0) : 0)).map(([w, i]) => `<li><button type="button" data-within="${esc(p.id)}:${i}"><span>${esc(w.name)}</span>` +
+    (w.depth != null && vector.under ? `<small>${esc(vector.depthText(w.depth))}</small>` : "") + `</button></li>`).join("") + `</ul></section>` : "");
+// how deep, in the underground view only
+const atDepth = d => (d != null && vector.under ? ui.underground?.at?.replace("{depth}", vector.depthText(d)) : null);
+// the places of a city that go down (a site or district with a depth), on its card in the underground view
+const underSitesSection = p => {
+  const xs = vector.under && p.map ? cityItems(p).filter(i => i.depth != null).sort((a, b) => a.depth - b.depth) : [];
+  return xs.length ? `<section class="atlas-panel-section"><h3>${esc(ui.underground?.title ?? "")}</h3><ul class="atlas-list atlas-within-list">` +
+    xs.map(i => `<li><button type="button" data-under-site="${esc(p.id)}:${i.key}"><span>${esc(i.name)}</span><small>${esc(vector.depthText(i.depth))}</small></button></li>`).join("") +
+    `</ul></section>` : "";
+};
+/* A place of a city below the surface: its text, without entering the city (no city map below); the map goes
+   close to it, where its name is */
+function showUnderSite(id, key, { move = true } = {}) {
+  const entry = byId.get(id), p = entry?.place, it = p?.map && cityItems(p).find(i => i.key === key);
+  if (!it) return;
+  if (mv?.isOpen) mv.close();
+  if (city?.onPlanet) leaveCity();
+  if (!vector.under) vector.setUnder(true);
+  openPanel(`<div class="atlas-panel-body">` +
+    `<button type="button" class="atlas-city-up" data-place="${esc(p.id)}">‹ ${esc(p.name)}</button>` +
+    `<h2 class="atlas-city-h">${it.n ? `<span class="atlas-city-n">${it.n}</span>` : ""}${esc(it.name)}</h2>` +
+    `<div class="atlas-card-meta">${esc([it.kind === "site" ? C.site : C.district, p.name, atDepth(it.depth)].filter(Boolean).join(" · "))}</div>` +
+    (it.text ?? []).map(t => `<p>${esc(t)}</p>`).join("") + `</div>`, { link: it.link, share: true });
+  panel.dataset.place = p.id;
+  for (const el of document.querySelectorAll(".lbl-under-site.is-on")) el.classList.remove("is-on");
+  document.querySelector(`.lbl-under-site[data-city="${p.id}"][data-key="${key}"]`)?.classList.add("is-on");
+  if (move && it.ll) {
+    map.setMaxZoom(CITY_MAX);
+    const off = panelOffset() ?? [0, 0];
+    map.flyTo({ center: it.ll, zoom: Math.max(map.getZoom(), 16), offset: [off[0] / 2, -off[1] / 2], duration: 1000 });
+  }
+}
+vector.on("undersite", ({ id, key }) => showUnderSite(id, key, { move: false }));
 function showWithin(id, i) {
   const entry = byId.get(id), p = entry?.place, it = p?.within?.[i];
   if (!it) return;
@@ -456,7 +499,7 @@ function showWithin(id, i) {
   if (city?.onPlanet) leaveCity();
   openPanel(`<div class="atlas-panel-body">` +
     `<button type="button" class="atlas-city-up" data-place="${esc(p.id)}">‹ ${esc(p.name)}</button>` +
-    `<h2>${esc(it.name)}</h2><div class="atlas-card-meta">${esc([WI.of.replace("{place}", p.name), atlas.regionName(p)].filter(Boolean).join(" · "))}</div>` +
+    `<h2>${esc(it.name)}</h2><div class="atlas-card-meta">${esc([WI.of.replace("{place}", p.name), atlas.regionName(p), atDepth(it.depth)].filter(Boolean).join(" · "))}</div>` +
     (it.text ?? []).map(t => `<p>${esc(t)}</p>`).join("") + `</div>`, { link: it.link, share: true });
   panel.dataset.place = p.id;
   atlas.focus(entry, { offset: panelOffset() });
@@ -470,7 +513,7 @@ function placePanel(p) {
     intro(p.pop, p.link) + wanderHtml(p) +
     (p.map ? `<button type="button" class="atlas-city-open" data-city="${esc(p.id)}"><i class="lbl-citymap"></i><span>${esc(ui.city.open)}</span>` +
       `<small>${esc([p.map.sites.length && `${p.map.sites.length} ${ui.city.places}`, p.map.districts.length && `${p.map.districts.length} ${ui.city.districts.toLowerCase()}`].filter(Boolean).join(" · "))}</small></button>` : "") +
-    directions + withinSection(p) + timeSlot(p) + masterSection(p) + planesHtml(mv && [...(MV.void?.aumyr?.some(a => a.place === p.id) ? [{ id: "", name: MV.void.name, kind: "void" }] : []), ...mv.of(p.id)]) +
+    directions + withinSection(p) + underSitesSection(p) + timeSlot(p) + masterSection(p) + planesHtml(mv && [...(MV.void?.aumyr?.some(a => a.place === p.id) ? [{ id: "", name: MV.void.name, kind: "void" }] : []), ...mv.of(p.id)]) +
     (p.type !== "region" && near.length
       ? `<section class="atlas-panel-section"><h3>${esc(ui.nearby)}</h3><ul class="atlas-list">` +
         near.map(({ place: n }) => `<li><button type="button" data-place="${esc(n.id)}"><img src="${esc(iconOf(n.type))}" alt=""><span>${esc(n.name)}</span><small>${esc(ui.types?.[n.type] ?? "")}</small></button></li>`).join("") +
@@ -478,6 +521,36 @@ function placePanel(p) {
       : "") +
     `</div>`;
 }
+
+/* ---------- Below the surface (src/atlas.yml underground): a button between the surface and the underground,
+   lit below ---------- */
+const UG = ui.underground ?? {};
+const underBox = !vector.underground || embedded ? null : control("top-right", "atlas-under");
+if (underBox) {
+  underBox.innerHTML = `<button type="button" class="atlas-under-toggle" aria-pressed="false"></button>`;
+  underBox.firstChild.addEventListener("click", () => vector.setUnder(!vector.under));
+}
+function underButton(on) {
+  if (!underBox) return;
+  const b = underBox.firstChild, label = on ? UG.up : UG.down;
+  b.title = label;
+  b.setAttribute("aria-label", label);
+  b.setAttribute("aria-pressed", String(on));
+  underBox.classList.toggle("is-under", on);
+}
+underButton(vector.under);
+// where a place is: below only, or from the surface down
+const shownBelow = p => vector.goesBelow(p), shownAbove = p => !vector.isBelow(p);
+vector.on("under", on => {
+  underButton(on);
+  pointMenu?.remove();
+  // a card of a place not on this side closes; a route stays (on the surface)
+  const open = openPlace(), p = open && byId.get(open)?.place;
+  if (p && !(on ? shownBelow(p) : shownAbove(p)) && !panel.querySelector(".atlas-trip")) closePanel();
+  // one that stays: again, with its depths (in the underground view) or without
+  else if (p && !panel.hidden && !panel.querySelector(".atlas-trip")) show(open, { animate: false, move: false });
+  writeUrl();
+});
 
 // a place that moves (Olovar): where the year of the timeline has it, a link to the place it is over
 function wanderHtml(p) {
@@ -491,6 +564,9 @@ function show(target, { animate = true, move = true } = {}) {
   if (!entry) return;
   if (mv?.isOpen) mv.close(); // a place of Aumyr: down to the planet
   if (city?.onPlanet) leaveCity(); // another place: out of the city's panel
+  // a place on the other side (below or above): there first
+  const p = entry.place;
+  if (vector.under ? !shownBelow(p) : !shownAbove(p)) vector.setUnder(!vector.under);
   openPanel(placePanel(entry.place), { link: entry.place.link, share: true });
   panel.dataset.place = entry.place.id;
   atlas.focus(entry, { animate, move, offset: panelOffset() });
@@ -504,9 +580,9 @@ const C = ui.city;
 function enterCity(id, { key = null, move = true } = {}) {
   const p = byId.get(id)?.place;
   if (!p?.map) return;
+  if (vector.under) vector.setUnder(false); // a city's map is of the surface
   if (mv?.isOpen) mv.close();
   if (city && !city.onPlanet) city.close();
-  stopMeasure();
   if (!p.map.bbox) {
     city = openCity(atlas, p, { onClose: () => { city = null; writeUrl(); } });
     return writeUrl();
@@ -958,6 +1034,7 @@ const eleText = m => (settings.units === "imperial"
   ? (m < 50 ? ui.lowland.replace("{n}", "150 ft") : `≈ ${(Math.round((m * 3.28084) / 100) * 100).toLocaleString(lang)} ft`)
   : (m < 50 ? ui.lowland.replace("{n}", "50 m") : `≈ ${(Math.round(m / 50) * 50).toLocaleString(lang)} m`));
 function openPointMenu(lngLat) {
+  if (vector.under) return; // below the surface: the terrain, roads and routes are the surface's
   const end = pointOf(lngLat), loc = pointLoc(end);
   const L = ui.legend, TERRAIN = { c: L.clear, w: L.woods, f: L.forest, h: L.hill, m: L.mountain, d: L.desert, s: L.swamp, i: L.ice, "~": L.shallows, ".": ui.water };
   const near = nearestPlace(loc), nearKm = near ? atlas.kmBetween(near.loc, loc) : 0;
@@ -1092,6 +1169,7 @@ panel.addEventListener("click", async e => {
   if (t.dataset.city) return enterCity(t.dataset.city);
   if (t.dataset.cityKey) return citySelect(t.dataset.cityKey);
   if (t.dataset.within) { const [id, i] = t.dataset.within.split(":"); return showWithin(id, +i); }
+  if (t.dataset.underSite) { const [id, key] = t.dataset.underSite.split(":"); return showUnderSite(id, key); }
   if ("cityHome" in t.dataset) return cityHome();
   if (t.dataset.trip) {
     if (t.dataset.trip === "stop") trip.stops.push(t.dataset.place);
@@ -1218,7 +1296,9 @@ function searchInner(q, limit = 8) {
 }
 function showInner(it) {
   if (it.kind === "within") return showWithin(it.place.id, it.i);
-  // a site of a city map: on it if it is drawn there, else the city, then its text
+  // a site of a city map: below, one that goes down is shown there; else on it if it is drawn there, else the
+  // city, then its text
+  if (vector.under && cityItems(it.place).find(i => i.key === it.key)?.depth != null) return showUnderSite(it.place.id, it.key);
   const drawn = cityItems(it.place).find(i => i.key === it.key)?.ll;
   if (drawn) return enterCity(it.place.id, { key: it.key });
   enterCity(it.place.id);
@@ -1419,7 +1499,7 @@ if (masterBox) {
 const HEX_TERRAIN = { c: ui.legend.clear, w: ui.legend.woods, f: ui.legend.forest, h: ui.legend.hill, m: ui.legend.mountain, d: ui.legend.desert, s: ui.legend.swamp, i: ui.legend.ice, "~": ui.legend.shallows, ".": ui.water.sea };
 let hexPopup = null;
 map.on("click", e => {
-  if (vector.style !== "hex" || !vector.hex || atlas.intercept || picking) return;
+  if (vector.style !== "hex" || !vector.hex || atlas.intercept || picking || vector.under) return;
   const h = vector.hexInfo(e.lngLat);
   if (h) openHex(h);
 });
@@ -1815,7 +1895,6 @@ function showPlane(id, { animate = true } = {}) {
   if (!mv) return;
   const p = id ? mv.byId.get(id) : null;
   if (!mv.isOpen) {
-    stopMeasure();
     if (city && !city.onPlanet) city.close();
     if (city?.onPlanet) leaveCity();
     if (!panel.hidden && panel.querySelector(".atlas-trip")) clearTrip();
@@ -2180,7 +2259,7 @@ button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.s
    (3D, Master), then the atlas (share, full screen, settings, guide), in groups; the view (zoom, and in 3D
    tilt, turn and the compass) at the bottom right, where the panel on the left never covers it */
 {
-  const GROUPS = [["atlas-layers", "atlas-legend"], ["atlas-3d", "atlas-master"], ["atlas-share", "atlas-fs", "atlas-print", "atlas-settings", "atlas-info", "atlas-open"]];
+  const GROUPS = [["atlas-layers", "atlas-legend", "atlas-under"], ["atlas-3d", "atlas-master"], ["atlas-share", "atlas-fs", "atlas-print", "atlas-settings", "atlas-info", "atlas-open"]];
   const top = corner["top-right"];
   for (const group of GROUPS) {
     const els = group.map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
@@ -2233,7 +2312,8 @@ document.addEventListener("keydown", e => {
   }
 });
 
-/* ---------- Start: ?place=<id> (links from the site, shared links) ---------- */
+/* ---------- Start: ?u=1 (below the surface), ?place=<id> (links from the site, shared links) ---------- */
+if (params.get("u") === "1") vector.setUnder(true);
 const wanted = params.get("p") ?? params.get("place");
 if (wanted && byId.has(wanted)) {
   // a link with a view: the card opens on that view, not on the place's own

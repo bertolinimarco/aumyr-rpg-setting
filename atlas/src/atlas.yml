@@ -29,6 +29,16 @@ unreachable: [olovar]
 # same place for everyone. Olovar, the flying city, goes from volcano to volcano (the site: it often hovers over
 # one, its crystals feed on the heat): `over` the places it stays above, `stay` years above each, `flight` years
 # from one to the next, `seed` the order of its stops.
+# Below the surface: one underground for the whole planet, shown in place of the surface (the button by Layers).
+# What is known there is where things are, each with its depth in km: the places below (src/places.yml `depth`),
+# the places that go down from the surface (`below`: how deep; `depths`: of their sections, by their Italian
+# name), the shapes of maps/source/under/<part>.geojson (approximate: waters, magma, the fungus of Umbral; their
+# first draft: tools/vector/under.py), one file per part of the world (`parts`: main, the continent of the
+# atlas; the others when they come). `deep`: from here on (km) the darkest colour
+underground:
+  deep: 8
+  parts: [main]
+
 wanderers:
   olovar: {over: [kandros, fauci-di-orne, montagne-dorso-di-fiamma, sorgenti-del-magma], stay: 3, flight: 2, seed: 11}
 water:

@@ -414,6 +414,7 @@ export function cityLoader(map, cities, { base = "", worldMax, onChange, on3d, m
     const z = map.getZoom(), b = map.getBounds(), { lng, lat } = map.getCenter();
     if (three && z < CITY_IN - 0.5) set3d(false); // back at the world: flat again
     // deeper than the world only over a city (about 3 km around it); once deep, panning away keeps the zoom
+    // (below the surface too: the city under the veil, as the world, with the places that go down)
     const near = cities.some(c => inBox(c.map.bbox, { getWest: () => lng, getEast: () => lng, getSouth: () => lat, getNorth: () => lat }, 0.03));
     if (near) map.setMaxZoom(CITY_MAX);
     else if (z <= worldMax + 0.01) map.setMaxZoom(worldMax);

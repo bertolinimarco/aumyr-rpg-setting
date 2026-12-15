@@ -94,6 +94,8 @@
   copy: https://www.deviantart.com/memod/art/Frogster-game-concept-05-318588125
   copyBy: memod
   pop: {it: 'Dunmere è un grosso insediamento di case dal tetto spiovente e appuntito, un’oasi di civiltà nelle montagne selvagge.', en: 'The city is a large settlement of steep and pointed rooftop houses, an oasis of civilization in the wild mountains.'}
+  below: 0.1
+  depths: {Grotta dei Cristalli: 0.1}
 
 - id: brean
   type: capital
@@ -103,6 +105,7 @@
   copy: https://www.andreasrocha.com
   copyBy: andreasrocha
   pop: {it: 'La città di Brean risulta ben visibile anche da grosse distanze, data la sua alta Torre Celeste.', en: 'The city of Brean is also clearly visible from great distances, given its high Celestial Tower.'}
+  below: 0.3
 
 - id: nordur
   type: capital
@@ -112,6 +115,8 @@
   copy: https://www.deviantart.com/eliott-chacoco/art/Swamp-City-741285341
   copyBy: eliott-chacoco
   pop: {it: 'Conosciuta anche come la “Città sui Pali” o “La Città Sospesa”, Nordur è un grosso insediamento popolato principalmente da mezzelfi, halfling e razze miste.', en: 'Also known as the "City on the Stakes" or "The Suspended City", Nordur is a large settlement populated mainly by half-elves, halflings and mixed races.'}
+  below: 0.1
+  depths: {Grotta delle Luci: 0.1}
 
 - id: highpine
   type: capital
@@ -121,6 +126,8 @@
   copy: https://www.deviantart.com/winterkeep/art/City-of-Baldur-s-Gate-760888253
   copyBy: winterkeep
   pop: {it: 'Highpine, con i suoi ricchi quartieri e i numerosi campi coltivati delle fattorie circostanti, è una perfetta città fortificata, dimora dei nobili e dell''Assemblea.', en: 'Highpine, with its rich neighbourhoods and numerous cultivated fields of the surrounding farms, is a perfect fortified city, home of the nobles and the Assembly.'}
+  below: 0.3
+  depths: {La Camera Bianca: 0.05, Pozzo della Speranza: 0.3, Quartiere Nord: 0.02}
 
 - id: silverstone
   type: capital
@@ -139,6 +146,8 @@
   copy: https://www.deviantart.com/nele-diel/art/City-in-the-Lowlands-693529688
   copyBy: nele-diel
   pop: {it: 'E’ la città dedicata al Grande Padre, posta su uno sperone di roccia meteorica nella parte nord dell’isola di Inkari.', en: 'It is the city dedicated to the Great Father, situated on a spur of meteoric rock in the northern part of the island. '}
+  below: 0.5
+  depths: {Pozzo Ardente: 0.5, Cripte della Tradizione: 0.05}
 
 - id: meentum
   type: capital
@@ -148,6 +157,8 @@
   copy: https://www.deviantart.com/micahvanzandt/art/Follow-the-lights-371889364
   copyBy: micahvanzandt
   pop: {it: 'E’ posta in un’immensa grotta naturale e tutta l’area, dalla forma delle case, alle splendide fontane, ai giardini di felci multicolori, ricorda il credo e la dottrina della Grande Madre.', en: 'It is located in an immense natural cave and the whole area, from the shape of the houses, to the splendid fountains, to the multicolored ferns gardens, reminds us of the creed and doctrine of the Great Mother.'}
+  below: 0.5
+  depths: {Le Piattaforme: 0.1, Il Tribunale: 0.2, Sensorium: 0.2, Santuario della Grande Madre: 0.2, La Luce Bianca: 0.2, Sentieri del Sapere: 0.2, Umbral: 0.2, La Lama Spezzata: 0.3}
 
 - id: atanis
   type: capital
@@ -166,6 +177,8 @@
   copy: https://www.deviantart.com/iidanmrak/art/Main-town-339292813
   copyBy: iidanmrak
   pop: {it: 'Posta nel mezzo di una grande pianura ma non troppo distante dalle coste del Mare della Notte, la capitale di Kessen è favorita da un clima quasi sempre mite per via alcuni venti caldi provenienti dalle gole delle Montagne Nebbiose.', en: 'Located in the middle of a large plain but not too far from the coast of the Night Sea, Kessen''s capital city is blessed by a mild climate almost always due to some warm winds from the gorges of the Cloud Mountains.'}
+  below: 0.1
+  depths: {Vecchia Fonte: 0.1, Masso del Furore: 0.1, Ounemuïl: 0.1}
 
 - id: fivestar
   type: capital
@@ -175,6 +188,8 @@
   copy: https://www.deviantart.com/jbrown67/art/Fantasy-City-722552486
   copyBy: jbrown67
   pop: {it: 'Fivestar è la più grande città del mondo conosciuto, con i suoi grandi templi, le sue torri millenarie e i suoi palazzi antichi.', en: 'Fivestar is the world''s largest known city, with its large temples, ancient towers and ancient palaces, nestled in a lava rock promontory in the middle of the Night Sea.'}
+  below: 0.1
+  depths: {Necropoli: 0.1}
 
 - id: veloras
   type: capital
@@ -193,6 +208,8 @@
   copy: https://www.deviantart.com/chriscold/art/Veins-435003842
   copyBy: chriscold
   pop: {it: 'L’intera zona è stata costruita su un fiume di lava solidificato nel corso dei secoli, che ha formato una vallata surreale dal terreno nerastro.', en: 'The entire area has been built on a river of solidified lava over the centuries, which has formed a surreal valley with blackish soil. '}
+  below: 0.5
+  depths: {Grotte Lucenti: 0.02, Monastero della Mano Nera: 0.05}
 
 - id: pendor
   type: capital
@@ -202,6 +219,8 @@
   copy: https://www.deviantart.com/marktarrisse/art/City-in-the-desert-490024968
   copyBy: marktarrisse
   pop: {it: 'Pendor, la Vecchia capitale di Thanaros, rappresenta un trionfo di architettura del passato: palazzi dalle morbide linee ricurve, guglie decorate, fontane dallo stile ricercato e decorazioni frutto di mani esperte sono visioni molto comuni in tutta questa vecchia città. ', en: 'Pendor, the old capital of Thanaros, represents a triumph of architecture from the past: palaces with soft curved lines, decorated spires, fountains with a refined style and decorations made by expert hands are very common visions throughout this old capital.'}
+  below: 1
+  depths: {Rifugio della Mente: 0.3}
 
 - id: viriana
   type: capital
@@ -211,6 +230,8 @@
   copy: https://www.deviantart.com/ravirr17/art/Desert-port-city-349001309
   copyBy: ravirr17
   pop: {it: 'Viriana è frutto di un progetto architettonico congiunto tra varie razze e percorrendo una delle sue strade è possibile imbattersi in palazzi simili a quelli delle città del nord, o in case basse e dal tetto pianeggiante tipiche del sud.', en: 'Viriana is the result of a joint architectural project between various races and along one of its streets you can come across buildings similar to those of the cities of the north, or low, flat-roofed houses typical of the south. '}
+  below: 0.3
+  depths: {Grotte Grigie: 0.03, Le Cinque Lune: 0.05, Tempio del Serpente: 0.3}
 
 - id: nayalis
   type: capital
@@ -220,6 +241,8 @@
   copy: https://www.deviantart.com/adampaquette/art/Setessa-THEROS-393109436
   copyBy: adampaquette
   pop: {it: 'Anche se molti elfi sostengono che la capitale di Laendil sarebbe dovuta sorgere a Mistdeep, la città di Nayalis è sempre stata considerata il “Centro della Foresta”.', en: 'Although many elves claim that Laendil''s capital was supposed to rise in Mistdeep, the city of Nayalis has always been considered the "Forest Center"'}
+  below: 0.2
+  depths: {Rovine di Mel’Shir: 0.2}
 
 - id: elerin
   type: capital
@@ -238,6 +261,8 @@
   copy: https://www.deviantart.com/robertcrescenzio/art/Fantasy-City-602736457
   copyBy: robertcrescenzio
   pop: {it: 'Kartar, la capitale di Kartaren, è posta su un crocevia e riveste un ruolo importante per il commercio con le regioni circostanti. ', en: 'Kartar, the capital of Kartaren, is situated at a crossroads and plays an important role in trade with the surrounding regions.'}
+  below: 0.5
+  depths: {La Caverna Rossa: 0.1, Le Miniere: 0.5}
 
 - id: damodar
   type: capital
@@ -272,6 +297,7 @@
   type: city
   loc: [2678, 1331]
   name: {it: Daxxos, en: Daxxos}
+  below: 0.3
 
 - id: zaldar
   type: city
@@ -282,6 +308,7 @@
   type: city
   loc: [3029, 3187]
   name: {it: Fel-Doras, en: Fel-Doras}
+  below: 0.3
 
 - id: innerdale
   type: city
@@ -392,6 +419,7 @@
   type: city
   loc: [1343, 3419]
   name: {it: Morun, en: Morun}
+  below: 0.1
 
 - id: greenriver
   type: city
@@ -402,6 +430,7 @@
   type: city
   loc: [1140, 3338]
   name: {it: Kinderun, en: Kinderun}
+  below: 0.3
 
 - id: lonestar
   type: city
@@ -543,6 +572,7 @@
   copy: https://www.deviantart.com/jeremypaillotin/art/Fortress-of-the-Arch-584740275
   copyBy: jeremypaillotin
   pop: {it: 'Un tempo una fortezza perfino più grande di Highpine e sede del Casato Darkwind, ora il castello è di proprietà di un nobile locale che usa la fortezza come luogo di intrattenimenti e banchetti esclusivi per i suoi ospiti famosi. ', en: 'Once an even larger fortress than Highpine and home to the Darkwind family, the castle is now owned by a noble local who uses the fortress as a place of entertainment and often exclusive banquets for his famous guests. '}
+  below: 0.1
 
 - id: angor
   type: keep
@@ -580,6 +610,7 @@
   copy: https://www.deviantart.com/blindlynx82/art/Sunken-Village-459477981
   copyBy: blindlynx82
   pop: {it: 'Si tratta di una roccaforte quasi completamente sommersa: le creature che infestano questa zona non lasciano mai l’area circostante e raramente si intravedono in superficie, tanto da far pensare che un qualche potere possa essere ancora vivo nelle sue profondità invase dall’acqua.', en: 'It is an almost completely submerged stronghold: the creatures that infest this area never leave the surrounding area and rarely glimpse on the surface, so much so as to suggest that some power can still be alive in its depths invaded by water.'}
+  below: 1.5
 
 - id: amakur
   type: keep
@@ -589,6 +620,7 @@
   copy: https://www.deviantart.com/ron-faure/art/Island-Castle-635705313
   copyBy: ron-faure
   pop: {it: L’antica fortezza di Amakur è stato per anni sede di una organizzazione della Confraternita dedita al pattugliamento del Mare della Notte in cerca di attività criminale e di contrabbando., en: The ancient fortress of Amakur has for years been the seat of an organization of the Council dedicated to patrolling the Night Sea in search of criminal activity and smuggling.}
+  below: 0.3
 
 - id: torre-solitaria
   type: keep
@@ -672,6 +704,7 @@
   copy: https://www.deviantart.com/cury/art/Castle-Ruins-393139045
   copyBy: cury
   pop: {it: 'Più che una vera e propria fortezza, Myrdar è ora un insieme di grosse pietre e rovine.', en: 'Unlike than a fortress, Myrdar is now a collection of large stones and ruins. '}
+  below: 0.2
 
 - id: castello-firemag
   type: keep
@@ -690,6 +723,8 @@
   copy: https://www.deviantart.com/guang-yang/art/Nightmare-Tower-109930829
   copyBy: guang-yang
   pop: {it: 'In una posizione imprecisata, molto al di là dei confini Ovest di Faeland e oltre il Mare delle Anime, si trova il complesso chiamato Isole di Exus. L’intera area è avvolta da un campo di forza magico costituito da una moltitudine di incantesimi mantenuti da un’amalgama di magia e tecnologia degli Askari.', en: 'In an undisclosed location, far beyond the west borders of Faeland and beyond the Sea of Souls, lies the complex called Exus Islands. The whole area is surrounded by a magic force field consisting of a multitude of spells maintained by an amalgam of magic and technology of the Askari.'}
+  below: 1
+  depths: {I Guardiani: 0}
 
 - id: treskor
   type: village
@@ -1384,6 +1419,8 @@
   copy: https://www.deviantart.com/lostsoul12a1/art/Underwater-City-50119438
   copyBy: lostsoul121
   pop: {it: 'Valimar è l’argomento preferito dalla gente di mare. Pare che esista una gigantesca città sottomarina al largo delle coste tra Laentas e Nordavind. ', en: 'Valimar is the favourite topic for seafarers. There seems to be a gigantic underwater city off the coast between Laentas and Nordavind. '}
+  below: 1
+  depths: {L’Isola: 0, Torre degli abissi: 0.5, La Città Sottomarina: 1}
 
 - id: zimara
   type: ruin
@@ -1393,6 +1430,8 @@
   copy: https://www.deviantart.com/piotrdura/art/Crystal-cave-583595876
   copyBy: piotrdura
   pop: {it: 'Zimara è il sogno proibito di ogni cercatore di tesori. Primo punto di scavo nelle profondità delle montagne, questa città degli Askari è stata ricavata da una serie di miniere e gallerie scavate con tecniche sconosciute, corridoi resi perfettamente lisci e tondi tramite la tecnologia antica. ', en: 'Zimara is the forbidden dream of every treasure hunter. The first excavation point in the depths of the mountains, this Askari town has been carved from a series of mines and tunnels excavated with unknown techniques, corridors made perfectly smooth and round through ancient technology. '}
+  below: 2
+  depths: {Miniere di Zimara: 0.2, Le camere circolari: 1, Rovine della Città Splendente: 2}
 
 - id: gherzul
   type: ruin
@@ -1402,6 +1441,8 @@
   copy: https://www.deviantart.com/asahisuperdry/art/Ruins-underground-587621742
   copyBy: asahisuperdry
   pop: {it: 'Conosciuta anche come “La Necropoli”, Gherzul è un grande rovina Askari sotterranea formata da centinaia di catacombe connesse sia da piccoli cunicoli che da grandi tunnel. ', en: 'Also known as "The Ancient Necropolis" is a large underground city formed by hundreds of catacombs connected by small tunnels and large tunnels. '}
+  below: 6
+  depths: {Il Tempio della Vita: 0.1, Catacombe della Resurrezione: 0.5, Camere della Conservazione: 0.5, Sepolcro di Mok-Hothep: 1.5, L’Ossario: 2.5, Sentieri della Notte Profonda: 6}
 
 - id: xartar
   type: ruin
@@ -1411,6 +1452,8 @@
   copy: https://www.deviantart.com/chriscold/art/Dragonfel-575557275
   copyBy: chriscold
   pop: {it: 'Ex metropoli e probabilmente capitale degli Askari, Xartar è il più grande complesso sotterraneo conosciuto, formato da svariati dungeon collegati che si snodano nelle profondità della terra.', en: 'Former metropolis and probably the capital of Askari, Xartar is the largest known underground complex, formed by several connected dungeons that wind through the depths of the earth. '}
+  below: 3
+  depths: {Avamposto degli Esploratori: 0.5, Gli Anelli di Xartar: 2, Quartiere Nord: 2, Quartiere Sud: 2, Quartiere Est: 2, Quartiere Ovest: 2, L’Obelisco: 2.2}
 
 - id: perdol
   type: ruin
@@ -1420,6 +1463,8 @@
   copy: https://www.deviantart.com/mirojohannes/art/Old-Mine-339872828
   copyBy: mirojohannes
   pop: {it: 'Si dice che ben pochi abbiano sofferto quanto gli abitanti dell’antica città di Perdol. Alcune testimonianze trovate in superficie mostrano i resti di un insediamento splendente e ricchissimo, nel quale era possibile trovare ogni sorta di benessere materiale o spirituale.', en: 'It is said that very few have suffered as much as the inhabitants of the ancient city of Perdol. Some of the testimonies found on the surface show the remains of a splendid and very rich settlement, in which it was possible to find all sorts of material and spiritual wellbeing. '}
+  below: 0.4
+  depths: {La Spaccatura: 0.05, La Città dei Ponti: 0.2, Palude Profonda: 0.4}
 
 - id: lheng
   type: ruin
@@ -1429,6 +1474,8 @@
   copy: https://www.deviantart.com/anthonyavon/art/Abyss-563560299
   copyBy: anthonyavon
   pop: {it: 'Il modo migliore per descrivere Lheng è immaginarsi una torre rovesciata, o un cratere circolare, che si apre nel terreno, largo trecento metri e profondo almeno cinque volte tanto.', en: 'The best way to describe Lheng is to imagine an inverted tower, or a circular crater, which opens into the ground, three hundred meters wide and at least five times deep. '}
+  below: 1.5
+  depths: {La Torre Inversa: 0.1, Koiansterruu: 0.75, Nido di Tholkor: 1.5}
 
 - id: kandros
   type: ruin
@@ -1438,6 +1485,9 @@
   copy: https://www.deviantart.com/vandervals/art/Matte-painting-lava-city-214303673
   copyBy: vandervals
   pop: {it: 'Kandros è considerata la Fucina del Mondo. Situata all’interno del più grande complesso vulcanico di Aumyr, è un dedalo di stanze di pietra lavica e ossidiana, temprate dal fuoco e dal magma.', en: 'Kandros is considered the Forge of the World. Situated inside the largest volcanic complex in Aumyr, it is a maze of lava and obsidian stone rooms, tempered by fire and magma.'}
+  # the complex goes down into the volcano (src/atlas.yml underground): how deep, and its sections
+  below: 8
+  depths: {La Città del Fuoco: 1, Uulumatsu: 1.2, Camini Oscuri: 1.5, Cava dei Cento Sentieri: 3.5, La Forgia Antica: 8}
 
 - id: lornat
   type: ruin
@@ -1447,6 +1497,8 @@
   copy: https://www.deviantart.com/azot2019/art/Sacred-Ruins-765930168
   copyBy: azot2019
   pop: {it: 'Una grande fontana, ora prosciugata, costituisce tutto ciò che resta dell’antica città di Lornat, al centro dei monti di Merosh. ', en: 'A large fountain, now drained, is all that remains of the ancient city in the middle of the Merosh Mountains.'}
+  below: 0.5
+  depths: {La Fonte: 0, I Misteri: 0.5}
 
 - id: irem
   type: ruin
@@ -1456,6 +1508,8 @@
   copy: https://www.deviantart.com/alynspiller/art/Desert-754355938
   copyBy: alynspiller
   pop: {it: 'Nessuno è in grado di stabilire dove si trovi con certezza. Avventurieri narrano di spedizioni nel deserto alla ricerca di questa favolosa “Città dalle Mille Colonne”, e l’unica testimonianza di un luogo simile è giunta tramite degli scritti di un avventuriero reso pazzo dai pericoli mortali del deserto. ', en: 'Nobody can determine where it is with certainty. Adventurers tell of expeditions to the desert in search of this fabulous "City of Thousand Pillars", and the only testimony of such a place came through the writings of an adventurer made crazy by the deadly dangers of the desert. '}
+  below: 0.8
+  depths: {Il Sentiero Perduto: 0}
 
 - id: olovar
   type: ruin
@@ -1492,6 +1546,7 @@
   copy: https://www.deviantart.com/demonplay/art/Ancient-Stone-565477405
   copyBy: demonplay
   pop: {it: 'Molti avventurieri affermano che chiunque si immerga nelle acque di una sorgente sul fondo di una grotta segreta, a sua volta in fondo ad un pericoloso dungeon sotto i Picchi della Mente chiamato Morius, diventi immune a qualsiasi danno per diversi giorni. ', en: 'Many adventurers claim that anyone who plunges into the waters of a spring at the bottom of a secret cave, at the end of a dangerous dungeon under the Mind Peaks called Morius, becomes immune to any damage for several days. '}
+  below: 1
 
 - id: valle-dell-eco
   type: location
@@ -1519,6 +1574,7 @@
   copy: https://www.deviantart.com/ultragriffy/art/Cavernous-425102241
   copyBy: ultragriffy
   pop: {it: 'E’ la principale miniera della regione, da cui si estraggono le famose pietre con venature color rosso fuoco.', en: 'It is the main mine in the region, from which the famous stones with fire red veins are extracted.'}
+  below: 0.3
 
 - id: ghar-melon
   type: location
@@ -1528,6 +1584,7 @@
   copy: https://www.deviantart.com/jeffchendesigns/art/Ancient-Temple-704500269
   copyBy: jeffchendesigns
   pop: {it: 'Anche se il nome significa “La Prima Casa”, nella lingua del continente, è oggetto di controversie il fatto che una fortezza così antica e non di origine Nativa possa trovarsi in queste zone.', en: 'Even if the name means "The First Home", in the language of the continent, it is controversial that a fortress so ancient and not of native origin can be found in these areas.'}
+  below: 1
 
 - id: bocca-di-pietra
   type: location
@@ -1582,6 +1639,7 @@
   copy: https://www.deviantart.com/lyno3ghe/art/Environment-Mines-182189728
   copyBy: lyno3ghe
   pop: {it: 'Un tempo scavo archeologico protetto dalla Confraternita, oggi è costituito da un dungeon con diverse camere sotterranee.', en: 'Once an archaeological excavation protected by the Council, today it consists of a dungeon with several underground chambers. '}
+  below: 0.2
 
 - id: uvarth
   type: location
@@ -1591,6 +1649,7 @@
   copy: https://www.deviantart.com/sebastianwagner/art/Dungeon-359390614
   copyBy: sebastianwagner
   pop: {it: 'Questo insediamento elfico sorgeva un tempo nelle zone acquitrinose oggi conosciute come Palude del Pianto ed era uno dei più fulgidi esempi di architettura organica elfica: case che “crescevano” e che si espandevano con il susseguirsi delle stagioni.', en: 'This elliptical settlement once stood in the marshy areas now known as the Wailing Swamp and was one of the most shining examples of elite organic architecture: houses that "grows" and expand with the succession of seasons.'}
+  below: 0.1
 
 - id: grotte-di-balur
   type: location
@@ -1600,6 +1659,7 @@
   copy: https://www.deviantart.com/ewkn/art/Cave-114377268
   copyBy: ewkn
   pop: {it: Spesso i pescatori che transitano davanti all’entrata della grotta sostengono di intravedere qualcosa di gigantesco muoversi sopra le acque al suo interno., en: Fishermen who pass through the entrance of the cave often claim to see something gigantic moving over the waters inside the cave.}
+  below: 0.2
 
 - id: cascate-degli-amanti
   type: location
@@ -1618,6 +1678,7 @@
   copy: https://www.deviantart.com/shahabalizadeh/art/Oni-Temple-529957309
   copyBy: shahabalizadeh
   pop: {it: Si crede che in passato queste grotte naturali siano state utilizzate dalle popolazioni Native come luogo di preghiera e di tumulazione., en: It is believed that in the past these natural caves have been used by the Native people as a place of prayer and burial.}
+  below: 0.1
 
 - id: pozzo-delle-anime
   type: location
@@ -1627,6 +1688,7 @@
   copy: https://www.deviantart.com/mingrutu/art/Abyss-457328812
   copyBy: mingrutu
   pop: {it: 'Alcune oscure leggende narrano che nel dungeon conosciuto come Pozzo delle Anime, vi sia sepolta una camera contenente un’Altare degli Askari, dai poteri straordinari.', en: 'Some obscure legends tell that in the dungeon known as Well of Souls, there is buried a chamber containing an Askari Altar, with extraordinary powers.'}
+  below: 0.8
 
 - id: miniere-profonde
   type: location
@@ -1636,6 +1698,7 @@
   copy: https://www.deviantart.com/alynspiller/art/Dungeon-Passage-280728956
   copyBy: alynspiller
   pop: {it: 'Un tempo ricche di minerali preziosi, le Miniere Profonde sono ora un grande complesso sotterraneo di caverne e cunicoli, molti dei quali erosi dal tempo.', en: 'Once rich in precious minerals, the mines are now a large underground cave and passageways complex, many of which have been eroded over time.'}
+  below: 1
 
 - id: miniere-fontescura
   type: location
@@ -1645,6 +1708,7 @@
   copy: https://www.deviantart.com/namkoart/art/Mine-426436319
   copyBy: namkoart
   pop: {it: 'Antica miniera elfica d’oro e di argento, Fontescura è ora una rete di gallerie allagate e abbandonate.', en: 'An ancient gold and silver elf mine, Blackspring Mine is now a network of flooded and abandoned galleries.'}
+  below: 0.4
 
 - id: grotte-di-azumai
   type: location
@@ -1654,6 +1718,7 @@
   copy: https://www.deviantart.com/snowskadi/art/Crystal-mines-194115622
   copyBy: snowskadi
   pop: {it: 'Nella parte più a sud della regione, un insieme di canyon e pozzi a cielo aperto formano la catena di Grotte di Azumai. ', en: 'In the southernmost part of the region, a set of canyons and open pit wells form the Azumai Caves.'}
+  below: 0.5
 
 - id: avaranth
   type: location
@@ -1663,6 +1728,7 @@
   copy: https://www.deviantart.com/allrichart/art/Trail-of-Ruins-688484316
   copyBy: allrichart
   pop: {it: 'Lo scavo di Avaranth e più in generale l’intera area collinare denominata Colline Windarn è uno dei siti più singolari dell’intera regione. ', en: The Avaranth excavation site and more generally the entire hilly area called Windarn Hills is one of the most unique sites in the entire region.}
+  below: 0.5
 
 - id: golgos
   type: location
@@ -1794,16 +1860,19 @@
   type: mountain
   loc: [2591, 531.5]
   name: {it: Passo Skard, en: Skard Pass}
+  below: 0.1
 
 - id: picchi-del-gelo
   type: mountain
   loc: [2531, 647]
   name: {it: Picchi del Gelo, en: Frost Peaks, fr: Pics du Gel}
+  below: 1
 
 - id: fauci-di-orne
   type: mountain
   loc: [2662, 1272]
   name: {it: Fauci di Orne, en: Orne Jaws}
+  below: 3
 
 - id: dorso-del-serpente
   type: mountain
@@ -1824,6 +1893,7 @@
   type: mountain
   loc: [3000, 3404]
   name: {it: Corni delle Tempeste, en: Tempest Horns, fr: Cornes des Tempêtes}
+  below: 0.1
 
 - id: montagne-della-luna
   type: mountain
@@ -1834,6 +1904,7 @@
   type: mountain
   loc: [1690, 2232]
   name: {it: Montagne Nebbiose, en: Cloud Mountains}
+  below: 5
 
 - id: passo-dei-venti
   type: mountain
@@ -1849,6 +1920,7 @@
   type: mountain
   loc: [405, 3817]
   name: {it: Sorgenti del Magma, en: Magma Sources}
+  below: 2.5
 
 - id: monte-atros
   type: mountain
@@ -1859,11 +1931,13 @@
   type: mountain
   loc: [772, 1990]
   name: {it: Montagne Dorso di Fiamma, en: Flameback Mountains}
+  below: 3
 
 - id: cresta-del-mattino
   type: mountain
   loc: [878, 1393]
   name: {it: Cresta del Mattino, en: The Morning Crest}
+  below: 0.2
 
 - id: penisola-di-voros
   type: island
@@ -1899,6 +1973,7 @@
   type: island
   loc: [1490, 3897]
   name: {it: Deadmor, en: Deadmor}
+  below: 1
 
 - id: etheris
   type: island
@@ -1924,6 +1999,7 @@
   type: water
   loc: [2805, 754]
   name: {it: Denti del Drago, en: Dragons Teeth, fr: Dents du Dragon}
+  below: 0.2
 
 - id: baia-dei-lupi-solitari
   type: water
@@ -1954,11 +2030,13 @@
   type: water
   loc: [2776, 2909]
   name: {it: Lago Belit, en: Lake Belit, fr: Lac Belit}
+  below: 0.5
 
 - id: mare-dei-ghiacci-perenni
   type: water
   loc: [2990, 4009]
   name: {it: Mare dei Ghiacci Perenni, en: Frozen Ice Sea, fr: Mer des Glaces Éternelles}
+  below: 1
 
 - id: baia-di-acquerosse
   type: water
@@ -1984,6 +2062,7 @@
   type: water
   loc: [350, 4132]
   name: {it: Costa Selvaggia, en: Savage Coast, fr: Côte Sauvage}
+  below: 0.2
 
 - id: costa-solitaria
   type: water
@@ -2024,6 +2103,7 @@
   type: water
   loc: [1192, 3046]
   name: {it: Mare della Notte, en: Night Sea}
+  below: 4
 
 - id: baia-del-drago
   type: water
@@ -2034,6 +2114,7 @@
   type: water
   loc: [333, 3178]
   name: {it: Lagoprofondo, en: Deeplake, fr: Lac Profond}
+  below: 1
 
 - id: costa-del-riposo
   type: water
@@ -2069,6 +2150,7 @@
   type: water
   loc: [1011, 1986]
   name: {it: Fiume della Notte, en: Night River, fr: Fleuve de la Nuit}
+  below: 0.1
 
 - id: baia-di-myrdon
   type: water
@@ -2149,6 +2231,7 @@
   type: hill
   loc: [1546, 1876]
   name: {it: Colline del Corno, en: Horn Hills}
+  below: 0.5
 
 - id: colline-del-silenzio
   type: hill
@@ -2254,6 +2337,7 @@
   type: desert
   loc: [524, 1839]
   name: {it: Distese del Vuoto, en: Void Expanses}
+  below: 0.5
 
 - id: ultima-speranza
   type: desert

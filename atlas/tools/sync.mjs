@@ -187,7 +187,7 @@ function analyze(site = SITE) {
       }
       const pop = h?.pop || p.pop?.[lang] || null;
       out[lang].push(Object.fromEntries(Object.entries({
-        id: p.id, type: p.type, loc: p.loc, symbol: p.symbol, name, pop, link,
+        id: p.id, type: p.type, loc: p.loc, depth: p.depth, below: p.below, symbol: p.symbol, name, pop, link,
         img: p.img, copy: p.copy, copyBy: p.copyBy, tags: p.tags,
       }).filter(([, v]) => v != null && v !== "")));
     }
@@ -212,8 +212,13 @@ function analyze(site = SITE) {
     }
   }
 
-  const cities = cityMaps(pages, matched, out, warn);
-  innerSites(pages, matched, out);
+  const cities = cityMaps(pages, matched, out, warn, places);
+  innerSites(pages, matched, out, places);
+  // below the surface: every depth (src/places.yml depths) of a section, a site or a district that exists
+  for (const p of places) for (const name of Object.keys(p.depths ?? {})) {
+    const it = out.it.find(q => q.id === p.id);
+    if (![...(it?.within ?? []), ...(it?.map?.sites ?? []), ...(it?.map?.districts ?? [])].some(w => w.name === name)) warn(`places: ${p.id} depths "${name}" is not one of its sections`);
+  }
   const timeline = history({ root: ROOT, site, siteUrl: SITE_URL, languages: LANGUAGES, places, matched, slugify, warn });
   const roads = loadRoads(places, warn);
   const mv = multiverse({ root: ROOT, site, siteUrl: SITE_URL, languages: LANGUAGES, out, pages, matched, parsePage, plain, shorten, warn });
@@ -279,7 +284,7 @@ function painting(id, lang) {
 /** Where a city's painting comes from (the site's public folder, or maps/cities) and its name in data/cities */
 const imgFile = img => (img.startsWith("@cities/") ? path.join(CITIES, img.slice(8)) : path.join(SITE, ".vuepress/public", img));
 const imgName = img => (img.startsWith("@cities/") ? `map-${img.split("/")[1]}.webp` : path.basename(img));
-function cityMaps(pages, matched, out, warn) {
+function cityMaps(pages, matched, out, warn, src) {
   const images = new Set();
   for (const [id, hit] of matched) {
     const it = pages[hit.page].it.headings;
@@ -314,6 +319,7 @@ function cityMaps(pages, matched, out, warn) {
         return Object.fromEntries(Object.entries({
           name: h.text, text: h.body, link: pageUrl(hs === it ? "it" : lang, hit.page, h.anchor),
           ll: v?.ll, n: v?.n, from: v?.from,
+          depth: src.find(p => p.id === id)?.depths?.[it[j].text], // below the surface (src/places.yml depths, by its Italian name)
         }).filter(([, v]) => v != null));
       };
       // a city with no parts on the site (Raven's Cove, Daxxos): the names of its map, without texts, until the site has them
@@ -340,7 +346,7 @@ function cityMaps(pages, matched, out, warn) {
  * a map have them already, as their sites and districts (cityMaps)
  */
 const NOT_SITES = new Set(["storia", "distretti", "luoghi importanti"]);
-function innerSites(pages, matched, out) {
+function innerSites(pages, matched, out, src) {
   const keys = [...matched.values()].filter(h => h.i >= 0).map(h => `${h.page}:${h.i}`), isPlace = new Set(keys);
   for (const [id, hit] of matched) {
     // a place of its own heading: not one of the places sharing a section (the Portals under "## Portali")
@@ -354,8 +360,11 @@ function innerSites(pages, matched, out) {
       const place = list.find(p => p.id === id);
       if (!place || place.map) continue;
       const page = pages[hit.page][lang], useIt = !page || page.misaligned, hs = useIt ? it : page.headings;
+      // below the surface: the depth of a section (src/places.yml depths, by its Italian name)
+      const depths = src.find(p => p.id === id)?.depths ?? {};
       place.within = js.map(j => Object.fromEntries(Object.entries({
         name: hs[j].text, text: hs[j].body.length ? hs[j].body : null, link: pageUrl(useIt ? "it" : lang, hit.page, hs[j].anchor),
+        depth: depths[it[j].text],
       }).filter(([, v]) => v != null)));
     }
   }

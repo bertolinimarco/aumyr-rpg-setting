@@ -1212,7 +1212,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     };
   }
   // Which name wins when two collide (lower first); regions are background lettering and never collide
-  const PRIORITY = { capital: 1, sea: 2, pit: 3, city: 3, keep: 4, observatory: 4, portal: 4, coastal: 5,
+  const PRIORITY = { capital: 1, sea: 2, city: 3, keep: 4, observatory: 4, portal: 4, coastal: 5,
     geo: 6, ruin: 6, inland: 7, village: 8, location: 9, road: 10, peak: 11 };
   const decluttered = [];
   // The painted bridges (bridges.geojson, the symbol turned along the road): a named one carries its name
@@ -1284,7 +1284,10 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
         const m = summits.get(p.id); // a site on a summit (Picco di Kharnat): its elevation under the name
         // a city with its own map shows it when zoomed in, and its card opens it: no sign on the name
         const name = m ? `<span>${esc(p.name)}<span class="lbl-ele"><br>${metres(m)}</span></span>` : `<span>${esc(p.name)}</span>`;
-        const { el, marker } = own(p, add(config.wanderers?.[p.id] ? PRIORITY.capital : PRIORITY[p.type] ?? 9, label(name, fromAtlas(p.loc), `lbl-${p.type}`, '<i class="lbl-ico"></i>')));
+        // a place below the surface: shown on its level only, before the ghost names of the surface
+        // below the surface (only, or also: a complex that goes down): first among the names there
+        const pri = (config.wanderers?.[p.id] ? PRIORITY.capital : PRIORITY[p.type] ?? 9) - (goesBelow(p) ? 50 : 0);
+        const { el, marker } = own(p, add(pri, label(name, fromAtlas(p.loc), `lbl-${p.type}${isBelow(p) ? " lbl-under" : p.below ? " lbl-both" : ""}`, '<i class="lbl-ico"></i>')));
         placeMarkers.push({ marker, place: p });
         if (p.id === "perdol") perdol.el = el;
       }
@@ -1294,10 +1297,10 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     // the other summits: elevation only, the highest from farther away
     for (const f of peaks.features) if (!f.properties.id)
       add(PRIORITY.peak + f.properties.rank, label(metres(f.properties.m), f.geometry.coordinates, `lbl-peak lbl-peak-${f.properties.rank}`, '<i class="lbl-tri"></i>'));
-    perdol.pit = add(PRIORITY.pit, label("La Frattura", ll(4004, 2490), "lbl-pit")).el;
     // the rest of the planet, not drawn yet
     if (data.ui?.unknownLands) for (const at of [[-75, 35], [90, 40], [10, -15]]) label(esc(data.ui.unknownLands), at, "lbl-unknown");
     decluttered.sort((a, b) => a.pri - b.pri);
+    syncUnderLabels();
     zoomClass();
     snapPlaces();
     declutter();
@@ -1331,6 +1334,93 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     });
   }
   map.on("moveend", declutter);
+
+  /* ---------- Below the surface (config.underground): one underground for the whole planet, shown in place of the
+     surface, which stays as a ghost under a veil of rock with only its big names. What is known is where things are,
+     not maps of caves (as the Underdark of the Forgotten Realms atlases): the places below (place.depth, km) and of
+     both (place.below: a complex that goes down from the surface), and the shapes of maps/source/under/<part>.geojson
+     (one per part of the world), approximate, with soft edges. Each has its depth: lighter near the surface, darker
+     and drawn under the others deep down ---------- */
+  const UNDERGROUND = config.underground ?? null;
+  const DEEP = UNDERGROUND?.deep ?? 6;
+  let under = false;
+  const isBelow = p => p.depth != null; // a place below only
+  const goesBelow = p => isBelow(p) || !!p.below;
+  /** "~400 m", "~4 km": a depth in km, as approximate as it is known */
+  const depthText = d => (d <= 0 ? data.ui?.underground?.surface ?? "0" : d < 0.1 ? `~${Math.max(10, Math.round(d * 100) * 10)} m` : d < 1 ? `~${Math.round(d * 10) * 100} m` : `~${String(Math.round(d * 10) / 10).replace(".", lang === "en" ? "." : ",")} km`);
+  const VEIL = { id: "lv-veil", type: "fill", source: "lv-veil", paint: { "fill-color": "#211d1a", "fill-opacity": 0.8 } };
+  // properties of a shape: kind, depth (km), name {it, en, fr}, label [lng, lat]; its colour from near the surface to deep
+  const KINDS = { sea: ["#4f86a8", "#1f4560"], lake: ["#5a95b5", "#24506b"], river: ["#5a95b5", "#24506b"], abyss: ["#2c5374", "#0f2436"],
+    magma: ["#ec7a3c", "#a8361b"], acid: ["#a9c94a", "#5d7a1f"], ice: ["#d7ecf5", "#8fb4c9"], swamp: ["#93a463", "#4e5a34"], fungus: ["#b48cc0", "#6b4a78"] };
+  const byDepth = ([a, b]) => ["interpolate", ["linear"], ["get", "depth"], 0, a, DEEP, b];
+  const kindColor = ["match", ["get", "kind"], ...Object.entries(KINDS).flatMap(([k, c]) => [k, byDepth(c)]), byDepth(KINDS.lake)];
+  const shallowFirst = ["*", -1, ["get", "depth"]]; // the shallower on top
+  const areas = ["!=", ["geometry-type"], "LineString"];
+  const UNDER_LAYERS = [
+    // the soft edge: a wide blurred line of the same colour around the fill
+    { id: "lv-under-edge", type: "line", source: "lv-under", filter: areas, layout: { "line-sort-key": shallowFirst },
+      paint: { "line-color": kindColor, "line-width": z(6, 22), "line-blur": z(6, 22), "line-opacity": 0.55 } },
+    { id: "lv-under-fill", type: "fill", source: "lv-under", filter: areas, layout: { "fill-sort-key": shallowFirst },
+      paint: { "fill-color": kindColor, "fill-opacity": ["match", ["get", "kind"], "fungus", 0.5, 0.8] } },
+    { id: "lv-under-glow", type: "line", source: "lv-under", filter: ["==", ["get", "kind"], "magma"],
+      paint: { "line-color": "#ffae55", "line-width": z(3, 10), "line-blur": z(3, 10), "line-opacity": 0.6 } },
+    // a river known to run there, not where: dashed
+    { id: "lv-under-river", type: "line", source: "lv-under", filter: ["==", ["geometry-type"], "LineString"],
+      layout: { "line-cap": "round" }, paint: { "line-color": kindColor, "line-width": z(1.5, 4), "line-dasharray": [2, 2], "line-opacity": 0.9 } },
+  ];
+  let underGot = null;
+  const underLabels = [];
+  function loadUnder() {
+    underGot ??= Promise.all((UNDERGROUND?.parts ?? []).map(part => fetch(`${source}/under/${part}.geojson`)
+      .then(r => (r.ok ? r.json() : EMPTY)).catch(() => EMPTY))).then(parts => {
+      const d = { type: "FeatureCollection", features: parts.flatMap(p => p.features) };
+      map.getSource("lv-under")?.setData(d);
+      for (const f of d.features) {
+        const name = f.properties.name?.[lang] ?? f.properties.name?.it;
+        if (!name || !f.properties.label) continue;
+        const r = label(`${esc(name)} <small>${esc(depthText(f.properties.depth))}</small>`, f.properties.label,
+          `lbl-water lbl-water-${f.properties.kind === "sea" ? "sea" : "inland"} lbl-under lbl-under-water`);
+        decluttered.push({ pri: -48, el: r.el });
+        underLabels.push(r);
+      }
+      // the places of the cities that go down (a site or district with a depth): at city zoom, as on the surface
+      for (const p of places) for (const [kind, list] of [["site", p.map?.sites], ["district", p.map?.districts]]) (list ?? []).forEach((it, i) => {
+        if (it.depth == null || !it.ll) return;
+        const r = label(`<span>${esc(it.name)} <small>${esc(depthText(it.depth))}</small></span>`, it.ll, `lbl-cm lbl-cm-${kind} lbl-under lbl-under-site`,
+          kind === "site" ? `<i class="lbl-cm-n">${it.n ?? ""}</i>` : "");
+        Object.assign(r.el.dataset, { city: p.id, key: `${kind[0]}${i}` });
+        r.el.addEventListener("click", e => { e.stopPropagation(); emit("undersite", { id: p.id, key: `${kind[0]}${i}` }); });
+        decluttered.push({ pri: 0.4, el: r.el });
+        underLabels.push(r);
+      });
+      decluttered.sort((a, b) => a.pri - b.pri);
+      syncUnderLabels();
+      requestAnimationFrame(declutter);
+      return d;
+    });
+    return underGot;
+  }
+  function setUnder(on) {
+    under = !!on && !!UNDERGROUND;
+    container.classList.toggle("is-under", under);
+    if (loaded) {
+      if (under && !map.getSource("lv-veil")) map.addSource("lv-veil", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]]] } } });
+      if (under && !map.getSource("lv-under")) map.addSource("lv-under", { type: "geojson", data: EMPTY });
+      for (const l of [VEIL, ...UNDER_LAYERS]) {
+        if (under && !map.getLayer(l.id)) map.addLayer(shiftZoom(l));
+        if (!under && map.getLayer(l.id)) map.removeLayer(l.id);
+      }
+      if (under) loadUnder();
+      syncUnderLabels();
+      requestAnimationFrame(declutter);
+    }
+    emit("under", under);
+  }
+  // the names below shown only below; under the surface, the big names of the surface stay as a ghost (CSS: .is-under)
+  function syncUnderLabels() {
+    for (const { el, place } of labelOf.values()) if (isBelow(place)) el.classList.toggle("lbl-off-level", !under);
+    for (const { el } of underLabels) el.classList.toggle("lbl-off-level", !under);
+  }
 
   /* ---------- City names: the numbered sites and the districts of the loaded cities (place.map), shown at
      city zoom in place of the city's own name on the world map ---------- */
@@ -1387,7 +1477,6 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     // Perdol: a living city before the Frattura, ruins today
     if (perdol.el) {
       perdol.el.className = `lbl ${e === 0 ? "lbl-city" : "lbl-ruin"}`;
-      perdol.pit.style.display = e === 0 ? "none" : "";
     }
   }
   /* ---------- Years (src/history.yml, data.history): the world as it was. Places not yet founded hide, Perdol
@@ -1465,6 +1554,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     document.fonts.ready.then(declutter); // name sizes change once Asul is in
     map.once("idle", declutter);
     setEra(era);
+    if (under) setUnder(true); // asked before the map was ready
     for (const { p } of WANDER) labelOf.get(p.id)?.el.classList.add("lbl-wander");
     cities = cityLoader(map, places.filter(p => p.map?.bbox), { base: origin, worldMax: Z(10), year, onChange: ids => { syncCityNames(ids); emit("cities", ids); },
       ml, on3d: on => emit("city3d", on) });
@@ -1523,6 +1613,8 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     // the terrain of the hexes (maps/vector/hexes.json): routes across country (atlas-core.js)
     get hexes() { return hexData; },
     setStyle: applyStyle, setRelief, setHex, setBorders, setCiv, setGlobe, declutter, legend, setHexSize,
+    // below the surface (config.underground)
+    setUnder, get under() { return under; }, underground: !!UNDERGROUND, isBelow, goesBelow, depthText,
     get hexSize() { return hexSize; },
     // hex numbers and their key (the hex style)
     hexInfo, hexKey, hexFind, markHex,

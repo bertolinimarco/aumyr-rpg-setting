@@ -66,7 +66,7 @@ it:
   shareMore: Altre app…
   copy: Copia
   copyTrip: Copia riepilogo
-  rumours: {title: Voci di paese, reroll: Un'altra voce}
+  rumours: {title: "Si dice che…", reroll: Un'altra voce}
   npc: {title: Gente del posto, layer: Gente del posto, reroll: Un altro personaggio, and: e}
   tableFrom: Dalla tabella
   encounters:
@@ -120,10 +120,10 @@ it:
       - title: Master
         master: true
         items:
-          - [master, Modalità Master, "Il pulsante con il dado, per chi conduce il gioco: nel suo menu la casella «Modalità Master» la accende, e sotto scegli cosa mostrare (spunti d'avventura, incontri, voci, gente del posto). Mentre è attiva il dado resta acceso, e i contenuti Master stanno in un riquadro color pergamena."]
+          - [master, Modalità Master, "Il pulsante con il dado, per chi conduce il gioco: nel suo menu la casella «Modalità Master» la accende, e sotto scegli cosa mostrare (spunti d'avventura, incontri, dicerie, gente del posto). Mentre è attiva il dado resta acceso, e i contenuti Master stanno in un riquadro color pergamena."]
           - [master, Spunti d'avventura, "Nel menu Master, «Spunti d'avventura» segna i luoghi nominati dalle campagne e avventure del sito e le aggiunge alle loro schede; «Elenco» le mostra tutte, anche quelle senza un luogo."]
           - [master, Incontri, "Nel menu Master, «Incontri lungo la via» li mostra nelle Indicazioni, sotto il percorso: un incontro in media ogni tre giorni di viaggio, dalla tabella «Lungo la via» del sito. Il dado accanto a un incontro ne tira un altro, quello del titolo li ritira tutti; finiscono anche nel riepilogo copiato."]
-          - [master, Voci e gente del posto, "Nel menu Master, «Voci di paese» e «Gente del posto» aggiungono alle schede di città, villaggi e fortezze una diceria del posto e un personaggio che si incontra lì, con nome, aspetto, carattere e cosa porta con sé. Il dado ne tira un altro; l'icona del libro apre la tabella sul sito."]
+          - [master, Dicerie e gente del posto, "Nel menu Master, «Si dice che…» e «Gente del posto» aggiungono alle schede di città, villaggi e fortezze una diceria del posto e un personaggio che si incontra lì, con nome, aspetto, carattere e cosa porta con sé. Il dado ne tira un altro; l'icona del libro apre la tabella sul sito."]
   openAtlas: Apri nell'atlante
   close: Chiudi
   nearby: Nei dintorni
@@ -187,6 +187,7 @@ it:
     cart: Con un carro
     boat: In barca
     fly: In volo
+  underground: {title: Sottosuolo, down: "Sottosuolo: mostra cosa si sa sotto la superficie", up: "Torna in superficie", downTo: "nel sottosuolo fino a {depth}", at: "a {depth} di profondità", surface: in superficie}
   elevation: Altitudine
   lowland: "meno di {n}"
   travelShort: {foot: Piedi, horse: Cavallo, cart: Carro, boat: Barca, fly: Volo}
@@ -395,6 +396,7 @@ en:
     cart: By cart
     boat: By boat
     fly: In flight
+  underground: {title: Underground, down: "Underground: show what is known below the surface", up: "Back to the surface", downTo: "underground, down to {depth}", at: "{depth} deep", surface: on the surface}
   elevation: Elevation
   lowland: "less than {n}"
   travelShort: {foot: Foot, horse: Horse, cart: Cart, boat: Boat, fly: Flight}
@@ -603,6 +605,7 @@ fr:
     cart: En chariot
     boat: En bateau
     fly: En vol
+  underground: {title: Souterrain, down: "Souterrain : montrer ce que l'on sait sous la surface", up: "Revenir à la surface", downTo: "sous terre jusqu'à {depth}", at: "à {depth} de profondeur", surface: en surface}
   elevation: Altitude
   lowland: "moins de {n}"
   travelShort: {foot: Pied, horse: Cheval, cart: Chariot, boat: Bateau, fly: Vol}

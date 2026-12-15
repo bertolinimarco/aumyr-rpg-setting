@@ -594,6 +594,8 @@ CLASSES = [  # code, mask, share of the hex's land needed (first match wins)
     ("i", ice > 0.5, 0.4), ("s", swamp_area, 0.35), ("m", crag_d > 0.5, 0.4), ("d", desert > 0.5, 0.4),
     ("f", forest, 0.4), ("h", hill_m, 0.4), ("w", woods | forest, 0.4),
 ]
+bridges_px = [(*frame.to_px(*f["geometry"]["coordinates"]), np.radians(f["properties"]["angle"]))
+              for f in json.loads((SRC / "bridges.geojson").read_text())["features"]]
 hexes = []
 for km in [160, 40, 10]:
     d = km / per_unit
@@ -616,6 +618,16 @@ for km in [160, 40, 10]:
     near = sea[np.clip(cy.astype(int), 0, H - 1), np.clip(cx.astype(int), 0, W - 1)] < max(d, 14)
     out[(frac > 0) | near] = "~"
     landhex = frac >= 0.5
+    # a bridge over the water (a strait, as at Laskhan) rests on land at both ends: the hexes under its ends
+    # are land when they hold any, or the bridge would stand in the sea
+    for bx, by, ang in bridges_px:
+        if land[int(by), int(bx)] > 0:
+            continue  # over a river
+        for s in (-1, 1):
+            ex, ey = bx + s * 0.6 * sq * np.cos(ang), by + s * 0.6 * sq * np.sin(ang)
+            k = np.argmin((cx - ex) ** 2 + (cy - ey) ** 2)
+            if frac.flat[k] > 0:
+                landhex.flat[k] = True
     out[landhex] = "c"
     for code, m, need in reversed(CLASSES):  # reversed: the first class in the list is written last and wins
         share = (m[ys, xs] & on).sum(-1) / np.maximum(n_land, 1)

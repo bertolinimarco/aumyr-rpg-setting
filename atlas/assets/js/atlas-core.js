@@ -195,7 +195,10 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       `</div>`;
   }
   function cardMeta(p) {
-    const parts = [ui.types?.[p.type], regionName(p)].filter(Boolean);
+    // in the underground view only: how deep (a complex from the surface: underground, down to)
+    const U = ui.underground, at = (s, d) => s?.replace("{depth}", vector.depthText(d));
+    const deep = !vector?.under ? null : p.depth != null ? at(U?.at, p.depth) : p.below ? at(U?.downTo, p.below) : null;
+    const parts = [ui.types?.[p.type], deep, regionName(p)].filter(Boolean);
     return parts.length ? `<div class="atlas-card-meta">${parts.map(esc).join(" · ")}</div>` : "";
   }
   function card(p) {
@@ -292,7 +295,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   /** The n closest named places with an icon (labels and regions excluded) */
   function nearby(place, n = 5) {
     return places
-      .filter(p => p !== place && POI.includes(p.type))
+      .filter(p => p !== place && POI.includes(p.type) && (p.depth != null) === (place.depth != null)) // on the same side of the surface
       .map(p => ({ place: p, d: dist(p.loc, place.loc) }))
       .sort((a, b) => a.d - b.d)
       .slice(0, n);
