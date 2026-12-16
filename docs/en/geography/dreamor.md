@@ -72,10 +72,6 @@ Once a famous college for courtesans and young ladies, the Ars Amandi is the old
 
 Headquarter of the Council, it is a grandiose building formed by many tall towers in the central part of the city. From it you can enjoy a general view of the metropolis and surrounding lands. Rooms are generally closed to the public and only a small part is accessible by the population. The entire complex is protected by numerous defensive spells, as well as an impenetrable wall. Inside the palace you can find much larger spaces than outside: many novices of the Council are forbidden from walking around without a guide. Among the areas forbidden to the public are the Council (where the mortal remains of the Fives are thought to have been preserved), the Internal Rooms (seat of the Council) and the Portal Stone (the legendary place near the crypts, where the Fives arrived on Aumyr.
 
-#### Sunset Hill
-
-The people of Aumar believe that through cremation the spirit reaches the peace of the gods in a more complete way, free from the burden of a mortal body. The Hill is the place where the bodies of the inhabitants of the capital are cremated. For these reasons, a garrison of the Red Brotherhood is permanently stationed in Casagrigia.
-
 #### The White Hand
 
 A complex consisting of five towers with a pentagonal base and hanging ten meters from the ground, is currently home to the town library, the largest known collection of tomes and parchments of the civilized continent. The structure is directly controlled by the Council through an order dedicated to the preservation and copying of arcane texts, called the Order of Archivists.

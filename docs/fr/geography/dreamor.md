@@ -72,10 +72,6 @@ Autrefois célèbre pensionnat pour courtisanes et dames d'honneur, l'Ars Amandi
 
 Siège de la Confrérie, c'est un bâtiment grandiose formé de plusieurs hautes tours dans la partie centrale de la ville. De là, on peut jouir d'un panorama général de la métropole et des terres environnantes. Les salles sont généralement fermées au public et seule une petite partie est accessible à la population. L'ensemble du complexe est protégé par de nombreux sortilèges défensifs, ainsi que par un mur impénétrable. A l'intérieur du palais, on trouve des espaces beaucoup plus vastes qu'à l'extérieur: de nombreux membres novices de la Confrérie n'ont pas le droit de s'y promener sans guide. Parmi les zones interdites au public figurent les Cryptes (où les dépouilles mortelles des Cinq sont censées être conservées), les Chambres intérieures (siège du Conseil) et la Pierre du Portail (lieu légendaire près des Cryptes, site de l'événement de l'Arrivée des Cinq).
 
-#### Sunset Hill
-
-Le peuple d'Aumar croit que la crémation permet à l'esprit d'atteindre plus pleinement la paix des dieux, libéré du fardeau d'un corps mortel. La colline est l'endroit où les corps des habitants de la capitale sont incinérés. Pour ces raisons, une garnison de la Fraternité rouge est stationnée en permanence à Casagrigia.
-
 #### La main blanche
 
 Un complexe composé de cinq tours à base pentagonale, suspendues à une dizaine de mètres au-dessus du sol, abrite actuellement la bibliothèque de la ville, la plus grande collection de tomes et de parchemins connue sur le continent civilisé. La structure est contrôlée directement par la Confrérie, par l'intermédiaire d'un ordre dédié à la préservation et à la copie des textes arcaniques, appelé l'Ordre des Archivistes.

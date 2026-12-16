@@ -72,10 +72,6 @@ Un tempo famoso collegio per cortigiane e dame di compagnia, l’Ars Amandi è l
 
 Sede della Confraternita, è un grandioso edificio formato da molte alte torri nella parte centrale della città. Da esso si può godere di un panorama generale della metropoli e delle terre circostanti. Le sale sono generalmente chiuse al pubblico e solo una piccola parte è accessibile da parte della popolazione. Tutto il complesso è protetto da numerosi incantesimi difensivi, oltre che da una cinta muraria impenetrabile. All’interno del Palazzo si possono trovare spazi ben più grandi rispetto all’esterno: a molti membri novizi della Confraternita è proibito aggirarsi senza una guida. Tra le aree vietate al pubblico vi sono le Cripte (dove si pensa siano custodite le spoglie mortali dei Cinque), le Sale Interne (sede del Concilio) e la Pietra del Portale (il leggendario luogo vicino alle Cripte, luogo dell'evento dell'Arrivo dei Cinque).
 
-#### Colle del Tramonto
-
-La popolazione di Aumar crede che tramite la cremazione lo spirito raggiunga la pace degli dei in modo più completo, libero dal fardello di un corpo mortale. Il Colle è il luogo dove vengono cremati i corpi degli abitanti della capitale. Per questi motivi, una guarnigione della Fratellanza Rossa è di stanza permanente a Casagrigia.
-
 #### La Mano Bianca
 
 Un complesso formato da cinque torri con base pentagonale e sospese ad una decina di metri da terra, è attualmente sede della biblioteca cittadina, la più grande raccolta conosciuta di tomi e di pergamene del continente civilizzato. La struttura è controllata direttamente dalla Confraternita tramite un ordine dedicato alla preservazione e alla copiatura dei testi arcani, chiamato Ordine degli Archivisti.

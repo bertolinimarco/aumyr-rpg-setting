@@ -66,7 +66,7 @@ Il s'agit d'une construction solide en bois magique renforcé, qui sert d'entrep
 
 Un grand morceau de terre fine et jaunâtre, très proche du sable de la côte, forme la plus grande place de la ville. On pense que dans le passé, cette zone a fait l'objet d'une "récupération" par des sorts puissants, bien que personne ne se souvienne précisément des raisons de cette récupération. Elle accueille aujourd'hui le marché de la ville, des manifestations, des rassemblements et bien d'autres choses encore.
 
-#### Sunset Hill
+#### Colline du Couchant
 
 Les habitants d'Aumar pensent que la crémation permet à l'esprit d'atteindre plus pleinement la paix des dieux, libéré du fardeau d'un corps mortel. La colline est le lieu où les corps des habitants de la capitale sont incinérés. Pour ces raisons, une garnison de la Fraternité rouge est stationnée en permanence à Casagrigia.
 
