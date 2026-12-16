@@ -69,7 +69,8 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   const { map } = vector;
   const container = map.getContainer();
   container.classList.add(`atlas-mode-${mode}`);
-  const ready = new Promise(resolve => vector.on("ready", geo => { network(geo.roads); resolve(); }));
+  let geo = null; // the lines of the map, once read
+  const ready = new Promise(resolve => vector.on("ready", data => { geo = data; network(data.roads); resolve(); }));
 
   /* ---------- Events ---------- */
   const handlers = {};
@@ -172,6 +173,8 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     for (const [id, { el, place }] of vector.labelOf) {
       if (!clickable(place)) continue;
       el.classList.add("is-link");
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", [place.name, ui.types?.[place.type]].filter(Boolean).join(", "));
       el.addEventListener("click", e => {
         e.stopPropagation(); // not a click on the map (directions, editor)
         const entry = byId.get(id);
@@ -480,6 +483,32 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     const id = comp[j * C + i];
     return id === ocean ? "ocean" : sizes[id] >= 1000 ? "sea" : "lake";
   }
+  /** The waters a [y, x] on land stands by, from the lines of the map: "coast" (a sea within SHORE km), "lake", and
+     "river" (within BANK km) */
+  const SHORE = 5, BANK = 3, LAKE = 86000; // LAKE: km², a hole of the land smaller than this is a lake, not a closed sea
+  let waterLines = null;
+  function watersBy(loc) {
+    if (!geo) return [];
+    waterLines ??= (() => {
+      const out = [], lines = (c, add) => (typeof c[0]?.[0] === "number" ? add(c) : c.forEach(x => lines(x, add)));
+      const px = c => c.map(([lng, lat]) => toAtlas({ lng, lat }));
+      const area = r => Math.abs(r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[1] * q[0] - q[1] * p[0]; }, 0)) / 2 * (scale?.perUnit ?? 1) ** 2;
+      for (const { geometry: g } of geo.land.features) {
+        for (const poly of g.type === "Polygon" ? [g.coordinates] : g.coordinates) poly.forEach((ring, i) => {
+          const r = px(ring);
+          out.push([i && area(r) < LAKE ? "lake" : "coast", r]);
+        });
+      }
+      for (const { geometry: g } of geo.lakes.features) lines(g.coordinates, c => out.push(["lake", px(c)]));
+      for (const { geometry: g } of geo.rivers.features) lines(g.coordinates, c => out.push(["river", px(c)]));
+      return out;
+    })();
+    const found = new Set();
+    for (const [kind, pts] of waterLines) {
+      if (!found.has(kind) && kmBetween(loc, nearestOn(pts, loc).at) <= (kind === "river" ? BANK : SHORE)) found.add(kind);
+    }
+    return ["coast", "lake", "river"].filter(k => found.has(k));
+  }
   /** The bodies of water of the hexes, once: { comp (each hex's body, -1 on land), sizes, C, rows, ocean } */
   function bodies() {
     const wet = (a, b) => ".~".includes(hx.cell(a, b));
@@ -602,17 +631,23 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
       return inside;
     }) ?? null;
   }
+  /** The point of a line nearest to a [y, x]: { at, d (painting px) } */
+  function nearestOn(pts, loc) {
+    let at = pts[0], bd = Infinity;
+    for (let i = 1; i < pts.length; i++) {
+      const [a, b] = [pts[i - 1], pts[i]], dy = b[0] - a[0], dx = b[1] - a[1], l2 = dy * dy + dx * dx;
+      const t = l2 ? Math.max(0, Math.min(1, ((loc[0] - a[0]) * dy + (loc[1] - a[1]) * dx) / l2)) : 0;
+      const q = [a[0] + t * dy, a[1] + t * dx], d = dist(q, loc);
+      if (d < bd) { bd = d; at = q; }
+    }
+    return { at, d: bd };
+  }
   /** The nearest road or trail of the map to a [y, x], within maxKm: { name (or null), kind, km } */
   function nearestRoad(loc, maxKm = 30) {
     let best = null, bd = Infinity;
     for (const way of ways) {
-      const pts = way.points;
-      for (let i = 1; i < pts.length; i++) {
-        const [a, b] = [pts[i - 1], pts[i]], dy = b[0] - a[0], dx = b[1] - a[1], l2 = dy * dy + dx * dx;
-        const t = l2 ? Math.max(0, Math.min(1, ((loc[0] - a[0]) * dy + (loc[1] - a[1]) * dx) / l2)) : 0;
-        const q = [a[0] + t * dy, a[1] + t * dx], d = dist(q, loc);
-        if (d < bd) { bd = d; best = { way, at: q }; }
-      }
+      const { at, d } = nearestOn(way.points, loc);
+      if (d < bd) { bd = d; best = { way, at }; }
     }
     if (!best) return null;
     const km = kmBetween(loc, best.at);
@@ -845,7 +880,8 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
   const endElement = role => {
     const el = document.createElement("div");
     el.className = `atlas-trip-end is-${role}`;
-    // drawn as the place pins (assets/pins/moderno-*.svg), in the colour of the app: the end a pin with a flag,
+    el.setAttribute("aria-hidden", "true"); // the panel names the ends
+    // in the colour of the app, apart from the place symbols: the end a pin with a flag,
     // the start a disc with a dot
     el.innerHTML = role === "to"
       ? `<svg viewBox="0 0 24 30" width="30" height="38" aria-hidden="true"><path d="M12 29C12 29 2.5 18.4 2.5 11a9.5 9.5 0 0 1 19 0c0 7.4-9.5 18-9.5 18z" fill="#775200" stroke="#fff" stroke-width="1.5"/><path d="M9 16.5V5.8M9 6.2h6.6l-1.6 2.4 1.6 2.4H9" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`
@@ -919,7 +955,7 @@ export function createAtlas(ml, element, { data, base = "", mode = "app", hidden
     ports: () => [...ferries().keys()].map(k => k.slice(6)), // the towns with a ferry
     sailableAt: loc => !!hx && hx.sailable(...hx.hexOf(loc)), // a boat may sail there (src/atlas.yml water.offshore)
     card, cardImage, cardMeta, roadCard, popup, measure, length, kmPerPx, route, onRoad, speedOf, showLine, fitPoints,
-    placeUrl, cityUrl, asset, fromAtlas, toAtlas, placeCenter, Z, terrainAt, landTerrainAt, waterAt, regionAt, nearestRoad, kmBetween,
+    placeUrl, cityUrl, asset, fromAtlas, toAtlas, placeCenter, Z, terrainAt, landTerrainAt, waterAt, watersBy, regionAt, nearestRoad, kmBetween,
   };
   return api;
 }

@@ -97,6 +97,7 @@ export function timeline({ map, vector, ui, history, places, focus = () => null,
     pins = (e?.places ?? []).map(id => byId.get(id)).filter(p => p && p.type !== "region").map(p => {
       const el = document.createElement("div");
       el.className = "atlas-time-pin";
+      el.setAttribute("aria-hidden", "true"); // the bar lists the places of the event
       return new maplibregl.Marker({ element: el }).setLngLat(fromAtlas(p.loc)).addTo(map);
     });
   }

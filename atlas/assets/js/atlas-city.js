@@ -52,19 +52,19 @@ export function cityLayers(style, { paper = "#fdfcf7", ink = "#1b1a17" } = {}) {
     fill("city-ice", kind("ice"), { "fill-color": "#f6f9fb", "fill-opacity": fadeIn(0.9) }),
     fill("city-forest", kind("forest"), { "fill-color": "#c5e0b3", "fill-opacity": fadeIn(0.95) }),
     fill("city-garden", kind("garden"), { "fill-color": "#bfe3a8", "fill-opacity": fadeIn() }),
-    fill("city-water", area("water"), { "fill-color": ["match", ["get", "kind"], "acid", "#9fd8bf", "#9fcfe3"], "fill-antialias": false, "fill-opacity": fadeIn(["coalesce", ["get", "o"], 1]) }),
-    line("city-water-edge", ["all", kind("water"), ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]]], { "line-color": ["match", ["get", "kind"], "acid", "#7fbf9f", "#86b7cc"], "line-width": 0.8, "line-opacity": fadeIn() }),
+    fill("city-water", area("water"), { "fill-color": ["match", ["get", "kind"], "acid", "#9fd8bf", "#a2c9d1"], "fill-antialias": false, "fill-opacity": fadeIn(["coalesce", ["get", "o"], 1]) }),
+    line("city-water-edge", ["all", kind("water"), ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]]], { "line-color": ["match", ["get", "kind"], "acid", "#7fbf9f", "#7ea5ab"], "line-width": 0.8, "line-opacity": fadeIn() }),
     // pillars of rock (Daxxos): bare stone with a cliff edge
     fill("city-pillar", kind("mountain", "pillar"), { "fill-color": "#b3a99d", "fill-opacity": fadeIn() }),
     line("city-pillar-edge", kind("mountain", "pillar"), { "line-color": "#6f655b", "line-width": 1.4, "line-opacity": fadeIn() }),
-    line("city-roads-casing", kind("roads"), { "line-color": "#d8cfbf", "line-width": metres(1.35, 1.2), "line-opacity": fadeIn() }),
+    line("city-roads-casing", kind("roads"), { "line-color": "#cfbd9c", "line-width": metres(1.35, 1.2), "line-opacity": fadeIn() }),
     line("city-roads", kind("roads"), { "line-color": "#ffffff", "line-width": metres(1, 0.8), "line-opacity": fadeIn() }),
     flat(fill("city-buildings", kind("buildings"), { "fill-color": "#d9d0c1", "fill-outline-color": "#bcb19d", "fill-opacity": fadeIn() })),
     flat(fill("city-structures", kind("structures"), {
-      "fill-color": ["match", ["get", "kind"], "landmark", "#e8cf9f", "wall", "#c9bfae", "bridge", "#d8cfbf", "port", "#c9bda9", "#cfc6b6"],
+      "fill-color": ["match", ["get", "kind"], "landmark", "#e8cf9f", "wall", "#c9bfae", "bridge", "#cfbd9c", "port", "#c9bda9", "#cfc6b6"],
       "fill-outline-color": ["match", ["get", "kind"], "landmark", "#b8964f", "#8f8371"], "fill-opacity": fadeIn() })),
     extrude("city-buildings-3d", kind("buildings"), "#e3dbcd"),
-    extrude("city-structures-3d", kind("structures"), ["match", ["get", "kind"], "landmark", "#e8cf9f", "wall", "#cdc3b2", "bridge", "#d8cfbf", "#cfc6b6"]),
+    extrude("city-structures-3d", kind("structures"), ["match", ["get", "kind"], "landmark", "#e8cf9f", "wall", "#cdc3b2", "bridge", "#cfbd9c", "#cfc6b6"]),
   ];
   // classic (and hex: on paper over the colour hexes of the world, with its grid on top): ink on paper
   const hex = style === "hex";

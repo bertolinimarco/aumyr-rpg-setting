@@ -142,48 +142,48 @@
 [data-style="classic"] .lbl-road {
   font-weight: 400;
 }
-/* Modern */
+/* Modern, but still Aumyr: every name in Asul, warm ink on a paper halo */
 [data-style="moderno"] .lbl {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: #333;
-  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff;
+  color: #2b1f14;
+  text-shadow: 0 0 2px #fbf5e6, 0 0 3px #fbf5e6, 0 0 4px #fbf5e6, 0 0 6px #fbf5e6;
 }
 [data-style="moderno"] .lbl-capital {
-  font-size: 14px;
-  letter-spacing: 0.02em;
+  font-size: 16px;
+  letter-spacing: 0.03em;
   text-transform: none;
 }
-/* Modern, but still Aumyr: Asul for regions, waters and natural places */
-[data-style="moderno"] .lbl-region,
-[data-style="moderno"] .lbl-water,
-[data-style="moderno"] .lbl-geo {
-  font-family: "Asul", serif;
-}
+[data-style="moderno"] .lbl-city { font-size: 14px; }
+[data-style="moderno"] .lbl-keep,
+[data-style="moderno"] .lbl-ruin,
+[data-style="moderno"] .lbl-village,
+[data-style="moderno"] .lbl-location,
+[data-style="moderno"] .lbl-observatory,
+[data-style="moderno"] .lbl-portal { font-size: 13px; }
 [data-style="moderno"] .lbl-region {
-  color: #857863;
+  color: #65563f;
   font-weight: 700;
   letter-spacing: 0.3em;
   text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 7px rgb(255 255 255 / 80%);
 }
 [data-style="moderno"] .lbl-water {
-  color: #2a6fa8;
+  color: #2c6480;
 }
 /* Natural places sit on the shaded relief: darker ink and a wider halo keep them readable */
 [data-style="moderno"] .lbl-geo,
 [data-style="moderno"] .lbl-road {
   color: #4e463a;
-  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px rgb(255 255 255 / 85%);
+  text-shadow: 0 0 2px #fbf5e6, 0 0 3px #fbf5e6, 0 0 4px #fbf5e6, 0 0 7px #fbf5e6;
 }
-/* Names coloured by what they name, as on Google Maps: green woods, brown heights, ochre sand */
-[data-style="moderno"] .lbl-forest { color: #13803a; }
-[data-style="moderno"] .lbl-swamp { color: #137a6a; }
-[data-style="moderno"] .lbl-mountain { color: #7d5230; }
-[data-style="moderno"] .lbl-hill { color: #6e6a12; }
-[data-style="moderno"] .lbl-desert { color: #a86a08; }
+/* Names coloured by what they name: green woods, brown heights, ochre sand */
+[data-style="moderno"] .lbl-forest { color: #28521b; }
+[data-style="moderno"] .lbl-swamp { color: #1d5347; }
+[data-style="moderno"] .lbl-mountain { color: #5c3718; }
+[data-style="moderno"] .lbl-hill { color: #57470f; }
+[data-style="moderno"] .lbl-desert { color: #85500a; }
 [data-style="moderno"] .lbl-island { color: #4e463a; }
 [data-style="moderno"] .lbl-road { color: #5f6368; }
 
-/* Place icons (pins/*.svg): old-school map symbols centred on the place, modern pins with the tip on it */
+/* Place icons (pins/*.svg): old-school map symbols centred on the place, all centred on it */
 .lbl:has(.lbl-ico) {
   display: inline-flex;
   align-items: center;
@@ -211,30 +211,21 @@
   height: 12px;
   margin-left: -6px;
 }
-[data-style="moderno"] .lbl:has(.lbl-ico) {
-  margin-top: -15px; /* tip of the pin on the place */
-}
 [data-style="moderno"] .lbl-ico {
   width: 20px;
-  height: 25px;
+  height: 20px;
   margin-left: -10px;
-  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 35%));
 }
 [data-style="moderno"] .lbl-capital .lbl-ico {
   width: 24px;
-  height: 30px;
+  height: 24px;
   margin-left: -12px;
-}
-[data-style="moderno"] .lbl-village:has(.lbl-ico),
-[data-style="moderno"] .lbl-location:has(.lbl-ico) {
-  margin-top: 0;
 }
 [data-style="moderno"] .lbl-village .lbl-ico,
 [data-style="moderno"] .lbl-location .lbl-ico {
   width: 10px;
   height: 10px;
   margin-left: -5px;
-  filter: none;
 }
 [data-style="classic"] .lbl-capital .lbl-ico { background-image: url("../pins/classic-capital.svg"); }
 [data-style="classic"] .lbl-city .lbl-ico { background-image: url("../pins/classic-city.svg"); }
@@ -558,7 +549,7 @@
   color: rgb(59 42 26 / 75%);
 }
 .lbl-cm:hover span { text-decoration: underline; }
-[data-style="moderno"] .lbl-cm-n { background: #c0392b; box-shadow: 0 0 0 2px #fff; }
+[data-style="moderno"] .lbl-cm-n { background: #a3301d; box-shadow: 0 0 0 2px #fbf5e6; }
 [data-style="moderno"] .lbl-cm-district { font-style: normal; color: #6b6458; }
 [data-style="classic"] .lbl-cm-n,
 [data-style="hex"] .lbl-cm-n { background: #1b1a17; box-shadow: 0 0 0 2px #fdfcf7; }

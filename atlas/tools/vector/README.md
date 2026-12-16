@@ -38,7 +38,8 @@ frame only matters for the soft terrain fields and the Legacy tiles.
   painting the grid goes on over the whole planet (to ±85°), sea or plain land where `land.geojson` has some (the Exus islands).
   Close up (10 km) each place takes its hex: its symbol moves to the hex centre, almost as big as the hex,
   and the hex loses its terrain mark (at 40 km only capitals, towns and sites clear their hex).
-- **Moderno** (`?style=moderno`): a Google Maps-like look over the shaded relief.
+- **Moderno** (`?style=moderno`): bands of ground like a printed atlas (plain, ochre hills, brown uplands, rock, snow, woods, sand, marsh:
+  `landcover.py`, rebuilt alone with `build.py --landcover`) under the shaded relief, names in Asul.
   As on web maps, the "◭ Rilievo" switch (`?relief=1`) shows the detailed terrain; off, the same terrain stays
   faint. Under it a land cover raster (`landcover` tiles): pale green grass, deeper green woods and forests,
   grey rock above the tree line, white snow and ice, sand in the deserts. The "mountains" field is uplands (broad, smooth
@@ -63,8 +64,8 @@ frame only matters for the soft terrain fields and the Legacy tiles.
   near a coast, on land), so it works in every language. Where two names would touch, the less important one is
   hidden (capitals, seas, cities, sites, coastal waters, natural places, rivers and lakes, villages, roads).
 - **Place icons** (`pins/<style>-<type>.svg`, one per place type): 80s map symbols in classic (walled square for
-  capitals, circle for cities, castle, broken castle, tower, arch), coloured pins in moderno with small dots for
-  villages and minor places. They stand in for `assets/markers/icon-*.png` of the full atlas.
+  capitals, circle for cities, castle, broken castle, tower, arch), solid silhouettes with a paper edge in moderno, centred on
+  the place, with a small ring for villages and a diamond for minor places. They stand in for `assets/markers/icon-*.png` of the full atlas.
 
 Eras (for the timelines): the code supports them (heightmap edits in `ERAS`, `from`/`to` on features,
 `maps/vector/eras.geojson`, `setEra()`), tested on Perdol before/after the Frattura. On hold while the style is

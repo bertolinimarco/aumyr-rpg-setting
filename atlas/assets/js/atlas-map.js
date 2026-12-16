@@ -1,6 +1,6 @@
 /* Aumyr Atlas map: MapLibre GL over the vector data of the world map (maps/vector, made by
    tools/vector/*.py from the PSDs of the painted map), in four styles over the same data:
-     moderno    Google Maps-like: land cover, terrain on demand (relief, contours, summits in metres)
+     moderno    land cover in warm colours, terrain on demand (relief, contours, summits in metres)
      classic    black ink on white, like the wilderness maps of the early RPGs, hexes on demand
      hex        colour hexes, one terrain per hex, like the hexcrawl maps of the 80s
      legacy     the painted map of the first atlas (maps/aumyr/aumyr.webp, as tiles: tools/vector/painted.py)
@@ -71,7 +71,7 @@ const ERA_FILE = ["antica", "oggi"];
 // the eras of the vector map differ from today only around Perdol (tools/vector/build.py ERA_BOX, painting px):
 // their tiles cover that box and are drawn over today's in the years before the Frattura
 const ERA_BOX = [3840, 2185, 4173, 2760];
-const RELIEF_ON = 0.9, RELIEF_OFF = 0.35;
+const RELIEF_ON = 0.95, RELIEF_OFF = 0.5;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 /* ---------- Symbols drawn on canvas: black ink (classic), and a light set for the modern style ---------- */
@@ -283,6 +283,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     maxZoom: options.zoom > Z(10) ? CITY_MAX : Z(10), // a link into a city (the loader sets it from then on)
     renderWorldCopies: false,
     attributionControl: false,
+    locale: { "Map.Title": data.ui?.title ?? "Aumyr", "Popup.Close": data.ui?.close ?? "×" },
     dragRotate: false,
     pitchWithRotate: true, // only once dragRotate is on: the 3D view of a city (atlas.js)
     ...options,
@@ -610,12 +611,13 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   }
   function hexMapLevel({ km, cols, rows, cells }, { i0, i1, j0, j1 }) {
     const d = km / KM_PER_PX, s = d / Math.sqrt(3), taken = placeHexes(km);
+    const held = new Set(places.filter(p => ashore.has(p.id)).map(p => hexAt(...placePx(p), d).slice(0, 2).join(",")));
     const inData = (i, j) => i >= 0 && j >= 0 && i < cols && j < rows;
     const outside = new Map(); // cells beyond the painting's grid: sea, or the land drawn there
     const at = (i, j) => {
       if (inData(i, j)) return cells[j * cols + i];
       const k = `${i},${j}`;
-      if (!outside.has(k)) outside.set(k, landOut.length && outLand(i * 1.5 * s, j * d + (i % 2 ? d / 2 : 0)) ? "c" : ".");
+      if (!outside.has(k)) outside.set(k, held.has(k) || landOut.length && outLand(i * 1.5 * s, j * d + (i % 2 ? d / 2 : 0)) ? "c" : ".");
       return outside.get(k);
     };
     const wet = c => c === "." || c === "~";
@@ -648,11 +650,49 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   const derived = new Map();
   const hexLevel = km => {
     if (!hexData || !km) return null;
-    const built = hexData.levels.find(l => Math.abs(l.km - km) < 1e-6);
-    if (built) return built;
-    if (!derived.has(km)) derived.set(km, deriveLevel(km));
+    if (!derived.has(km)) derived.set(km, settleLevel(hexData.levels.find(l => Math.abs(l.km - km) < 1e-6) ?? deriveLevel(km)));
     return derived.get(km);
   };
+  // As on the printed hex maps, the hex of a place on land is land, even where most of it is sea (a port, a small
+  // island): else the place would stand in the water. Its terrain is the commonest of the 10 km hexes in it, or of
+  // its neighbours. Only as drawn: the routes read hexData as built. On the big hexes, only for the places they show
+  // Not those at sea on the map itself: Olovar, which flies, and Valimar, under the waves
+  const ashore = new Set(); // the ids of the places on land (setAshore, with the map's data)
+  function setAshore(land) {
+    const polys = land.features.flatMap(f => (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates)).map(rings => rings.map(r => r.map(toPx)));
+    for (const p of places) {
+      if (!PLACE_TYPES.includes(p.type) || config.wanderers?.[p.id]) continue;
+      const [x, y] = placePx(p);
+      if (polys.some(([outer, ...holes]) => inRing(x, y, outer) && !holes.some(h => inRing(x, y, h)))) ashore.add(p.id);
+    }
+  }
+  const around = (i, j) => (i % 2 ? [[0, -1], [0, 1], [-1, 0], [1, 0], [-1, 1], [1, 1]] : [[0, -1], [0, 1], [-1, 0], [1, 0], [-1, -1], [1, -1]]).map(([a, b]) => [i + a, j + b]);
+  const isSea = t => !t || t === "." || t === "~";
+  function settleLevel(level) {
+    const d = level.km / KM_PER_PX, cells = [...level.cells], fine = hexData.levels.find(l => l.km === 10), d10 = 10 / KM_PER_PX;
+    const at = (i, j) => (i < 0 || j < 0 || i >= level.cols || j >= level.rows ? null : j * level.cols + i);
+    const main = level.km >= 100 ? ["capital", "city", "keep"] : PLACE_TYPES;
+    const own = new Map(); // sea hex → the terrains of the 10 km hexes in it
+    for (const p of places) {
+      if (!main.includes(p.type) || !ashore.has(p.id)) continue;
+      const [i, j] = hexAt(...placePx(p), d), k = at(i, j);
+      if (k != null && isSea(level.cells[k])) own.set(k, { i, j, n: {} });
+    }
+    if (!own.size) return level;
+    const s10 = d10 / Math.sqrt(3);
+    fine.cells.split("").forEach((t, c) => {
+      if (isSea(t)) return;
+      const i = c % fine.cols, j = (c - i) / fine.cols, [a, b] = hexAt(i * 1.5 * s10, j * d10 + (i % 2 ? d10 / 2 : 0), d), o = own.get(at(a, b));
+      if (o) o.n[t] = (o.n[t] ?? 0) + 1;
+    });
+    for (const [k, { i, j, n }] of own) {
+      const near = around(i, j).map(([a, b]) => at(a, b)).filter(c => c != null);
+      if (!Object.keys(n).length) for (const c of near) { const t = level.cells[c]; if (!isSea(t)) n[t] = (n[t] ?? 0) + 1; }
+      cells[k] = Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "c";
+      for (const c of near) if (cells[c] === ".") cells[c] = "~"; // shallows around it
+    }
+    return { ...level, cells: cells.join("") };
+  }
   const NEED = [["i", 0.4], ["s", 0.35], ["m", 0.4], ["d", 0.4], ["f", 0.4], ["h", 0.4], ["w", 0.4]];
   function deriveLevel(km) {
     const fine = hexData.levels.find(l => l.km === 10), d10 = 10 / KM_PER_PX;
@@ -959,24 +999,25 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     moderno: {
       label: "Moderno",
       layers: () => [
-        { id: "bg", type: "background", paint: { "background-color": "#9fcfe3" } },
-        line("coast-shallow-2", "land", null, { "line-color": "#b4dbea", "line-width": z(18, 80), "line-blur": z(2, 8) }),
-        line("coast-shallow-1", "land", null, { "line-color": "#c6e4ef", "line-width": z(8, 34), "line-blur": z(1, 4) }),
-        fill("land", "land", null, { "fill-color": "#f1eee3" }),
+        { id: "bg", type: "background", paint: { "background-color": "#a2c9d1" } },
+        line("coast-shallow-2", "land", null, { "line-color": "#b7d8da", "line-width": z(18, 80), "line-blur": z(2, 8) }),
+        line("coast-shallow-1", "land", null, { "line-color": "#cee5e0", "line-width": z(8, 34), "line-blur": z(1, 4) }),
+        fill("land", "land", null, { "fill-color": "#e5e6c4" }),
         raster("landcover", 1),
-        eraRaster("landcover-antica"),
-        fill("marsh", "swamps", null, { "fill-pattern": "mod-marsh", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0, 7, 1] }),
-        // Terrain: faint when the switch is off (the ranges still read, as on web maps), full when on
+        // Terrain: lighter when the switch is off (the ranges still read), full when on
         { ...raster("relief", 1), paint: { "raster-opacity": reliefOn ? RELIEF_ON : RELIEF_OFF, "raster-fade-duration": 0 } },
+        // the ground of an earlier era covers today's, shading included, then gets its own
+        eraRaster("landcover-antica"),
         { ...eraRaster("relief-antica"), paint: { "raster-opacity": reliefOn ? RELIEF_ON : RELIEF_OFF, "raster-fade-duration": 0 } },
+        fill("marsh", "swamps", null, { "fill-pattern": "mod-marsh", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0, 7, 1] }),
         ...contourLayers(),
         ...pit("#7d6b5a", 0.25, "#8a7a6a"),
-        line("coast", "land", null, { "line-color": "#86b7cc", "line-width": z(0.6, 1.2) }),
-        fill("lakes", "lakes", null, { "fill-color": "#9fcfe3" }),
-        line("rivers", "rivers", null, { "line-color": "#86c0dc", "line-width": riverWidth(0.9, 4.2) }),
+        line("coast", "land", null, { "line-color": "#7ea5ab", "line-width": z(0.6, 1.2) }),
+        fill("lakes", "lakes", null, { "fill-color": "#a2c9d1" }),
+        line("rivers", "rivers", null, { "line-color": "#83b3bf", "line-width": riverWidth(0.9, 4.2) }),
         line("borders", "borders", null, { "line-color": "#a39aa6", "line-width": z(0.8, 1.6), "line-dasharray": [4, 2] }),
-        { ...line("roads-casing", "roads", kind("road"), { "line-color": "#d8cfbf", "line-width": z(2, 6) }), minzoom: 5 },
-        { ...line("roads", "roads", kind("road"), { "line-color": "#ffffff", "line-width": z(1, 4) }), minzoom: 5 },
+        { ...line("roads-casing", "roads", kind("road"), { "line-color": "#cfbd9c", "line-width": z(2, 6) }), minzoom: 5 },
+        { ...line("roads", "roads", kind("road"), { "line-color": "#fffaf0", "line-width": z(1, 4) }), minzoom: 5 },
         { ...line("trails", "roads", kind("trail"), { "line-color": "#a99c86", "line-width": z(0.7, 1.6), "line-dasharray": [2, 2] }), minzoom: 5.5 },
         ...symbols("-light", kind("tree")).slice(1),
         ...cityLayers("moderno"),
@@ -1112,10 +1153,16 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
 
   /* ---------- Labels (HTML markers in the prototype) ---------- */
   const GEO = new Set(["mountain", "island", "hill", "forest", "desert", "swamp"]);
+  const plainText = html => { const t = document.createElement("template"); t.innerHTML = html.replace(/<br>/g, " "); return t.content.textContent.trim(); };
   function label(text, lnglat, cls, extra = "") {
     const el = document.createElement("div");
     el.className = `lbl ${cls}`;
     el.innerHTML = extra + text;
+    // for screen readers: a name is read as it is (a button when it opens something), a sign alone is not read
+    const name = plainText(text);
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", name);
+    if (!name) el.setAttribute("aria-hidden", "true");
     // names stay readable over the roofs and slopes of a city's 3D view (MapLibre dims what the relief covers)
     const marker = new ml.Marker({ element: el, anchor: extra ? "left" : "center", opacityWhenCovered: "1" }).setLngLat(lnglat).addTo(map);
     const r = { el, marker, on: true };
@@ -1389,6 +1436,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
         const r = label(`<span>${esc(it.name)} <small>${esc(depthText(it.depth))}</small></span>`, it.ll, `lbl-cm lbl-cm-${kind} lbl-under lbl-under-site`,
           kind === "site" ? `<i class="lbl-cm-n">${it.n ?? ""}</i>` : "");
         Object.assign(r.el.dataset, { city: p.id, key: `${kind[0]}${i}` });
+        r.el.setAttribute("role", "button");
         r.el.addEventListener("click", e => { e.stopPropagation(); emit("undersite", { id: p.id, key: `${kind[0]}${i}` }); });
         decluttered.push({ pri: 0.4, el: r.el });
         underLabels.push(r);
@@ -1429,6 +1477,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     const r = label(`<span>${esc(it.name)}</span>`, it.ll, cls, extra);
     Object.assign(r.el.dataset, { city: p.id, key });
     if (it.from != null) { r.el.dataset.from = it.from; r.el.classList.toggle("lbl-unborn", year != null && it.from > year); }
+    r.el.setAttribute("role", "button");
     r.el.addEventListener("click", e => { e.stopPropagation(); emit("citysite", { id: p.id, key }); });
     decluttered.push({ pri, el: r.el });
     return r;
@@ -1534,6 +1583,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     setCivRoads(data.roads);
     map.addSource("hx-sel", { type: "geojson", data: EMPTY });
     for (const t of Object.keys(HX_MARK)) for (const v of HX_VARIED.includes(t) ? [0, 1, 2] : [null]) add(v === null ? `hx-${t}` : `hx-${t}-${v}`, hxMark(t, v));
+    setAshore(data.land);
     hexData = await fetch(`${root}/hexes.json`).then(r => r.json());
     // Relief: raster tiles (tools/relief.py), 2x resolution, zoom 4-10
     // tile zooms as tools/vector/tiles.py cuts them (painting zooms 4-10, or 4-9)
@@ -1577,8 +1627,8 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   // a line: strokes drawn one over the other, { c colour, w width, d dash (in px) }, or { bg, strokes } on a ground colour
   const LEGEND = {
     moderno: () => ({
-      lines: { road: [{ c: "#d8cfbf", w: 6 }, { c: "#fff", w: 3.6 }], trail: [{ c: "#a99c86", w: 1.6, d: "3 3" }],
-        river: [{ c: "#86c0dc", w: 3 }], border: [{ c: "#a39aa6", w: 1.6, d: "6 3" }] },
+      lines: { road: [{ c: "#cfbd9c", w: 6 }, { c: "#fffaf0", w: 3.6 }], trail: [{ c: "#a99c86", w: 1.6, d: "3 3" }],
+        river: [{ c: "#83b3bf", w: 3 }], border: [{ c: "#a39aa6", w: 1.6, d: "6 3" }] },
       terrain: { forest: { img: [toUrl(tree(LIGHT))], swatch: "#dfe9cf" }, swamp: { pattern: toUrl(clumps(211, 22, "rgba(70,140,150,.75)", marshStroke, [14, 4])), swatch: "#f1eee3" } },
     }),
     classic: () => ({

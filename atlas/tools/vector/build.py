@@ -15,7 +15,8 @@ There is no real elevation in the painting: hills, mountains, peaks and "elevati
 with the distance from the coast and some noise they give a plausible heightmap, carved by hydraulic
 erosion. Era changes are local edits of the heightmap (see ERAS).
 
-Usage: python build.py [--no-tiles]   (npm run map; about 3 minutes, --no-tiles about 1)
+Usage: python build.py [--no-tiles | --landcover]   (npm run map; about 3 minutes, --no-tiles about 1;
+--landcover: only the colours of the land, landcover.py, then it stops)
 """
 import json
 import zlib
@@ -27,6 +28,7 @@ import numpy as np
 from PIL import Image
 
 import frame
+import landcover
 from roads import join_borders_file, join_file
 
 SRC = frame.ROOT / "maps" / "source"
@@ -325,6 +327,17 @@ def up(a, interp=cv2.INTER_CUBIC):
     return cv2.resize(a, (W * S2, H * S2), interpolation=interp)
 
 
+def fresh_water():
+    """Rivers and lakes, for the greener ground around them"""
+    m = raster(geojson("lakes"))
+    for f in geojson("rivers"):
+        g = f["geometry"]
+        for line in ([g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]):
+            p = np.round(np.column_stack(frame.to_px(*np.array(line, np.float64).T))).astype(np.int32)
+            cv2.polylines(m, [p], False, 1, 3)
+    return m > 0
+
+
 # Altitude tint range: from the top of the hills to the highest summits
 TINT_LO, TINT_HI = np.percentile(height[land > 0], 75), np.percentile(height[land > 0], 99.7)
 # Today over the whole map; the other eras only where they differ from it (ERA_BOX, painting px), drawn by
@@ -338,43 +351,34 @@ for era in RENDER:
     h = ERAS[era](height.copy())
     # Soft shading like a web map's terrain layer: the heightmap smoothed (no grain, no small crests: the
     # ranges keep their ridges and massifs), light from the north-west blended with a little from the north
-    h2 = up(cv2.GaussianBlur(h, (0, 0), 1.6))
-    s2 = 0.7 * hillshade(h2, 315, 45, z=150 * S2) + 0.3 * hillshade(h2, 0, 50, z=150 * S2)
-    del h2
-    # Cool grey shadows, white light, alpha by strength
-    dark = np.clip((flat - s2) / flat, 0, 1) ** 0.8
-    light = np.clip((s2 - flat) / (1 - flat), 0, 1)
-    rgba = np.zeros((H * S2, W * S2, 4), np.uint8)
-    shadow = s2 < flat
-    rgba[shadow, :3] = (58, 72, 64)  # green-grey: shadows over the green land cover
-    rgba[~shadow, :3] = (255, 255, 255)
-    a_s = np.where(shadow, dark * 160, light * 110).astype(np.float32) / 255
-    del dark, light, shadow
-    rgba[..., 3] = np.clip(a_s * 255 * land2, 0, 255).astype(np.uint8)
-    del a_s
-    if "--no-tiles" not in sys.argv: tiles(rgba, f"relief-{era}", box=ERA_BOX.get(era))
-    del rgba
-    del s2
-    # Land cover, as on web maps: pale green grass, deeper green in woods and forests, grey rock above the
-    # tree line, white snow and ice on the highest ground, sand in the deserts, all with soft edges (1x,
+    if "--landcover" not in sys.argv:
+        h2 = up(cv2.GaussianBlur(h, (0, 0), 1.6))
+        s2 = 0.7 * hillshade(h2, 315, 45, z=150 * S2) + 0.3 * hillshade(h2, 0, 50, z=150 * S2)
+        del h2
+        # Cool grey shadows, white light, alpha by strength
+        dark = np.clip((flat - s2) / flat, 0, 1) ** 0.8
+        light = np.clip((s2 - flat) / (1 - flat), 0, 1)
+        rgba = np.zeros((H * S2, W * S2, 4), np.uint8)
+        shadow = s2 < flat
+        rgba[shadow, :3] = (58, 72, 64)  # green-grey: shadows over the green land cover
+        rgba[~shadow, :3] = (255, 255, 255)
+        a_s = np.where(shadow, dark * 160, light * 110).astype(np.float32) / 255
+        del dark, light, shadow
+        rgba[..., 3] = np.clip(a_s * 255 * land2, 0, 255).astype(np.uint8)
+        del a_s
+        if "--no-tiles" not in sys.argv: tiles(rgba, f"relief-{era}", box=ERA_BOX.get(era))
+        del rgba
+        del s2
+    # Land cover (landcover.py): bands of plain, hill, upland, rock and snow, woods, sand and marsh (1x,
     # zoom 4-9: colour changes slowly, MapLibre stretches it further)
-    soft_edge = lambda m, sg=5: cv2.GaussianBlur(m.astype(np.float32), (0, 0), sg)
     q = np.clip((cv2.GaussianBlur(h, (0, 0), 2) - TINT_LO) / (TINT_HI - TINT_LO), 0, 1)
-    rock = smooth(np.clip((q - 0.45) / 0.35, 0, 1))
-    snow = np.maximum(smooth(np.clip((q - 0.82) / 0.18, 0, 1)), soft_edge(ice > 0.5, 4))
-    lc = np.empty((H, W, 3), np.float32)
-    lc[:] = (214, 236, 206)  # grass
-    mix = lambda w, c: lc.__isub__((lc - np.array(c, np.float32)) * w[..., None])
-    mix(soft_edge(woods, 6) * 0.8, (192, 226, 186))
-    mix(soft_edge(forest, 6), (166, 212, 170))
-    mix(smooth(np.clip((desert - 0.3) / 0.5, 0, 1)), (241, 230, 197))
-    mix(soft_edge(swamp_area, 4) * 0.9, (184, 218, 206))  # wet green, over sand too
-    mix(rock * 0.85, (226, 226, 220))
-    mix(snow, (250, 251, 252))
-    landcover = np.dstack([lc, soft_edge(land > 0, 1.5) * 255]).clip(0, 255).astype(np.uint8)
-    if "--no-tiles" not in sys.argv: tiles(landcover, f"landcover-{era}", zmax=9, box=ERA_BOX.get(era))
-    del lc, landcover, q, rock, snow
+    lc = landcover.paint(q, hills, mountains, peaks, forest, woods, desert, ice, swamp_area, fresh_water(), noise(5, 60, tag="cover"))
+    edge = cv2.GaussianBlur((land > 0).astype(np.float32), (0, 0), 1.5)
+    cover = np.dstack([lc, edge * 255]).clip(0, 255).astype(np.uint8)
+    if "--no-tiles" not in sys.argv: tiles(cover, f"landcover-{era}", zmax=9, box=ERA_BOX.get(era))
+    del lc, cover, q, edge
     print("relief", era)
+if "--landcover" in sys.argv: sys.exit()
 
 # Symbols by dart throwing (blue noise): random candidates kept with a probability given by the mask,
 # never closer than a minimum spacing. In ranks: rank 0 is sparse (seen from far), each next rank fills

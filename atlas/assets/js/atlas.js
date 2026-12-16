@@ -281,7 +281,10 @@ function paceHtml(t) {
 }
 // terrain across country: the colours of the hex style (atlas-map.js HX), the road as the route's blue
 const TERRAIN_COLOR = { road: "#1a73e8", ferry: "#0b7a8f", water: "#5fb3c4", c: "#b8d97c", w: "#9dcb63", f: "#72a94a", h: "#e4c96d", m: "#b48a4d", d: "#f0dd95", s: "#a3cbb1", i: "#d5e1ea" };
-const iconOf = type => atlas.asset(`/assets/markers/icon-${POI.includes(type) ? type : "location"}.png`);
+// an icon of the atlas's set (src/icons/*.svg, made into CSS by `npm run sync`), in the colour of the text
+const ico = (name, attrs = 'aria-hidden="true"') => `<i class="ico" style="--i:var(--ico-${name})" ${attrs}></i>`;
+// the icon of a kind of place, in the colour of its pin
+const iconOf = type => { const k = POI.includes(type) ? type : "location"; return ico(k, `data-type="${k}" aria-hidden="true"`); };
 
 /* ---------- Adventure hooks (tools/hooks.mjs): the campaigns and adventures of the site, for the master. A layer,
    off until the reader turns it on in Layers (a setting of theirs, never in a shared link): then a sign on the
@@ -504,19 +507,48 @@ function showWithin(id, i) {
   panel.dataset.place = p.id;
   atlas.focus(entry, { offset: panelOffset() });
 }
+/* A place without a text of its own (most villages): what the map knows of it, each with its icon: terrain, waters,
+   elevation, road, and how far the capital of its region is. Filled once the roads and hexes are read */
+// the icons of the set, by terrain code (src/atlas.yml `terrain`)
+const TERRAIN_ICON = { c: "plains", w: "woods", f: "forest", h: "hills", m: "mountains", d: "desert", s: "swamp", i: "ice" };
+const hasFacts = p => !p.pop && POI.includes(p.type) && !p.wander && !vector.isBelow(p);
+function fillFacts(p) {
+  const slot = panel.querySelector(".atlas-facts"), t = slot && atlas.landTerrainAt(p.loc);
+  if (!t) return;
+  const L = ui.legend, F = ui.facts;
+  const terrain = { c: L.clear, w: L.woods, f: L.forest, h: L.hill, m: L.mountain, d: L.desert, s: L.swamp, i: L.ice }[t];
+  const road = atlas.nearestRoad(p.loc);
+  const capitals = atlas.places.filter(c => c.type === "capital"), own = capitals.filter(c => c.region === p.region);
+  const capital = (own.length ? own : capitals).map(c => ({ c, km: atlas.kmBetween(c.loc, p.loc) })).sort((a, b) => a.km - b.km)[0];
+  const item = (icon, text, cls = "") => `<li class="${cls}">${ico(icon)}<span>${text}</span></li>`;
+  slot.innerHTML = [
+    terrain && item(TERRAIN_ICON[t], esc(terrain)),
+    ...atlas.watersBy(p.loc).map(k => item(k, esc(F[k]))),
+    `<li data-ele hidden title="${esc(ui.elevation)}">${ico("elevation", `role="img" aria-label="${esc(ui.elevation)}"`)}<span></span></li>`,
+    item(road ? "road" : "offroad", esc(road ? (road.name ?? (road.kind === "trail" ? L.trail : L.road)) + (road.km < 2 ? "" : ` (${distText(road.km).replace(" ", "\u00a0")})`) : F.offRoads)),
+    capital && item("capital", `${esc(ui.fromPlace.replace("{dist}", distText(capital.km)).replace("{dir}", bearing(capital.c.loc, p.loc)))} ` +
+      `<button type="button" class="atlas-link" data-place="${esc(capital.c.id)}">${esc(capital.c.name)}</button>`, "is-wide"),
+  ].filter(Boolean).join("");
+  loadElevation().then(at => {
+    const m = at(p.loc), el = slot.querySelector("[data-ele]");
+    if (!el || m == null) return;
+    el.querySelector("span").textContent = eleText(m);
+    el.hidden = false;
+  });
+}
 function placePanel(p) {
   const near = atlas.nearby(p, 5);
   const directions = `<div class="atlas-dir-slot">${directionsHtml(p)}</div>`;
   return atlas.cardImage(p) +
     `<div class="atlas-panel-body">` +
     `<h2>${esc(p.name)}</h2>${atlas.cardMeta(p)}` +
-    intro(p.pop, p.link) + wanderHtml(p) +
+    intro(p.pop, p.link) + (hasFacts(p) ? `<ul class="atlas-facts"></ul>` : "") + wanderHtml(p) +
     (p.map ? `<button type="button" class="atlas-city-open" data-city="${esc(p.id)}"><i class="lbl-citymap"></i><span>${esc(ui.city.open)}</span>` +
       `<small>${esc([p.map.sites.length && `${p.map.sites.length} ${ui.city.places}`, p.map.districts.length && `${p.map.districts.length} ${ui.city.districts.toLowerCase()}`].filter(Boolean).join(" · "))}</small></button>` : "") +
     directions + withinSection(p) + underSitesSection(p) + timeSlot(p) + masterSection(p) + planesHtml(mv && [...(MV.void?.aumyr?.some(a => a.place === p.id) ? [{ id: "", name: MV.void.name, kind: "void" }] : []), ...mv.of(p.id)]) +
     (p.type !== "region" && near.length
       ? `<section class="atlas-panel-section"><h3>${esc(ui.nearby)}</h3><ul class="atlas-list">` +
-        near.map(({ place: n }) => `<li><button type="button" data-place="${esc(n.id)}"><img src="${esc(iconOf(n.type))}" alt=""><span>${esc(n.name)}</span><small>${esc(ui.types?.[n.type] ?? "")}</small></button></li>`).join("") +
+        near.map(({ place: n }) => `<li><button type="button" data-place="${esc(n.id)}">${iconOf(n.type)}<span>${esc(n.name)}</span><small>${esc(ui.types?.[n.type] ?? "")}</small></button></li>`).join("") +
         `</ul></section>`
       : "") +
     `</div>`;
@@ -569,6 +601,7 @@ function show(target, { animate = true, move = true } = {}) {
   if (vector.under ? !shownBelow(p) : !shownAbove(p)) vector.setUnder(!vector.under);
   openPanel(placePanel(entry.place), { link: entry.place.link, share: true });
   panel.dataset.place = entry.place.id;
+  fillFacts(entry.place);
   atlas.focus(entry, { animate, move, offset: panelOffset() });
 }
 atlas.on("select", entry => show(entry));
@@ -656,7 +689,7 @@ atlas.on("road", ({ road }) => {
   atlas.clearFocus();
   const stops = atlas.roadStops(road);
   openPanel(`<div class="atlas-panel-body"><h2>${esc(road.name ?? ui.types.road)}</h2><div class="atlas-card-meta">${esc(ui.types.road)}</div>` +
-    (stops.length ? `<ul class="atlas-list">${stops.map(s => `<li><button type="button" data-place="${esc(s.id)}"><img src="${esc(iconOf(s.type))}" alt=""><span>${esc(s.name)}</span><small>${esc(ui.types?.[s.type] ?? "")}</small></button></li>`).join("")}</ul>` : "") +
+    (stops.length ? `<ul class="atlas-list">${stops.map(s => `<li><button type="button" data-place="${esc(s.id)}">${iconOf(s.type)}<span>${esc(s.name)}</span><small>${esc(ui.types?.[s.type] ?? "")}</small></button></li>`).join("")}</ul>` : "") +
     `</div>`);
 });
 
@@ -1029,10 +1062,10 @@ const loadElevation = () => (elevation ??= fetch(atlas.asset("/maps/vector/eleva
     };
   })
   .catch(() => () => null));
-// about, in the units of the settings: metres to the 50, feet to the 100; by the sea, "less than"
+// rounded, in the units of the settings: metres to the 50, feet to the 100; by the sea, "less than"
 const eleText = m => (settings.units === "imperial"
-  ? (m < 50 ? ui.lowland.replace("{n}", "150 ft") : `≈ ${(Math.round((m * 3.28084) / 100) * 100).toLocaleString(lang)} ft`)
-  : (m < 50 ? ui.lowland.replace("{n}", "50 m") : `≈ ${(Math.round(m / 50) * 50).toLocaleString(lang)} m`));
+  ? (m < 50 ? ui.lowland.replace("{n}", "150 ft") : `${(Math.round((m * 3.28084) / 100) * 100).toLocaleString(lang)} ft`)
+  : (m < 50 ? ui.lowland.replace("{n}", "50 m") : `${(Math.round(m / 50) * 50).toLocaleString(lang)} m`));
 function openPointMenu(lngLat) {
   const end = pointOf(lngLat), loc = pointLoc(end);
   if (vector.under) return openUnderMenu(lngLat, end, loc);
@@ -1048,7 +1081,7 @@ function openPointMenu(lngLat) {
       (nearKm >= 1 ? `<small>${esc(ui.fromPlace.replace("{dist}", distText(nearKm)).replace("{dir}", bearing(near.loc, loc)))}</small> ` : "") +
       `<button type="button" data-place="${esc(near.id)}">${esc(near.name)}</button>` +
       (region ? `<div class="atlas-muted">${esc(region.name)}</div>` : "") + `</div>` : "",
-    water ? `<div class="atlas-point-row"><i style="background:${water === "lake" ? "#9fcfe3" : "#7fb3d8"}"></i><span>${esc(water === "lake" ? L.lake : ui.water[water])}</span></div>` : "",
+    water ? `<div class="atlas-point-row"><i style="background:${water === "lake" ? "#a2c9d1" : "#7fb3d8"}"></i><span>${esc(water === "lake" ? L.lake : ui.water[water])}</span></div>` : "",
     t ? `<div class="atlas-point-row"><i style="background:${TERRAIN_COLOR[t] ?? "#9cc3e6"}"></i><span>${esc(TERRAIN[t] ?? t)}</span>` +
       (pace ? `<small>${pace}</small>` : "") + `</div>` : "",
     // the elevation, filled in once its grid is there
@@ -1130,6 +1163,7 @@ function openUnderMenu(lngLat, end, loc) {
 function setPin(end) {
   pin?.marker.remove();
   pin = end ? { end, marker: new maplibregl.Marker({ color: "#775200" }).setLngLat(fromAtlas(pointLoc(end))).addTo(map) } : null;
+  pin?.marker.getElement().setAttribute("aria-label", ui.pin);
   pin?.marker.getElement().addEventListener("click", e => { e.stopPropagation(); openPointMenu(pin.marker.getLngLat()); });
   writeUrl();
 }
@@ -1361,7 +1395,7 @@ const searchInput = searchBox.querySelector("input");
             // apart from the places of the map, under the place they are in (its icon and name, as an address):
             // two of the same name are told apart by it
             const p = r.inner.place, head = results[i - 1]?.inner?.place === p ? "" :
-              `<li class="atlas-results-group${results[i - 1]?.inner ? "" : " is-first"}" role="presentation"><img src="${esc(iconOf(p.type))}" alt=""><span>${esc(p.name)}</span><small>${esc(atlas.regionName(p) ?? "")}</small></li>`;
+              `<li class="atlas-results-group${results[i - 1]?.inner ? "" : " is-first"}" role="presentation">${iconOf(p.type)}<span>${esc(p.name)}</span><small>${esc(atlas.regionName(p) ?? "")}</small></li>`;
             const kind = r.inner.kind === "district" ? C.district : r.inner.kind === "site" ? C.site : "";
             return `${head}<li ${at} class="is-inner"><span>${esc(r.inner.name)}</span><small>${esc(kind)}</small></li>`;
           }
@@ -1969,33 +2003,13 @@ const site = `https://www.aumyr.world/${lang === "it" ? "" : `${lang}/`}`;
 /* The guide in tabs (map, places, travel, more), each item with its key: a copy of the control it is about,
    taken from the page when the dialog opens (so it is the same button, in the same style), or a small drawing */
 const G = ui.guide;
-const KEY_SVG = {
-  search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',
-  place: '<path d="M12 22s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z" fill="#c0392b" stroke="#a93226"/><path d="M12 6.3l1.1 2.4 2.6.3-1.9 1.8.5 2.6-2.3-1.3-2.3 1.3.5-2.6-1.9-1.8 2.6-.3z" fill="#fff" stroke="none"/>',
-  city: '<path d="M3 6.5l5.5-2.5 7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20z" stroke="#775200" fill="#f6ecd6"/><path d="M8.5 4v13.5M15.5 6.5V20" stroke="#775200"/>',
-  clock: '<circle cx="9" cy="12" r="4" fill="#f2b632" stroke="#e0a020"/><path d="M9 4.5v1.5M9 18v1.5M1.5 12H3M3.7 6.7l1 1M3.7 17.3l1-1M14.3 6.7l-1 1"/><path d="M15 6.5a6 6 0 1 0 6.5 8.5 5 5 0 0 1-6.5-8.5z" fill="#6b7bb0" stroke="#4c5a8f"/>',
-  drag: '<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',
-  rightclick: '<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v7M6 10h12"/><path d="M12.5 3.6a5.5 5.5 0 0 1 5 5.9V10h-5z" fill="#1a73e8" stroke="none"/>',
-  timezoom: '<path d="M2 18h12M4 15v6M8 15v6M12 15v6"/><circle cx="16.5" cy="7.5" r="4.5"/><path d="M19.8 10.8L22.5 13.5M14.5 7.5h4M16.5 5.5v4"/>',
-  year: '<rect x="1" y="6" width="22" height="12" rx="6" fill="#775200" stroke="none"/><path d="M8 9h4M8 15h4M8.7 9v1.4L10 12l-1.3 1.6V15M11.3 9v1.4L10 12l1.3 1.6V15M14.5 12h5" stroke="#fff" stroke-width="1.2"/>',
-  panel: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M9 4v16" /><path d="M3 4.9h6v14.2H3z" fill="#f1efe9" stroke="none"/><path d="M13.5 10l-2 2 2 2"/>',
-  history: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-  hex: '<path d="M7.5 3.5h9L21 12l-4.5 8.5h-9L3 12z" fill="#e9dcb8" stroke="#775200"/><path d="M9.5 13.5h5" stroke="#775200" stroke-width="1.4"/><path d="M12 10.5l1-1.5 1 1.5" stroke="#775200" stroke-width="1.2"/>',
-  stops: '<path d="M12 6v12" stroke-dasharray="1.5 2.2"/><circle cx="12" cy="4" r="2" fill="#fff"/><circle cx="12" cy="12" r="2" fill="#fff"/><circle cx="12" cy="20" r="2" fill="#333" stroke="none"/><path d="M18 9l2-2 2 2M18 15l2 2 2-2M20 7v10" stroke-width="1.4"/>',
-  options: '<rect x="2" y="5" width="9" height="6" rx="3" fill="#f1e6cf" stroke="#775200"/><rect x="13" y="5" width="9" height="6" rx="3"/><rect x="2" y="13" width="12" height="6" rx="3" fill="#efe4f7" stroke="#7b4bb0"/>',
-  copy: '<rect x="8" y="7" width="12" height="14" rx="2"/><path d="M5 17V5a2 2 0 0 1 2-2h9"/><path d="M11 12h6M11 16h4"/>',
-  master: '<path d="M12 2.5l8.5 5v9L12 21.5l-8.5-5v-9z" fill="#f1e6cf" stroke="#775200"/><path d="M12 2.5v6.5M3.5 7.5L12 9l8.5-1.5M12 9l-5 7.5h10z" stroke="#775200" stroke-width="1.2"/>',
-  // a place adrift: an island of rock, with the dotted way it flies
-  wander: '<path d="M3 19c3-5 7-8 12-9" stroke-dasharray="1.6 2.2"/><path d="M14 8h7l-2 3.5h-3z" fill="#e9dcb8" stroke="#775200"/><path d="M17 11.5l-.8 2.5" stroke="#775200"/>',
-  route: '<circle cx="5" cy="18" r="2.2" fill="#1a73e8" stroke="none"/><circle cx="19" cy="6" r="2.2" fill="#1a73e8" stroke="none"/><path d="M6.5 16.5C9 13 9 11 12 11" stroke="#1a73e8" stroke-width="2.4"/><path d="M12 11c3 0 3-2 5.5-3.5" stroke="#1a73e8" stroke-width="2.4" stroke-dasharray="2 2"/>',
-};
+const KEY_ICON = { search: "search", place: "arrive", city: "map", clock: "daynight", drag: "drag", rightclick: "rightclick", history: "history", hex: "hex", copy: "copy", master: "dice", wander: "ruin", route: "route", modes: "horse" };
 const KEY_CONTROL = { master: ".atlas-bar.atlas-master", layers: ".atlas-bar.atlas-layers", legend: ".atlas-bar.atlas-legend", "3d": ".atlas-bar.atlas-3d", compass: ".atlas-compass",
 share: ".atlas-bar.atlas-share", settings: ".atlas-bar.atlas-settings", print: ".atlas-bar.atlas-print",
   home: ".atlas-bar.atlas-brand", time: ".atlas-bar.atlas-time-btn", multiverse: ".atlas-bar.atlas-mv-btn", under: ".atlas-under" };
 function guideKey(k) {
-  if (KEY_SVG[k]) return `<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${KEY_SVG[k]}</svg>`;
+  if (KEY_ICON[k]) return ico(KEY_ICON[k]);
   if (k === "keys") return `<kbd>/</kbd><kbd>Esc</kbd>`;
-  if (k === "modes") return `<span class="atlas-mode atlas-mode-horse"></span>`;
   return "";
 }
 const guideTab = (t, i) => `<section class="atlas-guide-panel" role="tabpanel" id="atlas-guide-${i}" ${i ? "hidden" : ""}><ul class="atlas-guide">` +
@@ -2121,14 +2135,13 @@ const changed3d = () => on3d.forEach(fn => fn(is3d()));
 
   // tilt and turn buttons over the compass, only in a city's 3D view
   const steps = { "tilt-up": { pitch: 15 }, "tilt-down": { pitch: -15 }, "turn-left": { bearing: 30 }, "turn-right": { bearing: -30 } };
-  const icon = d => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
   const orbit = document.createElement("div");
   orbit.className = "atlas-bar atlas-orbit";
   orbit.innerHTML = [
-    ["tilt-up", ui.city.tiltUp, icon("M5 12.5l5-5 5 5")],
-    ["tilt-down", ui.city.tiltDown, icon("M5 7.5l5 5 5-5")],
-    ["turn-left", ui.city.turnLeft, icon("M6.5 7.5A5 5 0 1 1 5 11M6.5 3.5v4h4")],
-    ["turn-right", ui.city.turnRight, icon("M13.5 7.5A5 5 0 1 0 15 11M13.5 3.5v4h-4")],
+    ["tilt-up", ui.city.tiltUp, ico("up")],
+    ["tilt-down", ui.city.tiltDown, ico("down")],
+    ["turn-left", ui.city.turnLeft, ico("turn-left")],
+    ["turn-right", ui.city.turnRight, ico("turn-right")],
   ].map(([k, t, svg]) => `<a href="#" role="button" data-step="${k}" title="${esc(t)}" aria-label="${esc(t)}">${svg}</a>`).join("");
   corner["bottom-right"].prepend(orbit);
   orbit.addEventListener("click", e => {
@@ -2242,6 +2255,21 @@ if (atlas.scale) {
    card or route after it. The map is drawn with WebGL, which a printout leaves blank: before printing (the
    button or the browser's own Print) a picture of it goes in its place, at twice the resolution from the
    button ---------- */
+// what the open card or route is about (the title of a printout, the name of a picture); null without one
+const shownSubject = () => {
+  const body = !panel.hidden && panel.querySelector(".atlas-panel-body");
+  if (!body) return null;
+  return body.querySelector(".atlas-trip") && trip.from && trip.to ? tripEnds().map(endName).join(" → ") : body.querySelector("h2")?.textContent.trim() ?? null;
+};
+// the map at twice the pixels, once its tiles are there
+const CREDIT = "atlas.aumyr.world · CC BY 4.0";
+// (not MapLibre's "idle": on the globe it may redraw without end and never say it; 6 s at most)
+const sharpMap = async () => {
+  map.setPixelRatio(Math.max(2, devicePixelRatio));
+  const start = performance.now(), pause = ms => new Promise(r => setTimeout(r, ms));
+  do await pause(300); while (performance.now() - start < 6000 && (!map.isStyleLoaded() || !map.areTilesLoaded() || map.isMoving()));
+  await pause(350); // what fades in
+};
 {
   const sheet = document.createElement("div");
   sheet.className = "atlas-print-sheet";
@@ -2263,10 +2291,10 @@ if (atlas.scale) {
     for (const [k, [w, h]] of Object.entries(PAGE)) root.setProperty(`--print-zoom-${k}`, Math.min(1, w / el.clientWidth, h / el.clientHeight).toFixed(3));
     const body = !panel.hidden && panel.querySelector(".atlas-panel-body");
     // what is printed, in the title: it names the PDF too
-    const subject = body && (body.querySelector(".atlas-trip") && trip.from && trip.to ? tripEnds().map(endName).join(" → ") : body.querySelector("h2")?.textContent.trim());
+    const subject = shownSubject();
     title = document.title;
     if (subject) document.title = `${subject} – ${title}`;
-    sheet.innerHTML = `<header class="atlas-print-head"><strong>${esc(subject || title)}</strong> <span>${subject ? `${esc(title)} · ` : ""}atlas.aumyr.world · CC BY 4.0</span></header>` +
+    sheet.innerHTML = `<header class="atlas-print-head"><strong>${esc(subject || title)}</strong> <span>${subject ? `${esc(title)} · ` : ""}${CREDIT}</span></header>` +
       (body ? `<section class="atlas-print-card">${body.innerHTML}</section>` : "");
     for (const d of sheet.querySelectorAll("details")) d.open = true;
   };
@@ -2282,8 +2310,34 @@ if (atlas.scale) {
   button("top-right", "atlas-print", ui.print, () => {
     // sharper for the paper: twice the pixels, once the tiles are there
     sharp = true;
-    map.setPixelRatio(Math.max(2, devicePixelRatio));
-    map.once("idle", async () => { before(); await shot.decode().catch(() => {}); print(); });
+    sharpMap().then(async () => { before(); await shot.decode().catch(() => {}); print(); });
+  });
+}
+
+/* ---------- Download image: the view as a PNG, with its names, pins and route (atlas-png.js) ---------- */
+{
+  let busy = false;
+  button("top-right", "atlas-png", ui.png, async () => {
+    if (busy) return;
+    busy = true;
+    try {
+      const [{ mapPicture }] = await Promise.all([import("./atlas-png.js"), sharpMap()]);
+      const [left, bottom] = panelOffset() ?? [0, 0], bar = document.querySelector(".atlas-scale");
+      const pic = await mapPicture(map, {
+        crop: { left: left && panel.offsetWidth, bottom },
+        scale: bar && { width: parseFloat(bar.style.width), text: bar.textContent },
+        credit: CREDIT,
+      });
+      const blob = await new Promise(done => pic.toBlob(done, "image/png"));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${["aumyr", shownSubject()].filter(Boolean).join(" ").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")}.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    } finally {
+      map.setPixelRatio(devicePixelRatio);
+      busy = false;
+    }
   });
 }
 
@@ -2294,7 +2348,7 @@ button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.s
    (3D, Master), then the atlas (share, full screen, settings, guide), in groups; the view (zoom, and in 3D
    tilt, turn and the compass) at the bottom right, where the panel on the left never covers it */
 {
-  const GROUPS = [["atlas-layers", "atlas-legend", "atlas-under"], ["atlas-3d", "atlas-master"], ["atlas-share", "atlas-fs", "atlas-print", "atlas-settings", "atlas-info", "atlas-open"]];
+  const GROUPS = [["atlas-layers", "atlas-legend", "atlas-under"], ["atlas-3d", "atlas-master"], ["atlas-share", "atlas-fs", "atlas-png", "atlas-print", "atlas-settings", "atlas-info", "atlas-open"]];
   const top = corner["top-right"];
   for (const group of GROUPS) {
     const els = group.map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
@@ -2304,7 +2358,7 @@ button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.s
   if (zoom) corner["bottom-right"].prepend(zoom);
 
   /* What is used once in a while (full screen, settings, the guide) in a menu: "⋯", with their names */
-  const items = ["atlas-fs", "atlas-print", "atlas-settings", "atlas-info"].map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
+  const items = ["atlas-fs", "atlas-png", "atlas-print", "atlas-settings", "atlas-info"].map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);
   if (items.length > 1) {
     const more = control("top-right", "atlas-more",
       `<a href="#" role="button" aria-haspopup="true" aria-expanded="false" title="${esc(ui.more)}" aria-label="${esc(ui.more)}"></a>`);
@@ -2360,6 +2414,7 @@ atlas.ready.then(() => {
   const id = panel.hidden ? null : panel.dataset.place, slot = panel.querySelector(".atlas-dir-slot");
   if (!id || !byId.has(id) || !slot) return;
   slot.innerHTML = directionsHtml(byId.get(id).place);
+  fillFacts(byId.get(id).place);
   writeUrl();
 });
 

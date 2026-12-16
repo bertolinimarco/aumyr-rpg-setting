@@ -585,7 +585,7 @@
 
 - id: sale-del-tramonto
   type: keep
-  loc: [2154, 3924]
+  loc: [2155, 3919.5]
   name: {it: Sale del Tramonto, en: Sunset Halls}
   img: /images/keeps/sale-del-tramonto.jpg
   copy: https://www.deviantart.com/guang-yang/art/Prison-set-sketches-124879910
@@ -878,7 +878,7 @@
 
 - id: medolis
   type: village
-  loc: [2555, 4379]
+  loc: [2552, 4379.5]
   name: {it: Medolis, en: Medolis}
 
 - id: norn
@@ -1143,7 +1143,7 @@
 
 - id: baathor
   type: village
-  loc: [958, 3119]
+  loc: [964, 3121.5]
   name: {it: Baathor, en: Baathor}
 
 - id: mahog
@@ -1153,7 +1153,7 @@
 
 - id: blumer
   type: village
-  loc: [885, 4062]
+  loc: [884, 4064]
   name: {it: Blumer, en: Blumer}
 
 - id: gerinth
@@ -1653,7 +1653,7 @@
 
 - id: grotte-di-balur
   type: location
-  loc: [1029, 3260]
+  loc: [1022.5, 3265]
   name: {it: Grotte di Balur, en: Balur Caves}
   img: /images/locations/grotte-di-balur.jpg
   copy: https://www.deviantart.com/ewkn/art/Cave-114377268

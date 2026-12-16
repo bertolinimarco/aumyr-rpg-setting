@@ -48,6 +48,8 @@ it:
   site: Il sito di Aumyr
   home: Vista iniziale
   fullscreen: Schermo intero
+  png: Scarica immagine
+  pin: Segnaposto
   print: Stampa
   fullscreenExit: Esci da schermo intero
   zoomIn: Ingrandisci
@@ -116,7 +118,7 @@ it:
           - [rightclick, Cosa c'è qui, "Clic destro (o tieni premuto): luogo vicino, terreno, strada più vicina, e da lì partire, arrivare, fare tappa o copiare la posizione. Nel sottosuolo: il luogo più vicino che scende sotto terra, cosa c'è sotto e a che profondità."]
       - title: Altro
         items:
-          - [share, Condividi e stampa, "Condividi dà un link alla vista o il codice per incorporare la mappa; anche l'indirizzo della pagina segue la vista. Nel menu ⋯, Stampa mette la vista su un foglio, con la scheda o le Indicazioni aperte, e c'è lo schermo intero."]
+          - [share, Condividi e stampa, "Condividi dà un link alla vista o il codice per incorporare la mappa; anche l'indirizzo della pagina segue la vista. Nel menu ⋯, «Scarica immagine» salva la vista in PNG, con nomi e percorso, e Stampa mette la vista su un foglio, con la scheda o le Indicazioni aperte, e c'è lo schermo intero."]
           - [settings, Impostazioni, "Nel menu ⋯: lingua, distanze, velocità dei viaggi, misura degli esagoni e ciclo giorno-notte."]
       - title: Master
         master: true
@@ -190,6 +192,7 @@ it:
     fly: In volo
   underground: {title: Sottosuolo, down: "Sottosuolo: mostra cosa si sa sotto la superficie", up: "Torna in superficie", downTo: "nel sottosuolo fino a {depth}", at: "a {depth} di profondità", surface: in superficie,
     kinds: {sea: Mare sotterraneo, lake: Lago sotterraneo, river: Fiume sotterraneo, abyss: Abisso, magma: Magma, acid: Acido, ice: Ghiaccio, swamp: Palude, fungus: Funghi}}
+  facts: {coast: Sulla costa, lake: Su un lago, river: Su un fiume, offRoads: Lontano dalle strade}
   elevation: Altitudine
   lowland: "meno di {n}"
   travelShort: {foot: Piedi, horse: Cavallo, cart: Carro, boat: Barca, fly: Volo}
@@ -259,6 +262,8 @@ en:
   site: The Aumyr website
   home: Start view
   fullscreen: Fullscreen
+  png: Download image
+  pin: Pin
   print: Print
   fullscreenExit: Exit fullscreen
   zoomIn: Zoom in
@@ -327,7 +332,7 @@ en:
           - [rightclick, What's here, "Right-click (or press and hold): nearby place, terrain, nearest road, and from there start, end, add a stop or copy the location. Underground: the nearest place that goes down, what lies below and how deep."]
       - title: More
         items:
-          - [share, Share and print, "Share gives a link to the view or the code to embed the map; the page address follows the view too. In the ⋯ menu, Print puts the view on a sheet, with the open card or Directions, and there is fullscreen."]
+          - [share, Share and print, "Share gives a link to the view or the code to embed the map; the page address follows the view too. In the ⋯ menu, “Download image” saves the view as a PNG, with names and route, and Print puts the view on a sheet, with the open card or Directions, and there is fullscreen."]
           - [settings, Settings, "In the ⋯ menu: language, distances, travel speeds, hex size and day-night cycle."]
       - title: Master
         master: true
@@ -401,6 +406,7 @@ en:
     fly: In flight
   underground: {title: Underground, down: "Underground: show what is known below the surface", up: "Back to the surface", downTo: "underground, down to {depth}", at: "{depth} deep", surface: on the surface,
     kinds: {sea: Underground sea, lake: Underground lake, river: Underground river, abyss: Abyss, magma: Magma, acid: Acid, ice: Ice, swamp: Swamp, fungus: Fungi}}
+  facts: {coast: On the coast, lake: By a lake, river: On a river, offRoads: Far from the roads}
   elevation: Elevation
   lowland: "less than {n}"
   travelShort: {foot: Foot, horse: Horse, cart: Cart, boat: Boat, fly: Flight}
@@ -470,6 +476,8 @@ fr:
   site: Le site d'Aumyr
   home: Vue initiale
   fullscreen: Plein écran
+  png: Télécharger l'image
+  pin: Repère
   print: Imprimer
   fullscreenExit: Quitter le plein écran
   zoomIn: Zoom avant
@@ -538,7 +546,7 @@ fr:
           - [rightclick, Qu'y a-t-il ici, "Clic droit (ou appui long) : lieu proche, terrain, route la plus proche, et de là partir, arriver, faire étape ou copier la position. Sous terre : le lieu le plus proche qui descend, ce qu'il y a dessous et à quelle profondeur."]
       - title: Plus
         items:
-          - [share, Partager et imprimer, "Partager donne un lien vers la vue ou le code pour intégrer la carte ; l'adresse de la page suit aussi la vue. Dans le menu ⋯, Imprimer met la vue sur une feuille, avec la fiche ou l'Itinéraire ouverts, et il y a le plein écran."]
+          - [share, Partager et imprimer, "Partager donne un lien vers la vue ou le code pour intégrer la carte ; l'adresse de la page suit aussi la vue. Dans le menu ⋯, « Télécharger l'image » enregistre la vue en PNG, avec les noms et l'itinéraire, et Imprimer met la vue sur une feuille, avec la fiche ou l'Itinéraire ouverts, et il y a le plein écran."]
           - [settings, Paramètres, "Dans le menu ⋯ : langue, distances, vitesses de voyage, taille des hexagones et cycle jour-nuit."]
       - title: Maître
         master: true
@@ -612,6 +620,7 @@ fr:
     fly: En vol
   underground: {title: Souterrain, down: "Souterrain : montrer ce que l'on sait sous la surface", up: "Revenir à la surface", downTo: "sous terre jusqu'à {depth}", at: "à {depth} de profondeur", surface: en surface,
     kinds: {sea: Mer souterraine, lake: Lac souterrain, river: Rivière souterraine, abyss: Abysse, magma: Magma, acid: Acide, ice: Glace, swamp: Marais, fungus: Champignons}}
+  facts: {coast: Sur la côte, lake: Au bord d'un lac, river: Au bord d'un fleuve, offRoads: Loin des routes}
   elevation: Altitude
   lowland: "moins de {n}"
   travelShort: {foot: Pied, horse: Cheval, cart: Chariot, boat: Bateau, fly: Vol}
