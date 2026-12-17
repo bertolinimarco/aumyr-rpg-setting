@@ -50,6 +50,10 @@ frame only matters for the soft terrain fields and the Legacy tiles.
   in metres along the line, and summits with a small triangle and their height. The heights in metres are
   anchored on the named summits (`SUMMITS` in `build.py`): Monte Atros 6000 m, the Picco di Kharnat 5000 m,
   the Montagne Nebbiose near Kandros 4000 m; Atros and Kharnat rise as peaks of their own over their ranges.
+- **Areas of the timeline's events** (`maps/source/areas.geojson`; names, years and kinds: `areas` in
+  `src/history.yml`, by id): how far what an event tells of reached, shown only with the timeline on. Not used by
+  `build.py`. `areas.py` made the first draft from the terrain around the places the texts name; since then the file
+  is the source, edited with `?edit=map` (layer `areas`; `label` is on one piece) or in QGIS, then `npm run sync`.
 - **Marshes** (`maps/source/swamps.geojson`): flat ground with marsh symbols in classic, swamp hexes in hex, wet
   green with reeds in moderno.
 - **La Frattura**: a jagged rift in the rock south of Perdol (`RIFT`), not a crater.

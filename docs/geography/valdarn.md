@@ -34,7 +34,7 @@ La città di Brean risulta ben visibile anche da grosse distanze, data la sua al
 
 - **900 EC** Inizia un’invasione nanica che terrà in assedio la città per cinque anni. I nani delle Montagne di Smeraldo, capitanati da Wortus Malagar, prendono possesso della città scavando gallerie ed entrando dal sottosuolo. Il loro obiettivo è riportare nelle montagne le ricchiezze rubate in decenni di saccheggi da parte di avventurieri e criminali.
 
-- **950 EC** La città vive un periodo di governo nanico ma vari tumulti interni fra razze spingono la popolazione sull’orlo della guerra civile.
+- **950 EC** La città vive un periodo di governo nanico ma vari tumulti interni fra razze spingono la popolazione sull’orlo della guerra civile. Negli anni seguenti la città, fino ad allora quasi soltanto nanica, si apre ad altre razze e il potere passa a poco a poco nelle mani dei mercanti, mentre i nani restano padroni delle montagne.
 
 - **1300 EC** Dopo varie dittature di potenti mercanti, vengono stipulati accordi con nani e altre razze delle montagne vicine. Vengono fondate varie società commerciali di scavatori e intagliatori di gemme, Il Mercatus acquista il potere e il controllo occulto della città.
 

@@ -579,6 +579,31 @@
 
 /* the timeline (atlas-time.js): a place not founded yet in the year shown, a city site not built yet */
 .lbl.lbl-unborn { display: none; }
+/* a town no text dates, in the oldest years (on the children: MapLibre sets the opacity of a marker itself) */
+.lbl-undated > * { opacity: 0.4; }
+
+/* the areas of the timeline's events: spaced italics, in the colour of their kind; a click opens the event */
+.maplibregl-marker.lbl-area { width: max-content; max-width: 9.5em; white-space: normal; pointer-events: auto; cursor: pointer; text-align: center; font-style: italic; font-size: 14px; letter-spacing: 0.14em; line-height: 1.15; opacity: 0.85; }
+.maplibregl-marker.lbl-area.is-on { font-size: 16px; font-weight: 700; opacity: 1; }
+.lbl-area:hover > span { text-decoration: underline; text-underline-offset: 2px; }
+.lbl-area small { display: none; white-space: nowrap; margin: 0 -5em; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; }
+.lbl-area.is-on small { display: block; }
+.far .lbl-area.is-on small { display: none; }
+[data-style="moderno"] .lbl-area { color: #6b3a22; }
+[data-style="moderno"] .lbl-area-undead { color: #4d2c72; }
+[data-style="moderno"] .lbl-area-plague { color: #5c5208; }
+[data-style="moderno"] .lbl-area-swamp { color: #1d5640; }
+[data-style="moderno"] .lbl-area-lava { color: #9c2c06; }
+[data-style="moderno"] .lbl-area-devastation { color: #35302c; }
+[data-style="moderno"] .lbl-area-occult { color: #7a1a4c; }
+[data-style="moderno"] .lbl-area-people { color: #6e4806; }
+[data-style="moderno"].is-night .lbl-area { color: #f0dcc0; text-shadow: 0 0 2px #0b1226, 0 0 5px #0b1226; }
+[data-style="classic"] .lbl-area { background: none; }
+[data-style="legacy"] .lbl-area { color: #ffe9b8; text-shadow: 0 0 2px #1d130a, 0 0 4px #1d130a, 0 0 7px #1d130a; }
+.is-under .lbl-area:not(.lbl-under), .city-zoom .lbl-area { display: none; }
+[data-style].is-under .lbl-area.lbl-under { color: #f0dcc0; }
+[data-style].is-under .lbl-area-undead.lbl-under { color: #d6c0f2; }
+[data-style].is-under .lbl-area-occult.lbl-under { color: #f6c0da; }
 
 /* the end of a route: a pin over the place markers */
 .atlas-trip-end { z-index: 3; pointer-events: none; line-height: 0; }

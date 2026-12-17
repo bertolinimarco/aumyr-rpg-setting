@@ -18,15 +18,25 @@ chapters:
   - {from: 2081, to: 2372, name: {it: Oggi, en: Today, fr: Aujourd'hui}}
 
 # Places on the world map beyond what the events say: from (it exists), ruin (from this year a ruin, with the
-# terrain of the map's era "oggi"; before it the era "antica" of the vector map, tools/vector/build.py ERAS)
+# terrain of the map's era "oggi"; before it the era "antica" of the vector map, tools/vector/build.py ERAS),
+# until (with ruin: the year it stands again)
 places:
-  perdol: {ruin: 240} # PROVISIONAL: the texts give no year for the earthquake of the Frattura
+  # perdol: nothing, on purpose. It fell before the coming of the Five and nobody knows when: a ruin in every year
+  shieldbane: {ruin: 110, until: 902} # the first to fall to the horde; the heroes hold out in its ruins until the Brotherhood
   pendor: {from: 180} # an outpost already (its thieves in 180, its slaves in 245): a city in 341
+  kaphnur: {ruin: 240, until: 1901} # under the magma until the first true city on it
+  elerin: {from: 347} # the fishermen's outpost: a city in 1120
+  feldris: {from: 1105} # the first settlement: a city in 1289
+  dunmere: {from: 1541} # La Brace, Kor Modan's base camp: a city in 1762
   highpine: {from: 201} # a trading outpost by the Portal
   kartar: {from: 540} # the prison
   nordur: {from: 64} # the Brotherhood's outpost
   silverstone: {from: 110} # the refugees
   viriana: {from: 245} # the nomads' coast
+
+# Towns whose founding no text tells: fainter in the years before this one (who can say they were there?), their
+# card says so. Not in the regions of `except`, whose people were there already
+undated: {before: 0, types: [capital, city, keep, village], except: [inkari]}
 
 # Cities with a vector map (maps/cities/<id>): how they grew, from what their history says (the events of the
 # site, the texts of their places); a city whose history says nothing has no entry and stands as it is today.
@@ -59,8 +69,6 @@ cities:
       2: 1541 # La Brace
       3: natural # Grotta dei Cristalli
       5: natural # Roccia del Gigante
-    before:
-      - {from: 231, to: 829, name: {it: Dominio di Orog-Mar, en: Domain of Orog-Mar, fr: Domaine d'Orog-Mar}}
   elerin:
     stages:
       - {type: camp, at: Porto delle Anime, from: 347, radius: 0.4, share: 0.3} # 347 a fishermen's outpost on Askari ruins
@@ -155,12 +163,202 @@ cities:
       1: 2099 # Teatro dei Dieci: the Ten govern here from 2099
       2: 1538 # La Fossa: the sea battle of 1538
 
+# The areas of the events: how far what an event tells of reached, a visual aid of the timeline (shown only while
+# it is on, atlas-map.js setAreas). No event, no area. The words are the event's: here only a short name.
+#   events: the Italian titles of its events in the chronology (the first: the one the area opens)
+#   from, to: the years it lasts (from: the first event's). Without `to` an event of a moment: shown while
+#     the timeline is on that event
+#   end: the year to say as the last, when it is not `to` (another area takes over in that year)
+#   about: the year of the passage is a guess, said as "about" (with known: start, the year said is `from`)
+#   under: below the surface, shown there only; its depth in km where the atlas knows it, else true
+#   known: what the texts do say of its years: both (the default), end (only attested from), start (still so
+#     today) or none (end unknown too: shown with its event even after `to`)
+#   before: the places whose card names it, in those years, as what was there before them
+#   extent: region (as far as the text says: a plain edge) or uncertain (dashed)
+# The shapes: maps/source/areas.geojson (?edit=map; first draft: tools/vector/areas.py), by id
+areas:
+  orog-mar:
+    events: [Il Regno di Orog-Mar, L'esercito di Beonur]
+    to: 829 # beaten in 830: Beonur's clans. Six centuries, one name: each chief chose his successor in secret
+    end: 830
+    known: end # found in 231: it was there already
+    kind: domain
+    extent: uncertain
+    before: [dunmere]
+    name: {it: Dominio di Orog-Mar, en: Domain of Orog-Mar, fr: Domaine d'Orog-Mar}
+  clan-di-beonur:
+    events: [L'esercito di Beonur]
+    to: 860 # "a reign of a few decades", then Torregrigia: the year is a guess
+    known: none
+    kind: people
+    extent: region # "all the tribes of the north"
+    name: {it: Clan di Beonur, en: Clans of Beonur, fr: Clans de Beonur}
+  isole-dei-morti:
+    events: [Disastro delle Isole dei Morti]
+    to: 340 # it never quite leaves: it thins out into the wastes of 341
+    kind: undead
+    extent: uncertain
+    name: {it: Orda dei non-morti, en: Horde of the undead, fr: Horde des morts-vivants}
+  desolazioni:
+    events: [Punti di luce]
+    to: 902 # the Rune del Velo (the author's word)
+    kind: undead
+    extent: uncertain
+    name: {it: Desolazioni dei non-morti, en: Wastes of the undead, fr: Désolations des morts-vivants}
+  epidemia:
+    events: [La Grande Epidemia, L'Era delle Casate]
+    to: 820 # cured in 821: the Houses
+    end: 821
+    kind: plague
+    extent: region
+    name: {it: Grande Epidemia, en: Great Epidemic, fr: Grande Épidémie}
+  grande-palude:
+    events: [La Valle Maledetta, L'attacco dei giganti]
+    from: -600 # the start of the timeline: in 41 it is there already
+    to: 1105 # farmland
+    known: end
+    kind: swamp
+    extent: uncertain
+    name: {it: Grande Palude, en: Great Swamp, fr: Grand Marais}
+  fiume-di-magma:
+    events: [Prima Grande Distruzione di Kaphnur, La città sul fuoco]
+    to: 1901 # solid
+    kind: lava
+    extent: uncertain
+    name: {it: Fiume di magma, en: River of magma, fr: Fleuve de magma}
+  meteore:
+    events: [La pioggia di meteore]
+    to: -244 # "after a hundred years" the land is fertile again
+    kind: devastation
+    extent: uncertain
+    name: {it: Pioggia di meteore, en: Rain of meteors, fr: Pluie de météores}
+  mardok:
+    events: [Mardok]
+    kind: devastation
+    extent: uncertain
+    name: {it: Devastazione di Mardok, en: Devastation of Mardok, fr: Dévastation de Mardok}
+  costa-della-sete:
+    events: [La Costa della Sete]
+    known: none
+    kind: people
+    extent: uncertain
+    name: {it: Villaggi dei nomadi, en: Villages of the nomads, fr: Villages des nomades}
+  streghe-grigie:
+    events: [Le Streghe Grigie, L'Epurazione]
+    to: 813
+    kind: occult
+    extent: uncertain # the swamps, and the city under their hidden control
+    name: {it: Streghe Grigie, en: Grey Witches, fr: Sorcières Grises}
+  casate:
+    events: [L'Era delle Casate, La fine della caccia]
+    to: 1901
+    kind: domain
+    extent: region
+    name: {it: Casate di Laangor, en: Houses of Laangor, fr: Maisons de Laangor}
+  nani-di-brean:
+    events: [L'assedio di Brean, Venti di guerra, Denaro insanguinato]
+    to: 1300 # the agreements; from 950 the city passes to the merchants, the mountains stay theirs
+    kind: domain
+    extent: uncertain
+    name: {it: Nani di Smeraldo, en: Dwarves of the Emerald Mountains, fr: Nains d'Émeraude}
+  argonos:
+    events: [Il regno di Argonos]
+    to: 1059 # his own reign: no successor. The year of his death is a guess (see figures)
+    end: 1060
+    about: true
+    kind: domain
+    extent: uncertain
+    name: {it: Regno di Argonos, en: Kingdom of Argonos, fr: Royaume d'Argonos}
+  repubbliche-del-laentas:
+    events: [Il regno di Argonos, La Notte dei Terrori, Fuori dall'Oscurità]
+    from: 1060 # after Argonos
+    to: today
+    known: start
+    about: true
+    kind: people
+    extent: region
+    name: {it: Repubbliche del Laentas, en: Republics of Laentas, fr: Républiques de Laentas}
+  nayalis-corrotta:
+    events: [Il Seme del Mondo, Il Risveglio]
+    to: 1512
+    kind: occult
+    extent: uncertain
+    name: {it: Nayalis corrotta, en: Corrupted Nayalis, fr: Nayalis corrompue}
+  seconda-invasione:
+    events: [Onde negative]
+    to: 1236 # it dies out in a year or two, back towards Gherzul
+    kind: undead
+    extent: uncertain
+    name: {it: Seconda invasione, en: Second invasion, fr: Seconde invasion}
+  proprietari:
+    events: [Espansione di Atanis, "Aumar: Guerra Civile"]
+    to: 1820
+    kind: domain
+    extent: uncertain
+    name: {it: Terre dei proprietari, en: Lands of the landowners, fr: Terres des propriétaires}
+  palude-di-nordur:
+    events: [I Rituali del Sogno]
+    to: today
+    known: start
+    kind: swamp
+    extent: uncertain
+    name: {it: Palude di Nordur, en: Swamp of Nordur, fr: Marais de Nordur}
+  # below the surface
+  gherzul-sotto:
+    events: [Disastro delle Isole dei Morti, Punti di luce]
+    to: 902 # as long as the dead are about Gherzul above
+    under: 6
+    known: none
+    kind: undead
+    extent: uncertain
+    name: {it: Origine dell'orda, en: Source of the horde, fr: Origine de la horde}
+  gherzul-seconda:
+    events: [Onde negative]
+    to: 1236
+    under: 6
+    kind: undead
+    extent: uncertain
+    name: {it: Origine dell'orda, en: Source of the horde, fr: Origine de la horde}
+  grande-grotta:
+    events: [Fondazione di Meentum]
+    under: 0.5
+    kind: cave
+    extent: uncertain
+    name: {it: Grande grotta, en: Great cave, fr: Grande grotte}
+  gallerie-dei-nani:
+    events: [L'assedio di Brean]
+    to: 905 # a siege of five years
+    under: true
+    kind: cave
+    extent: uncertain
+    name: {it: Gallerie dei nani, en: Tunnels of the dwarves, fr: Galeries des nains}
+  tana-di-kartaros:
+    events: [L'Ira di Kartaros]
+    under: true
+    kind: cave
+    extent: uncertain
+    name: {it: Tana di Kartaros, en: Lair of Kartaros, fr: Antre de Kartaros}
+  miniere-di-kartar:
+    events: [Le miniere di Kartar]
+    under: true
+    kind: cave
+    extent: uncertain
+    name: {it: Miniere di Kartar, en: Mines of Kartar, fr: Mines de Kartar}
+  setta-dei-sussurri:
+    events: [La Setta dei Sussurri, Sussurri Mortali]
+    to: 1897
+    under: true
+    kind: occult
+    extent: uncertain
+    name: {it: Setta dei Sussurri, en: Sect of Whispers, fr: Secte des Murmures}
+
 # Famous figures (almanac/characters.md, by their Italian heading): the years they are known to be active
 # (about: the dates are a guess around the one the texts give) and the places tied to them
 figures:
   Tar-Alund: {from: -230, to: -150, about: true, places: [khoralis]}
   Beonur: {from: 815, to: 880, about: true, places: [dunmere, torregrigia]}
   Argonos: {from: 995, to: 1060, about: true, places: [damodar]}
+  Wortus Malagar: {from: 880, to: 1000, about: true, places: [brean, foresta-di-ebor]} # the siege of 900, then old age as a hermit
   Arvath Lindale: {from: 1530, to: 1566, about: true, places: [lornat]}
   Arrus Highpine: {from: 1860, to: 1901, about: true, places: [highpine]}
   Serenil Emuniel: {from: 2210, places: [nayalis]}

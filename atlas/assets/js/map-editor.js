@@ -23,6 +23,8 @@ const LAYERS = {
   bridges: { geom: "Point", kinds: ["bridge"] },
   swamps: { geom: "Polygon", kinds: ["swamp"] },
   zones: { geom: "Polygon", kinds: ["forest", "woods", "hills", "mountains", "peaks", "desert", "ice"] },
+  // the areas of the timeline's events (src/history.yml areas, by id; label, from, to: kept as they are)
+  areas: { geom: "Polygon", kinds: [null], named: "id" },
 };
 // the layers of a city's map (maps/cities/<id>/<layer>.geojson); w: the width of a road in metres
 const CITY_LAYERS = {
@@ -250,6 +252,7 @@ export default async function mapEditor(atlas) {
   box.className = "atlas-editor atlas-map-editor";
   map.getContainer().querySelector(".atlas-ctl-bottom-right").append(box);
   let note = "";
+  const nameKey = () => (spec(layer).named === "id" ? "id" : "name");
   function panel() {
     const f = sel != null ? data[layer].features[sel] : null;
     const kinds = spec(layer).kinds;
@@ -261,7 +264,7 @@ export default async function mapEditor(atlas) {
     box.innerHTML =
       `<strong>Map editor</strong>` +
       `<label>layer <select data-k="layer">${layers.map(n => `<option${n === layer ? " selected" : ""}>${n}${dirty.has(n) ? " •" : ""}</option>`).join("")}</select></label>` +
-      (f && spec(layer).named ? `<label>name <input data-k="name" value="${esc(f.properties.name ?? "")}"></label>` : "") +
+      (f && spec(layer).named ? `<label>${nameKey()} <input data-k="name" value="${esc(f.properties[nameKey()] ?? "")}"></label>` : "") +
       (kinds[0] ? `<label>kind <select data-k="kind">${kinds.map(k => `<option${k === kind ? " selected" : ""}>${k}</option>`).join("")}</select></label>` : "") +
       `<p class="atlas-muted">${drawing ? "Drawing: click to add, double-click or Enter to finish, Esc to cancel" : f ? `Selected #${sel} ${esc(f.properties.kind ?? "")} ${size}` : `${data[layer].features.length} features: click one to select it`}</p>` +
       `<div class="row"><button data-k="draw">Draw</button><button data-k="delete"${f ? "" : " disabled"}>Delete</button><button data-k="undo"${undo[layer]?.length ? "" : " disabled"}>Undo</button></div>` +
@@ -281,7 +284,7 @@ export default async function mapEditor(atlas) {
       if (sel != null) { remember(); data[layer].features[sel].properties.kind = kind; }
     } else if (k === "name" && sel != null) {
       remember();
-      data[layer].features[sel].properties.name = e.target.value.trim();
+      data[layer].features[sel].properties[nameKey()] = e.target.value.trim();
     }
     render();
   });

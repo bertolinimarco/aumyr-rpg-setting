@@ -230,7 +230,7 @@ Ogni capitale ha una tensione in corso, un segreto che conosce solo il Master e 
 
 **Tensione.** Quest'anno troppi Giovani Lupi tornano dalla Prova cambiati. I clan accusano il Tempio delle Tre Verità, gli eremiti tacciono.
 
-**Segreto.** La Prova si regge sui cristalli della Grotta dei Cristalli: qualcuno li sta estraendo e la Prova sta perdendo il suo equilibrio.
+**Segreto.** La Prova si regge sui cristalli della Grotta dei Cristalli: qualcuno li sta estraendo e la Prova sta perdendo il suo equilibrio. Ce n'è uno più antico: Orog-Mar non fu mai un solo orco. Ogni Orog-Mar sceglieva in segreto il proprio successore, che ne prendeva il nome, e così per secoli i clan temettero un capo che sembrava non morire mai.
 
 **Ganci.** Un clan chiede ai personaggi di accompagnare un figlio lungo i Sentieri della Prova e di riportarlo indietro intero. La cabina della Roccia del Gigante si è fermata a metà salita, con un diplomatico a bordo.
 
@@ -318,7 +318,7 @@ Ogni capitale ha una tensione in corso, un segreto che conosce solo il Master e 
 
 **Tensione.** La Foce dà segni di attività, e l'Imperatore nasconde il pericolo per non far crollare il commercio del vetro.
 
-**Segreto.** La voragine del 2101 EC non era naturale: sotto Città Vecchia qualcosa continua a scavare.
+**Segreto.** La voragine del 2101 EC non si è mai fermata: sotto Città Vecchia qualcosa continua a scavare.
 
 **Ganci.** I consiglieri dell'Imperatore cercano chi scenda nella Foce. Nelle Sale degli Specchi qualcuno compie un furto usando il vetro quasi invisibile.
 

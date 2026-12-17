@@ -106,7 +106,7 @@ Normod fonde l'Académie grise.
 
 ##### La vallée maudite
 
-Toute la vallée des Trois Rivières, un territoire proche de Feldris, est en fait un gigantesque marécage, peuplé de sorcières, de nécromanciens, de criminels, de fous, de parias et d'ermites solitaires. Les rares personnes qui souhaitent s'aventurer dans ses marais doivent affronter des créatures mystérieuses, des geysers mortels et d'innombrables dangers.
+Toute la vallée des Trois Rivières, un territoire proche de la future Feldris, est en fait un gigantesque marécage, peuplé de sorcières, de nécromanciens, de criminels, de fous, de parias et d'ermites solitaires. Les rares personnes qui souhaitent s'aventurer dans ses marais doivent affronter des créatures mystérieuses, des geysers mortels et d'innombrables dangers.
 
 #### 62 EC
 
@@ -136,7 +136,7 @@ Les premiers habitants ont fondé la ville près d'un endroit connu à l'époque
 
 ##### Le désastre des îles des morts
 
-Un événement mondial qui a vu une horde de morts-vivants envahir le monde de la surface. Au cours de cette année sinistre, une grande masse de réfugiés désespérés et affligés s'installa dans une zone qui deviendrait plus tard le centre ville de Silverstone. L'invasion est venue du sous-sol, plus précisément de la ruine Askari de Gherzul. Personne ne connaît la cause profonde de cette invasion et, au fil des siècles, de nombreuses spéculations ont été faites sur un puissant bouleversement divin ou sur l'utilisation d'un puissant artefact dans les profondeurs de la ruine.
+Un événement mondial qui a vu une horde de morts-vivants envahir le monde de la surface. Au cours de cette année sinistre, une grande masse de réfugiés désespérés et affligés s'installa dans une zone qui deviendrait plus tard le centre ville de Silverstone. L'invasion est venue du sous-sol, plus précisément de la ruine Askari de Gherzul. Personne ne connaît la cause profonde de cette invasion et, au fil des siècles, de nombreuses spéculations ont été faites sur un puissant bouleversement divin ou sur l'utilisation d'un puissant artefact dans les profondeurs de la ruine. Au cours des deux siècles suivants, la horde se clairsème, mais ne quitte jamais tout à fait les environs de Gherzul.
 
 #### 188 EC
 
@@ -222,7 +222,7 @@ Dans la zone où la ville d'Elerin aurait été construite, il est possible de t
 
 ##### L'attaque des géants
 
-Des géants des Montagnes Brumeuses voisines sont provoqués par les activités magiques impies dans les marais et détruisent les colonies dans les vallées près de Feldris. De gros blocs de pierre volent dans le ciel, atterrissant sur les camps, les villages, les ruines et les villes, détruisant tout. Les vallées deviennent peu à peu des terres fertiles et les marais reculent vers les frontières orientales de la région.
+Des géants des Montagnes Brumeuses voisines sont provoqués par les activités magiques impies dans les marais et détruisent les colonies des vallées, près de la future Feldris. De gros blocs de pierre volent dans le ciel, atterrissant sur les camps, les villages, les ruines et les villes, détruisant tout. Les vallées deviennent peu à peu des terres fertiles et les marais reculent vers les frontières orientales de la région.
 
 ##### La prison de Kartaren
 
@@ -262,7 +262,7 @@ La grande épidémie de Laangor est guérie par un puissant sorcier, dont le nom
 
 ##### L'armée de Beonur
 
-Un groupe de barbares et de mercenaires menés par le héros Beonur détruit les orcs dans les montagnes de Nordavind à leur avant-poste. Cet événement restera dans les mémoires comme le dernier grand exploit du héros avant sa retraite à Torregrigia.
+Un groupe de barbares et de mercenaires menés par le héros Beonur détruit les orcs dans les montagnes de Nordavind à leur avant-poste. La victoire lui vaut le commandement de tous les clans du nord, qu'il dirige pendant quelques décennies avant de se retirer à Grisetour.
 
 #### 900 EC
 
@@ -274,25 +274,25 @@ Une invasion naine commence et assiège la ville de Brean pendant cinq ans. Les 
 
 ##### Naissance de la Confrérie Rouge
 
-Certains héros de Silverstone fondent une organisation de combattants qualifiés dans les arts cléricaux, qui deviendra plus tard la Confrérie Rouge. La même année, les Runes du Voile sont érigées.
+À Shieldbane, le groupe de héros né dans les années du Désastre des Îles des Morts devient officiellement une organisation d'élite de combattants qualifiés dans les arts cléricaux : la Confrérie Rouge. Sous quel nom il était connu auparavant, personne ne s'en souvient. La même année, les Runes du Voile sont érigées autour de Silverstone. Au fil des ans, les désolations autour de la ville se vident des morts-vivants.
 
 #### 950 EC
 
 ##### Winds of War
 
-La ville de Brean connaît une période de domination naine, mais divers troubles internes entre les races poussent la population au bord de la guerre civile.
+La ville de Brean connaît une période de domination naine, mais divers troubles internes entre les races poussent la population au bord de la guerre civile. Dans les années qui suivent, la ville, jusqu'alors presque entièrement naine, s'ouvre à d'autres races et le pouvoir passe peu à peu aux mains des marchands, tandis que les nains restent maîtres des montagnes.
 
 #### 1013 EC
 
 ##### Le royaume d'Argonos
 
-Damodar s'étend pour devenir la capitale de la région, sous le règne du Roi-Er Argonos.
+Damodar s'étend pour devenir la capitale de la région, sous le règne du Roi-Héros Argonos. Le Roi ne laisse pas de successeur : à sa mort, les villes de la région s'organisent en Républiques marchandes, réunies au sein du Grand Conseil.
 
 #### 1105 EC
 
 ##### Les terres de moisson
 
-Les bergers et les fermiers se sont installés dans ces années-là, en raison de la fertilité des terres et de l'abondance des récoltes. À partir de ces années, la région fera l'objet d'une exploitation agricole intensive au même titre qu'Aumar, ce qui entraînera l'expansion simultanée de la ville de Feldris.
+Les bergers et les fermiers se sont installés dans ces années-là, en raison de la fertilité des terres et de l'abondance des récoltes. À partir de ces années, la région fera l'objet d'une exploitation agricole intensive au même titre qu'Aumar. De cette colonie naîtra, près de deux siècles plus tard, la ville de Feldris.
 
 #### 1113 EC
 
@@ -316,7 +316,7 @@ Une cabale d'enchanteurs sombres fidèles à une divinité extra-planaire inconn
 
 ##### Ondes négatives
 
-La région de Jhert connaît à nouveau une grande invasion de morts-vivants venus du sous-sol. L'existence de Gherzul est découverte. La ville de Silverstone s'agrandit et gagne en popularité en tant que refuge et lieu sûr.
+La région de Jhert connaît à nouveau une grande invasion de morts-vivants venus du sous-sol. L'existence de Gherzul, jusqu'alors connue de quelques-uns seulement, devient publique. La ville de Silverstone s'agrandit et gagne en popularité en tant que refuge et lieu sûr. L'invasion s'éteint en deux ans environ, en se retirant vers Gherzul.
 
 #### 1289 EC
 
@@ -386,7 +386,7 @@ Au fil des ans et sous la direction de fer de quelques anciens, Atanis se dével
 
 ##### La nuit des terreurs
 
-Au cours d'une nuit pluvieuse qui restera à jamais dans les mémoires comme la "Nuit des terreurs", le monarque de Damodar est assassiné et la ville plonge dans une période sombre, gouvernée par une secte d'assassins.
+Au cours d'une nuit pluvieuse qui restera à jamais dans les mémoires comme la "Nuit des terreurs", le prince marchand au pouvoir à Damodar est assassiné et la ville plonge dans une période sombre, gouvernée par une secte d'assassins.
 
 #### 1722 EC
 

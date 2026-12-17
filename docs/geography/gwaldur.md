@@ -60,7 +60,7 @@ E’ la sede dell’Imperatore, un palazzo fluttuante, dotato di numerosi piani 
 
 #### Città Vecchia
 
-L’antica parte nord della città è ora una distesa arida e rovente di case nerastre e pietre fuse. Per anni molti avventurieri si sono fatti strada tra le sue rovine per ritrovare qualche oggetto di valore, e ora la piana è devastata da scavi, palchi e rozze palafitte pericolanti su laghi di lava. La distruzione fu causata da un potente incantesimo che aprì un portale sul Vortice Eterno, durante la seconda ricostruzione della città, nel 2101 EC.
+L’antica parte nord della città è ora una distesa arida e rovente di case nerastre e pietre fuse. Per anni molti avventurieri si sono fatti strada tra le sue rovine per ritrovare qualche oggetto di valore, e ora la piana è devastata da scavi, palchi e rozze palafitte pericolanti su laghi di lava. La distruzione fu causata da un potente incantesimo che nel 2101 EC aprì un portale sul Vortice Eterno e, con esso, la voragine che inghiottì quello che allora era il centro della città.
 
 #### Sale degli Specchi
 

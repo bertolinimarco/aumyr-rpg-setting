@@ -26,7 +26,7 @@ La région est traditionnellement vouée à Melian: de nombreux temples sont con
 
 <AtlasMap place="silverstone" city height="480px" />
 
-Cette ville côtière abrite la majeure partie de la population qui a fui les îles des Morts après la catastrophe de 110 EC. Elle est entourée d'un réseau de monolithes appelés Veil Runes qui la protègent des attaques des morts-vivants. Les habitants craignent que la ville ne soit encore soumise à des raids impies. C'est pourquoi une garnison de la Confrérie rouge s'est installée depuis longtemps dans la capitale.
+Cette ville côtière abrite la majeure partie de la population qui a fui les îles des Morts après la catastrophe de 110 EC. Elle est entourée d'un réseau de monolithes appelés Runes du Voile, érigés pour la protéger des attaques des morts-vivants et aujourd'hui presque éteints. Les habitants craignent que la ville ne soit encore soumise à des raids impies. C'est pourquoi une garnison de la Confrérie rouge s'est installée depuis longtemps dans la capitale.
 
 #### Histoire
 
@@ -34,9 +34,9 @@ Cette ville côtière abrite la majeure partie de la population qui a fui les î
 
 - **341 EC** Afin de mieux protéger la nouvelle colonie, seul point de lumière sur plusieurs kilomètres de terres infestées de morts-vivants, un gouvernement temporaire composé de paladins et d'anciens aventuriers est formé.
 
-- **902 EC** Des héros de la ville fondent une organisation de combattants qualifiés dans les arts cléricaux, qui deviendra plus tard la Confrérie Rouge. La même année, les Runes du Voile sont érigées.
+- **902 EC** Les Runes du Voile sont érigées autour de la ville. La même année, à Shieldbane, naît officiellement la Confrérie Rouge, une organisation d'élite de combattants qualifiés dans les arts cléricaux.
 
-- **1234 EC** La région connaît à nouveau une grande invasion de morts-vivants venus des profondeurs. L'existence de Gherzul est découverte. La ville s'agrandit et gagne en popularité en tant que refuge et lieu sûr.
+- **1234 EC** La région connaît à nouveau une grande invasion de morts-vivants venus des profondeurs. L'existence de Gherzul, jusqu'alors connue de quelques-uns seulement, devient publique. La ville s'agrandit et gagne en popularité en tant que refuge et lieu sûr.
 
 ### Districts
 
@@ -46,7 +46,7 @@ La rue est bordée d'un amoncellement de logements sociaux et de petits commerce
 
 #### Runes du voile
 
-Autour de la ville se trouve une série de pierres verticales de plusieurs mètres de haut, couvertes de runes gravées et de symboles effacés. Lorsqu'elles sont activées, elles produisent une série de champs de force puissants qui enveloppent la ville comme un dôme. Elles ont été créées pour protéger la ville des assauts des morts-vivants. Aujourd'hui, ils ne semblent plus être que des ruines enveloppées d'une faible lueur bleue, mais on pense qu'ils sont simplement éteints, attendant d'être activés à nouveau.
+Autour de la ville se trouve une série de pierres verticales de plusieurs mètres de haut, couvertes de runes gravées et de symboles effacés. Lorsqu'elles sont activées, elles produisent une série de champs de force puissants qui enveloppent la ville comme un dôme. Elles ont été créées pour protéger la ville des assauts des morts-vivants. Aujourd'hui, elles ne semblent plus être que des ruines enveloppées d'une faible lueur bleue, mais elles ne sont pas tout à fait éteintes : elles fonctionnent de moins en moins, et on pense qu'elles pourraient être activées à nouveau.
 
 #### Port des couchers de soleil
 
@@ -88,7 +88,7 @@ La ville de Pindar, fondée à l'origine par des Halflings sauvages, sert de hal
 
 ### L'aube de bouclier
 
-Le village fortifié de Shieldbane est situé au pied d'une colline, sur la route commerciale menant à la ville de Molos. Il fut le premier avant-poste civilisé à être envahi par le désastre des îles des morts en 110 EC. C'est à cette époque que des héros ont formé le premier groupe de la Confrérie rouge. Leur quartier général se trouve encore aujourd'hui dans un puissant château. Le reste de la population de Shieldbane vit autour du quartier général et approvisionne l'organisation, qui les protège de toute menace au-delà des hauts murs. Tout le monde est le bienvenu à Shieldbane, bien que la population condamne certaines pratiques arcaniques et divines, craignant qu'elles ne rompent à nouveau l'équilibre entre la vie et la mort.
+Le village fortifié de Shieldbane est situé au pied d'une colline, sur la route commerciale menant à la ville de Molos. Il fut le premier avant-poste civilisé à être envahi par le désastre des îles des morts en 110 EC. C'est à cette époque que des héros ont formé ici le groupe qui, en 902 EC, deviendrait officiellement la Confrérie Rouge. Pendant des siècles, ils résistèrent parmi les ruines du village, reconstruit seulement vers cette date. Leur quartier général se trouve encore aujourd'hui dans un puissant château. Le reste de la population de Shieldbane vit autour du quartier général et approvisionne l'organisation, qui les protège de toute menace au-delà des hauts murs. Tout le monde est le bienvenu à Shieldbane, bien que la population condamne certaines pratiques arcaniques et divines, craignant qu'elles ne rompent à nouveau l'équilibre entre la vie et la mort.
 
 ## Donjon
 
@@ -112,7 +112,7 @@ Cette étendue d'herbes jaunies et de rochers se trouve au nord de la région et
 
 ### Deadmor
 
-Ancien avant-poste minier d'où l'on extrayait des métaux rares formés à partir d'alliages naturels, après 110 EC, c'est un endroit désolé encore peuplé de quelques morts-vivants errants. Des villages entiers en ruines, incendiés ou infestés de monstres et de morts-vivants parsèment le paysage. Dans la partie orientale de l'île, un grand cratère (plus tard scellé magiquement par la Confrérie Rouge) d'où est partie l'invasion est encore visible. On dit que de nombreux nécromanciens vivent sur cette île, puisant leur énergie arcanique dans certains courants négatifs du sous-sol.
+Ancien avant-poste minier d'où l'on extrayait des métaux rares formés à partir d'alliages naturels, après 110 EC, c'est un endroit désolé encore peuplé de quelques morts-vivants errants. Des villages entiers en ruines, incendiés ou infestés de monstres et de morts-vivants parsèment le paysage. Dans la partie orientale de l'île, un grand cratère (plus tard scellé magiquement par la Confrérie Rouge) est encore visible : c'est la seconde issue par laquelle la horde, partie de Gherzul, atteignit la surface. On dit que de nombreux nécromanciens vivent sur cette île, puisant leur énergie arcanique dans certains courants négatifs du sous-sol.
 
 ### Etheris
 

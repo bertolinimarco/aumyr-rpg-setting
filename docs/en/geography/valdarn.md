@@ -34,7 +34,7 @@ The city of Brean is also clearly visible from great distances, given its high C
 
 - [900 CE](../chronology/#_900-ce) A dwarf invasion begins that will hold the city under siege for 5 years. The dwarfs of the Emerald Mountains, led by Wortus Malagar, take possession of the city by digging tunnels and entering from underground. Their objective is to bring back to the Mountains the riches stolen in decades of looting by adventurers and criminals.
 
-- [950 CE](../chronology/#_950-ce) The city is in the hand of a strong group of dwarves, but various internal riots between races push the population to the edge of a civil war.
+- [950 CE](../chronology/#_950-ce) The city is in the hand of a strong group of dwarves, but various internal riots between races push the population to the edge of a civil war. In the following years the city, until then almost entirely dwarven, opens up to other races and power passes little by little into the hands of the merchants, while the dwarves remain masters of the mountains.
 
 - [1300 CE](../chronology/#_1300-ce) After various dictatorships of powerful merchants, agreements are made with dwarves and other races of neighbor mountains. Various trading companies of miners and gem carvers are founded, Mercatus acquires the power and hidden control of the city.
 

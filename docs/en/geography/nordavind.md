@@ -31,9 +31,9 @@ The city is a large settlement of steep and pointed rooftop houses, an oasis of 
 
 #### History
 
-- [231 CE](../chronology/#_231-ce) Some Wolfguard explorers discover that the area is the domain of Orog-Mar, a powerful orchard chief of the mountains.
+- [231 CE](../chronology/#_231-ce) Some Wolfguard explorers discover that the area is the domain of Orog-Mar, a powerful orc chief of the mountains.
 
-- [830 CE](../chronology/#_830-ce) A group of barbarians led by hero Beonur destroy the orcs of the mountains in their outpost. The event will be remembered as the hero's last great achievement before his retreat in Greytower.
+- [830 CE](../chronology/#_830-ce) A group of barbarians led by hero Beonur destroy the orcs of the mountains in their outpost. The victory earns him the command of all the northern clans, which he leads for a few decades before retiring to Greytower.
 
 - [1541 CE](../chronology/#_1541-ce) A former adventurer, Korm Modan, founds The Ember. The site is the first base camp for the organization of expeditions to the nearby mountains, a protected and safe shelter.
 
@@ -113,4 +113,4 @@ As the highest mountain of the Frost Peaks, Kharnat is known to be the nest of v
 
 ### Greytower
 
-This fortress was once the place from where Beonur, one of the strongest warriors of all Aumyr, gathered the Clans under one banner. After its defeat by a coalition of rebel wizards, it is said that this stronghold is now the eternal dwelling place of the spirits of all those who perished during the battle between the two factions.
+This fortress was once the place from where Beonur, one of the strongest warriors of all Aumyr, gathered the Clans under one banner, and here he retired in his last years. How he died is not clear: some tell of a defeat at the hands of a coalition of rebel wizards, and it is said that this stronghold is now the eternal dwelling place of the spirits of all those who perished during the battle between the two factions.

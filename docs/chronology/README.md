@@ -106,7 +106,7 @@ Normod fonda l’Accademia Grigia.
 
 ##### La Valle Maledetta
 
-In questi anni, tutta la Valle dei Tre Fiumi, territorio vicino a Feldris, è di fatto una gigantesca palude, piena di streghe, negromanti, criminali, pazzi, reietti e solitari eremiti. I pochi che desiderano avventurarsi tra i suoi acquitrini devono fare i conti con misteriose creature, geyser mortali ed innumerevoli pericoli.
+In questi anni, tutta la Valle dei Tre Fiumi, territorio vicino alla futura Feldris, è di fatto una gigantesca palude, piena di streghe, negromanti, criminali, pazzi, reietti e solitari eremiti. I pochi che desiderano avventurarsi tra i suoi acquitrini devono fare i conti con misteriose creature, geyser mortali ed innumerevoli pericoli.
 
 #### 62 EC
 
@@ -136,7 +136,7 @@ I primi abitanti fondano la città nei pressi di un luogo allora conosciuto come
 
 ##### Disastro delle Isole dei Morti
 
-Evento di portata mondiale che ha visto un'orda di non morti invadere il mondo di superficie. Durante questo anno nefasto, una grande massa di profughi, disperati e afflitti, si stabilisce in una zona che sarebbe poi diventata il centro della città di Silverstone. L'invasione ha avuto origine dal sottosuolo, più precisamente dalla rovina Askari di Gherzul. Nessuno conosce la causa scatenante di questa invasione e nel corso dei secoli sono state effettuate molte supposizioni relativamente a qualche potente sconvolgimento divino o all'uso di un potente Artefatto nelle profondità della rovina.
+Evento di portata mondiale che ha visto un'orda di non morti invadere il mondo di superficie. Durante questo anno nefasto, una grande massa di profughi, disperati e afflitti, si stabilisce in una zona che sarebbe poi diventata il centro della città di Silverstone. L'invasione ha avuto origine dal sottosuolo, più precisamente dalla rovina Askari di Gherzul. Nessuno conosce la causa scatenante di questa invasione e nel corso dei secoli sono state effettuate molte supposizioni relativamente a qualche potente sconvolgimento divino o all'uso di un potente Artefatto nelle profondità della rovina. Nei due secoli seguenti l'orda si dirada, ma non lascia mai del tutto i dintorni di Gherzul.
 
 #### 188 EC
 
@@ -222,7 +222,7 @@ A Fivestar è possibile professare qualsiasi religione, ammesso che non operi in
 
 ##### L'attacco dei giganti
 
-Alcuni giganti delle vicine Montagne Nebbiose vengono provocati dalle empie attività magiche svolte nelle paludi e distruggono gli insediamenti delle valli vicini a Feldris. Grandi massi volano nel cielo finendo su accampamenti, villaggi, rovine e cittadine, distruggendo ogni cosa. Le valli diventano progressivamente terreno fertile e il territorio paludoso si ritira verso i confini est della regione.
+Alcuni giganti delle vicine Montagne Nebbiose vengono provocati dalle empie attività magiche svolte nelle paludi e distruggono gli insediamenti delle valli, vicino alla futura Feldris. Grandi massi volano nel cielo finendo su accampamenti, villaggi, rovine e cittadine, distruggendo ogni cosa. Le valli diventano progressivamente terreno fertile e il territorio paludoso si ritira verso i confini est della regione.
 
 ##### La prigione di Kartaren
 
@@ -262,7 +262,7 @@ La Grande Epidemia di Laangor viene curata da un potente mago, il cui nome non v
 
 ##### L'esercito di Beonur
 
-Un gruppo di barbari e mercenari capitanati dall’eroe Beonur distrugge gli orchi delle montagne di Nordavind nel loro avamposto. L’evento verrà ricordato come l’ultima grande impresa dell’eroe prima del suo ritiro a Torregrigia.
+Un gruppo di barbari e mercenari capitanati dall’eroe Beonur distrugge gli orchi delle montagne di Nordavind nel loro avamposto. La vittoria gli vale il comando di tutti i clan del nord, che guida per qualche decennio prima di ritirarsi a Torregrigia.
 
 #### 900 EC
 
@@ -274,25 +274,25 @@ Inizia un’invasione nanica che terrà in assedio la città di Brean per cinque
 
 ##### Nascita della Fratellanza Rossa
 
-Alcuni eroi di Silverstone fondano un’organizzazione scelta di combattenti esperti nelle arti clericali, che in seguito sarebbe divenuta la Fratellanza Rossa. Nello stesso anno vengono erette le Rune del Velo.
+A Shieldbane, il gruppo di eroi nato negli anni del Disastro delle Isole dei Morti diventa ufficialmente un’organizzazione scelta di combattenti esperti nelle arti clericali: la Fratellanza Rossa. Con quale nome fosse conosciuto prima di allora, nessuno lo ricorda. Nello stesso anno, attorno a Silverstone, vengono erette le Rune del Velo. Negli anni le desolazioni attorno alla città si svuotano dei non-morti.
 
 #### 950 EC
 
 ##### Venti di guerra
 
-La città di Brean vive un periodo di governo nanico ma vari tumulti interni fra razze spingono la popolazione sull’orlo della guerra civile.
+La città di Brean vive un periodo di governo nanico ma vari tumulti interni fra razze spingono la popolazione sull’orlo della guerra civile. Negli anni seguenti la città, fino ad allora quasi soltanto nanica, si apre ad altre razze e il potere passa a poco a poco nelle mani dei mercanti, mentre i nani restano padroni delle montagne.
 
 #### 1013 EC
 
 ##### Il regno di Argonos
 
-Damodar si espande fino a diventare capitale della regione, sotto il regno del Re-Eroe Argonos.
+Damodar si espande fino a diventare capitale della regione, sotto il regno del Re-Eroe Argonos. Il Re non lascia successori: alla sua morte le città della regione si organizzano in Repubbliche mercantili, riunite nel Gran Consiglio.
 
 #### 1105 EC
 
 ##### Le terre del raccolto
 
-In questi anni è possibile trovare un primo insediamento di pastori e coltivatori data la terra fertile e gli abbondanti raccolti. A partire da questi anni, la zona sarà oggetto di sfruttamento agricolo intensivo alla pari di Aumar, vedendo la contestuale espansione della città di Feldris.
+In questi anni è possibile trovare un primo insediamento di pastori e coltivatori data la terra fertile e gli abbondanti raccolti. A partire da questi anni, la zona sarà oggetto di sfruttamento agricolo intensivo alla pari di Aumar. Da questo insediamento nascerà, quasi due secoli dopo, la città di Feldris.
 
 #### 1113 EC
 
@@ -316,7 +316,7 @@ Una cabala di incantatori oscuri fedeli ad una sconosciuta divinità extraplanar
 
 ##### Onde negative
 
-La regione di Jhert vede nuovamente una grande invasione di non-morti dal sottosuolo. Si scopre l’esistenza di Gherzul. La città di Silverstone aumenta di grandezza, acquistando popolarità come rifugio e luogo sicuro.
+La regione di Jhert vede nuovamente una grande invasione di non-morti dal sottosuolo. L’esistenza di Gherzul, fino ad allora nota a pochi, diventa di dominio pubblico. La città di Silverstone aumenta di grandezza, acquistando popolarità come rifugio e luogo sicuro. L’invasione si spegne in un paio d’anni, ritirandosi verso Gherzul.
 
 #### 1289 EC
 
@@ -386,7 +386,7 @@ Con il passare degli anni e sotto la guida ferrea di alcuni anziani, Atanis cres
 
 ##### La Notte dei Terrori
 
-Durante la piovosa notte che verrà ricordata per sempre come “Notte dei Terrori”, il monarca di Damodar viene assassinato e la città precipita in un periodo oscuro, governata da una setta di assassini.
+Durante la piovosa notte che verrà ricordata per sempre come “Notte dei Terrori”, il principe mercante al potere a Damodar viene assassinato e la città precipita in un periodo oscuro, governata da una setta di assassini.
 
 #### 1722 EC
 

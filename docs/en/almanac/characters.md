@@ -181,7 +181,7 @@ There are many bards who claim to have composed the definitive ballad about the 
 
 ### Jondar Krall
 
-Knight and wandering warrior, Jondar is considered almost a deity among the Sons of Hardon. An undisputed protagonist at the war tables, he is also an excellent strategist and military engineer. With an impeccable dynasty of great heroes behind him (the Krall family helped rebuild the village of Shieldbane after the Disaster of the Islands of the Dead in 110 CE), his strength is on a par with his cunning in battle to the point of making some elderly wizards suspect that a kind of divine blessing runs in his blood. Today many members of the family have disappeared or have preferred to live a life withdrawn from society.
+Knight and wandering warrior, Jondar is considered almost a deity among the Sons of Hardon. An undisputed protagonist at the war tables, he is also an excellent strategist and military engineer. With an impeccable dynasty of great heroes behind him (the Krall family helped rebuild the village of Shieldbane, destroyed in the Disaster of the Islands of the Dead of 110 CE), his strength is on a par with his cunning in battle to the point of making some elderly wizards suspect that a kind of divine blessing runs in his blood. Today many members of the family have disappeared or have preferred to live a life withdrawn from society.
 
 ![Kaien Merrill](/images/characters/kaien-merrill.webp)
 
@@ -235,7 +235,7 @@ Every powerful nobleman has a vast network of collaborators and informers who he
 
 ### Wortus Malagar
 
-It is said that the old Dwarf Master Wortus Malagar lives confined in a hut in the Forest of Ebor, on the slopes of an unexplored ruin. A former adventurer, inventor, artifact expert and wise hermit, he spends his time between art and magic, remembering past times. Some of his craft creations can be seen in Aumyr's capitals: mechanical fountains, sumptuous parks and monumental buildings. Many adventurers think that he hides a large collection of rare treasures somewhere in the forest, others claim that the old hermit is long dead, with all his riches.
+Adventurer, inventor and artifact expert, the Dwarf Master Wortus Malagar led the dwarves of the Emerald Mountains in the siege of Brean of 900 CE. It is said that he spent his old age as a wise hermit in a hut in the Forest of Ebor, on the slopes of an unexplored ruin, between art and magic, remembering past times. Nobody knows when he died. Some of his craft creations can still be seen in Aumyr's capitals: mechanical fountains, sumptuous parks and monumental buildings. Many adventurers think that he hid a large collection of rare treasures somewhere in the forest, others claim that the old hermit took all his riches with him to the grave.
 
 ![Ylindal](/images/characters/ylindal.webp)
 

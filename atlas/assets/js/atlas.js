@@ -1572,6 +1572,12 @@ map.on("click", e => {
   const h = vector.hexInfo(e.lngLat);
   if (h) openHex(h);
 });
+// an area of the timeline's events, tapped: its event in the bar (a place's name or sign goes first, and the numbered hexes)
+map.on("click", e => {
+  if (!time || atlas.intercept || picking || (vector.style === "hex" && vector.hex && !vector.under) || e.originalEvent.target.closest?.(".maplibregl-marker")) return;
+  const id = vector.areaAt(e.lngLat);
+  if (id) time.showArea(id);
+});
 // how settled a hex is (the Civilisation option of the hex style), on its card always
 const HEX_CIV = [ui.legend.civilised, ui.legend.borderlands, ui.legend.wilderness];
 function openHex(h) {
@@ -1625,6 +1631,7 @@ function legendTerrain(t) {
 function renderLegend() {
   const style = vector.style, { lines, terrain, civ } = vector.legend(style);
   const row = (sym, label) => `<li>${sym}<span>${esc(label)}</span></li>`;
+  const areas = vector.areaLegend(), A = ui.areas;
   const icon = cls => `<span class="atlas-legend-sym"><span class="lbl ${cls}"><i class="lbl-ico"></i></span></span>`;
   legendMenu.dataset.style = style;
   legendMenu.innerHTML =
@@ -1633,6 +1640,8 @@ function renderLegend() {
     `</ul>` +
     (cities.length ? `<h3>${esc(ui.city.maps)}</h3><p class="atlas-legend-cities">${cities.map(p => `<button type="button" data-city="${esc(p.id)}">${esc(p.name)}</button>`).join("")}</p>` : "") +
     `<h3>${esc(L.routes)}</h3><ul>` + Object.entries(lines).map(([k, spec]) => row(legendLine(spec), L[k])).join("") + `</ul>` +
+    (areas.kinds.length ? `<h3>${esc(A.title)}</h3><ul>` + areas.kinds.map(([k, t]) => row(legendTerrain(t), A[k])).join("") +
+      (areas.dashed ? row(legendLine([{ c: "#6b6257", w: 2, d: "6 4" }]), A.approx) : "") + `</ul>` : "") +
     (Object.keys(terrain).length
       ? `<h3>${esc(L.terrain)}</h3><ul>` + Object.entries(terrain).map(([k, t]) => row(legendTerrain(t), L[k.startsWith("hx-") ? HX_TERRAIN[k.slice(3)] : k])).join("") + `</ul>`
       : "") +
@@ -1649,6 +1658,7 @@ function toggleLegend(open = legendMenu.hidden) {
 }
 legendToggle.addEventListener("click", () => toggleLegend());
 vector.on("change", () => !legendMenu.hidden && renderLegend());
+vector.on("areas", () => !legendMenu.hidden && renderLegend());
 document.addEventListener("click", e => { if (!legendMenu.hidden && !legendBox.contains(e.target)) toggleLegend(false); });
 layersToggle.addEventListener("click", () => !layersMenu.hidden && toggleLegend(false));
 
@@ -1913,7 +1923,7 @@ const time = window.ATLAS.history ? timeline({ map, vector, ui, history: window.
     // a place that moves: its line, and the map goes with it
     if (p?.wander && openPlace() === p.id) show(p.id);
   },
-  onPlace: id => show(id) }) : null;
+  onPlace: id => show(id), onUnder: () => vector.setUnder(true) }) : null;
 const timeBtn = time ? button("top-right", "atlas-time-btn", ui.time.title, () => (time.open_ ? time.close() : time.open())) : document.createElement("div");
 // the timeline follows the open card: its events are the place's
 if (time) new MutationObserver(() => time.rescope()).observe(panel, { attributes: true, attributeFilter: ["hidden", "data-place"] });

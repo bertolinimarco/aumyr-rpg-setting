@@ -32,7 +32,7 @@ Dunmere est une grande colonie de maisons pentues aux toits pointus, une oasis d
 
 - **231 EC** Des éclaireurs de la Wolf Guard découvrent que la région est le domaine d'Orog-Mar, un puissant chef orque des montagnes.
 
-- **830 EC** Un groupe de barbares mené par le héros Beonur détruit les orcs des montagnes dans leur avant-poste. Cet événement restera dans les mémoires comme le dernier grand exploit du héros avant sa retraite à Torregrigia.
+- **830 EC** Un groupe de barbares mené par le héros Beonur détruit les orcs des montagnes dans leur avant-poste. La victoire lui vaut le commandement de tous les clans du nord, qu'il dirige pendant quelques décennies avant de se retirer à Grisetour.
 
 - **1541 EC** Un ancien aventurier, Kor Modan, fonde La Braise. L'endroit constitue le premier camp de base pour l'organisation d'expéditions dans les montagnes voisines, un havre protégé et sûr.
 
@@ -112,4 +112,4 @@ Plus haute montagne des Pics de givre, Kharnat est connue pour être le nid de d
 
 ### Grisetour
 
-Cette forteresse était autrefois le lieu où Beonur, l'un des plus puissants guerriers de tout Aumyr, a réuni les Clans sous une seule et même bannière. Après sa défaite face à une coalition de mages rebelles, on dit que cette forteresse est aujourd'hui la demeure éternelle des esprits de tous ceux qui ont péri dans la bataille entre les deux factions.
+Cette forteresse était autrefois le lieu où Beonur, l'un des plus puissants guerriers de tout Aumyr, a réuni les Clans sous une seule et même bannière, et c'est ici qu'il se retira dans ses dernières années. On ne sait pas clairement comment il est mort : certains racontent une défaite face à une coalition de mages rebelles, et l'on dit que cette forteresse est aujourd'hui la demeure éternelle des esprits de tous ceux qui ont péri dans la bataille entre les deux factions.

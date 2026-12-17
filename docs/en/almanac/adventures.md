@@ -228,7 +228,7 @@ Each capital has a tension under way, a secret only the Master knows and a few h
 
 **Tension.** This year too many Young Wolves come back from the Trial changed. The clans blame the Temple of the Three Truths; the hermits say nothing.
 
-**Secret.** The Trial rests on the crystals of the Crystal Caves: someone is mining them, and the Trial is losing its balance.
+**Secret.** The Trial rests on the crystals of the Crystal Caves: someone is mining them, and the Trial is losing its balance. There is an older one: Orog-Mar was never a single orc. Each Orog-Mar secretly chose his own successor, who took his name, and so for centuries the clans feared a chief who never seemed to die.
 
 **Hooks.** A clan asks the characters to walk a son along the Trial Trails and bring him back whole. The cabin to Giant's Rock has stopped halfway up, with a diplomat inside.
 
@@ -316,7 +316,7 @@ Each capital has a tension under way, a secret only the Master knows and a few h
 
 **Tension.** The Mouth shows signs of waking, and the Emperor hides the danger so as not to bring down the glass trade.
 
-**Secret.** The abyss of 2101 CE was not natural: under The Old City something is still digging.
+**Secret.** The abyss of 2101 CE never stopped: under The Old City something is still digging.
 
 **Hooks.** The Emperor's advisers look for someone to go down into The Mouth. In the Mirror Halls a theft is carried out with the almost invisible glass.
 

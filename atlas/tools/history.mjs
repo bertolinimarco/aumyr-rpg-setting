@@ -130,7 +130,8 @@ export function history({ root, site, siteUrl, languages, places, matched, slugi
   for (const [id, y] of Object.entries(founded)) spans[id] = { from: y };
   for (const [id, s] of Object.entries(cfg.places ?? {})) {
     if (!places.some(p => p.id === id)) { warn(`history: unknown place ${id}`); continue; }
-    spans[id] = { ...spans[id], ...s };
+    // there before it was founded (an outpost, a camp): its card says which of the two
+    spans[id] = { ...spans[id], ...s, ...(s.from != null ? { founded: founded[id] ?? null } : {}) };
   }
 
   // the famous figures: name, link and first lines of their almanac entry (### headings, aligned by position)
@@ -153,11 +154,25 @@ export function history({ root, site, siteUrl, languages, places, matched, slugi
     return [{ k, ...f }];
   });
 
+  // the areas of the events: each needs its events, its names and a shape (maps/source/areas.geojson)
+  const shapes = new Set(JSON.parse(fs.readFileSync(path.join(root, "maps/source/areas.geojson"), "utf8")).features.map(f => f.properties.id));
+  for (const id of shapes) if (!cfg.areas?.[id]) warn(`history: shape "${id}" of areas.geojson has no area in history.yml`);
+  const areas = Object.entries(cfg.areas ?? {}).flatMap(([id, a]) => {
+    const es = (a.events ?? []).map(t => events.findIndex(e => e.text.it.title === t));
+    es.forEach((k, i) => k < 0 && warn(`history: area "${id}": no event "${a.events[i]}" in the chronology`));
+    for (const l of langs) if (!a.name?.[l]) warn(`history: area "${id}" has no name in ${l}`);
+    if (!shapes.has(id)) { warn(`history: area "${id}" has no shape in areas.geojson`); return []; }
+    if (!es.length || es[0] < 0) return [];
+    return [{ id, ...a, events: es.filter(k => k >= 0), from: a.from ?? events[es[0]].y, ...(a.to === "today" ? { to: cfg.now } : {}) }];
+  });
+
   return Object.fromEntries(langs.map(l => [l, {
     now: cfg.now,
     chapters: (cfg.chapters ?? []).map(c => ({ from: c.from, to: c.to, name: c.name[l] ?? c.name.it })),
     events: events.map(e => ({ y: e.y, title: e.text[l].title, text: e.text[l].text, link: e.text[l].link, places: [...e.places] })),
     spans,
+    undated: cfg.undated ?? null,
+    areas: areas.map(({ name, known = "both", ...a }) => ({ ...a, known, name: name[l] ?? name.it })),
     figures: figures.map(({ k, from, to, about, places: ids }) => {
       const x = almanac[l].length === almanac.it.length ? almanac[l][k] : almanac.it[k];
       return { name: x.name, text: x.text, link: `${siteUrl}/${languages[l]}almanac/characters.html#${x.anchor}`, from, to: to ?? cfg.now, ...(about ? { about } : {}), places: ids ?? [] };

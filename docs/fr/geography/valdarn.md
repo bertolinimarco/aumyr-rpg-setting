@@ -34,7 +34,7 @@ La ville de Brean est bien visible, même de loin, grâce à sa haute Tour Céle
 
 - **900 EC** Début d'une invasion naine qui assiégera la ville pendant cinq ans. Les nains des Montagnes d'Émeraude, menés par Wortus Malagar, prennent possession de la ville en creusant des tunnels et en entrant par les souterrains. Leur objectif est de ramener dans les montagnes les richesses volées au cours des décennies de pillage par les aventuriers et les criminels.
 
-- **950 EC** La ville connaît une période de domination naine, mais divers troubles internes entre les races poussent la population au bord de la guerre civile.
+- **950 EC** La ville connaît une période de domination naine, mais divers troubles internes entre les races poussent la population au bord de la guerre civile. Dans les années qui suivent, la ville, jusqu'alors presque entièrement naine, s'ouvre à d'autres races et le pouvoir passe peu à peu aux mains des marchands, tandis que les nains restent maîtres des montagnes.
 
 - **1300 EC** Après plusieurs dictatures de puissants marchands, des accords sont conclus avec les nains et d'autres races des montagnes voisines. Diverses sociétés commerciales de chercheurs de pierres précieuses et de sculpteurs sont fondées, Mercatus prend le pouvoir et le contrôle occulte de la ville.
 

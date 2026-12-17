@@ -32,7 +32,7 @@ Dunmere è un grosso insediamento di case dal tetto spiovente e appuntito, un’
 
 - **231 EC** Alcuni esploratori della Guardia del Lupo scoprono che la zona è il dominio di Orog-Mar, un potente capo orchesco delle montagne.
 
-- **830 EC** Un gruppo di barbari capitanati dall’eroe Beonur distrugge gli orchi delle montagne nel loro avamposto. L’evento verrà ricordato come l’ultima grande impresa dell’eroe prima del suo ritiro a Torregrigia.
+- **830 EC** Un gruppo di barbari capitanati dall’eroe Beonur distrugge gli orchi delle montagne nel loro avamposto. La vittoria gli vale il comando di tutti i clan del nord, che guida per qualche decennio prima di ritirarsi a Torregrigia.
 
 - **1541 EC** Un ex avventuriero, Kor Modan, fonda La Brace. Il luogo costituisce il primo campo base per l’organizzazione di spedizioni sulle montagne vicine, un rifugio protetto e sicuro.
 
@@ -112,4 +112,4 @@ Come monte più alto dei Picchi del Gelo, Kharnat è conosciuto per essere il ni
 
 ### Torregrigia
 
-Questa fortezza un tempo era il luogo da dove Beonur, uno dei guerrieri più forti di tutto Aumyr, riunì i Clan sotto un unico stendardo. Dopo la sua sconfitta da parte di una coalizione di maghi ribelli, si dice che questa roccaforte sia ora dimora eterna degli spiriti di tutti coloro che perirono nel corso della battaglia tra le due fazioni.
+Questa fortezza un tempo era il luogo da dove Beonur, uno dei guerrieri più forti di tutto Aumyr, riunì i Clan sotto un unico stendardo, e qui si ritirò negli ultimi anni. Come sia morto non è chiaro: alcuni raccontano di una sconfitta per mano di una coalizione di maghi ribelli, e si dice che questa roccaforte sia ora dimora eterna degli spiriti di tutti coloro che perirono nel corso della battaglia tra le due fazioni.

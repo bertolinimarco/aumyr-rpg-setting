@@ -32,9 +32,9 @@ Damodar, le principal port de la Côte brillante, est un kaléidoscope de couleu
 
 - **91 EC** Les premiers habitants ont fondé la ville près d'un endroit alors connu sous le nom de "Première Pierre".
 
-- **1013 EC** La ville s'étend et devient la capitale de la région, sous le règne du Roi-Héros Argonos.
+- **1013 EC** La ville s'étend et devient la capitale de la région, sous le règne du Roi-Héros Argonos. Le Roi ne laisse pas de successeur : à sa mort, les villes de la région s'organisent en Républiques marchandes, réunies au sein du Grand Conseil.
 
-- **1717 EC** Au cours de la nuit noire qui restera à jamais dans les mémoires sous le nom de "Nuit des Terreurs", le monarque est assassiné et la ville plonge dans une période sombre, gouvernée par une secte d'assassins.
+- **1717 EC** Au cours de la nuit noire qui restera à jamais dans les mémoires sous le nom de "Nuit des Terreurs", le prince marchand au pouvoir est assassiné et la ville plonge dans une période sombre, gouvernée par une secte d'assassins.
 
 - **1722 EC** Un puissant groupe de hors-la-loi et de corsaires de la Mer de la Nuit s'unit sous une même bannière et aide à ramener la ville sous le contrôle du peuple.
 

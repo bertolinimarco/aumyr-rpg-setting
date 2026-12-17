@@ -228,7 +228,27 @@ const marshStroke = (g, x, y) => { g.lineWidth = 0.8; g.beginPath(); g.moveTo(x 
 const waveStroke = (g, x, y) => { g.lineWidth = 0.7; g.beginPath(); g.moveTo(x - 4, y); g.quadraticCurveTo(x - 2, y - 2, x, y); g.quadraticCurveTo(x + 2, y - 2, x + 4, y); g.stroke(); };
 const hatchStroke = (g, x, y) => { g.lineWidth = 0.6; g.beginPath(); g.moveTo(x - 6, y); g.lineTo(x + 6, y); g.stroke(); };
 const dotStroke = (g, x, y, k) => { g.beginPath(); g.arc(x, y, 0.35 + k * 0.35, 0, Math.PI * 2); g.fill(); };
-
+// The areas of the timeline's events: in Moderno the ground of a swamp or of lava over the tint, in Classic a thin
+// hatching each (domain /, undead +, plague dots, swamp reeds, lava waves, devastation x, occult rings, people small tents)
+const areaGround = (k, c) => (k === "swamp" ? clumps(97, 11, c, marshStroke, [14, 4]) : strokes(53, 9, c, waveStroke));
+const areaHatch = k => {
+  const ink = "rgba(27,26,23,.75)";
+  if (k === "swamp") return clumps(97, 11, ink, marshStroke, [14, 4]);
+  if (k === "lava") return strokes(31, 7, ink, waveStroke);
+  return pattern(k === "domain" ? 9 : 11, (g, wrapped) => {
+    const s = k === "domain" ? 9 : 11;
+    g.strokeStyle = g.fillStyle = ink; g.lineWidth = 0.6;
+    if (k === "domain") { for (const o of [-s, 0, s]) { g.beginPath(); g.moveTo(o - 1, s + 1); g.lineTo(o + s + 1, -1); g.stroke(); } }
+    else wrapped(s / 2, s / 2, 4, (x, y) => {
+      g.beginPath();
+      if (k === "devastation") { g.moveTo(x - 2, y - 2); g.lineTo(x + 2, y + 2); g.moveTo(x + 2, y - 2); g.lineTo(x - 2, y + 2); g.stroke(); }
+      else if (k === "occult") { g.arc(x, y, 1.8, 0, Math.PI * 2); g.stroke(); }
+      else if (k === "people") { g.moveTo(x - 2.2, y + 1.6); g.lineTo(x, y - 1.8); g.lineTo(x + 2.2, y + 1.6); g.stroke(); }
+      else if (k === "undead") { g.moveTo(x - 2, y); g.lineTo(x + 2, y); g.moveTo(x, y - 2.4); g.lineTo(x, y + 3); g.stroke(); }
+      else { g.arc(x, y, 0.8, 0, Math.PI * 2); g.fill(); }
+    });
+  });
+};
 
 /* ---------- Places that move (config.wanderers): Olovar ----------
    Its years are cycles of `stay` years above one of its places and `flight` years to the next; which next comes
@@ -257,7 +277,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   const root = `${origin}/maps/vector`, source = `${origin}/maps/source`;
   // the tile URL template keeps its braces
   const tileUrls = name => [`${root}/tiles/${name}/{z}/{x}/{y}.webp`];
-  let era = 1; // 0 before the Frattura of Perdol, 1 after (setYear)
+  let era = 1; // 0 before the Frattura of Perdol, 1 after. Always 1: it is older than the timeline, nobody knows when
   const history = data.history ?? null;
   let year = history?.now ?? null;
   // the places that move: where they are in the year shown (their marker follows in setYear)
@@ -934,6 +954,125 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   // the terrain of an earlier era where it differs (ERA_BOX), over today's: shown in its years only
   const eraRaster = id => ({ ...raster(id, 1), layout: { visibility: era === 0 ? "visible" : "none" } });
 
+  /* ---------- The areas of the timeline's events (history.areas, shapes in maps/source/areas.geojson): how far what
+     an event tells of reached. A visual aid of the timeline: atlas-time.js turns them on (setAreas), and with it
+     off the map is as ever. Under the roads, the symbols and the names; dashed where the extent is uncertain,
+     stronger for the event shown (on). On the hexes they follow the hex edges ---------- */
+  const AREA_COLOR = { domain: "#a8452a", undead: "#6a4392", plague: "#8b7d14", swamp: "#2f7a5c", lava: "#e04a14", devastation: "#4f4a46", occult: "#a02a68", people: "#b57a12", cave: "#7b5f3c" };
+  // below, over the dark veil: lighter
+  const AREA_LIGHT = { ...AREA_COLOR, undead: "#a77fd6", occult: "#e070a8", cave: "#d8b27a" };
+  const areaColor = ["match", ["get", "kind"], ...Object.entries(AREA_COLOR).flat(), "#6b6257"];
+  const areaLight = ["match", ["get", "kind"], ...Object.entries(AREA_LIGHT).flat(), "#cfc4b2"];
+  const areaImage = prefix => ["match", ["get", "kind"], ...Object.keys(AREA_COLOR).flatMap(k => [k, `${prefix}-${k}`]), `${prefix}-domain`];
+  const lit = (on, off) => ["case", ["get", "on"], on, off];
+  const areaEdge = (paint, id = "area-edge", source = "ev-areas", more = []) => [true, false].map(sure =>
+    line(`${id}${sure ? "" : "-dash"}`, source, ["all", ...more, [sure ? "==" : "!=", ["get", "extent"], "region"]],
+      sure ? paint : { ...paint, "line-dasharray": [3, 2] }, sure ? {} : { "line-cap": "butt" }));
+  const areaLayers = {
+    moderno: () => [
+      fill("area-fill", "ev-areas", null, { "fill-color": areaColor, "fill-opacity": lit(0.3, 0.15) }),
+      // the ground of those years: standing water and reeds, flows of lava
+      fill("area-ground", "ev-areas", ["in", ["get", "kind"], ["literal", ["swamp", "lava"]]], { "fill-pattern": areaImage("ar-mod"), "fill-opacity": lit(1, 0.6) }),
+      ...areaEdge({ "line-color": areaColor, "line-width": z(1.2, 2.6), "line-opacity": lit(0.9, 0.5) }),
+    ],
+    classic: () => [
+      fill("area-fill", "ev-areas", null, { "fill-pattern": areaImage("ar-cl"), "fill-opacity": lit(1, 0.45) }),
+      ...areaEdge({ "line-color": INK, "line-width": z(1.2, 2.4), "line-opacity": lit(0.9, 0.5) }),
+    ],
+    // the painting is not tinted: the outline alone, light over a dark line
+    legacy: () => [
+      line("area-casing", "ev-areas", null, { "line-color": "#1d130a", "line-width": z(3, 6), "line-blur": z(1, 2), "line-opacity": lit(0.6, 0.3) }),
+      ...areaEdge({ "line-color": "#ffe9b8", "line-width": z(1.4, 2.8), "line-opacity": lit(1, 0.6) }),
+    ],
+    hexFill: () => HX_LEVELS.map(g => ({ ...fill(`area-hx-${g.id}`, `hxa-${g.id}`, ["==", ["geometry-type"], "Polygon"], { "fill-color": areaColor, "fill-opacity": lit(0.26, 0.12) }), minzoom: g.min, maxzoom: g.max })),
+    hexEdge: () => HX_LEVELS.flatMap(g => areaEdge({ "line-color": areaColor, "line-width": z(2, 4), "line-offset": z(1.6, 3.2), "line-opacity": lit(1, 0.55) }, `area-hxe-${g.id}`, `hxa-${g.id}`, [["!=", ["geometry-type"], "Polygon"]])
+      .map(l => ({ ...l, minzoom: g.min, maxzoom: g.max }))),
+  };
+  const AREA_UNDER = [
+    fill("lv-area-fill", "ev-under", null, { "fill-color": areaLight, "fill-opacity": lit(0.4, 0.22) }),
+    ...areaEdge({ "line-color": areaLight, "line-width": z(1.2, 2.6), "line-opacity": lit(1, 0.6) }, "lv-area-edge", "ev-under"),
+  ];
+  let areaShapes = [], areasShown = [], areaState = null, areaKey = "";
+  const areaLabels = new Map(); // area id → its name on the map
+  /** The areas of a year: { year, event (its index in history.events), note(area) → text } or null, none of them */
+  function setAreas(state) {
+    areaState = state;
+    if (!loaded || !history?.areas) return;
+    const ok = !state ? [] : history.areas.filter(a => (!a.under || under) && ((a.to != null && state.year >= a.from && state.year <= a.to)
+      || ((a.to == null || a.known === "none") && a.events.includes(state.event))));
+    const key = (under ? "u" : "") + ok.map(a => `${a.id}${a.events.includes(state.event) ? "*" : ""}`).join() + (ok.length ? `@${state.year}` : "");
+    if (key === areaKey) return;
+    areaKey = key;
+    areasShown = ok.map(a => ({ ...a, on: a.events.includes(state.event),
+      shapes: areaShapes.filter(f => f.properties.id === a.id && (f.properties.from ?? -Infinity) <= state.year && (f.properties.to ?? Infinity) >= state.year) }));
+    const props = a => ({ id: a.id, kind: a.kind, extent: a.extent, on: a.on });
+    const collect = below => ({ type: "FeatureCollection", features: areasShown.filter(a => !!a.under === below).flatMap(a => a.shapes.map(f => ({ ...f, properties: props(a) }))) });
+    map.getSource("ev-areas").setData(collect(false));
+    map.getSource("ev-under").setData(collect(true));
+    if (styleName === "hex") hexAreas();
+    for (const [id, r] of areaLabels) if (!areasShown.some(a => a.id === id)) {
+      unlabel(r); decluttered.splice(decluttered.findIndex(d => d.el === r.el), 1); areaLabels.delete(id);
+    }
+    for (const a of areasShown) {
+      const at = a.shapes.find(f => f.properties.label)?.properties.label;
+      if (!at) continue;
+      let r = areaLabels.get(a.id);
+      if (!r) {
+        r = label(`<span>${esc(a.name).replace(/\S+-\S+/g, "<nobr>$&</nobr>")}</span><small></small>`, at, `lbl-area lbl-area-${a.kind}${a.under ? " lbl-under" : ""}`);
+        r.el.setAttribute("role", "button");
+        r.el.addEventListener("click", e => { e.stopPropagation(); emit("area", a.id); });
+        areaLabels.set(a.id, r);
+        decluttered.push(r.pri = { pri: 0, el: r.el, area: r.marker });
+      }
+      r.marker.setLngLat(at);
+      r.pri.pri = a.under ? (a.on ? -40 : -39) : a.on ? 1.5 : 4.5; // after the capitals, the one of the event shown before the towns
+      r.el.classList.toggle("is-on", a.on);
+      r.el.querySelector("small").textContent = [state.note?.(a, state.event), typeof a.under === "number" && depthText(a.under)].filter(Boolean).join(" · ");
+    }
+    decluttered.sort((a, b) => a.pri - b.pri);
+    requestAnimationFrame(() => { haloLabels(); declutter(); });
+    emit("areas");
+  }
+  // each area as the land hexes whose centre is in it (a small one on big hexes: the hex it is in), and their outer edges
+  function hexAreas() {
+    for (const g of HX_LEVELS) {
+      const d = g.km / KM_PER_PX, s = d / Math.sqrt(3), features = [], level = hexLevel(g.km);
+      const dry = (i, j) => !level || i < 0 || j < 0 || i >= level.cols || j >= level.rows || !isSea(level.cells[j * level.cols + i]);
+      for (const { shapes, id, kind, extent, on } of areasShown.filter(a => !a.under)) {
+        const held = new Map();
+        for (const f of shapes) {
+          const [outer, ...holes] = (f.px ??= f.geometry.coordinates.map(r => r.map(toPx)));
+          const xs = outer.map(p => p[0]), ys = outer.map(p => p[1]);
+          const i0 = Math.floor(Math.min(...xs) / (1.5 * s)), i1 = Math.ceil(Math.max(...xs) / (1.5 * s));
+          const j0 = Math.floor(Math.min(...ys) / d) - 1, j1 = Math.ceil(Math.max(...ys) / d);
+          for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
+            const x = i * 1.5 * s, y = j * d + (i % 2 ? d / 2 : 0);
+            if (dry(i, j) && inRing(x, y, outer) && !holes.some(h => inRing(x, y, h))) held.set(`${i},${j}`, [i, j, x, y]);
+          }
+        }
+        if (!held.size && shapes[0]) {
+          const r = shapes[0].px[0], h = hexAt(r.reduce((t, p) => t + p[0], 0) / r.length, r.reduce((t, p) => t + p[1], 0) / r.length, d);
+          held.set(`${h[0]},${h[1]}`, h);
+        }
+        const properties = { id, kind, extent, on }, cells = [], edges = [];
+        for (const [i, j, x, y] of held.values()) {
+          const ring = hexRing(x, y, s);
+          cells.push([ring]);
+          NEIGHBOUR.forEach((n, k) => { if (!held.has(n(i, j, i % 2).join())) edges.push([ring[k], ring[k + 1]]); });
+        }
+        features.push({ type: "Feature", properties, geometry: { type: "MultiPolygon", coordinates: cells } },
+          { type: "Feature", properties, geometry: { type: "MultiLineString", coordinates: edges } });
+      }
+      map.getSource(`hxa-${g.id}`)?.setData({ type: "FeatureCollection", features });
+    }
+  }
+  /** The area at a point of the map, of those shown: the one of the event shown first, then the smallest */
+  function areaAt({ lng, lat }) {
+    const p = toPx([lng, lat]), size = f => f.geometry.coordinates[0].length;
+    return areasShown.filter(a => !!a.under === under).map(a => ({ a, f: a.shapes.find(f => { const [o, ...h] = f.geometry.coordinates.map(r => r.map(toPx)); return inRing(...p, o) && !h.some(r => inRing(...p, r)); }) }))
+      .filter(x => x.f).sort((x, y) => y.a.on - x.a.on || size(x.f) - size(y.f))[0]?.a.id ?? null;
+  }
+
   /* ---------- The two styles: same data, different look ---------- */
   const STYLES = {
     classic: {
@@ -955,6 +1094,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
           fill("forest", "zones", kind("forest"), { "fill-color": PAPER }),
           fill("pit", "eras", ["all", kind("pit"), inEra()], { "fill-pattern": "os-hatch" }),
           line("pit-edge", "eras", ["all", kind("pit"), inEra()], { "line-color": INK, "line-width": z(1, 2.5), "line-dasharray": [1, 1.5] }),
+          ...areaLayers.classic(),
           line("rivers", "rivers", null, { "line-color": INK, "line-width": riverWidth(0.7, 3) }),
           line("borders", "borders", null, { "line-color": GREY, "line-width": z(1, 2.4), "line-dasharray": [5, 2, 1, 2] }),
           { ...line("roads-casing", "roads", kind("road"), { "line-color": PAPER, "line-width": z(2, 5) }), minzoom: 5 },
@@ -980,6 +1120,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
       layers: () => [
         { id: "bg", type: "background", paint: { "background-color": HX_SEA } },
         ...hexMapLayers(),
+        ...areaLayers.hexFill(),
         fill("pit", "eras", ["all", kind("pit"), inEra()], { "fill-color": "#3b2a1c", "fill-opacity": 0.55 }),
         fill("lakes", "lakes", null, { "fill-color": HX["~"] }),
         line("lakes-edge", "lakes", null, { "line-color": HX_EDGE, "line-width": z(0.8, 1.6) }),
@@ -990,6 +1131,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
         ...hexMapOver(),
         { ...line("sea-routes", "roads", kind("sea"), { "line-color": "rgba(255,255,255,.75)", "line-width": z(0.8, 1.6), "line-dasharray": [1, 2.5] }), minzoom: 5.5 },
         ...hexMapBorders(),
+        ...areaLayers.hexEdge(),
         { ...line("roads", "roads", kind("road"), { "line-color": "#33241a", "line-width": z(1.4, 3.4) }, { "line-cap": "round", "line-join": "round" }), minzoom: 5 },
         { ...line("trails", "roads", kind("trail"), { "line-color": "#33241a", "line-width": z(0.9, 2), "line-dasharray": [2, 1.6] }), minzoom: 5.5 },
         ...hexNums(),
@@ -1011,6 +1153,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
         { ...eraRaster("relief-antica"), paint: { "raster-opacity": reliefOn ? RELIEF_ON : RELIEF_OFF, "raster-fade-duration": 0 } },
         fill("marsh", "swamps", null, { "fill-pattern": "mod-marsh", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0, 7, 1] }),
         ...contourLayers(),
+        ...areaLayers.moderno(),
         ...pit("#7d6b5a", 0.25, "#8a7a6a"),
         line("coast", "land", null, { "line-color": "#7ea5ab", "line-width": z(0.6, 1.2) }),
         fill("lakes", "lakes", null, { "fill-color": "#a2c9d1" }),
@@ -1030,6 +1173,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
       layers: () => [
         { id: "bg", type: "background", paint: { "background-color": "#3f6f8c" } },
         raster("painted", 1),
+        ...areaLayers.legacy(),
         ...hexLayers("rgba(40,30,20,.45)", z(0.6, 1.1)),
       ],
     },
@@ -1138,6 +1282,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     cities?.paintings(styleName === "legacy");
     syncBorders();
     syncHex();
+    if (styleName === "hex" && areasShown.length) hexAreas();
     if (placeMarkers.length) { snapped = undefined; snapPlaces(); requestAnimationFrame(declutter); }
     requestAnimationFrame(haloLabels);
     emit("change");
@@ -1353,6 +1498,13 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     declutter();
   }
   // No two names on top of each other: in order of importance, a name that touches one already shown is hidden
+  // an area's name gives way to a city's by moving up or down, before hiding
+  function nudge(l, box, free) {
+    const was = l.area.getOffset().y, at = dy => ({ left: box.left, right: box.right, width: box.width, top: box.top - was + dy, bottom: box.bottom - was + dy });
+    const dy = [0, -26, 26, -48, 48, -72, 72].find(d => free(at(d))) ?? 0;
+    if (dy !== was) l.area.setOffset([0, dy]);
+    return at(dy);
+  }
   function declutter() {
     cull();
     const shown = [], pad = 3;
@@ -1364,6 +1516,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     // cells: a name meets only the ones near it, however many places there are
     const vw = innerWidth, vh = innerHeight;
     const boxes = order.map(l => (l.el.isConnected && l.el.checkVisibility({ visibilityProperty: true }) ? l.el.getBoundingClientRect() : null));
+    const hits = (a, b) => a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
     const CELL = 96, grid = new Map();
     const cells = r => {
       const out = [];
@@ -1372,10 +1525,11 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
       return out;
     };
     order.forEach((l, i) => {
-      const r = boxes[i];
+      let r = boxes[i];
+      if (l.area && r?.width) r = nudge(l, r, b => !cells(b).some(k => grid.get(k)?.some(o => hits(b, o))));
       if (!r || !r.width || r.right < 0 || r.bottom < 0 || r.left > vw || r.top > vh) return;
       const keys = cells(r);
-      if (keys.some(k => grid.get(k)?.some(b => r.left < b.right + pad && r.right > b.left - pad && r.top < b.bottom + pad && r.bottom > b.top - pad))) { l.el.classList.add("lbl-hidden"); return; }
+      if (keys.some(k => grid.get(k)?.some(b => hits(r, b)))) { l.el.classList.add("lbl-hidden"); return; }
       shown.push(r);
       for (const k of keys) { const list = grid.get(k); list ? list.push(r) : grid.set(k, [r]); }
     });
@@ -1454,11 +1608,12 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     if (loaded) {
       if (under && !map.getSource("lv-veil")) map.addSource("lv-veil", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]]] } } });
       if (under && !map.getSource("lv-under")) map.addSource("lv-under", { type: "geojson", data: EMPTY });
-      for (const l of [VEIL, ...UNDER_LAYERS]) {
+      for (const l of [VEIL, ...UNDER_LAYERS, ...AREA_UNDER]) {
         if (under && !map.getLayer(l.id)) map.addLayer(shiftZoom(l));
         if (!under && map.getLayer(l.id)) map.removeLayer(l.id);
       }
       if (under) loadUnder();
+      setAreas(areaState);
       syncUnderLabels();
       requestAnimationFrame(declutter);
     }
@@ -1528,8 +1683,12 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
       perdol.el.className = `lbl ${e === 0 ? "lbl-city" : "lbl-ruin"}`;
     }
   }
-  /* ---------- Years (src/history.yml, data.history): the world as it was. Places not yet founded hide, Perdol
-     is a city with the Picchi di Kaphnur whole before the Frattura, a city's map shows what was built by then */
+  /* ---------- Years (src/history.yml, data.history): the world as it was. Places not yet founded hide, those
+     no text dates fade in the oldest years (isUndated), a city's map shows what was built by then */
+  const isUndated = (p, y) => {
+    const u = history?.undated;
+    return !!u && y < u.before && u.types.includes(p.type) && !u.except.includes(p.region) && history.spans[p.id]?.from == null;
+  };
   // the places that move: their names go with them (snapPlaces sets every place marker where its place is)
   function moveWanderers() {
     snapped = null;
@@ -1540,9 +1699,15 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     year = y;
     wanderTo(y); // where the places that move are, already for a card opened before the map is ready
     if (!loaded) return; // load() applies it
-    const ruin = history.spans.perdol?.ruin;
-    setEra(ruin != null && y < ruin ? 0 : 1);
     for (const [id, s] of Object.entries(history.spans)) labelOf.get(id)?.el.classList.toggle("lbl-unborn", s.from != null && y < s.from);
+    for (const p of places) labelOf.get(p.id)?.el.classList.toggle("lbl-undated", isUndated(p, y));
+    for (const [id, s] of Object.entries(history.spans)) { // in ruins for a while (Kaphnur under the magma)
+      const el = s.until != null && labelOf.get(id)?.el, p = el && places.find(p => p.id === id);
+      if (!p) continue;
+      const down = y >= s.ruin && y < s.until;
+      el.classList.toggle(`lbl-${p.type}`, !down);
+      el.classList.toggle("lbl-ruin", down);
+    }
     for (const ls of cityNames.values()) for (const l of ls) if (l.el.dataset.from) l.el.classList.toggle("lbl-unborn", +l.el.dataset.from > y);
     cities?.setYear(y);
     moveWanderers();
@@ -1551,7 +1716,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   }
   async function load() {
     // the map's own data (maps/source, edited by hand or with ?edit=map) and what tools/vector/build.py makes of it
-    const SOURCE = new Set(["land", "lakes", "rivers", "zones", "swamps", "roads", "bridges", "borders"]);
+    const SOURCE = new Set(["land", "lakes", "rivers", "zones", "swamps", "roads", "bridges", "borders", "areas"]);
     const get = name => fetch(`${SOURCE.has(name) ? source : root}/${name}.geojson`).then(r => r.json());
     const names = ["land", "lakes", "rivers", "zones", "swamps", "roads", "bridges", "borders", "eras", "peaks"];
     await mapLoaded;
@@ -1559,6 +1724,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     await Promise.all(names.map(async n => (data[n] = await get(n))));
     // the heavy ones (symbols, ripples, contours: half of the data) only when a style draws them (applyStyle)
     lazyGet = get;
+    if (history?.areas) areaShapes = (await get("areas").catch(() => EMPTY)).features;
 
     const add = (id, { image, pixelRatio }) => map.addImage(id, image, { pixelRatio });
     add("tree-light", tree(LIGHT));
@@ -1574,6 +1740,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     add("os-tufts-a", clumps(337, 16, "rgba(27,26,23,.5)", tuftStroke));
     add("os-tufts-b", clumps(461, 26, "rgba(27,26,23,.5)", tuftStroke));
     add("os-dots", strokes(40, 20, "rgba(27,26,23,.6)", dotStroke));
+    for (const [k, c] of Object.entries(AREA_COLOR)) { add(`ar-mod-${k}`, areaGround(k, c)); add(`ar-cl-${k}`, areaHatch(k)); }
     add("os-hatch", strokes(24, 6, "rgba(27,26,23,.45)", hatchStroke));
     for (let m = 250; m <= 6000; m += 250) add(`ele-${m}`, eleLabel(m));
 
@@ -1581,6 +1748,9 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     for (const id of LAZY) map.addSource(id, { type: "geojson", data: EMPTY });
     for (const g of HEX) for (const k of ["hx", "hxm", "hxc", "hxn", "hxb"]) map.addSource(`${k}-${g.id}`, { type: "geojson", data: EMPTY });
     setCivRoads(data.roads);
+    map.addSource("ev-areas", { type: "geojson", data: EMPTY });
+    map.addSource("ev-under", { type: "geojson", data: EMPTY });
+    for (const g of HX_LEVELS) map.addSource(`hxa-${g.id}`, { type: "geojson", data: EMPTY });
     map.addSource("hx-sel", { type: "geojson", data: EMPTY });
     for (const t of Object.keys(HX_MARK)) for (const v of HX_VARIED.includes(t) ? [0, 1, 2] : [null]) add(v === null ? `hx-${t}` : `hx-${t}-${v}`, hxMark(t, v));
     setAshore(data.land);
@@ -1609,6 +1779,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     cities = cityLoader(map, places.filter(p => p.map?.bbox), { base: origin, worldMax: Z(10), year, onChange: ids => { syncCityNames(ids); emit("cities", ids); },
       ml, on3d: on => emit("city3d", on) });
     if (history && year !== history.now) { const y = year; year = null; setYear(y); } // a year asked before the map was ready
+    if (areaState) setAreas(areaState);
     cities.paintings(styleName === "legacy");
     cities.update();
     emit("ready", data);
@@ -1652,12 +1823,21 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
       terrain: {},
     }),
   };
+  // the kinds of area on the map now, for the legend; dashed: one of them has an uncertain edge
+  const areaLegend = (shown = areasShown.filter(a => !!a.under === under)) => ({
+    dashed: shown.some(a => a.extent !== "region"),
+    kinds: [...new Set(shown.map(a => a.kind))].map(k => [k, under ? { swatch: AREA_LIGHT[k] } : styleName === "classic" ? { pattern: toUrl(areaHatch(k)), swatch: PAPER, edge: INK }
+      : styleName === "legacy" ? { swatch: "#6e7a44", edge: "#ffe9b8" }
+      : { swatch: `${AREA_COLOR[k]}4d`, edge: AREA_COLOR[k], hex: styleName === "hex", ...(styleName === "moderno" && (k === "swamp" || k === "lava") ? { pattern: toUrl(areaGround(k, AREA_COLOR[k])) } : {}) }]),
+  });
   const legendCache = {};
   const legend = (name = styleName) => (legendCache[name + (name === "hex" && civOn ? "+civ" : "")] ??= LEGEND[name]());
 
   load();
   const api = {
-    map, on, labelOf, places, setYear,
+    map, on, labelOf, places, setYear, isUndated,
+    // the areas of the timeline's events (atlas-time.js)
+    setAreas, areaAt, areaLegend,
     get year() { return year; },
     get style() { return styleName; }, get relief() { return reliefOn; }, get hex() { return hexOn; }, get civ() { return civOn; },
     // the terrain of the hexes (maps/vector/hexes.json): routes across country (atlas-core.js)

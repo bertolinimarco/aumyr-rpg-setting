@@ -8,7 +8,7 @@ import { fromAtlas } from "./atlas-map.js";
 const MIN = -600; // the start of the bar: the Era Antica of the chronology (older: the Era Primordiale)
 const EA_WIDTH = 0.14; // its share of the bar: the Era Comune has the rest
 
-export function timeline({ map, vector, ui, history, places, focus = () => null, onChange, onPlace }) {
+export function timeline({ map, vector, ui, history, places, focus = () => null, onChange, onPlace, onUnder }) {
   const T = ui.time;
   const now = history.now;
   const events = history.events;
@@ -41,8 +41,9 @@ export function timeline({ map, vector, ui, history, places, focus = () => null,
     render();
   }
   const inScope = e => !scope || scope.has(e);
-  // the event of the year: the last one at or before it
-  const current = () => { let e = null; for (const x of events) if (x.y <= year && inScope(x)) e = x; return e; };
+  // the event of the year: the last one at or before it; or the one of an area tapped on the map, till the year moves
+  let picked = null;
+  const current = () => { if (picked) return picked; let e = null; for (const x of events) if (x.y <= year && inScope(x)) e = x; return e; };
 
   /* The view of the bar: the stretch [v0, v1] of the whole of it (0…1) that it shows. Zoomed by the wheel (or a
      pinch of the trackpad) around the pointer, moved by dragging the bar or a horizontal swipe; a chapter's name
@@ -203,15 +204,20 @@ export function timeline({ map, vector, ui, history, places, focus = () => null,
         `<p class="atlas-time-text">${esc(e.text)}</p>` +
         `<p class="atlas-time-links">` +
         e.places.map(id => byId.get(id)).filter(Boolean).map(p => `<button type="button" data-place="${esc(p.id)}">${esc(p.name)}</button>`).join("") +
+        // what it tells of is below the surface: the way down
+        (!vector.under && vector.underground && history.areas?.some(a => a.under && a.events.includes(events.indexOf(e))) ? `<button type="button" data-under>${esc(T.seeUnder)} ↓</button>` : "") +
         (e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(T.chronology)} ↗</a>` : "") + `</p>`
       : `<p class="atlas-time-text">${esc(scope ? fill(T.noneHere, { y: fmt(year) }) : T.primordial)}</p>`;
     if (!bar.hidden) mark(e);
+    // the areas of the events: with the timeline only (the bar open, or another year on the map)
+    vector.setAreas(bar.hidden && year === now ? null : { year, event: events.indexOf(e), note: areaNote });
     chip.hidden = !bar.hidden || year === now;
     chip.querySelector("b").textContent = fmt(year);
   }
 
   function set(y, { quiet = false } = {}) {
     y = Math.max(MIN, Math.min(now, Math.round(y)));
+    picked = null;
     if (y === year && !quiet) return render();
     year = y;
     vector.setYear(y);
@@ -219,6 +225,21 @@ export function timeline({ map, vector, ui, history, places, focus = () => null,
     render();
     if (!quiet) onChange?.(y);
   }
+  // an area's years, as far as the texts say them (history.yml known)
+  const areaNote = (a, shown) => {
+    const first = events[a.to == null && a.events.includes(shown) ? shown : a.events[0]].y, v = { from: fmt(a.about && a.known === "start" ? a.from : first), to: a.to != null ? fmt(a.end ?? a.to) : "" };
+    if (a.to == null && a.known !== "none") return v.from; // an event of a moment
+    return fill(a.known === "start" ? T.areaStart : a.known === "none" ? T.areaOpen : a.known === "end" ? T.areaEnd : T.areaBoth, v) + (a.about ? ` (${T.about})` : "");
+  };
+  // an area tapped: its event in the bar (the last of them by this year), the year as it is
+  function showArea(id) {
+    const a = history.areas?.find(x => x.id === id);
+    if (!a) return;
+    picked = events[a.events.filter(k => events[k].y <= year).at(-1) ?? a.events[0]];
+    if (bar.hidden) open(); else render();
+  }
+  vector.on("area", showArea);
+  vector.on("under", () => render());
   function step(d) {
     const ys = [...new Set(events.filter(inScope).map(e => e.y))];
     const y = d > 0 ? ys.find(v => v > year) : ys.filter(v => v < year).at(-1);
@@ -266,6 +287,7 @@ export function timeline({ map, vector, ui, history, places, focus = () => null,
       set(+t.dataset.to >= now ? now : Math.max(MIN, +t.dataset.from));
     }
     else if (t.dataset.crumb) { const [a, b] = t.dataset.crumb.split(",").map(Number); view(a, b); }
+    else if ("under" in t.dataset) onUnder?.();
     else if (t.dataset.place) onPlace?.(t.dataset.place);
     else if (t === back) set(now);
     else if (t.classList.contains("atlas-time-close")) close();
@@ -297,11 +319,15 @@ export function timeline({ map, vector, ui, history, places, focus = () => null,
     const own = events.filter(e => e.places.includes(p.id));
     const figures = history.figures.filter(f => f.places.includes(p.id));
     const before = history.cities[p.id]?.before ?? [];
-    if (!own.length && !figures.length && span.from == null && span.ruin == null) return "";
-    const state = span.from != null && year < span.from ? fill(T.notYet, { y: fmt(year), from: fmt(span.from) })
-      : span.ruin != null && year >= span.ruin ? fill(T.ruin, { y: fmt(span.ruin) })
-      : span.from != null ? fill(T.founded, { y: fmt(span.from) }) : null;
-    const was = before.find(b => year >= b.from && year <= b.to);
+    const undated = vector.isUndated(p, year);
+    if (!own.length && !figures.length && span.from == null && span.ruin == null && !undated) return "";
+    const state = span.from != null && year < span.from ? fill(T.notYet, { y: fmt(year), from: fmt(span.founded ?? span.from) })
+      : span.ruin != null && year >= span.ruin && year < (span.until ?? Infinity) ? fill(T.ruin, { y: fmt(span.ruin) })
+      : undated ? fill(T.unknown, { y: fmt(year) })
+      : span.from == null ? null
+      : span.founded === undefined ? fill(T.founded, { y: fmt(span.from) })
+      : span.founded != null && year >= span.founded ? fill(T.founded, { y: fmt(span.founded) }) : fill(T.settled, { y: fmt(span.from) });
+    const was = before.find(b => year >= b.from && year <= b.to) ?? history.areas?.find(a => a.before?.includes(p.id) && year >= a.from && year < a.to);
     const cur = (() => { let e = null; for (const x of own) if (x.y <= year) e = x; return e; })();
     const years = f => `${fmt(f.from)}${f.to >= now ? " –" : ` – ${fmt(f.to)}`}${f.about ? ` (${T.about})` : ""}`;
     const count = own.length ? fill(own.length === 1 ? T.countOne : T.count, { n: own.length }) : "";
@@ -320,5 +346,5 @@ export function timeline({ map, vector, ui, history, places, focus = () => null,
   let timer = 0;
   map.on("moveend", () => { clearTimeout(timer); timer = setTimeout(rescope, 120); });
   rescope();
-  return { rescope, set, open, close, placeSection, get year() { return year; }, get open_() { return !bar.hidden; }, fmt, now };
+  return { rescope, set, open, close, placeSection, showArea, get year() { return year; }, get open_() { return !bar.hidden; }, fmt, now };
 }

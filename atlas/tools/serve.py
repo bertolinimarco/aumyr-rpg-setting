@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 SOURCE = Path(__file__).resolve().parent.parent / "maps" / "source"
-LAYERS = {"land", "lakes", "rivers", "roads", "borders", "bridges", "swamps", "zones"}
+LAYERS = {"land", "lakes", "rivers", "roads", "borders", "bridges", "swamps", "zones", "areas"}
 CITIES = SOURCE.parent / "cities"
 CITY_LAYERS = {"buildings", "roads", "structures", "water", "beach", "forest", "garden", "fields", "ice", "mountain", "ground", "labels"}
 

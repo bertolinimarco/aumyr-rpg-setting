@@ -33,9 +33,9 @@ The Port on the Splendent Coast is a kaleidoscope of colors and structures typic
 
 - [91 CE](../chronology/#_91-ce) The first inhabitants found the city near a place then known as "The First Stone".
 
-- [1013 CE](../chronology/#_1013-ce) The city expands to become the capital of the region under the reign of Argonos, the King-Hero.
+- [1013 CE](../chronology/#_1013-ce) The city expands to become the capital of the region under the reign of Argonos, the King-Hero. The King leaves no successor: at his death the cities of the region organize themselves into merchant Republics, gathered in the Grand Council.
 
-- [1717 CE](../chronology/#_1717-ce) During the rainy night that will be remembered forever as "The Night of Terrors", the monarch is murdered and the city plunges into a dark period, ruled by a sect of assassins.
+- [1717 CE](../chronology/#_1717-ce) During the rainy night that will be remembered forever as "The Night of Terrors", the ruling merchant prince is murdered and the city plunges into a dark period, ruled by a sect of assassins.
 
 - [1722 CE](../chronology/#_1722-ce) A powerful group of outlaws and runners of the Night Sea joins under one flag and helps to bring the city back under the control of the population.
 

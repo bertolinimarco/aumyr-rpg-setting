@@ -26,7 +26,7 @@ Traditionally, the region is devoted to Melian. Many of its temples are located 
 
 <AtlasMap place="silverstone" city height="480px" />
 
-This coastal city is home to the majority of the population escaped from the Dead Islands after the 110 CE disaster. It is surrounded by a network of monoliths called the Veiled Runes that protect the city from the attacks of the undead. The inhabitants fear that the city may still be the object of impious incursions. In this regard, a garrison of the Red Brotherhood has long since settled in the capital.
+This coastal city is home to the majority of the population escaped from the Dead Islands after the 110 CE disaster. It is surrounded by a network of monoliths called the Veiled Runes, erected to protect the city from the attacks of the undead and now almost spent. The inhabitants fear that the city may still be the object of impious incursions. In this regard, a garrison of the Red Brotherhood has long since settled in the capital.
 
 #### History
 
@@ -34,9 +34,9 @@ This coastal city is home to the majority of the population escaped from the Dea
 
 - [341 CE](../chronology/#_341-ce) In order to better protect the new settlement, the only point of light within the radius of several kilometers of desolation infested by the undead, a government formed by paladins and former adventurers.
 
-- [902 CE](../chronology/#_902-ce) Some city heroes found a choice of fighters experienced in the clerical arts, who would later become the Red Brotherhood. In the same year the Veiled Runes were erected.
+- [902 CE](../chronology/#_902-ce) The Veiled Runes are erected around the city. In the same year, at Shieldbane, the Red Brotherhood is officially born, an organization of élite fighters experienced in the divine arts.
 
-- [1234 CE](../chronology/#_1234-ce) The region is once again seeing a large invasion of undead from the subsoil. Gherzul is discovered. The city is growing in size, gaining popularity as a safe haven and place.
+- [1234 CE](../chronology/#_1234-ce) The region is once again seeing a large invasion of undead from the subsoil. The existence of Gherzul, until then known to few, becomes public knowledge. The city is growing in size, gaining popularity as a safe haven and place.
 
 ### Districts
 
@@ -46,7 +46,7 @@ Cumulative clusters of low cost social housing and small businesses that look ou
 
 #### Veiled Runes
 
-Around the city you can admire a series of vertical stones, several meters high, covered with engraved runes and faded symbols. When activated, they produce a series of powerful force fields that envelop the city like a dome. They were created to protect the city from the assaults of the undead. Today they appear to be little more than ruins wrapped in a soft blue glow, but it is thought that they are only off, waiting to be activated again.
+Around the city you can admire a series of vertical stones, several meters high, covered with engraved runes and faded symbols. When activated, they produce a series of powerful force fields that envelop the city like a dome. They were created to protect the city from the assaults of the undead. Today they appear to be little more than ruins wrapped in a soft blue glow, but they are not entirely spent: they work less and less, and it is thought that they could be activated again.
 
 #### Port of Sunsets
 
@@ -88,7 +88,7 @@ The city, originally founded by some wild halflings, is used as a caravan restau
 
 ### Shieldbane
 
-The fortified village of Shieldbane is located in a foothill position, on the merchant route to the city of Molos. It was the first civilized outpost to be invaded by the disaster of the Islands of the Dead in 110 CE. It was in those years that some heroes formed the first group of the Red Brotherhood here. Their headquarters still stands today in a mighty castle. The rest of the population of Shieldbane live around the headquarters, supplying the organization, from which they obtain protection from any threat beyond the high walls. Anyone is welcome in Shieldbane, even if the population condemns some arcane and divine practices fearing that they may once again upset the balance between life and death.
+The fortified village of Shieldbane is located in a foothill position, on the merchant route to the city of Molos. It was the first civilized outpost to be invaded by the disaster of the Islands of the Dead in 110 CE. It was in those years that some heroes formed here the group that in 902 CE would officially become the Red Brotherhood. For centuries they held out among the ruins of the village, which was rebuilt only around that date. Their headquarters still stands today in a mighty castle. The rest of the population of Shieldbane live around the headquarters, supplying the organization, from which they obtain protection from any threat beyond the high walls. Anyone is welcome in Shieldbane, even if the population condemns some arcane and divine practices fearing that they may once again upset the balance between life and death.
 
 ## Dungeon
 
@@ -114,7 +114,7 @@ In 110 CE, the area was the scene of a bloody and unstoppable invasion by an arm
 
 ### Deadmor
 
-A former mining outpost in Jhert, from which rare metals made of natural alloys were extracted, after 110 CE it is a desolate place inhabited by some wandering undeads. Entire villages in ruins, burnt or infested with monsters and undead populating the landscape. In the eastern part of the island is still visible a large crater (then magically sealed by the Red Brotherhood) from which the invasion began. It is said that many necromancers live on this island, drawing their arcane energy from some negative currents in the subsoil.
+A former mining outpost in Jhert, from which rare metals made of natural alloys were extracted, after 110 CE it is a desolate place inhabited by some wandering undeads. Entire villages in ruins, burnt or infested with monsters and undead populating the landscape. In the eastern part of the island is still visible a large crater (then magically sealed by the Red Brotherhood): it is the second way out by which the horde, coming from Gherzul, reached the surface. It is said that many necromancers live on this island, drawing their arcane energy from some negative currents in the subsoil.
 
 ### Etheris
 

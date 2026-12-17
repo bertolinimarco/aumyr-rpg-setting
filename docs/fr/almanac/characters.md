@@ -180,7 +180,7 @@ De nombreux bardes prétendent avoir composé la ballade définitive sur l'histo
 
 ### Jondar Krall
 
-Chevalier et guerrier errant, Jondar est considéré comme une quasi-divinité parmi les Fils de Hardon. Protagoniste incontesté aux tables de guerre, il est aussi un excellent stratège et ingénieur militaire. Fort d'une impeccable dynastie de grands héros (la famille Krall a participé à la reconstruction du village de Shieldbane après le désastre des îles des Morts en 110 EC), sa force n'a d'égale que sa ruse au combat, à tel point que certains anciens mages soupçonnent une sorte de bénédiction divine de couler dans le sang des Krall. Aujourd'hui, de nombreux membres de la famille ont disparu ou ont préféré mener une existence retirée de la société.
+Chevalier et guerrier errant, Jondar est considéré comme une quasi-divinité parmi les Fils de Hardon. Protagoniste incontesté aux tables de guerre, il est aussi un excellent stratège et ingénieur militaire. Fort d'une impeccable dynastie de grands héros (la famille Krall a participé à la reconstruction du village de Shieldbane, détruit lors du désastre des îles des Morts de 110 EC), sa force n'a d'égale que sa ruse au combat, à tel point que certains anciens mages soupçonnent une sorte de bénédiction divine de couler dans le sang des Krall. Aujourd'hui, de nombreux membres de la famille ont disparu ou ont préféré mener une existence retirée de la société.
 
 ![Kaien Merrill](/images/characters/kaien-merrill.webp)
 
@@ -234,7 +234,7 @@ Tout noble puissant dispose d'un vaste réseau de collaborateurs et d'informateu
 
 ### Wortus Malagar
 
-Le vieux maître nain Wortus Malagar vivrait confiné dans une hutte de la forêt d'Ebor, sur les pentes d'une ruine inexplorée. Ancien aventurier, inventeur, expert en artefacts et sage ermite, il passe son temps entre l'art et la magie, se remémorant les temps passés. Certaines de ses créations artisanales sont visibles dans les capitales d'Aumyr : fontaines mécaniques, parcs opulents et bâtiments monumentaux. De nombreux aventuriers pensent qu'il cache une grande collection de trésors rares quelque part dans la forêt, d'autres prétendent que le vieil ermite est mort depuis longtemps, avec toutes ses richesses.
+Aventurier, inventeur et expert en artefacts, le maître nain Wortus Malagar mena les nains des Montagnes d'Émeraude lors du siège de Brean en 900 EC. On dit qu'il passa sa vieillesse en sage ermite dans une hutte de la forêt d'Ebor, sur les pentes d'une ruine inexplorée, entre l'art et la magie, se remémorant les temps passés. Personne ne sait quand il est mort. Certaines de ses créations artisanales sont encore visibles dans les capitales d'Aumyr : fontaines mécaniques, parcs opulents et bâtiments monumentaux. De nombreux aventuriers pensent qu'il a caché une grande collection de trésors rares quelque part dans la forêt, d'autres prétendent que le vieil ermite a emporté toutes ses richesses dans la tombe.
 
 ![Ylindal](/images/characters/ylindal.webp)
 

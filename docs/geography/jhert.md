@@ -25,7 +25,7 @@ Tradizionalmente, la regione è devota a Melian: molti dei suoi templi sono cost
 ### Silverstone
 
 <AtlasMap place="silverstone" city height="480px" />
-Questa città costiera ospita la maggior parte della popolazione fuggita dalle Isole dei Morti dopo il disastro del 110 EC. E’ circondata da una rete di monoliti detti Rune del Velo che proteggono la città dagli attacchi dei non-morti. Gli abitanti temono che la città possa essere ancora oggetto di empie incursioni. A tal proposito una guarnigione della Fratellanza Rossa si è da tempo insediata nella capitale.
+Questa città costiera ospita la maggior parte della popolazione fuggita dalle Isole dei Morti dopo il disastro del 110 EC. E’ circondata da una rete di monoliti detti Rune del Velo, eretti per proteggere la città dagli attacchi dei non-morti e oggi quasi spenti. Gli abitanti temono che la città possa essere ancora oggetto di empie incursioni. A tal proposito una guarnigione della Fratellanza Rossa si è da tempo insediata nella capitale.
 
 #### Storia
 
@@ -33,9 +33,9 @@ Questa città costiera ospita la maggior parte della popolazione fuggita dalle I
 
 - **341 EC** Per proteggere al meglio il nuovo insediamento, unico punto di luce nel raggio di vari chilometri di desolazioni infestate dai non-morti, viene costituito un governo temporaneo formato da paladini ed ex-avventurieri.
 
-- **902 EC** Alcuni eroi cittadini fondano un’organizzazione scelta di combattenti esperti nelle arti clericali, che in seguito sarebbe divenuta la Fratellanza Rossa. Nello stesso anno vengono erette le Rune del Velo.
+- **902 EC** Attorno alla città vengono erette le Rune del Velo. Nello stesso anno, a Shieldbane, nasce ufficialmente la Fratellanza Rossa, un’organizzazione scelta di combattenti esperti nelle arti clericali.
 
-- **1234 EC** La regione vede nuovamente una grande invasione di non-morti dal sottosuolo. Si scopre l’esistenza di Gherzul. La città aumenta di grandezza, acquistando popolarità come rifugio e luogo sicuro.
+- **1234 EC** La regione vede nuovamente una grande invasione di non-morti dal sottosuolo. L’esistenza di Gherzul, fino ad allora nota a pochi, diventa di dominio pubblico. La città aumenta di grandezza, acquistando popolarità come rifugio e luogo sicuro.
 
 ### Distretti
 
@@ -45,7 +45,7 @@ Cumuli di case popolari a basso costo e piccole attività commerciali che si aff
 
 #### Rune del Velo
 
-Intorno alla città è possibile ammirare una serie di pietre verticali, alte diversi metri, ricoperte di rune incise e simboli sbiaditi. Se attivate, producono una serie di potenti campo di forza che avvolgono la città come una cupola. Furono create per proteggere la città dagli assalti dei non-morti. Oggi risultano essere poco più che delle rovine avvolte da un tenue bagliore azzurro, ma si pensa che esse siano solo spente, in attesa di essere nuovamente attivate.
+Intorno alla città è possibile ammirare una serie di pietre verticali, alte diversi metri, ricoperte di rune incise e simboli sbiaditi. Se attivate, producono una serie di potenti campo di forza che avvolgono la città come una cupola. Furono create per proteggere la città dagli assalti dei non-morti. Oggi risultano essere poco più che delle rovine avvolte da un tenue bagliore azzurro, ma non sono del tutto spente: funzionano sempre meno, e si pensa che possano essere nuovamente attivate.
 
 #### Porto dei Tramonti
 
@@ -87,7 +87,7 @@ La città di Pindar, originariamente fondata da alcuni halfling selvaggi, è uti
 
 ### Shieldbane
 
-Il villaggio fortificato di Shieldbane si trova in una posizione pedemontana, sulla via mercantile per la città di Molos. E' stato il primo avamposto civilizzato ad essere invaso dal disastro delle Isole dei Morti nel 110 EC. Fu in quegli anni che alcuni eroi costituirono, in questo luogo, il primo gruppo della Fratellanza Rossa. La loro sede si erge ancora oggi in un poderoso castello. Il resto della popolazione di Shieldbane vive attorno alla sede rifornendo l'organizzazione, dalla quale ottiene protezione da ogni minaccia oltre le alte mura. Chiunque è benvenuto a Shieldbane, anche se la popolazione condanna alcune pratiche arcane e divine temendo che possano alterare nuovamente l'equilibrio tra la vita e la morte.
+Il villaggio fortificato di Shieldbane si trova in una posizione pedemontana, sulla via mercantile per la città di Molos. E' stato il primo avamposto civilizzato ad essere invaso dal disastro delle Isole dei Morti nel 110 EC. Fu in quegli anni che alcuni eroi costituirono, in questo luogo, il gruppo che nel 902 EC sarebbe diventato ufficialmente la Fratellanza Rossa. Per secoli resistettero tra le rovine del villaggio, ricostruito soltanto attorno a quella data. La loro sede si erge ancora oggi in un poderoso castello. Il resto della popolazione di Shieldbane vive attorno alla sede rifornendo l'organizzazione, dalla quale ottiene protezione da ogni minaccia oltre le alte mura. Chiunque è benvenuto a Shieldbane, anche se la popolazione condanna alcune pratiche arcane e divine temendo che possano alterare nuovamente l'equilibrio tra la vita e la morte.
 
 ## Dungeon
 
@@ -111,7 +111,7 @@ Questa distesa di erbe ingiallite e di rocce è situata a Nord della regione e c
 
 ### Deadmor
 
-Ex avamposto minerario dal quale si estraevano rari metalli formati da leghe naturali, dopo il 110 EC è un luogo desolato popolato ancora da qualche non morto vagante. Interi villaggi in rovina, bruciati o infestati da mostri e da non-morti punteggiano il paesaggio. Nella parte Est dell’isola è ancora visibile un grosso cratere (poi sigillato magicamente dalla Fratellanza Rossa) dal quale iniziò l’invasione. Si dice che molti necromanti abitino su quest’isola, attingendo la propria energia arcana da alcune correnti negative presenti nel sottosuolo.
+Ex avamposto minerario dal quale si estraevano rari metalli formati da leghe naturali, dopo il 110 EC è un luogo desolato popolato ancora da qualche non morto vagante. Interi villaggi in rovina, bruciati o infestati da mostri e da non-morti punteggiano il paesaggio. Nella parte Est dell’isola è ancora visibile un grosso cratere (poi sigillato magicamente dalla Fratellanza Rossa): è la seconda uscita dalla quale l’orda, partita da Gherzul, raggiunse la superficie. Si dice che molti necromanti abitino su quest’isola, attingendo la propria energia arcana da alcune correnti negative presenti nel sottosuolo.
 
 ### Etheris
 

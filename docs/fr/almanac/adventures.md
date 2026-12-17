@@ -230,7 +230,7 @@ Chaque capitale a une tension en cours, un secret que seul le Maître connaît e
 
 **Tension.** Cette année, trop de Jeunes Loups reviennent de l'Épreuve changés. Les clans accusent le Temple des trois vérités ; les ermites se taisent.
 
-**Secret.** L'Épreuve repose sur les cristaux de la Grotte de cristaux : quelqu'un les extrait, et l'Épreuve perd son équilibre.
+**Secret.** L'Épreuve repose sur les cristaux de la Grotte de cristaux : quelqu'un les extrait, et l'Épreuve perd son équilibre. Il en est un plus ancien : Orog-Mar n'a jamais été un seul orc. Chaque Orog-Mar choisissait en secret son successeur, qui prenait son nom, et ainsi, pendant des siècles, les clans craignirent un chef qui semblait ne jamais mourir.
 
 **Accroches.** Un clan demande aux personnages d'accompagner un fils sur les Pistes d'essai et de le ramener entier. La cabine du Giant's Rock s'est arrêtée à mi-pente, avec un diplomate à bord.
 
@@ -318,7 +318,7 @@ Chaque capitale a une tension en cours, un secret que seul le Maître connaît e
 
 **Tension.** La Bouche donne des signes d'activité, et l'Empereur cache le danger pour ne pas faire s'effondrer le commerce du verre.
 
-**Secret.** Le gouffre de 2101 EC n'était pas naturel : sous la Vieille ville, quelque chose continue de creuser.
+**Secret.** Le gouffre de 2101 EC ne s'est jamais arrêté : sous la Vieille ville, quelque chose continue de creuser.
 
 **Accroches.** Les conseillers de l'Empereur cherchent qui descendra dans la Bouche. Dans les Salles des miroirs, un vol est commis avec le verre presque invisible.
 

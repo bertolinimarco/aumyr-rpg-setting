@@ -60,7 +60,7 @@ It is the seat of the Emperor, a floating palace, with many floors and rooms. Pr
 
 #### The Old City
 
-The ancient northern part of the city is now an arid and hot expanse of blackish houses and melted stones. For years many adventurers have made their way through its ruins to find some valuable objects, and now the plain is devastated by excavations, boxes and rough pile dwellings on lava lakes. The destruction was caused by a powerful spell that opened a portal on the Elemental Vortex during the second reconstruction of the city, in 2101 CE.
+The ancient northern part of the city is now an arid and hot expanse of blackish houses and melted stones. For years many adventurers have made their way through its ruins to find some valuable objects, and now the plain is devastated by excavations, boxes and rough pile dwellings on lava lakes. The destruction was caused by a powerful spell that in 2101 CE opened a portal on the Elemental Vortex and, with it, the abyss that swallowed what was then the centre of the city.
 
 #### Mirror Halls
 

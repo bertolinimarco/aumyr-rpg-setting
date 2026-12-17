@@ -32,9 +32,9 @@ Damodar, il porto principale sulla Costa Splendente, è un caleidoscopio di colo
 
 - **91 EC** I primi abitanti fondano la città nei pressi di un luogo allora conosciuto come “La Prima Pietra”.
 
-- **1013 EC** La città si espande fino a diventare capitale della regione, sotto il regno del Re-Eroe Argonos.
+- **1013 EC** La città si espande fino a diventare capitale della regione, sotto il regno del Re-Eroe Argonos. Il Re non lascia successori: alla sua morte le città della regione si organizzano in Repubbliche mercantili, riunite nel Gran Consiglio.
 
-- **1717 EC** Durante la povosa notte che verrà ricordata per sempre come “Notte dei Terrori”, il monarca viene assassinato e la città precipita in un periodo oscuro, governata da una setta di assassini.
+- **1717 EC** Durante la piovosa notte che verrà ricordata per sempre come “Notte dei Terrori”, il principe mercante al potere viene assassinato e la città precipita in un periodo oscuro, governata da una setta di assassini.
 
 - **1722 EC** Un potente gruppo di fuorilegge e corsari del Mare della Notte si unisce sotto un’unica bandiera e contribuisce a riportare la città sotto il controllo della popolazione.
 

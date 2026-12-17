@@ -103,7 +103,7 @@ Normod founds the Gray Academy.
 
 ##### The Cursed Valley
 
-In recent years, the entire Valley of the Three Rivers, near Feldris, is in fact a giant swamp, full of witches, necromancers, criminals, fools, outcasts and solitary hermits. The few who wish to venture into its marshes have to deal with mysterious creatures, deadly geysers and countless dangers.
+In recent years, the entire Valley of the Three Rivers, near the future Feldris, is in fact a giant swamp, full of witches, necromancers, criminals, fools, outcasts and solitary hermits. The few who wish to venture into its marshes have to deal with mysterious creatures, deadly geysers and countless dangers.
 
 #### 62 CE
 
@@ -133,7 +133,7 @@ The first inhabitants founded the city near a place then known as "The First Sto
 
 ##### The Dead Islands Disaster
 
-A worldwide event that saw a horde of undead invade the surface world. During this bad year, a large mass of refugees, desperate and afflicted, settled in an area that would later become the center of the city of Silverstone. The invasion originated from the subsoil, more precisely from the ruin of Askari Gherzul. No one knows the cause of this invasion and over the centuries many assumptions have been made about some powerful divine upheaval or the use of a powerful Artifact in the depths of the ruin.
+A worldwide event that saw a horde of undead invade the surface world. During this bad year, a large mass of refugees, desperate and afflicted, settled in an area that would later become the center of the city of Silverstone. The invasion originated from the subsoil, more precisely from the ruin of Askari Gherzul. No one knows the cause of this invasion and over the centuries many assumptions have been made about some powerful divine upheaval or the use of a powerful Artifact in the depths of the ruin. Over the next two centuries the horde thins out, but it never quite leaves the surroundings of Gherzul.
 
 #### 188 CE
 
@@ -219,7 +219,7 @@ In Fivestar it is possible to profess any religion, provided that it does not op
 
 ##### Attack of the giants
 
-Some giants of the nearby Misty Mountains are caused by the impious magic activities carried out in the swamps and destroy the settlements of the valleys near Feldris. Large boulders fly into the sky and end up in camps, villages, ruins and towns, destroying everything. The valleys gradually became fertile ground and the marshy territory retreated towards the eastern borders of the region.
+Some giants of the nearby Misty Mountains are caused by the impious magic activities carried out in the swamps and destroy the settlements of the valleys, near the future Feldris. Large boulders fly into the sky and end up in camps, villages, ruins and towns, destroying everything. The valleys gradually became fertile ground and the marshy territory retreated towards the eastern borders of the region.
 
 ##### The Prison of Kartaren
 
@@ -259,7 +259,7 @@ The Great Epidemic of Laangor is cured by a powerful magician, whose name is not
 
 ##### Beonur's Army
 
-A group of barbarians and mercenaries led by hero Beonur destroy the orcs of the Nordavind mountains in their outpost. The event will be remembered as the hero's last great feat before his retirement at Torregrigia.
+A group of barbarians and mercenaries led by hero Beonur destroy the orcs of the Nordavind mountains in their outpost. The victory earns him the command of all the northern clans, which he leads for a few decades before retiring to Greytower.
 
 #### 900 CE
 
@@ -271,25 +271,25 @@ A dwarf invasion begins that will besiege the city of Brean for five years. The 
 
 ##### Birth of the Red Brotherhood
 
-Some heroes found an organization of élite fighters experienced in the divine arts, which would later become the Red Brotherhood.
+At Shieldbane, the group of heroes born in the years of the Disaster of the Islands of the Dead officially becomes an organization of élite fighters experienced in the divine arts: the Red Brotherhood. Nobody remembers by what name it was known before then. In the same year, the Veiled Runes are erected around Silverstone. Over the years the wastes around the city empty of the undead.
 
 #### 950 CE
 
 ##### War Times
 
-The city of Brean is going through a period of dwarf rule but various internal race riots push the population to the brink of civil war.
+The city of Brean is going through a period of dwarf rule but various internal race riots push the population to the brink of civil war. In the following years the city, until then almost entirely dwarven, opens up to other races and power passes little by little into the hands of the merchants, while the dwarves remain masters of the mountains.
 
 #### 1013 CE
 
 ##### Argonos' Kingdom
 
-Damodar expands to become the capital of the region under the reign of Re-Eroe Argonos.
+Damodar expands to become the capital of the region under the reign of Argonos, the King-Hero. The King leaves no successor: at his death the cities of the region organize themselves into merchant Republics, gathered in the Grand Council.
 
 #### 1105 CE
 
 ##### The Lands of the Eternal Harvest
 
-In these years it is possible to find a first settlement of shepherds and farmers given the fertile land and abundant harvests. Starting from these years, the area will be subject to intensive agricultural exploitation on a par with Aumar, seeing the simultaneous expansion of the city of Feldris.
+In these years it is possible to find a first settlement of shepherds and farmers given the fertile land and abundant harvests. Starting from these years, the area will be subject to intensive agricultural exploitation on a par with Aumar. From this settlement, almost two centuries later, the city of Feldris will be born.
 
 #### 1113 CE
 
@@ -313,7 +313,7 @@ A cabal of obscure enchanters faithful to an extraplanar God, destroys an artifa
 
 ##### Negative Waves
 
-The Jhert region again sees a great invasion of the undead from underground. The existence of Gherzul is discovered. The city of Silverstone grows in size, gaining popularity as a refuge and safe place.
+The Jhert region again sees a great invasion of the undead from underground. The existence of Gherzul, until then known to few, becomes public knowledge. The city of Silverstone grows in size, gaining popularity as a refuge and safe place. The invasion dies out within a couple of years, withdrawing towards Gherzul.
 
 #### 1289 CE
 
@@ -383,7 +383,7 @@ Over the years and under the iron guidance of a few elderly people, Atanis grew 
 
 ##### The Night of Terrors
 
-During the stormy night that will be remembered forever as "Night of Terrors", the monarch of Damodar is murdered and the city plunges into a dark period, ruled by a hidden guild of assassins.
+During the stormy night that will be remembered forever as "Night of Terrors", the merchant prince ruling Damodar is murdered and the city plunges into a dark period, ruled by a hidden guild of assassins.
 
 #### 1722 CE
 
