@@ -426,6 +426,11 @@
   loc: [1336, 3829]
   name: {it: Greenriver, en: Greenriver}
 
+- id: greywall
+  type: city
+  loc: [1046, 3653.5]
+  name: {it: Greywall, en: Greywall}
+
 - id: kinderun
   type: city
   loc: [1140, 3338]

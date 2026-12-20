@@ -223,9 +223,9 @@
 }
 [data-style="moderno"] .lbl-village .lbl-ico,
 [data-style="moderno"] .lbl-location .lbl-ico {
-  width: 10px;
-  height: 10px;
-  margin-left: -5px;
+  width: 15px;
+  height: 15px;
+  margin-left: -7.5px;
 }
 [data-style="classic"] .lbl-capital .lbl-ico { background-image: url("../pins/classic-capital.svg"); }
 [data-style="classic"] .lbl-city .lbl-ico { background-image: url("../pins/classic-city.svg"); }
@@ -235,14 +235,17 @@
 [data-style="classic"] .lbl-observatory .lbl-ico { background-image: url("../pins/classic-observatory.svg"); }
 [data-style="classic"] .lbl-portal .lbl-ico { background-image: url("../pins/classic-portal.svg"); }
 [data-style="classic"] .lbl-location .lbl-ico { background-image: url("../pins/classic-location.svg"); }
-[data-style="moderno"] .lbl-capital .lbl-ico { background-image: url("../pins/moderno-capital.svg"); }
-[data-style="moderno"] .lbl-city .lbl-ico { background-image: url("../pins/moderno-city.svg"); }
-[data-style="moderno"] .lbl-village .lbl-ico { background-image: url("../pins/moderno-village.svg"); }
-[data-style="moderno"] .lbl-keep .lbl-ico { background-image: url("../pins/moderno-keep.svg"); }
-[data-style="moderno"] .lbl-ruin .lbl-ico { background-image: url("../pins/moderno-ruin.svg"); }
-[data-style="moderno"] .lbl-observatory .lbl-ico { background-image: url("../pins/moderno-observatory.svg"); }
-[data-style="moderno"] .lbl-portal .lbl-ico { background-image: url("../pins/moderno-portal.svg"); }
-[data-style="moderno"] .lbl-location .lbl-ico { background-image: url("../pins/moderno-location.svg"); }
+/* Moderno: the icons of the interface (src/icons, the same as in the panel and the search), in the colour of
+   their kind, on a light halo */
+[data-style="moderno"] .lbl-capital .lbl-ico { background-image: var(--ico-capital-capital); }
+[data-style="moderno"] .lbl-city .lbl-ico { background-image: var(--ico-city-city); }
+[data-style="moderno"] .lbl-village .lbl-ico { background-image: var(--ico-village-place); }
+[data-style="moderno"] .lbl-keep .lbl-ico { background-image: var(--ico-keep-keep); }
+[data-style="moderno"] .lbl-ruin .lbl-ico { background-image: var(--ico-ruin-ruin); }
+[data-style="moderno"] .lbl-observatory .lbl-ico { background-image: var(--ico-observatory-observatory); }
+[data-style="moderno"] .lbl-portal .lbl-ico { background-image: var(--ico-portal-portal); }
+[data-style="moderno"] .lbl-location .lbl-ico { background-image: var(--ico-location-place); }
+[data-style="moderno"] .lbl-ico { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 2px rgb(255 255 255 / 70%)); }
 
 /* Hex: black lettering on the colour hexes (a thin light halo keeps it readable on the browns),
    black settlement symbols as in classic */
@@ -643,7 +646,7 @@
 .is-under .maplibregl-marker.lbl:not(.lbl-under):not(.lbl-both) > .lbl-ico { opacity: 0.45; filter: grayscale(1); }
 /* their names light and faint (dark ink on the dark veil would leave the icon alone); in the colour, not the
    opacity, as some names are bare text */
-.is-under .maplibregl-marker.lbl:not(.lbl-under):not(.lbl-both) { color: rgb(232 220 198 / 45%); text-shadow: none; }
+.is-under .maplibregl-marker.lbl:not(.lbl-under):not(.lbl-both) { color: rgb(232 220 198 / 25%); text-shadow: none; }
 /* no patch of paper (Classic, Hex) over the veil: the names below are light lettering on the dark */
 [data-style].is-under .maplibregl-marker.lbl { background: none; }
 .is-under .maplibregl-marker.lbl-region, .is-under .lbl-cm-district:not(.lbl-under) { color: #e8dcc6; text-shadow: none; }
@@ -653,6 +656,18 @@
   color: #f4e9d4; text-shadow: 0 0 2px #120f0d, 0 0 4px #120f0d, 0 0 6px #120f0d;
 }
 .is-under .lbl.lbl-under-water { color: #cfe4f0; letter-spacing: 0.06em; }
+/* Moderno below: its pins (dark icons on a white halo) in the light of the names below, on a dark halo; the
+   places of the surface as a faint ghost of them */
+[data-style="moderno"].is-under .maplibregl-marker.lbl-capital > .lbl-ico { background-image: var(--ico-capital-night); }
+[data-style="moderno"].is-under .maplibregl-marker.lbl-city > .lbl-ico { background-image: var(--ico-city-night); }
+[data-style="moderno"].is-under .maplibregl-marker.lbl-village > .lbl-ico { background-image: var(--ico-village-night); }
+[data-style="moderno"].is-under .maplibregl-marker.lbl-keep > .lbl-ico { background-image: var(--ico-keep-night); }
+[data-style="moderno"].is-under .maplibregl-marker.lbl-ruin > .lbl-ico { background-image: var(--ico-ruin-night); }
+[data-style="moderno"].is-under .maplibregl-marker.lbl-observatory > .lbl-ico { background-image: var(--ico-observatory-night); }
+[data-style="moderno"].is-under .maplibregl-marker.lbl-portal > .lbl-ico { background-image: var(--ico-portal-night); }
+[data-style="moderno"].is-under .maplibregl-marker.lbl-location > .lbl-ico { background-image: var(--ico-location-night); }
+[data-style="moderno"].is-under .maplibregl-marker.lbl > .lbl-ico { filter: drop-shadow(0 0 1px #120f0d) drop-shadow(0 0 2px #120f0d); }
+[data-style="moderno"].is-under .maplibregl-marker.lbl:not(.lbl-under):not(.lbl-both) > .lbl-ico { opacity: 0.12; filter: none; }
 /* the places of a city that go down: its names at city zoom, light on the dark below; of its surface names, the
    districts stay, ghosted (as the regions of the world) */
 .is-under .lbl-cm.lbl-under-site { display: none; }

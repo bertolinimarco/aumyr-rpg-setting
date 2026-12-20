@@ -15,6 +15,7 @@ import { createAtlas, esc, POI, fold as foldText } from "./atlas-core.js";
 import { openCity } from "./city.js";
 import { CITY_MAX } from "./atlas-city.js";
 import { dayNight } from "./atlas-daynight.js";
+import { worldRelief } from "./atlas-terrain.js";
 import { timeline } from "./atlas-time.js";
 import { multiverseView, planeIcon } from "./atlas-multiverse.js";
 import { STYLE_NAMES, STYLE_ALIASES, LEAFLET_ZOOM, DEFAULT_STYLE, Z, fromAtlas, ll, W, H } from "./atlas-map.js";
@@ -283,7 +284,7 @@ function paceHtml(t) {
 const TERRAIN_COLOR = { road: "#1a73e8", ferry: "#0b7a8f", water: "#5fb3c4", c: "#b8d97c", w: "#9dcb63", f: "#72a94a", h: "#e4c96d", m: "#b48a4d", d: "#f0dd95", s: "#a3cbb1", i: "#d5e1ea" };
 // an icon of the atlas's set (src/icons/*.svg, made into CSS by `npm run sync`), in the colour of the text
 const ico = (name, attrs = 'aria-hidden="true"') => `<i class="ico" style="--i:var(--ico-${name})" ${attrs}></i>`;
-// the icon of a kind of place, in the colour of its pin
+// the icon of a kind of place, in the colour of its kind (the same as the pins of Moderno: atlas-map.css)
 const iconOf = type => { const k = POI.includes(type) ? type : "location"; return ico(k, `data-type="${k}" aria-hidden="true"`); };
 
 /* ---------- Adventure hooks (tools/hooks.mjs): the campaigns and adventures of the site, for the master. A layer,
@@ -1625,40 +1626,56 @@ function legendLine(spec) {
     strokes.map(k => `<path d="M4 7h32" fill="none" stroke="${k.c}" stroke-width="${k.w}" stroke-linecap="round"${k.d ? ` stroke-dasharray="${k.d}"` : ""}/>`).join("") + `</svg>`;
 }
 function legendTerrain(t) {
-  const bg = [t.swatch && `background-color:${t.swatch}`, t.pattern && `background-image:url(${t.pattern})`, t.edge && `border-color:${t.edge}`].filter(Boolean).join(";");
-  return `<span class="atlas-legend-sym${t.hex ? " is-hex" : ""}${t.swatch || t.pattern ? " is-area" : ""}" style="${bg}">${(t.img ?? []).map(src => `<img src="${src}" alt="">`).join("")}</span>`;
+  const bg = [t.swatch && `background-color:${t.swatch}`, t.pattern ? `background-image:url(${t.pattern})` : t.gradient && `background-image:${t.gradient}`,
+    t.edge && `border-color:${t.edge}`].filter(Boolean).join(";");
+  return `<span class="atlas-legend-sym${t.hex ? " is-hex" : ""}${t.swatch || t.pattern || t.gradient ? " is-area" : ""}" style="${bg}">${(t.img ?? []).map(src => `<img src="${src}" alt="">`).join("")}</span>`;
 }
+/* The legend of what is on screen now: the kinds of place, line, terrain and area in view, at the level shown
+   (the surface, or below it) and in the year of the chronology; it follows the map while open */
 function renderLegend() {
-  const style = vector.style, { lines, terrain, civ } = vector.legend(style);
+  const style = vector.style, { lines, terrain, civ } = vector.legend(style), now = vector.seen();
   const row = (sym, label) => `<li>${sym}<span>${esc(label)}</span></li>`;
-  const areas = vector.areaLegend(), A = ui.areas;
+  const section = (title, rows) => (rows.length ? `<h3>${esc(title)}</h3><ul>${rows.join("")}</ul>` : "");
+  const areas = vector.areaLegend(vector.areasInView()), A = ui.areas, U = ui.underground;
   const icon = cls => `<span class="atlas-legend-sym"><span class="lbl ${cls}"><i class="lbl-ico"></i></span></span>`;
+  const types = POI.filter(t => now.names.some(el => el.classList.contains(`lbl-${t}`)));
+  const pick = (all, keys) => Object.entries(all ?? {}).filter(([k]) => keys.has(k));
   legendMenu.dataset.style = style;
-  legendMenu.innerHTML =
-    `<h3>${esc(L.places)}</h3><ul>` + POI.map(t => row(icon(`lbl-${t}`), ui.types[t])).join("") +
-    (style !== "legacy" ? row(icon("lbl-road lbl-bridge"), L.bridge) : "") +
-    `</ul>` +
-    (cities.length ? `<h3>${esc(ui.city.maps)}</h3><p class="atlas-legend-cities">${cities.map(p => `<button type="button" data-city="${esc(p.id)}">${esc(p.name)}</button>`).join("")}</p>` : "") +
-    `<h3>${esc(L.routes)}</h3><ul>` + Object.entries(lines).map(([k, spec]) => row(legendLine(spec), L[k])).join("") + `</ul>` +
-    (areas.kinds.length ? `<h3>${esc(A.title)}</h3><ul>` + areas.kinds.map(([k, t]) => row(legendTerrain(t), A[k])).join("") +
-      (areas.dashed ? row(legendLine([{ c: "#6b6257", w: 2, d: "6 4" }]), A.approx) : "") + `</ul>` : "") +
-    (Object.keys(terrain).length
-      ? `<h3>${esc(L.terrain)}</h3><ul>` + Object.entries(terrain).map(([k, t]) => row(legendTerrain(t), L[k.startsWith("hx-") ? HX_TERRAIN[k.slice(3)] : k])).join("") + `</ul>`
-      : "") +
-    (civ ? `<h3>${esc(ui.civ)}</h3><ul>` + Object.entries(civ).map(([k, t]) => row(legendTerrain(t), L[k])).join("") + `</ul>` : "");
+  const html =
+    section(L.places, [...types.map(t => row(icon(`lbl-${t}`), ui.types[t])), ...(now.bridge && style !== "legacy" ? [row(icon("lbl-road lbl-bridge"), L.bridge)] : [])]) +
+    (now.under ? section(U.title, [...now.under].filter(k => U.kinds[k]).map(k => row(k === "river"
+      ? legendLine([{ c: vector.underColors[k], w: 3 }]) : legendTerrain({ swatch: vector.underColors[k] }), U.kinds[k]))) : "") +
+    section(L.routes, pick(lines, now.lines).map(([k, spec]) => row(legendLine(spec), L[k]))) +
+    section(A.title, [...areas.kinds.map(([k, t]) => row(legendTerrain(t), A[k])),
+      ...(areas.dashed ? [row(legendLine([{ c: "#6b6257", w: 2, d: "6 4" }]), A.approx)] : [])]) +
+    section(L.terrain, pick(terrain, now.terrain).map(([k, t]) => row(legendTerrain(t), L[k.startsWith("hx-") ? HX_TERRAIN[k.slice(3)] : k]))) +
+    section(ui.civ, pick(civ, now.civ).map(([k, t]) => row(legendTerrain(t), L[k])));
+  legendMenu.innerHTML = html || `<p class="atlas-legend-none">${esc(L.none)}</p>`;
 }
-legendMenu.addEventListener("click", e => {
-  const b = e.target.closest("[data-city]");
-  if (b) { toggleLegend(false); enterCity(b.dataset.city); }
-});
+/* The city maps: a button of their own, a dialog of quick links by kind of place (capitals, cities…) */
+if (cities.length) {
+  const C = ui.city;
+  const groups = POI.map(t => [t, cities.filter(p => p.type === t)]).filter(([, ps]) => ps.length);
+  const tile = p => `<button type="button" class="atlas-tile atlas-maps-tile" data-city="${esc(p.id)}"><span>${esc(p.name)}</span>` +
+    `<small>${p.map.sites?.length ? `${p.map.sites.length} ${esc(C.places)}` : ""}</small></button>`;
+  const mapsDialog = dialog("atlas-maps-dialog", C.maps,
+    groups.map(([t, ps]) => `<h3>${esc(ui.layers[t] ?? ui.types[t])}</h3><div class="atlas-tiles">${ps.map(tile).join("")}</div>`).join(""));
+  mapsDialog.addEventListener("click", e => {
+    const b = e.target.closest("[data-city]");
+    if (b) { mapsDialog.close(); enterCity(b.dataset.city); }
+  });
+  button("top-right", "atlas-maps", C.maps, () => mapsDialog.showModal());
+}
 function toggleLegend(open = legendMenu.hidden) {
   if (open) { renderLegend(); layersMenu.hidden = true; layersToggle.setAttribute("aria-expanded", "false"); }
   legendMenu.hidden = !open;
   legendToggle.setAttribute("aria-expanded", String(open));
 }
 legendToggle.addEventListener("click", () => toggleLegend());
-vector.on("change", () => !legendMenu.hidden && renderLegend());
-vector.on("areas", () => !legendMenu.hidden && renderLegend());
+// while open, it follows the map (after the names are sorted out: declutter runs at moveend)
+const legendLater = () => !legendMenu.hidden && requestAnimationFrame(() => requestAnimationFrame(renderLegend));
+for (const ev of ["change", "areas", "under", "year", "cities"]) vector.on(ev, legendLater);
+map.on("moveend", legendLater);
 document.addEventListener("click", e => { if (!legendMenu.hidden && !legendBox.contains(e.target)) toggleLegend(false); });
 layersToggle.addEventListener("click", () => !layersMenu.hidden && toggleLegend(false));
 
@@ -2014,7 +2031,7 @@ const site = `https://www.aumyr.world/${lang === "it" ? "" : `${lang}/`}`;
    taken from the page when the dialog opens (so it is the same button, in the same style), or a small drawing */
 const G = ui.guide;
 const KEY_ICON = { search: "search", place: "arrive", city: "map", clock: "daynight", drag: "drag", rightclick: "rightclick", history: "history", hex: "hex", copy: "copy", master: "dice", wander: "ruin", route: "route", modes: "horse" };
-const KEY_CONTROL = { master: ".atlas-bar.atlas-master", layers: ".atlas-bar.atlas-layers", legend: ".atlas-bar.atlas-legend", "3d": ".atlas-bar.atlas-3d", compass: ".atlas-compass",
+const KEY_CONTROL = { master: ".atlas-bar.atlas-master", layers: ".atlas-bar.atlas-layers", legend: ".atlas-bar.atlas-legend", maps: ".atlas-bar.atlas-maps", "3d": ".atlas-bar.atlas-3d", compass: ".atlas-compass",
 share: ".atlas-bar.atlas-share", settings: ".atlas-bar.atlas-settings", print: ".atlas-bar.atlas-print",
   home: ".atlas-bar.atlas-brand", time: ".atlas-bar.atlas-time-btn", multiverse: ".atlas-bar.atlas-mv-btn", under: ".atlas-under" };
 function guideKey(k) {
@@ -2214,11 +2231,23 @@ const changed3d = () => on3d.forEach(fn => fn(is3d()));
     sync();
     changed3d();
   });
-  vector.on("city3d", () => { sync(); changed3d(); });
+  vector.on("city3d", () => { sync(); changed3d(); relief.update(); });
   let was = is3d();
   map.on("zoomend", () => { sync(); if (is3d() !== was) changed3d(); was = is3d(); });
   on3d.push(on => (was = on));
 }
+/* The world's relief in 3D (atlas-terrain.js): the mountains rise as the camera tilts, outside the cities and
+   above ground; the camera tilts further than MapLibre's 60°, to look along a valley */
+const relief = worldRelief(map, maplibregl, {
+  url: atlas.asset("/maps/vector/elevation.png"),
+  enabled: () => settings.globe && !inCity() && !vector.city3d && !vector.under,
+  style: () => vector.style,
+});
+
+on3d.push(() => relief.update());
+vector.on("under", () => relief.update());
+vector.on("change", () => relief.update());
+vector.on("ready", () => relief.update());
 if (document.fullscreenEnabled) {
   const el = control("top-right", "atlas-fs", `<a href="#" role="button" class="atlas-fullscreen"></a>`);
   const a = el.querySelector("a");
@@ -2243,7 +2272,10 @@ if (atlas.scale) {
     bar.style.width = `${Math.round(value / perPx)}px`;
     bar.textContent = `${value.toLocaleString(lang)} ${unit}`;
   };
-  map.on("move", updateBar);
+  // at most every 100 ms while moving (over the relief, unproject casts a ray on the terrain), exact at rest
+  let barAt = 0;
+  map.on("move", () => { const t = performance.now(); if (t - barAt > 100) { barAt = t; updateBar(); } });
+  map.on("moveend", updateBar);
   onUnits.push(updateBar);
   map.once("load", updateBar);
 }
@@ -2358,7 +2390,7 @@ button("top-right", "atlas-info", I.title, () => { fillGuideKeys(); infoDialog.s
    (3D, Master), then the atlas (share, full screen, settings, guide), in groups; the view (zoom, and in 3D
    tilt, turn and the compass) at the bottom right, where the panel on the left never covers it */
 {
-  const GROUPS = [["atlas-layers", "atlas-legend", "atlas-under"], ["atlas-3d", "atlas-master"], ["atlas-share", "atlas-fs", "atlas-png", "atlas-print", "atlas-settings", "atlas-info", "atlas-open"]];
+  const GROUPS = [["atlas-layers", "atlas-legend", "atlas-maps", "atlas-under"], ["atlas-3d", "atlas-master"], ["atlas-share", "atlas-fs", "atlas-png", "atlas-print", "atlas-settings", "atlas-info", "atlas-open"]];
   const top = corner["top-right"];
   for (const group of GROUPS) {
     const els = group.map(c => top.querySelector(`:scope > .${c}`)).filter(Boolean);

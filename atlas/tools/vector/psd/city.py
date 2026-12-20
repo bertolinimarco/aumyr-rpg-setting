@@ -63,7 +63,8 @@ LAYERS = {
 # the ground of a city (ground.geojson and city.json `ground`): no layer of its own in the PSDs, so read from the
 # finished painting. base: the kind of the ground everywhere; areas: other kinds, by their colour (h 0-180,
 # s and v 0-255, on the painting blurred over some 10 m). Kinds: steppe, sand, redearth, snow, rock, basalt,
-# lava, alkali, crust, marsh, cave, earth (dark), grass (grass is also the world's own ground: no base needed)
+# lava, alkali, crust, marsh, cave, earth (dark), meadow (sunlit, yellow-green), grass (grass is also the world's own ground:
+# no base needed, unless the world draws something under the city)
 ISLANDS = {"veloras"}
 # cities whose water layer runs on under the land painted over it (Kaphnur's rocks of the south, Nordur's marsh,
 # Veloras's slopes, a ring round Khoralis's temple): their water is only where the finished painting is blue
@@ -71,7 +72,8 @@ BLUE = lambda h, s, v: (h >= 95) & (h <= 125) & (s >= 90)
 SEA_FROM_PAINTING = {"kaphnur": BLUE, "nordur": BLUE, "veloras": BLUE, "khoralis": BLUE}  # cities whose islands are painted over the water
 GREEN = lambda h, s, v: (h >= 33) & (h <= 85) & (s >= 70) & (v >= 60)  # green grass, as painted
 GROUND = {
-    "atanis": {"areas": [("sand", lambda h, s, v: (h >= 22) & (h <= 34) & (s >= 130) & (v >= 160))]},
+    # a base of grass all the same: the world's river runs across the city (not along the painted ones)
+    "atanis": {"base": "grass", "areas": [("meadow", lambda h, s, v: (h >= 22) & (h <= 34) & (s >= 130) & (v >= 160))]},
     "brean": {"base": "steppe", "areas": [("grass", GREEN)]},
     "dunmere": {"base": "snow", "areas": [("rock", lambda h, s, v: (s <= 70) & (v <= 165) & (v >= 60))]},
     "elerin": {"base": "sand", "areas": [("grass", GREEN)]},

@@ -19,7 +19,7 @@ const HEX_M = 30; // the hex style's grid over a city: 30 m (100 ft) across the 
 const GROUND = {
   steppe: ["#ece3c3", "os-dots"], sand: ["#f3e6c2", "os-dots"], redearth: ["#e6c3ab", "os-dots"], snow: ["#fbfbfc", null],
   rock: ["#d8d3ca", "os-hatch"], earth: ["#cdb99b", "os-dots"], basalt: ["#6e6964", "os-hatch"], lava: ["#d8693c", "os-hatch"], alkali: ["#eee2d3", null],
-  crust: ["#dad6cd", null], marsh: ["#cfe0cc", "os-tufts-b"], cave: ["#8d867d", "os-hatch"], grass: ["#dbe9cc", null],
+  crust: ["#dad6cd", null], marsh: ["#cfe0cc", "os-tufts-b"], cave: ["#8d867d", "os-hatch"], grass: ["#dbe9cc", null], meadow: ["#e6eba8", null],
 };
 const groundColor = prop => ["match", ["get", prop], ...Object.entries(GROUND).flatMap(([k, [c]]) => [k, c]), "rgba(0,0,0,0)"];
 const groundPattern = Object.entries(GROUND).filter(([, [, p]]) => p);
@@ -27,6 +27,12 @@ const relief = ["all", ["==", ["get", "layer"], "mountain"], ["!=", ["get", "kin
 const kind = (layer, k) => ["all", ["==", ["get", "layer"], layer], ...(k ? [["==", ["get", "kind"], k]] : [])];
 // polygons only: a fill layer fills lines too, as if closed (the water's shores are lines)
 const area = (layer, k) => ["all", kind(layer, k), ["in", ["geometry-type"], ["literal", ["Polygon", "MultiPolygon"]]]];
+// squares: paving, under the streets and the houses that stand on it (Fivestar's paved quarters), never a block
+const structure = ["all", kind("structures"), ["!=", ["get", "kind"], "square"]];
+// the upper steps of a pyramid (pyramids()): only for the 3D view, the map draws its footprint once
+const structure2d = ["all", structure, ["!", ["has", "step"]]];
+// and in 3D, without what only the flat map draws (a bridge rebuilt in pieces by floating(): flat)
+const structure3d = ["all", structure, ["!", ["has", "flat"]]];
 // fading in at CITY_IN, to an opacity (a number or a data expression: zoom must stay the top-level input)
 const fadeIn = (to = 1, from = CITY_IN, span = 0.8) => ["interpolate", ["linear"], ["zoom"], from, 0, from + span, to];
 // a width in metres (feature property "px16": pixels at zoom 16, set when loaded) at every zoom
@@ -34,9 +40,13 @@ const metres = (k = 1, min = 0.4) => ["interpolate", ["exponential", 2], ["zoom"
 const ml = (l, meta = {}) => ({ ...l, source: "cities", metadata: { mlZoom: true, ...meta }, minzoom: CITY_IN - 0.5 });
 // the 3D view (set3d): the flat buildings give way to their extrusions; city3d layers are hidden until then
 const flat = l => ({ ...l, metadata: { ...l.metadata, city2d: true } });
-const extrude = (id, filter, color) => ml({ id, type: "fill-extrusion", filter, layout: { visibility: "none" },
-  paint: { "fill-extrusion-color": color, "fill-extrusion-height": ["get", "h"], "fill-extrusion-base": ["coalesce", ["get", "b"], 0], "fill-extrusion-opacity": 0.96 } }, { city3d: true });
+const extrude = (id, filter, color, more = {}) => ml({ id, type: "fill-extrusion", filter, layout: { visibility: "none" },
+  paint: { ...more, "fill-extrusion-color": color, "fill-extrusion-height": ["get", "h"], "fill-extrusion-base": ["coalesce", ["get", "b"], 0], "fill-extrusion-opacity": 0.96 } }, { city3d: true });
 const fill = (id, filter, paint) => ml({ id, type: "fill", filter, paint });
+// only in the 3D view (hidden until set3d shows it)
+const deep = l => ({ ...l, layout: { ...l.layout, visibility: "none" }, metadata: { ...l.metadata, city3d: true } });
+// the streets on the floating islands (floating(): aloft) are lifted onto them in 3D, as pieces of layer "float"
+const grounded = ["all", kind("roads"), ["!", ["has", "aloft"]]], aloft = ["all", kind("roads"), ["has", "aloft"]];
 const line = (id, filter, paint, layout = {}) => ml({ id, type: "line", filter, paint, layout: { "line-cap": "round", "line-join": "round", ...layout } });
 
 /** The city layers of a style, drawn over the world map (and under its hexes) */
@@ -50,26 +60,33 @@ export function cityLayers(style, { paper = "#fdfcf7", ink = "#1b1a17" } = {}) {
     fill("city-mountain", relief, { "fill-color": "#5b4a38", "fill-opacity": fadeIn(["match", ["get", "rank"], 2, 0.22, 1, 0.15, 0.09]) }),
     fill("city-beach", kind("beach"), { "fill-color": "#f6ebcb", "fill-opacity": fadeIn() }), // sand, as street maps draw it
     fill("city-ice", kind("ice"), { "fill-color": "#f6f9fb", "fill-opacity": fadeIn(0.9) }),
-    fill("city-forest", kind("forest"), { "fill-color": "#c5e0b3", "fill-opacity": fadeIn(0.95) }),
+    fill("city-forest", kind("forest"), { "fill-color": ["match", ["get", "kind"], "fungus", "#b5ddd8", "#c5e0b3"], "fill-opacity": fadeIn(0.95) }), // fungus: Meentum's Umbral
     fill("city-garden", kind("garden"), { "fill-color": "#bfe3a8", "fill-opacity": fadeIn() }),
     fill("city-water", area("water"), { "fill-color": ["match", ["get", "kind"], "acid", "#9fd8bf", "#a2c9d1"], "fill-antialias": false, "fill-opacity": fadeIn(["coalesce", ["get", "o"], 1]) }),
     line("city-water-edge", ["all", kind("water"), ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]]], { "line-color": ["match", ["get", "kind"], "acid", "#7fbf9f", "#7ea5ab"], "line-width": 0.8, "line-opacity": fadeIn() }),
-    // pillars of rock (Daxxos): bare stone with a cliff edge
-    fill("city-pillar", kind("mountain", "pillar"), { "fill-color": "#b3a99d", "fill-opacity": fadeIn() }),
-    line("city-pillar-edge", kind("mountain", "pillar"), { "line-color": "#6f655b", "line-width": 1.4, "line-opacity": fadeIn() }),
-    line("city-roads-casing", kind("roads"), { "line-color": "#cfbd9c", "line-width": metres(1.35, 1.2), "line-opacity": fadeIn() }),
-    line("city-roads", kind("roads"), { "line-color": "#ffffff", "line-width": metres(1, 0.8), "line-opacity": fadeIn() }),
+    // the floating islands (Daxxos): bare stone with a cliff edge; in 3D they float (floating()), their shadow below
+    flat(fill("city-pillar", kind("mountain", "pillar"), { "fill-color": "#b3a99d", "fill-opacity": fadeIn() })),
+    flat(line("city-pillar-edge", kind("mountain", "pillar"), { "line-color": "#6f655b", "line-width": 1.4, "line-opacity": fadeIn() })),
+    deep(fill("city-pillar-shadow", kind("mountain", "pillar"), { "fill-color": "#4a3f35", "fill-opacity": fadeIn(0.2) })),
+    fill("city-squares", kind("structures", "square"), { "fill-color": "#ece6da", "fill-outline-color": "#d6ccb9", "fill-opacity": fadeIn() }),
+    line("city-roads-casing", grounded, { "line-color": "#cfbd9c", "line-width": metres(1.35, 1.2), "line-opacity": fadeIn() }),
+    line("city-roads", grounded, { "line-color": "#ffffff", "line-width": metres(1, 0.8), "line-opacity": fadeIn() }),
+    flat(line("city-roads-casing-aloft", aloft, { "line-color": "#cfbd9c", "line-width": metres(1.35, 1.2), "line-opacity": fadeIn() })),
+    flat(line("city-roads-aloft", aloft, { "line-color": "#ffffff", "line-width": metres(1, 0.8), "line-opacity": fadeIn() })),
     flat(fill("city-buildings", kind("buildings"), { "fill-color": "#d9d0c1", "fill-outline-color": "#bcb19d", "fill-opacity": fadeIn() })),
-    flat(fill("city-structures", kind("structures"), {
-      "fill-color": ["match", ["get", "kind"], "landmark", "#e8cf9f", "wall", "#c9bfae", "bridge", "#cfbd9c", "port", "#c9bda9", "#cfc6b6"],
+    flat(fill("city-structures", structure2d, {
+      "fill-color": ["case", ["==", ["get", "material"], "glass"], "#d3e6ea", ["==", ["get", "material"], "energy"], "#bcc6f4", ["match", ["get", "kind"], "landmark", "#e8cf9f", "wall", "#c9bfae", "bridge", "#cfbd9c", "port", "#c9bda9", "#cfc6b6"]],
       "fill-outline-color": ["match", ["get", "kind"], "landmark", "#b8964f", "#8f8371"], "fill-opacity": fadeIn() })),
     extrude("city-buildings-3d", kind("buildings"), "#e3dbcd"),
-    extrude("city-structures-3d", kind("structures"), ["match", ["get", "kind"], "landmark", "#e8cf9f", "wall", "#cdc3b2", "bridge", "#cfbd9c", "#cfc6b6"]),
+    extrude("city-structures-3d", structure3d, ["case", ["==", ["get", "material"], "glass"], "#c8e0e6", ["==", ["get", "material"], "energy"], "#a9b8f2", ["match", ["get", "kind"], "landmark", "#e8cf9f", "wall", "#cdc3b2", "bridge", "#cfbd9c", "#cfc6b6"]]),
+    // the islands: no gradient (each ring of the underside would get its own, in stripes)
+    extrude("city-float-3d", kind("float"), ["match", ["get", "part"], "road", "#ffffff", "under", "#9a8b7b", "#b3a99d"], { "fill-extrusion-vertical-gradient": false }),
   ];
-  // classic (and hex: on paper over the colour hexes of the world, with its grid on top): ink on paper
+  // classic and hex (with its grid on top): ink on paper, laid over the world (its rivers, roads and symbols,
+  // the colour hexes) so the city's own drawing replaces it
   const hex = style === "hex";
   return [
-    ...(hex ? [fill("city-underlay", kind("underlay"), { "fill-color": paper, "fill-antialias": false, "fill-opacity": fadeIn(["get", "o"]) })] : []),
+    fill("city-underlay", kind("underlay"), { "fill-color": paper, "fill-antialias": false, "fill-opacity": fadeIn(["get", "o"]) }),
     fill("city-paper", ["==", ["get", "layer"], "fields"], { "fill-color": paper, "fill-opacity": 0 }),
     // the ground: its pattern, if it has one (stipple for sand and earth, hatching for rock)
     ...groundPattern.map(([k, [, pat]]) => fill(`city-ground-${k}`, ["any", ["all", kind("ground", k)], ["all", kind("underlay"), ["==", ["get", "g"], k]]],
@@ -83,23 +100,29 @@ export function cityLayers(style, { paper = "#fdfcf7", ink = "#1b1a17" } = {}) {
     fill("city-water", area("water"), { "fill-color": paper, "fill-antialias": false, "fill-opacity": fadeIn(["coalesce", ["get", "o"], 1]) }),
     fill("city-water-hatch", area("water"), { "fill-pattern": "os-hatch", "fill-antialias": false, "fill-opacity": fadeIn(["coalesce", ["get", "o"], 1]) }),
     line("city-water-edge", ["all", kind("water"), ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]]], { "line-color": ink, "line-width": 1.2, "line-opacity": fadeIn() }),
-    fill("city-pillar", kind("mountain", "pillar"), { "fill-color": paper, "fill-opacity": fadeIn() }),
-    fill("city-pillar-hatch", kind("mountain", "pillar"), { "fill-pattern": "os-hatch", "fill-opacity": fadeIn(0.8) }),
-    line("city-pillar-edge", kind("mountain", "pillar"), { "line-color": ink, "line-width": 2, "line-opacity": fadeIn() }),
+    flat(fill("city-pillar", kind("mountain", "pillar"), { "fill-color": paper, "fill-opacity": fadeIn() })),
+    flat(fill("city-pillar-hatch", kind("mountain", "pillar"), { "fill-pattern": "os-hatch", "fill-opacity": fadeIn(0.8) })),
+    flat(line("city-pillar-edge", kind("mountain", "pillar"), { "line-color": ink, "line-width": 2, "line-opacity": fadeIn() })),
+    deep(fill("city-pillar-shadow", kind("mountain", "pillar"), { "fill-pattern": "os-hatch", "fill-opacity": fadeIn(0.5) })),
     // streets as two ink lines: a black line with a paper core
-    line("city-roads-casing", kind("roads"), { "line-color": ink, "line-width": metres(1.3, 1.4), "line-opacity": fadeIn() }),
-    line("city-roads", kind("roads"), { "line-color": paper, "line-width": metres(1, 0.6), "line-opacity": fadeIn() }),
+    fill("city-squares", kind("structures", "square"), { "fill-color": paper, "fill-opacity": fadeIn() }),
+    fill("city-squares-dots", kind("structures", "square"), { "fill-pattern": "os-dots", "fill-opacity": fadeIn(0.35) }),
+    line("city-roads-casing", grounded, { "line-color": ink, "line-width": metres(1.3, 1.4), "line-opacity": fadeIn() }),
+    line("city-roads", grounded, { "line-color": paper, "line-width": metres(1, 0.6), "line-opacity": fadeIn() }),
+    flat(line("city-roads-casing-aloft", aloft, { "line-color": ink, "line-width": metres(1.3, 1.4), "line-opacity": fadeIn() })),
+    flat(line("city-roads-aloft", aloft, { "line-color": paper, "line-width": metres(1, 0.6), "line-opacity": fadeIn() })),
     flat(fill("city-buildings", kind("buildings"), { "fill-color": ink, "fill-opacity": fadeIn() })),
-    flat(fill("city-structures", kind("structures"), { "fill-color": ["match", ["get", "kind"], "landmark", "#6b2a1c", ink], "fill-opacity": fadeIn() })),
+    flat(fill("city-structures", structure2d, { "fill-color": ["match", ["get", "kind"], "landmark", "#6b2a1c", ink], "fill-opacity": fadeIn() })),
     // ink in 3D: dark grey blocks, the light shows their sides
     extrude("city-buildings-3d", kind("buildings"), "#3a3732"),
-    extrude("city-structures-3d", kind("structures"), ["match", ["get", "kind"], "landmark", "#6b2a1c", "#3a3732"]),
+    extrude("city-structures-3d", structure3d, ["match", ["get", "kind"], "landmark", "#6b2a1c", "#3a3732"]),
+    extrude("city-float-3d", kind("float"), ["match", ["get", "part"], "road", paper, "under", "#2e2b27", "#4a4640"], { "fill-extrusion-vertical-gradient": false }),
     ...(hex ? [line("city-hexgrid", kind("hexgrid"), { "line-color": ink, "line-width": 0.6,
       "line-opacity": fadeIn(["interpolate", ["linear"], ["get", "d"], 0.7, 0.35, 1, 0], CITY_IN + 1.5, 1) })] : []),
   ];
 }
 
-/** What a city's file doesn't carry, made when it loads: for the hex style, the paper under the city (rings
+/** What a city's file doesn't carry, made when it loads: for classic and hex, the paper under the city (rings
     fading outwards, over the colour hexes of the world) and the grid of HEX_M hexes, fading at the edge too.
     Both in the circle of the city's bbox */
 function extras({ map: { center: [lng, lat], bbox: [w, s, e, n], ground } }, features = []) {
@@ -145,6 +168,111 @@ function extras({ map: { center: [lng, lat], bbox: [w, s, e, n], ground } }, fea
 }
 
 /* ---------- 3D: heights and relief ---------- */
+
+/** Structures with shape "pyramid" (Pendor's Palazzo di Vetro): an extrusion is a prism, so the pyramid is
+    built of steps too thin to see, each a copy of the footprint shrunk towards its middle, standing on the one below.
+    Its height: h if set by hand, else 0.55 × the side of the footprint. Returns the upper steps (step: k) */
+const PYRAMID_STEPS = 90; // about 1 m each: thin enough to read as a smooth face
+function pyramids({ map: { center: [, lat] } }, features) {
+  const mx = 111320 * Math.cos(lat * Math.PI / 180), my = 110574, out = [];
+  for (const f of features) {
+    const p = f.properties;
+    if (p.layer !== "structures" || p.shape !== "pyramid" || f.geometry.type !== "Polygon") continue;
+    const ring = f.geometry.coordinates[0], pts = ring.slice(0, -1);
+    const cx = pts.reduce((a, q) => a + q[0], 0) / pts.length, cy = pts.reduce((a, q) => a + q[1], 0) / pts.length;
+    const side = Math.max(...pts.map((q, k) => { const r = pts[(k + 1) % pts.length]; return Math.hypot((r[0] - q[0]) * mx, (r[1] - q[1]) * my); }));
+    const H = p.h ?? Math.round(side * 0.55);
+    Object.assign(p, { b: 0, h: H / PYRAMID_STEPS });
+    for (let k = 1; k < PYRAMID_STEPS; k++) {
+      const t = 1 - k / PYRAMID_STEPS;
+      out.push({ type: "Feature", properties: { ...p, step: k, b: H * k / PYRAMID_STEPS, h: H * (k + 1) / PYRAMID_STEPS },
+        geometry: { type: "Polygon", coordinates: [ring.map(([x, y]) => [cx + (x - cx) * t, cy + (y - cy) * t])] } });
+    }
+  }
+  return out;
+}
+
+/** Floating islands (pillars: Daxxos, pieces of ground held up by magic over geysers and acid pools): no column
+    of terrain under them but a slab of ground at their height (h) over a rocky underside that tapers down to a
+    ragged point, built of shrinking rings as the pyramids are. What stands on them is lifted on top: the houses,
+    and the streets as thin slabs (the lines, aloft, stay for the flat map). The bridges hang at the height of
+    their ends, ramping down where one lands on the ground. Returns the new pieces (layer "float") */
+const inRing = ([x, y], ring) => {
+  let c = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+};
+const FLOAT_SLAB = 6, FLOAT_STEPS = 24;
+function floating({ map: { center: [, lat] } }, features) {
+  const mx = 111320 * Math.cos(lat * Math.PI / 180), my = 110574, out = [];
+  const isles = features.filter(f => f.properties.layer === "mountain" && f.properties.kind === "pillar" && f.geometry.type === "Polygon")
+    .map(f => ({ ring: f.geometry.coordinates[0], top: f.properties.h ?? 70 }));
+  if (!isles.length) return out;
+  const piece = (props, ring) => ({ type: "Feature", properties: { layer: "float", ...props }, geometry: { type: "Polygon", coordinates: [ring] } });
+  const mid = ring => { const p = ring.slice(0, -1); return [p.reduce((a, q) => a + q[0], 0) / p.length, p.reduce((a, q) => a + q[1], 0) / p.length]; };
+  // the island at a point, or one whose edge is within 12 m (the bridges end at the cliff)
+  const isleAt = pt => isles.find(i => inRing(pt, i.ring)) ?? isles.find(i => i.ring.some(q => Math.hypot((q[0] - pt[0]) * mx, (q[1] - pt[1]) * my) < 12));
+  isles.forEach(({ ring, top }, n) => {
+    const [cx, cy] = mid(ring);
+    let a = 0;
+    for (let k = 0; k < ring.length - 1; k++) a += (ring[k][0] * ring[k + 1][1] - ring[k + 1][0] * ring[k][1]) * mx * my / 2;
+    const depth = Math.min(Math.sqrt(Math.abs(a)) * 0.5, top - 10), base = top - FLOAT_SLAB;
+    out.push(piece({ part: "rock", b: base, h: top }, ring));
+    for (let k = 0; k < FLOAT_STEPS; k++) {
+      // the underside: rings narrowing faster near the bottom, each edge point pulled in by its own little amount (ragged)
+      const t = (1 - (k + 1) / FLOAT_STEPS) ** 0.75;
+      const r = ring.map(([x, y], i) => {
+        const j = 1 - 0.12 * (((i * 7919 + n * 104729 + k * 31) % 97) / 97) * (k / FLOAT_STEPS);
+        return [cx + (x - cx) * t * j, cy + (y - cy) * t * j];
+      });
+      r[r.length - 1] = r[0];
+      out.push(piece({ part: "under", step: k, b: base - depth * (k + 1) / FLOAT_STEPS, h: base - depth * k / FLOAT_STEPS }, r));
+    }
+  });
+  for (const f of features) {
+    const p = f.properties, g = f.geometry;
+    if (p.layer === "buildings" && g.type === "Polygon") {
+      const i = isles.find(i => inRing(mid(g.coordinates[0]), i.ring));
+      if (i) { p.b = i.top; p.h = i.top + p.h; }
+    } else if (p.layer === "roads" && g.type === "LineString") {
+      const on = g.coordinates.map(q => isles.find(i => inRing(q, i.ring)));
+      if (on.filter(Boolean).length * 2 < on.length) continue;
+      p.aloft = true;
+      const hw = (p.w ?? 4) / 2;
+      for (let k = 0; k < g.coordinates.length - 1; k++) {
+        const i = on[k] ?? on[k + 1];
+        if (!i) continue;
+        const [x0, y0] = g.coordinates[k], [x1, y1] = g.coordinates[k + 1];
+        const dx = (x1 - x0) * mx, dy = (y1 - y0) * my, len = Math.hypot(dx, dy) || 1;
+        const ox = (-dy / len) * hw / mx, oy = (dx / len) * hw / my, ex = (dx / len) * hw / mx, ey = (dy / len) * hw / my;
+        out.push(piece({ part: "road", b: i.top, h: i.top + 0.3 },
+          [[x0 - ex + ox, y0 - ey + oy], [x1 + ex + ox, y1 + ey + oy], [x1 + ex - ox, y1 + ey - oy], [x0 - ex - ox, y0 - ey - oy], [x0 - ex + ox, y0 - ey + oy]]));
+      }
+    } else if (p.layer === "structures" && p.kind === "bridge" && p.step == null && g.type === "Polygon") {
+      // its long axis: the two corners furthest apart; its width: area / length
+      const pts = g.coordinates[0].slice(0, -1);
+      let A = pts[0], B = pts[1], best = 0;
+      for (const q of pts) for (const r of pts) { const d = Math.hypot((q[0] - r[0]) * mx, (q[1] - r[1]) * my); if (d > best) { best = d; A = q; B = r; } }
+      const hA = isleAt(A)?.top ?? 0, hB = isleAt(B)?.top ?? 0;
+      if (!hA && !hB) continue;
+      let ar = 0;
+      for (let k = 0; k < pts.length; k++) { const q = pts[k], r = pts[(k + 1) % pts.length]; ar += (q[0] * r[1] - r[0] * q[1]) * mx * my / 2; }
+      const hw = Math.max(1.5, Math.abs(ar) / best / 2), ux = (B[0] - A[0]) * mx / best, uy = (B[1] - A[1]) * my / best;
+      const ox = -uy * hw / mx, oy = ux * hw / my, N = hA === hB ? 1 : 24;
+      for (let k = 0; k < N; k++) {
+        const s0 = k / N, s1 = (k + 1) / N, at = s => [A[0] + (B[0] - A[0]) * s, A[1] + (B[1] - A[1]) * s];
+        const [x0, y0] = at(s0), [x1, y1] = at(s1), z = hA + (hB - hA) * (k + 0.5) / N;
+        features.push({ type: "Feature", properties: { ...p, step: k + 1, b: Math.max(0, z - 1.5), h: z + 0.5 },
+          geometry: { type: "Polygon", coordinates: [[[x0 + ox, y0 + oy], [x1 + ox, y1 + oy], [x1 - ox, y1 - oy], [x0 - ox, y0 - oy], [x0 + ox, y0 + oy]]] } });
+      }
+      Object.assign(p, { b: 0, h: 0, flat: true }); // the flat map keeps the drawn one; in 3D the pieces above
+    }
+  }
+  return out;
+}
 
 /** The height of each building and structure (h, metres): from its footprint, a little different from its
     neighbours; an h already in the data (set by hand) wins. Landmarks stand out, walls are walls */
@@ -237,20 +365,7 @@ function cityDem(c, features) {
   g.fill("evenodd");
   const wet = g.getImageData(0, 0, DEM_N, DEM_N).data;
   for (let k = 0; k < h.length; k++) h[k] *= Math.min(1, Math.max(0, 1 - 2.2 * (wet[k * 4 + 3] / 255)));
-  // pillars of rock: sheer walls, a flat top at their height (h), whatever is around them
-  const pillars = features.filter(f => f.properties.layer === "mountain" && f.properties.kind === "pillar");
-  if (pillars.length) {
-    g.filter = "none";
-    for (const f of pillars) {
-      g.clearRect(0, 0, DEM_N, DEM_N);
-      g.beginPath();
-      const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
-      for (const poly of polys) for (const ring of poly) ring.forEach((pt, k) => g[k ? "lineTo" : "moveTo"](...px(pt)));
-      g.fill("evenodd");
-      const a = g.getImageData(0, 0, DEM_N, DEM_N).data, top = f.properties.h ?? 70;
-      for (let k = 0; k < h.length; k++) if (a[k * 4 + 3] > 127) h[k] = Math.max(h[k], top);
-    }
-  }
+  // the floating islands (pillar) are no terrain: floating() builds them over it
   return { bbox: c.map.bbox, h };
 }
 // the heights of the loaded cities as terrain tiles (Terrarium PNGs), made in the page: citydem://z/x/y
@@ -356,7 +471,7 @@ export function cityLoader(map, cities, { base = "", worldMax, onChange, on3d, m
   /* The buildings and the relief rise from the ground as the camera tilts (and sink back before the view is
      flat again), as on street maps: their heights and the relief's exaggeration times rise, 0 → 1 */
   let rise = 0, rising = 0;
-  const EXTRUDED = ["city-buildings-3d", "city-structures-3d"];
+  const EXTRUDED = ["city-buildings-3d", "city-structures-3d", "city-float-3d"];
   function grow(f) {
     rise = f;
     for (const id of EXTRUDED) if (map.getLayer(id)) {
@@ -400,7 +515,9 @@ export function cityLoader(map, cities, { base = "", worldMax, onChange, on3d, m
     const job = fetch(`${base}${c.map.data}`).then(r => r.json()).then(fc => {
       const k = 1 / mPerPx16(c.map.center[1]);
       for (const f of fc.features) if (f.properties.w) f.properties.px16 = f.properties.w * k;
+      fc.features.push(...pyramids(c, fc.features));
       heights(c, fc.features);
+      fc.features.push(...floating(c, fc.features));
       dems.set(c.id, cityDem(c, fc.features));
       bridges(fc.features);
       loaded.set(c.id, [...extras(c, fc.features), ...waterFade(c, fc.features)]);
@@ -431,7 +548,9 @@ export function cityLoader(map, cities, { base = "", worldMax, onChange, on3d, m
     if (!c || !loaded.has(id)) return;
     const k = 1 / mPerPx16(c.map.center[1]);
     for (const f of features) if (f.properties.w) f.properties.px16 = f.properties.w * k;
+    features.push(...pyramids(c, features));
     heights(c, features);
+    features.push(...floating(c, features));
     dems.set(id, cityDem(c, features));
     if (three) refreshDem();
     loaded.set(id, [...extras(c, features), ...waterFade(c, features)]);

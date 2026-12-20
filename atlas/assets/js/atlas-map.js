@@ -67,6 +67,9 @@ export const STYLE_NAMES = ["moderno", "classic", "hex", "legacy"];
 // The names of the first atlas (shared links, saved views, map-style in the site widgets)
 export const STYLE_ALIASES = { oldschool: "classic", mystara: "hex" };
 export const DEFAULT_STYLE = "moderno";
+/* The globe: the planet when zoomed out, flat from a region's distance (MapLibre's own "globe" stays round
+   until a city's zoom: a tilted view of a region looked down from space, with no sky over its horizon) */
+const GLOBE = ["interpolate", ["linear"], ["zoom"], 5, "vertical-perspective", 6.5, "mercator"];
 const ERA_FILE = ["antica", "oggi"];
 // the eras of the vector map differ from today only around Perdol (tools/vector/build.py ERA_BOX, painting px):
 // their tiles cover that box and are drawn over today's in the years before the Frattura
@@ -117,6 +120,19 @@ const dune = p => icon(24, 10, g => {
   g.strokeStyle = p.ink; g.lineWidth = 1.1; g.stroke();
   g.beginPath(); g.moveTo(14, 3); g.quadraticCurveTo(13, 6, 10, 8); g.lineWidth = 0.7; g.stroke();
 });
+// A lava chimney (the vents of the Fauci di Orne, the Dorso di Fiamma...), as old maps draw a volcano: a cone with
+// a glowing mouth, a tongue of lava down its side and curls of smoke rising
+const vent = ({ ink, fill, lava }) => icon(22, 24, g => {
+  g.strokeStyle = ink;
+  g.lineWidth = 1;
+  g.beginPath(); g.moveTo(10.5, 11); g.bezierCurveTo(7.5, 8.5, 13.5, 6, 10.5, 2.5); g.stroke();
+  g.lineWidth = 0.8;
+  g.beginPath(); g.moveTo(13, 11); g.bezierCurveTo(15.5, 8.5, 12, 7, 15, 4); g.stroke();
+  g.beginPath(); g.moveTo(2, 22.5); g.lineTo(7.5, 13); g.lineTo(14.5, 13); g.lineTo(20, 22.5); g.closePath();
+  g.fillStyle = fill; g.fill(); g.lineWidth = 1.2; g.stroke();
+  g.beginPath(); g.moveTo(12, 14); g.quadraticCurveTo(14, 17.5, 12.8, 22); g.strokeStyle = lava; g.lineWidth = 1.7; g.stroke();
+  g.beginPath(); g.ellipse(11, 13, 3.7, 1.4, 0, 0, Math.PI * 2); g.fillStyle = lava; g.fill(); g.strokeStyle = ink; g.lineWidth = 1; g.stroke();
+}, 3);
 // Marsh, as on the 80s RPG maps: broken strokes of standing water with tufts of reeds rising from them
 const marsh = () => icon(24, 12, g => {
   g.strokeStyle = INK;
@@ -297,7 +313,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
 
   const map = new ml.Map({
     container: element,
-    style: { version: 8, sources: {}, layers: [], projection: { type: globe ? "globe" : "mercator" } }, // set from the start: switching later moves the view
+    style: { version: 8, sources: {}, layers: [], projection: { type: globe ? GLOBE : "mercator" } }, // set from the start: switching later moves the view
     ...(options.center ? {} : { bounds: [ll(0, H), ll(W, 0)] }), // a start view (options.center) or the whole map
     minZoom: 0,
     maxZoom: options.zoom > Z(10) ? CITY_MAX : Z(10), // a link into a city (the loader sets it from then on)
@@ -331,6 +347,28 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   const pit = (color, opacity, edge) => [
     fill("pit", "eras", ["all", kind("pit"), inEra()], { "fill-color": color, "fill-opacity": opacity }),
     line("pit-edge", "eras", ["all", kind("pit"), inEra()], { "line-color": edge, "line-width": z(1, 2.5), "line-dasharray": [1, 1.5] }),
+  ];
+  /* Volcanic ground (maps/source/vents.geojson, traced from the glows and smoke of the Legacy painting): the
+     scorched zones (kind zone, irregular) with their hot vents (kind vent, points; s: size). Moderno: ash and
+     flows of lava with a red glow at the edge, the vents glowing under wisps of smoke; Classic and Hex: the
+     lava hatching of the timeline's areas and a small ink volcano at each vent */
+  const ventZone = ["==", ["get", "kind"], "zone"], ventPoint = ["==", ["get", "kind"], "vent"];
+  const ventZoom = (a, b) => ["interpolate", ["exponential", 1.6], ["zoom"], 4, ["*", ["get", "s"], a], 10, ["*", ["get", "s"], b]];
+  const ventGlow = () => [
+    fill("vents-zone", "vents", ventZone, { "fill-color": "#9c5a3c", "fill-opacity": 0.22 }),
+    fill("vents-flows", "vents", ventZone, { "fill-pattern": "ar-mod-lava", "fill-opacity": 0.7 }),
+    line("vents-edge", "vents", ventZone, { "line-color": "#e2562a", "line-width": z(3, 12), "line-blur": z(3, 12), "line-opacity": 0.35 }),
+    { id: "vents-smoke", type: "circle", source: "vents", filter: ventPoint, paint: { "circle-color": "#f6f4f0", "circle-radius": ventZoom(3, 32), "circle-blur": 1,
+      "circle-opacity": 0.75, "circle-translate": ["interpolate", ["exponential", 1.6], ["zoom"], 4, ["literal", [1, -2]], 10, ["literal", [8, -28]]] } },
+    { id: "vents-glow", type: "circle", source: "vents", filter: ventPoint, paint: { "circle-color": "#e8481a", "circle-radius": ventZoom(3, 30), "circle-blur": 1, "circle-opacity": 0.5 } },
+    { id: "vents", type: "circle", source: "vents", filter: ventPoint, paint: { "circle-color": "#ffa323", "circle-radius": ventZoom(1, 9), "circle-blur": 0.7, "circle-opacity": 0.9 } },
+  ];
+  const ventMarks = (image, zone) => [
+    fill("vents-zone", "vents", ventZone, zone),
+    fill("vents-flows", "vents", ventZone, { "fill-pattern": "ar-cl-lava" }),
+    line("vents-edge", "vents", ventZone, { "line-color": INK, "line-width": z(0.6, 1.2), "line-dasharray": [2, 2], "line-opacity": 0.7 }),
+    { id: "vents", type: "symbol", source: "vents", filter: ventPoint, layout: { "icon-image": image, "icon-anchor": "bottom",
+      "icon-size": ventZoom(0.3, 1.2), "icon-allow-overlap": true, "icon-ignore-placement": true } },
   ];
   // Ripples along the coast, out to sea (tools/relief.py: lines at fixed distances, rounded at the corners)
   const RIPPLE_SWITCH = 7.6;
@@ -1101,6 +1139,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
           { ...line("roads", "roads", kind("road"), { "line-color": INK, "line-width": z(0.8, 1.8), "line-dasharray": [3, 1.8] }), minzoom: 5 },
           { ...line("trails", "roads", kind("trail"), { "line-color": INK, "line-width": z(0.7, 1.4), "line-dasharray": [0.6, 2.2] }), minzoom: 5.5 },
           ...symbols("-cl", TERRAIN),
+          ...ventMarks("vent-cl", { "fill-color": PAPER, "fill-opacity": 0.6 }),
           // Water over the symbols (they are placed to fit on land, tools/relief.py; this only tidies the shores)
           ...coastLines("rgba(27,26,23,.6)"),
           { ...line("sea-routes", "roads", kind("sea"), { "line-color": GREY, "line-width": z(0.8, 1.6), "line-dasharray": [0.5, 3] }), minzoom: 5.5 },
@@ -1127,6 +1166,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
         line("rivers-casing", "rivers", null, { "line-color": HX_EDGE, "line-width": riverWidth(1.5, 5.4) }),
         line("rivers", "rivers", null, { "line-color": HX["~"], "line-width": riverWidth(0.9, 4.2) }),
         ...hexMapMarks(),
+        ...ventMarks("vent-hx", { "fill-color": "#e8551a", "fill-opacity": 0.3 }),
         ...cityLayers("hex", { paper: PAPER, ink: INK }),
         ...hexMapOver(),
         { ...line("sea-routes", "roads", kind("sea"), { "line-color": "rgba(255,255,255,.75)", "line-width": z(0.8, 1.6), "line-dasharray": [1, 2.5] }), minzoom: 5.5 },
@@ -1153,6 +1193,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
         { ...eraRaster("relief-antica"), paint: { "raster-opacity": reliefOn ? RELIEF_ON : RELIEF_OFF, "raster-fade-duration": 0 } },
         fill("marsh", "swamps", null, { "fill-pattern": "mod-marsh", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0, 7, 1] }),
         ...contourLayers(),
+        ...ventGlow(),
         ...areaLayers.moderno(),
         ...pit("#7d6b5a", 0.25, "#8a7a6a"),
         line("coast", "land", null, { "line-color": "#7ea5ab", "line-width": z(0.6, 1.2) }),
@@ -1292,7 +1333,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   function setGlobe(on) {
     globeOn = on;
     container.classList.toggle("is-globe", on);
-    map.setProjection({ type: on ? "globe" : "mercator" });
+    map.setProjection({ type: on ? GLOBE : "mercator" });
   }
   container.classList.toggle("is-globe", globeOn);
 
@@ -1575,6 +1616,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     underGot ??= Promise.all((UNDERGROUND?.parts ?? []).map(part => fetch(`${source}/under/${part}.geojson`)
       .then(r => (r.ok ? r.json() : EMPTY)).catch(() => EMPTY))).then(parts => {
       const d = { type: "FeatureCollection", features: parts.flatMap(p => p.features) };
+      underData = d;
       map.getSource("lv-under")?.setData(d);
       for (const f of d.features) {
         const name = f.properties.name?.[lang] ?? f.properties.name?.it;
@@ -1716,9 +1758,9 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   }
   async function load() {
     // the map's own data (maps/source, edited by hand or with ?edit=map) and what tools/vector/build.py makes of it
-    const SOURCE = new Set(["land", "lakes", "rivers", "zones", "swamps", "roads", "bridges", "borders", "areas"]);
+    const SOURCE = new Set(["land", "lakes", "rivers", "zones", "swamps", "roads", "bridges", "borders", "areas", "vents"]);
     const get = name => fetch(`${SOURCE.has(name) ? source : root}/${name}.geojson`).then(r => r.json());
-    const names = ["land", "lakes", "rivers", "zones", "swamps", "roads", "bridges", "borders", "eras", "peaks"];
+    const names = ["land", "lakes", "rivers", "zones", "swamps", "roads", "bridges", "borders", "eras", "peaks", "vents"];
     await mapLoaded;
     const data = Object.fromEntries(names.map((n, i) => [n, null]));
     await Promise.all(names.map(async n => (data[n] = await get(n))));
@@ -1731,6 +1773,8 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     add("tree-cl", cloudTree());
     add("fir-cl", fir());
     add("dune-cl", dune(CL));
+    add("vent-cl", vent({ ink: INK, fill: PAPER, lava: INK }));
+    add("vent-hx", vent({ ink: "#33241a", fill: "#c9a77c", lava: "#e8551a" }));
     add("marsh-cl", marsh());
     add("bump-cl", bump({ shade: PAPER, lit: PAPER, hatch: "rgba(27,26,23,.8)", ink: INK }));
     for (let v = 0; v < 9; v++) add(`crag-cl-${v}`, crag(CL, v, false));
@@ -1771,6 +1815,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     container.classList.toggle("relief-on", reliefOn);
     setLandOut(data.land);
     labels(data.land, data.peaks, data.bridges, data.roads, data.rivers);
+    world = data;
     document.fonts.ready.then(declutter); // name sizes change once Asul is in
     map.once("idle", declutter);
     setEra(era);
@@ -1800,13 +1845,18 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
     moderno: () => ({
       lines: { road: [{ c: "#cfbd9c", w: 6 }, { c: "#fffaf0", w: 3.6 }], trail: [{ c: "#a99c86", w: 1.6, d: "3 3" }],
         river: [{ c: "#83b3bf", w: 3 }], border: [{ c: "#a39aa6", w: 1.6, d: "6 3" }] },
-      terrain: { forest: { img: [toUrl(tree(LIGHT))], swatch: "#dfe9cf" }, swamp: { pattern: toUrl(clumps(211, 22, "rgba(70,140,150,.75)", marshStroke, [14, 4])), swatch: "#f1eee3" } },
+      // the bands of colour of the land (tools/vector/landcover.py), trees and marsh as drawn over them
+      terrain: { clear: { swatch: "#e5e6c4" }, hill: { swatch: "#dcce9c" }, mountain: { swatch: "#c6ae87", gradient: "linear-gradient(135deg, #c6ae87 30%, #ccc5bb 62%, #fafaf8 85%)" },
+        ice: { swatch: "#fafaf8", edge: "#d6d3cc" }, woods: { swatch: "#b7cb8a" }, forest: { img: [toUrl(tree(LIGHT))], swatch: "#86ab70" },
+        desert: { swatch: "#f3dda5" }, swamp: { pattern: toUrl(clumps(211, 22, "rgba(70,140,150,.75)", marshStroke, [14, 4])), swatch: "#a3c4ac" }, lake: { swatch: "#a2c9d1" } },
     }),
     classic: () => ({
       lines: { road: [{ c: PAPER, w: 5 }, { c: INK, w: 1.8, d: "5 3" }], trail: [{ c: INK, w: 1.4, d: "1 3" }],
         sea: [{ c: "rgba(27,26,23,.55)", w: 1.6, d: "1 4" }], river: [{ c: INK, w: 2 }], border: [{ c: "rgba(27,26,23,.55)", w: 2, d: "8 3 2 3" }] },
-      terrain: { mountain: { img: [toUrl(crag(CL, 0, false))] }, hill: { img: [toUrl(bump({ shade: PAPER, lit: PAPER, hatch: "rgba(27,26,23,.8)", ink: INK }))] },
-        forest: { img: [toUrl(cloudTree()), toUrl(fir())] }, desert: { img: [toUrl(dune(CL))] }, swamp: { img: [toUrl(marsh())] },
+      terrain: { clear: { pattern: toUrl(clumps(337, 16, "rgba(27,26,23,.5)", tuftStroke)), swatch: PAPER },
+        mountain: { img: [toUrl(crag(CL, 0, false))] }, hill: { img: [toUrl(bump({ shade: PAPER, lit: PAPER, hatch: "rgba(27,26,23,.8)", ink: INK }))] },
+        woods: { img: [toUrl(cloudTree())] }, forest: { img: [toUrl(cloudTree()), toUrl(fir())] }, desert: { img: [toUrl(dune(CL))] }, swamp: { img: [toUrl(marsh())] },
+        ice: { pattern: toUrl(strokes(24, 6, "rgba(27,26,23,.45)", hatchStroke)), swatch: PAPER },
         lake: { pattern: toUrl(strokes(24, 6, "rgba(27,26,23,.45)", hatchStroke)), swatch: PAPER, edge: INK } },
     }),
     hex: () => ({
@@ -1830,6 +1880,78 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
       : styleName === "legacy" ? { swatch: "#6e7a44", edge: "#ffe9b8" }
       : { swatch: `${AREA_COLOR[k]}4d`, edge: AREA_COLOR[k], hex: styleName === "hex", ...(styleName === "moderno" && (k === "swamp" || k === "lava") ? { pattern: toUrl(areaGround(k, AREA_COLOR[k])) } : {}) }]),
   });
+  /* What is on screen now, for a legend of only that (atlas.js): the names in view as shown (zoom, layers, the
+     year, the level), the lines and terrain drawn in view (or, where a style paints them, in its data), the
+     areas of the year and the shapes below the surface in view */
+  let world = null, underData = null;
+  const boxes = new WeakMap();
+  const bboxOf = f => {
+    let b = boxes.get(f);
+    if (!b) {
+      b = [Infinity, Infinity, -Infinity, -Infinity];
+      const walk = c => { if (typeof c[0] === "number") { b[0] = Math.min(b[0], c[0]); b[1] = Math.min(b[1], c[1]); b[2] = Math.max(b[2], c[0]); b[3] = Math.max(b[3], c[1]); } else c.forEach(walk); };
+      if (f.geometry) walk(f.geometry.coordinates);
+      boxes.set(f, b);
+    }
+    return b;
+  };
+  function seen() {
+    if (!loaded) return { names: [], bridge: false, under: null, lines: new Set(), terrain: new Set(), civ: new Set() };
+    const v = map.getBounds(), [w, so, e, n] = [v.getWest(), v.getSouth(), v.getEast(), v.getNorth()];
+    const inBox = f => { const b = bboxOf(f); return b[0] <= e && b[2] >= w && b[1] <= n && b[3] >= so; };
+    // a line: one of its points in view (rivers and roads cross the continent: their boxes would always be)
+    const lineIn = f => { let hit = false; const walk = c => { if (hit) return; if (typeof c[0] === "number") hit = c[0] >= w && c[0] <= e && c[1] >= so && c[1] <= n; else c.forEach(walk); }; walk(f.geometry?.coordinates ?? []); return hit; };
+    const drawn = (prefix, prop) => {
+      const ids = added.filter(id => (id === prefix || id.startsWith(`${prefix}-`)) && map.getLayer(id));
+      return ids.length ? new Set(map.queryRenderedFeatures({ layers: ids }).map(f => f.properties[prop])) : null;
+    };
+    const box = container.getBoundingClientRect();
+    const onScreen = el => {
+      if (!el.isConnected || /\blbl-(hidden|off-level|unborn)\b/.test(el.className) || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.right > box.left && r.left < box.right && r.bottom > box.top && r.top < box.bottom;
+    };
+    const names = [...labelOf.values()].filter(({ el, place }) => (!under || goesBelow(place)) && onScreen(el)).map(({ el }) => el);
+    const bridge = !under && [...container.querySelectorAll(".lbl-bridge")].some(onScreen);
+    const kindsIn = (fc, test = inBox) => new Set((fc?.features ?? []).filter(test).map(f => f.properties?.kind));
+    if (under) {
+      // the shapes below as drawn (a sea's box would take in half the continent)
+      const ids = map.getStyle()?.layers.filter(l => l.source === "lv-under" && l.type !== "symbol").map(l => l.id) ?? [];
+      const drawnBelow = new Set(map.queryRenderedFeatures({ layers: ids }).map(f => f.properties.kind));
+      return { names, bridge, under: drawnBelow, lines: new Set(), terrain: new Set(), civ: new Set() };
+    }
+    // lines: as drawn; the painting of Legacy has them in the picture: from the data
+    const lines = new Set();
+    const LINE = { road: "roads", trail: "trails", sea: "sea-routes", river: "rivers", border: styleName === "hex" ? "hx-borders" : "borders" };
+    for (const [k, id] of Object.entries(LINE)) {
+      const got = drawn(id, "kind");
+      if (got ? got.size : styleName === "legacy" && k !== "sea" && k !== "border" && (k === "river" ? world?.rivers : world?.roads)?.features.some(f => (k === "river" || f.properties?.kind === k) && lineIn(f))) lines.add(k);
+    }
+    const zones = kindsIn(world?.zones), terrain = new Set(), civ = new Set();
+    const has = (...k) => k.some(x => zones.has(x));
+    const swamp = (world?.swamps?.features ?? []).some(inBox), lake = (world?.lakes?.features ?? []).some(inBox);
+    if (styleName === "moderno" || styleName === "classic") {
+      // the plains: land in view, wherever no other ground covers all of it
+      if (drawn("land", "kind")?.size) terrain.add("clear");
+      if (has("hills")) terrain.add("hill"); if (has("mountains", "peaks")) terrain.add("mountain"); if (has("ice")) terrain.add("ice");
+      if (has("woods")) terrain.add("woods"); if (has("forest")) terrain.add("forest"); if (has("desert")) terrain.add("desert");
+      if (swamp || has("swamp")) terrain.add("swamp"); if (lake) terrain.add("lake");
+    }
+    if (styleName === "hex") {
+      for (const t of drawn("hx-fill", "t") ?? []) terrain.add(`hx-${t}`);
+      for (const c of drawn("hx-fill", "c") ?? []) if (c != null) civ.add(["civilised", "borderlands", "wilderness"][c] ?? "wilderness");
+    }
+    return { names, bridge, under: null, lines, terrain, civ };
+  }
+  // the areas of the year in view (the legend of areas), at the level shown
+  const areasInView = () => {
+    if (!loaded) return [];
+    const src = under ? ["ev-under"] : ["ev-areas", ...HX_LEVELS.map(g => `hxa-${g.id}`)];
+    const ids = map.getStyle()?.layers.filter(l => src.includes(l.source) && l.type !== "symbol").map(l => l.id) ?? [];
+    const seenIds = new Set(map.queryRenderedFeatures({ layers: ids }).map(f => f.properties.id));
+    return areasShown.filter(a => !!a.under === under && seenIds.has(a.id));
+  };
+  const underColors = Object.fromEntries(Object.entries(KINDS).map(([k, c]) => [k, c[0]]));
   const legendCache = {};
   const legend = (name = styleName) => (legendCache[name + (name === "hex" && civOn ? "+civ" : "")] ??= LEGEND[name]());
 
@@ -1837,7 +1959,7 @@ export function createMap(ml, element, { data, base = "", style = DEFAULT_STYLE,
   const api = {
     map, on, labelOf, places, setYear, isUndated,
     // the areas of the timeline's events (atlas-time.js)
-    setAreas, areaAt, areaLegend,
+    setAreas, areaAt, areaLegend, areasInView, seen, underColors,
     get year() { return year; },
     get style() { return styleName; }, get relief() { return reliefOn; }, get hex() { return hexOn; }, get civ() { return civOn; },
     // the terrain of the hexes (maps/vector/hexes.json): routes across country (atlas-core.js)

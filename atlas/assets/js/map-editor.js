@@ -33,12 +33,12 @@ const CITY_LAYERS = {
   structures: { geom: "Polygon", kinds: ["landmark", "wall", "bridge", "port", "square"] },
   water: { geom: "Polygon", kinds: ["water", "acid"] },
   beach: { geom: "Polygon", kinds: ["beach"] },
-  forest: { geom: "Polygon", kinds: ["forest"] },
+  forest: { geom: "Polygon", kinds: ["forest", "fungus"] },
   garden: { geom: "Polygon", kinds: ["garden"] },
   fields: { geom: "Polygon", kinds: ["fields"] },
   ice: { geom: "Polygon", kinds: ["ice"] },
   mountain: { geom: "Polygon", kinds: ["mountain", "pillar"] },
-  ground: { geom: "Polygon", kinds: ["steppe", "sand", "redearth", "snow", "rock", "basalt", "lava", "alkali", "crust", "marsh", "cave", "earth", "grass"] },
+  ground: { geom: "Polygon", kinds: ["steppe", "sand", "redearth", "snow", "rock", "basalt", "lava", "alkali", "crust", "marsh", "cave", "earth", "meadow", "grass"] },
   labels: { geom: "Point", kinds: ["site", "district"], named: true },
 };
 const ROAD_W = { street: 7, lane: 4 };

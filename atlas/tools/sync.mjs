@@ -465,13 +465,16 @@ export function placeLinks(site = SITE) {
  * The icons of the atlas, src/icons/*.svg (24×24, lines in currentColor), as CSS variables: --ico-<name> for
  * each, and in another colour (--ico-<name>-<colour>) where atlas.css asks for it
  */
-const ICON_COLORS = { brand: "#775200", muted: "#777", ok: "#2e7d32", light: "#fff", night: "#f4e9d4" };
+// the colours of the variants (--ico-<name>-<colour>); the kinds of place (atlas.css .ico[data-type], the pins of Moderno)
+const ICON_COLORS = { brand: "#775200", muted: "#777", ok: "#2e7d32", light: "#fff", night: "#f4e9d4",
+  capital: "#d23c2b", city: "#c95f20", keep: "#6b5a8e", ruin: "#8a7a66", observatory: "#2f6f9a", portal: "#2a8a7a", place: "#5f6b75" };
 function iconsCss() {
   const dir = path.join(ROOT, "src/icons");
   const svg = Object.fromEntries(fs.readdirSync(dir).filter(f => f.endsWith(".svg")).sort().map(f => [f.slice(0, -4), fs.readFileSync(path.join(dir, f), "utf8").trim()]));
   const uri = (name, color) => `url("data:image/svg+xml,${svg[name].replaceAll("currentColor", color).replaceAll('"', "'").replace(/[#<>%]/g, encodeURIComponent)}")`;
   const vars = Object.fromEntries(Object.keys(svg).map(n => [n, uri(n, "#333")]));
-  for (const [, name] of fs.readFileSync(path.join(ROOT, "assets/css/atlas.css"), "utf8").matchAll(/var\(--ico-([\w-]+)\)/g)) {
+  const css = ["atlas.css", "atlas-map.css"].map(f => fs.readFileSync(path.join(ROOT, "assets/css", f), "utf8")).join("\n");
+  for (const [, name] of css.matchAll(/var\(--ico-([\w-]+)\)/g)) {
     if (vars[name]) continue;
     const [, icon, color] = name.match(/^(.+)-(\w+)$/) ?? [];
     if (!svg[icon] || !ICON_COLORS[color]) throw new Error(`atlas.css: no icon "${name}" in src/icons`);
