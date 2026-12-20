@@ -23,7 +23,7 @@ The effects are both positive and negative: there are Figures in it that cause e
 For this reason, the deck is one of the most sought-after, powerful and dangerous objects in existence.
 
 **Note:** The GM is advised to read the effects of the Figure before revealing them to the Player, because some Figure effects should NOT be revealed.
-Effects sometimes include mechanics regarding 'saving throws', characteristic values and more: they are designed for use with the D&D© game system, but can be adapted to any regulatory system, it is up to the GM to decide how to handle them.
+Effects sometimes include mechanics regarding 'saving throws', characteristic values and more: they are designed for use with the D&D game system, but can be adapted to any regulatory system, it is up to the GM to decide how to handle them.
 
 ![01](/images/figures/01.webp)
 

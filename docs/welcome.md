@@ -115,3 +115,7 @@ Tutte le immagini e le illustrazioni presenti in questo manuale sono di propriet
 #### Deviantart.com
 
 gaius31duke, anndr, UnidColor, jermilex, katemaxpaint, lingy, zanariya, jordangrimmer, everydaydennis, Damascus5, korbox, industrial_forest, karehb, cassiopeiaart, andreasrocha, jadrienc, lhuin, jcbarquet, pe_travers, bpsola, tsabo6, sebastianwagner, xlxbetoxlx, memod, njoo, ortheza, jungpark, CG_Warrior, goldendaniel, kerembeyit, velvetcat, tobiee, mikeypetrov, llamllam, m_hugo, sarafiel, fetsch, sundragon83, katepfeilshiefter, ninjatic, reneaigner, wraithdt, denmanrooke, mirojohannes, blinck, lathander1987, Lumaris, miggs69, rav89, albino_z, GleamingScythe, Tonyholmsten, daniellieske, docslav\_\_ge, nurkhular, caleighunkraut, yanzi, marcsimonetti, izaskun, theminttu, yaegerwerks, arteredearthstudios, artofjustaman, fallonart, Raphael_Lacoste, jonasjensenart, JonHogdson, HeavenlyDeamonic, nachomolina, artbytheo, tyleredlinart.
+
+### Marchi
+
+Dungeons & Dragons, D&D, d20 e Pathfinder sono marchi dei rispettivi proprietari, citati solo per indicare con quali giochi si può usare Aumyr. Aumyr è un progetto indipendente: non è affiliato né approvato dai titolari di questi marchi.
