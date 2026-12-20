@@ -1,5 +1,6 @@
 ---
 home: true
+title: Free fantasy setting for roleplaying games
 pageClass: is--homepage
 heroImage: /assets/img/logo-aumyr-world.svg
 heroText: Adventure, Mystery, Magic

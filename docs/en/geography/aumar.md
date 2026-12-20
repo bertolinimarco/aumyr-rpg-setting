@@ -2,7 +2,7 @@
 
 ![Banner](/images/banner-aumar.png)
 
-Aumar It is a large region that includes vast green plains, pastures, rivers and large lakes.
+Aumar is a large region that includes vast green plains, pastures, rivers and large lakes.
 Aumar is a land dotted with lush flora and fauna, cultivated fields and green hills. A magical place of peace and tranquility. It is possible to walk along roads and paths to the heart of its forests and people are very tolerant of foreigners visiting its landscapes. Although the place represents in a certain sense "the Great Green Garden of Aumyr", there are many dangers lurking in its endless fields.
 
 ## Government

@@ -1,0 +1,45 @@
+# Aumyr
+
+> Aumyr is a free fantasy setting for tabletop roleplaying games by Marco Bertolini, in Italian, English and French, released under CC BY 4.0. It has no rules of its own: it fits D&D 5e, Pathfinder, OSR games such as Labyrinth Lord and any other system with classic fantasy tropes.
+
+The setting describes a continent in 2372 CE (years counted from the arrival of the Five): sixteen regions with their capitals, cities, landmarks and dungeons, the ancient ruins of the vanished Askari, the Native people, the gods, organizations such as the Council, the multiverse reached through five Portals, and a chronology. Every place carries adventure hooks; the official history stops at 2372 CE and the rest is left to each Game Master.
+
+Companions:
+- Interactive atlas (vector map, timeline, routes and travel days, search, IT/EN/FR): https://atlas.aumyr.world
+- Foundry VTT module (journals, maps, scenes; D&D 5e items and NPCs): https://foundryvtt.com/packages/aumyr/
+- PDF book (175 pages): https://www.aumyr.world/assets/contents/aumyr.pdf
+- Discord server with the Avonder dice and tables bot: https://discord.gg/HP9bA4Z
+- Source of the texts and the atlas: https://github.com/bertolinimarco/aumyr-rpg-setting
+
+## English
+
+- [Welcome](https://www.aumyr.world/en/welcome.html): what Aumyr is and how to start
+- [Geography](https://www.aumyr.world/en/geography/): the known world, seas, underground, Portals, ancient ruins
+- [Regions](https://www.aumyr.world/en/geography/aumar.html): one page per region (aumar, dreamor, faeland, gwaldur, inkari, jhert, kartaren, kessen, laangor, laendil, laentas, merosh, nordavind, thanaros, valdarn, zeitan)
+- [Society](https://www.aumyr.world/en/society/): Natives, Askari, organizations, backgrounds
+- [Gods](https://www.aumyr.world/en/dieties/)
+- [Chronology](https://www.aumyr.world/en/chronology/)
+- [Multiverse](https://www.aumyr.world/en/multiverse/)
+- [Almanac](https://www.aumyr.world/en/almanac/characters.html): characters, creatures, items, the Figures deck, adventures, tables
+
+## Italiano
+
+- [Benvenuto](https://www.aumyr.world/welcome.html)
+- [Geografia](https://www.aumyr.world/geography/)
+- [Società](https://www.aumyr.world/society/)
+- [Divinità](https://www.aumyr.world/dieties/)
+- [Cronologia](https://www.aumyr.world/chronology/)
+- [Multiverso](https://www.aumyr.world/multiverse/)
+
+## Français
+
+- [Bienvenue](https://www.aumyr.world/fr/welcome.html)
+- [Géographie](https://www.aumyr.world/fr/geography/)
+- [Société](https://www.aumyr.world/fr/society/)
+- [Divinités](https://www.aumyr.world/fr/dieties/)
+- [Chronologie](https://www.aumyr.world/fr/chronology/)
+- [Multivers](https://www.aumyr.world/fr/multiverse/)
+
+## Optional
+
+- [Full sitemap](https://www.aumyr.world/sitemap.xml)

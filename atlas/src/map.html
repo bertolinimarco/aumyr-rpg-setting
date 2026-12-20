@@ -29,6 +29,8 @@
   <body>
     <main id="map" aria-label="{{title}}"></main>
     <aside id="atlas-panel" class="atlas-panel" hidden></aside>
+    <!-- For readers without JavaScript (search engines, AI crawlers): the places, linked to the site -->
+    <noscript>{{places}}</noscript>
 
     <script src="/assets/vendors/maplibre/maplibre-gl.js"></script>
     <script src="/data/atlas.{{lang}}.js?v={{version}}"></script>

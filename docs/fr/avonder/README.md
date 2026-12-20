@@ -1,6 +1,6 @@
 # Avonder (BOT)
 
-Avonder est un bot sur [le serveur Discord d'Aumyr] (https://discord.gg/HP9bA4Z) qui peut vous aider lors de vos sessions de jeu, en vous permettant de lancer différents types de dés, de générer des aventures, des pngs et bien d'autres choses encore...
+Avonder est un bot sur [le serveur Discord d'Aumyr](https://discord.gg/HP9bA4Z) qui peut vous aider lors de vos sessions de jeu, en vous permettant de lancer différents types de dés, de générer des aventures, des pngs et bien d'autres choses encore...
 
 ::: warning
 Avonder est temporairement désactivé. [Le code source est disponible ici](https://github.com/bertolinimarco/discord-bot-avonder).

@@ -3,7 +3,7 @@ it:
   language: Italiano
   title: Atlante di Aumyr
   brand: Atlante
-  description: Mappa interattiva di Aumyr, il mondo fantasy di aumyr.world
+  description: "Mappa interattiva di Aumyr, ambientazione fantasy gratuita per giochi di ruolo: regioni, città, rovine, cronologia e percorsi di viaggio"
   layers:
     region: Regioni
     capital: Capitali
@@ -219,7 +219,7 @@ en:
   language: English
   title: Aumyr Atlas
   brand: Atlas
-  description: Interactive map of Aumyr, the fantasy world of aumyr.world
+  description: "Interactive map of Aumyr, a free fantasy setting for roleplaying games: regions, cities, ruins, history and travel routes"
   layers:
     region: Regions
     capital: Capitals
@@ -434,7 +434,7 @@ fr:
   language: Français
   title: Atlas d'Aumyr
   brand: Atlas
-  description: Carte interactive d'Aumyr, le monde fantastique d'aumyr.world
+  description: "Carte interactive d'Aumyr, univers de fantasy gratuit pour jeux de rôle : régions, cités, ruines, chronologie et itinéraires"
   layers:
     region: Régions
     capital: Capitales

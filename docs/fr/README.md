@@ -1,5 +1,6 @@
 ---
 home: true
+title: Univers de fantasy gratuit pour jeux de rôle
 pageClass: is--homepage
 heroImage: /assets/img/logo-aumyr-world.svg
 heroText: Aventure, Magie, Mystère

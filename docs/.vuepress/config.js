@@ -3,6 +3,8 @@ import { viteBundler } from "@vuepress/bundler-vite";
 import { defaultTheme } from "@vuepress/theme-default";
 import { searchPlugin } from "@vuepress/plugin-search";
 import { pwaPlugin } from "@vuepress/plugin-pwa";
+import { seoPlugin } from "@vuepress/plugin-seo";
+import { sitemapPlugin } from "@vuepress/plugin-sitemap";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { atlasData, placeLinks } from "../../atlas/tools/sync.mjs";
@@ -17,6 +19,30 @@ fs.mkdirSync(`${PUBLIC}atlas`, { recursive: true });
 for (const [lang, data] of Object.entries(atlasData(SITE).data)) {
   fs.writeFileSync(`${PUBLIC}atlas/atlas.${lang}.json`, JSON.stringify(data));
 }
+
+// Address of the site for the sitemap, canonical links and social previews
+const HOSTNAME = "https://www.aumyr.world";
+
+// Description of each page for search engines and link previews: the home pages keep their
+// locale's description, the other pages take their first real paragraph (not the title, the banner
+// or a short line), cut at a word near 160 characters
+const describePages = {
+  name: "aumyr-describe-pages",
+  extendsPage(page, app) {
+    if (page.frontmatter.description) return;
+    if (page.frontmatter.home) {
+      page.frontmatter.description = app.siteData.locales[page.pathLocale]?.description;
+      return;
+    }
+    for (const [, html] of page.contentRendered.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+      const text = html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      if (text.length < 80) continue;
+      page.frontmatter.description =
+        text.length <= 160 ? text : `${text.slice(0, 157).replace(/\s+\S*$/, "")}…`;
+      return;
+    }
+  },
+};
 
 // Back to top, medium zoom, active header links, external link icon and git (last updated)
 // are included in the default theme.
@@ -47,19 +73,19 @@ export default defineUserConfig({
       lang: "it-IT",
       title: "Aumyr",
       description:
-        "Ambientazione Fantasy per Giochi di Ruolo. Centinaia di idee per le tue avventure e campagne.",
+        "Aumyr è un'ambientazione fantasy gratuita (CC BY 4.0) per D&D 5e, OSR e qualsiasi gioco di ruolo: regioni, città, rovine, divinità e cronologia, con atlante interattivo, manuale PDF e modulo per Foundry VTT.",
     },
     "/en/": {
       lang: "en-US",
       title: "Aumyr",
       description:
-        "Fantasy Setting for Roleplaying Games. Hundreds of ideas for your adventures and campaigns.",
+        "Aumyr is a free fantasy setting (CC BY 4.0) for D&D 5e, OSR and any roleplaying game: regions, cities, ruins, gods and history, with an interactive atlas, a PDF book and a Foundry VTT module.",
     },
     "/fr/": {
       lang: "fr-FR",
       title: "Aumyr",
       description:
-        "Environnement de fantasy pour jeux de rôle. Des centaines d'idées pour vos aventures et campagnes.",
+        "Aumyr est un univers de fantasy gratuit (CC BY 4.0) pour D&D 5e, l'OSR et tout jeu de rôle : régions, cités, ruines, dieux et chronologie, avec un atlas interactif, un livre PDF et un module Foundry VTT.",
     },
     // "/es/": {
     //   lang: "es-ES",
@@ -263,6 +289,17 @@ export default defineUserConfig({
   }),
 
   plugins: [
+    // sitemap.xml for the search engines (one entry per page, with its other languages)
+    sitemapPlugin({ hostname: HOSTNAME }),
+    describePages,
+    // Per page: description from its first paragraph, canonical address, links to the other
+    // languages (hreflang) and Open Graph / Twitter previews with the site's world map
+    seoPlugin({
+      hostname: HOSTNAME,
+      canonical: HOSTNAME,
+      fallBackImage: `${HOSTNAME}/images/aumyr-world-map.jpg`,
+      isArticle: () => false,
+    }),
     pwaPlugin({
       update: "available",
       locales: {

@@ -1,5 +1,6 @@
 ---
 home: true
+title: Ambientazione fantasy gratuita per giochi di ruolo
 pageClass: is--homepage
 heroImage: /assets/img/logo-aumyr-world.svg
 heroText: Avventura, Magia, Mistero
